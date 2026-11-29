@@ -1,8 +1,8 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-11-27",
+  "updated": "2026-11-29",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "首批 P2/P3 同容量三任务代码已发布。本地验证合成训练与恢复，真实 CUDA 由用户执行。",
+  "current_iteration_scope": "P2/P3 v2 已从最终交付的全部月份文件重建并独立复算样本资格。正式设备预检待用户执行。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -417,11 +417,11 @@
       "F11",
       "V13"
     ],
-    "action": "用户上传月份文件、主连时钟和交易日期后从 Git 在 AutoDL 执行 preflight。正式矩阵前核实范围、锁共同的物理误差和资源卡，再运行四个匹配训练。",
-    "ready_entrypoint": "experiments/20261127_state_allocation_v1/scripts/autodl.sh",
+    "action": "用户上传 month_contracts/bars、main 和 mapping，从 Git 拉取 v2 并在 AutoDL 预检。正式矩阵前按历史日期核范围，锁共同误差和预算。",
+    "ready_entrypoint": "experiments/20261129_state_allocation_v2/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md",
+    "qualification_report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
     "deliverable_zh": "核定按品种、时期和用途共用的正式样本范围。",
     "roadmap_anchor": "next-deliverable"
   },
@@ -761,17 +761,17 @@
     },
     "validation": {
       "status": "open",
-      "evidence": "原价、方向和自然顺序均有来源依据，三类均衡召回口径已明确。固定抽样的 196 对中，后期 3 对涉及两个市场周。",
+      "evidence": "方向与顺序都有价格真值。原 196 对候选在 v2 的完整描述资格为零，超出已教描述的顺序检验待新对照。",
       "remaining": "绝对使用线、当日构造合法性、实际各类召回和超出已教描述的独立证据待验，V13 开放。"
     },
     "data": {
       "status": "open",
-      "evidence": "首版 prepare 从完整来源快照生成共同输入和训练尺度。2,382 份源文件的完整描述及自然顺序资格在 19,056 个文件与分区组合上，与先前封存索引逐格一致。",
-      "remaining": "逐生效日核交易时段、成交与持仓各自的口径、静止行情与合约当时可选范围。指数另批。"
+      "evidence": "最终 44 份主连、33 份指数及全部月份文件已盘点。独立程序从 46,224,030 根原始分钟复算交易日、补齐、合法端点及各任务价格链。",
+      "remaining": "历史量仓单位、日历适用期和合约当时可选范围仍须签定。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "独立实验有 Git 获取、数据哈希、CUDA 预检、恢复和成功或失败包导出。合成训练中断恢复已核。",
+      "evidence": "v2 在隔离目录通过 18 项合成测试，实际 prepare 完整建出缓存与训练尺度，再次从封存文件核对缓存哈希。",
       "remaining": "真实 AutoDL 预检、正式资产与离机回执待运行。"
     }
   },
@@ -976,8 +976,8 @@
     "data": {
       "source": "/Users/bardan/private/tqdata_2015/month_contracts/bars",
       "audit": "experiments/20261124_minute_audit_v1/reports/20261124",
-      "new_check": "2026-11-27: fresh bytes of every delivered month window and all 44 main timestamp witnesses verified against frozen manifests; previous month rows/size/SHA/first/last matched for all 2382 files.",
-      "main_and_index": "Only true maturity-month quotes for prices, labels and OHLC. Main timestamps corroborate breaks, product mapping witnesses trading dates and identity. Index price files excluded.",
+      "new_check": "Final delivery reconciled 2026-11-29. Published v2 prepare and an independent raw-minute check cover all 2382 files.",
+      "main_and_index": "Only month-contract prices and activity enter P2/P3. Main supplies timestamps only. Official mapping supplies trading dates and roll boundaries. Index is an independent observed family.",
       "identity": "Bar observation key: exchange, product, unambiguous full delivery-year/month contract identity, period and interval start/end in a fixed time zone.",
       "aggregation": "O first,H max,L min,C last,V sum,OI start/end; historical session qualification, no every-N-rows grouping",
       "selection_limit": "The audited month windows use official main days and roll margins. Replay eligibility from what was known at t; future roll dates and realized file endings cannot select earlier samples for an as-of claim. Without this evidence restrict claims to the retrospectively selected windows.",
@@ -986,8 +986,8 @@
         "main": 44,
         "index": 6
       },
-      "inventory_status": "User reports only index data is outstanding. The frozen monthly delivery is complete against its registry and checkpoint, and all nonempty source-file bytes verified. No statement about the final index inventory.",
-      "endpoint_eligibility": "Common raw source law conditioned on each task’s prespecified support; clean eligibility requires a supported legal query, masked eligibility a legal nonoverlapping pair, and description all 18 labels and required boundaries. Identical within-task pools across arms, no future filter. Invalid blocks disable only explicit facts.",
+      "inventory_status": "Final index coverage 33/44. The remaining eleven are permanently unavailable. Use only tqdata_2015 and canonical family directories.",
+      "endpoint_eligibility": "Common raw source law conditioned on each task’s prespecified support; clean eligibility requires a supported legal query, masked eligibility a legal nonoverlapping pair, and description all 18 labels and required boundaries. Identical within-task pools across arms, no future filter. Invalid blocks disable only explicit facts. Source-padding, invalid minutes, unknown gaps and official rolls cannot be bridged by price/sequence labels. Preserve local within-segment fields.",
       "qualification_note": "Source-side physical price and natural-label eligibility on the selected complete month batch is delivered. Extended session calendars, cross-period exhaustiveness, historical units and daily restrictions, retrospective universe and independent validation remain open.",
       "input_clock": "Both input windows use the most recent scheduled slots including any ending at t, capped separately by view. Missing slots remain masked in place; no backfill.",
       "source_revision": "Keep source path/SHA, vintage, availability and units as provenance. Coalesce equal known physical fields, units and quality semantics on the observation key with all sources retained. Quarantine unresolved differences on the same observation. Sample ID separately binds the frozen data snapshot, processing protocol, contract and endpoint.",
@@ -1004,7 +1004,7 @@
         "delivery_receipt": "experiments/20261124_minute_audit_v1/reports/20261124/delivery_hash_check.json",
         "receipt_scope": "All 2382 match that month-contract manifest only. Main had 3 rows flagged by ANY of volume, open_oi or close_oi < 0. Index had 6 products in this inventory."
       },
-      "delivery_reconciliation": "Once the declared batch is stable, compare expected paths, sizes and SHA with the delivery and prior snapshot. Distinguish new, missing, confirmed source-empty, duplicate, changed or still-writing. Sign only the bounded stable scope.",
+      "delivery_reconciliation": "See final_delivery_20261129 and the per-product SHA-checked inventory. Root-level helper and catalogue are absent; staging copies include a stale catalogue.",
       "source_qualification_20261127": {
         "tasks": [
           "F02",
@@ -1130,7 +1130,8 @@
           "natural_labels_full_review": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/natural_labels_review.json",
           "natural_labels_full_review_sha256": "5ad286c7c4baaafcfebd32400ab9ef817571625a9eaf107dd8ba542cb07dccb8"
         },
-        "neural_training": false
+        "neural_training": false,
+        "current_use": "Historical v1 evidence. Final 2026-11-29 receipt supersedes endpoint, candidate-pair and class denominators for the active experiment."
       },
       "scope_review_20261127": {
         "anchor": "next-deliverable",
@@ -1212,7 +1213,186 @@
           "files": 2382,
           "index_set_digest": "876844975705c1b8ba41cd555944ae28bd097dcf99c57fac13ce5f6f48d9771e",
           "digest_recipe": "SHA-256 of UTF-8 lines id:actual_index_sha256 followed by LF in ascending numeric source id, unpadded."
-        }
+        },
+        "current_use": "Historical v1 evidence. Final 2026-11-29 receipt supersedes endpoint, candidate-pair and class denominators for the active experiment."
+      },
+      "final_delivery_20261129": {
+        "source_root": "/Users/bardan/private/tqdata_2015",
+        "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
+        "sha256": "9882e15f5ae0fac7fea21e02dfadc82386d9d2fa6da79b907b1413eff208cbaf",
+        "families": {
+          "main": [
+            44,
+            37602456
+          ],
+          "index": [
+            33,
+            27920281
+          ],
+          "month": [
+            2382,
+            46224030
+          ]
+        },
+        "index_missing_final": [
+          "CF",
+          "IH",
+          "OI",
+          "SM",
+          "SR",
+          "ag",
+          "fu",
+          "i",
+          "jm",
+          "pp",
+          "v"
+        ],
+        "registry_empty": 150,
+        "factor_status": {
+          "missing_price": 9,
+          "ok": 2284,
+          "ok_flagged": 40
+        },
+        "outside_factor_ledger": [
+          [
+            "SF",
+            "2016-01-05",
+            "CZCE.SF601",
+            "CZCE.SF605"
+          ],
+          [
+            "cu",
+            "2026-11-19",
+            "SHFE.cu2612",
+            "SHFE.cu2701"
+          ],
+          [
+            "jd",
+            "2026-11-17",
+            "DCE.jd2612",
+            "DCE.jd2701"
+          ],
+          [
+            "zn",
+            "2026-11-17",
+            "SHFE.zn2612",
+            "SHFE.zn2701"
+          ]
+        ],
+        "mapping_only_for_official_dominant": true,
+        "timestamps": "Shanghai bar start; epoch UTC ns; main/index end Nov 18 14:59. Use actual month window ends. Night session uses next official mapped trading date.",
+        "quality": {
+          "grid_empty": 101610,
+          "official_roll_edges_in_windows": 4663,
+          "source_padded": 715590,
+          "source_rows": 46224030,
+          "source_unmapped": 0,
+          "usable_source_minutes": 45508440
+        },
+        "note": "Roll edges are counted inside individual month files, including overlaps. They are not unique official product switches.",
+        "all_endpoints_after_purge": {
+          "clean": 44673664,
+          "consecutive_256_including_current_after_purge": 512414,
+          "description": 505155,
+          "direction": 28674591,
+          "down": 8726,
+          "mask": 44573795,
+          "middle": 28654420,
+          "order": 35026724,
+          "up": 11445
+        },
+        "pools_by_split": {
+          "0": {
+            "clean": 29217829,
+            "consecutive_256_including_current_after_purge": 334003,
+            "description": 329169,
+            "direction": 18774489,
+            "down": 5662,
+            "mask": 29154727,
+            "middle": 18761243,
+            "order": 22926336,
+            "up": 7584
+          },
+          "1": {
+            "clean": 3890330,
+            "consecutive_256_including_current_after_purge": 60663,
+            "description": 59838,
+            "direction": 2550383,
+            "down": 662,
+            "mask": 3882476,
+            "middle": 2549088,
+            "order": 3108349,
+            "up": 633
+          },
+          "2": {
+            "clean": 6766918,
+            "consecutive_256_including_current_after_purge": 108704,
+            "description": 107225,
+            "direction": 4417541,
+            "down": 1257,
+            "mask": 6754738,
+            "middle": 4414338,
+            "order": 5387133,
+            "up": 1946
+          },
+          "3": {
+            "clean": 454284,
+            "consecutive_256_including_current_after_purge": 9044,
+            "description": 8923,
+            "direction": 297775,
+            "down": 264,
+            "mask": 453120,
+            "middle": 297352,
+            "order": 363265,
+            "up": 159
+          },
+          "4": {
+            "clean": 3033155,
+            "consecutive_256_including_current_after_purge": 0,
+            "description": 0,
+            "direction": 1758607,
+            "down": 592,
+            "mask": 3022679,
+            "middle": 1757285,
+            "order": 2186652,
+            "up": 730
+          },
+          "5": {
+            "clean": 473028,
+            "consecutive_256_including_current_after_purge": 0,
+            "description": 0,
+            "direction": 315024,
+            "down": 42,
+            "mask": 471443,
+            "middle": 314901,
+            "order": 379531,
+            "up": 81
+          },
+          "6": {
+            "clean": 790984,
+            "consecutive_256_including_current_after_purge": 0,
+            "description": 0,
+            "direction": 529313,
+            "down": 170,
+            "mask": 787816,
+            "middle": 528835,
+            "order": 637422,
+            "up": 308
+          },
+          "7": {
+            "clean": 47136,
+            "consecutive_256_including_current_after_purge": 0,
+            "description": 0,
+            "direction": 31459,
+            "down": 77,
+            "mask": 46796,
+            "middle": 31378,
+            "order": 38036,
+            "up": 4
+          }
+        },
+        "prior_candidate_screen": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/previous_pair_screen.json",
+        "prior_candidates_passing_full18": 0
       }
     },
     "features": {
@@ -1616,9 +1796,9 @@
       "conditional_seed_scope": "For this development-only diagnostic, seed 42 and seed 43 must each improve R over their paired P2 by at least 5%, and seed 42 must exceed the degradation guard on overall U (>5%) or a family (>10%). The normal upgrade rule uses seed 43 for direction only. A near-zero baseline uses the separately predeclared absolute rule.",
       "observed_resolution_and_price_precision": "Recover only observed closed intervals at the declared resolution, using common C_t only to restore absolute prices. Report error by lookback, field and period in bps/ticks, plus tail error. Technical shape landmarks at finer resolution require the corresponding ordered inputs; empirical tick-level accuracy has not been measured.",
       "price_anchor_support": {
-        "audit": "Before scoring, certify known price-ratio paths to C_t using only shared visible gap/body ratios and proven same-source price boundaries across periods. A missing fine bar can be bridged by a qualified coarse view. A missing certificate flags unproven connectivity, not necessarily non-identifiability. The raw source supplies answers and checks only.",
-        "report": "Use identical predeclared masks for both arms. Keep all eligible truth-labelled targets in R. Stratify relative-close coverage and physical errors by certified versus unproven link to C_t. In the latter, scores can include imputation. Internal block contrasts, local geometry and adjacent changes have their own support.",
-        "gap_classification": "A scheduled break in the historical calendar preserves the link when the same-contract previous close and next open are known in comparable units: log(O_next/C_prev) records even a large reopening jump. If scheduled bars are missing, first check known same-source cross-resolution connections. An added ratio between observed endpoints is a separately labelled span, not a one-minute move or a continuous-volatility warmup observation. Leave missing interiors unknown and separate contracts or unresolved quote regimes."
+        "audit": "Certify visible price-ratio paths within the eligible raw segment. Source padding, invalid prices, unproven gaps and official roll edges always cut anchor-relative targets; incomplete coarse views cannot bridge them.",
+        "report": "Report coverage by same-segment price eligibility and visible connectivity. Prior valid single-bar fields and local adjacent returns retain separate masks.",
+        "gap_classification": "Witnessed scheduled breaks may preserve anchor-relative truth. Strict local returns and description chains allow adjacent minutes or witnessed intraday recesses only. No targets spanning invalid minutes or official rolls."
       },
       "matched_pca_interpretation": "History scores compare each state with its own deployed decoder. Claims about reusable learned coordinates also require the matched frozen order-readout protocol, as specified in acceptance.",
       "absolute_limit_source": "Set absolute tolerances from the declared use and non-final qualification examples before candidate scores. The final holdouts only confirm the locked rules.",
@@ -1728,7 +1908,7 @@
         "class_balance_reporting": {
           "metric": "Per-class recall and the arithmetic mean of the three recalls, with class counts and confusion. The always-low-direction rule has macro recall 1/3 if all classes occur.",
           "missing_class": "For a product/period missing any true class, give its count, mark that recall and three-class macro unavailable. Distinguish pooled natural endpoints from product-balanced scores.",
-          "baseline_population": "99.64% correct for always-low-direction on all strict purged natural month endpoints pooled without sampling weights. Aggregate label distribution consulted before any model fit. Reporting diagnostic only, original direction and promotion thresholds unchanged."
+          "baseline_population": "99.93% always-low accuracy on v2 pooled eligible endpoints. Reporting only; thresholds unchanged."
         }
       },
       "raw_label_convention": "Use qualified physical one-minute closes including the pre-window boundary. Let l_i=log(C_i), r_i=l_i-l_(i-1), net=l_last-l_start, abs-path=sum(abs(r_i)). Use finite, consistent FP64 physical label calculations for the pair check, fixed train-only target transforms for the heads and no future input. The synthetic example uses accurate summation and raw physical components.",
@@ -1790,7 +1970,7 @@
         "F10"
       ],
       "name": "data_sample_qualification_contract_then_package",
-      "current_deliverable": "Shared per-use preliminary scope completed on sealed month indexes. Next sign historical session and unit evidence, point-in-time selection, independent support, common per-task cohorts and only then physical tolerances/resources.",
+      "current_deliverable": "Use v2 cohorts. Sign dated physical scope for shared uses, then lock measurement limits and budget before scores.",
       "outputs": [
         {
           "name": "snapshot_manifest and conventions",
@@ -1823,7 +2003,7 @@
       ],
       "not_new_basic_census": true,
       "neural_result": false,
-      "evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md",
+      "evidence": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
       "current_exit": "Partial. Price/label availability and complete-description coverage are quantified. The broad held-product full-18 scope is unsupported under strict continuity. Extended, source-unit counts remain conditional."
     },
     "directions": {
@@ -2123,7 +2303,7 @@
         "subset": "From the already prescribed same-160-FP32 pairs at the same endpoint, before looking at model outputs retain those with all 18 raw historical descriptors defined and equal at the declared FP64 label precision. Same admissible calendar/metadata, transforms and raw support. No new pair search and no changes to the original pair or natural BA samples.",
         "readout": "Use the same existing frozen order probe and paired rank score, tie 0.5. Any scorer using only the identical 160 facts and 18 reference values gives 0.5 on every pair.",
         "report": "Report eligible pair count/fraction, market-time block support and both seeds. For a separate claim beyond the 18 taught labels, predeclare it in the relevant paired simultaneous-bound family and require both seed directions and supported lower bound >0.5. If support is inadequate, leave this stronger claim open. No new fit or change to original system/upgrade gates.",
-        "month_scope": "Selected source pairs span only two later ISO market weeks. Their stronger beyond-taught-descriptor claim is diagnostic on this vintage. Natural order and the full-18 matched comparison retain separate claims."
+        "month_scope": "0 of the historical 196 candidate endpoints qualify for full18 under v2. Natural order has separate support. New matched pairs and independent evidence required for stronger claims."
       }
     },
     "bounded_checks": {
@@ -2679,10 +2859,10 @@
       "result_actions": "按 current_plan.acceptance 处理可交付、替换、局部取舍、明确失败和证据不足。开发集符合 current_plan.history_evaluation.conditional 时至多一批同读头定位，结论单列。重开依据与成果备份执行 operating_principles.decision_unit 和实验独立目录规则。"
     },
     "implementation_release": {
-      "experiment_id": "20261127_state_allocation_v1",
-      "path": "experiments/20261127_state_allocation_v1",
-      "runbook": "experiments/20261127_state_allocation_v1/README.md",
-      "release": "experiments/20261127_state_allocation_v1/release.json",
+      "experiment_id": "20261129_state_allocation_v2",
+      "path": "experiments/20261129_state_allocation_v2",
+      "runbook": "experiments/20261129_state_allocation_v2/README.md",
+      "release": "experiments/20261129_state_allocation_v2/release.json",
       "data_upload": [
         "month_contracts/bars",
         "main",
@@ -2710,12 +2890,20 @@
         "V13 independent confirmation and off-machine weights"
       ],
       "cpu_preparation_receipt": {
-        "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
-        "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+        "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
+        "release_commit": "0c71fdab1327b0ba3bbea9e74f5a1011f6369d58",
         "prepared_from_all_month_files": 2382,
-        "full18_train_source_units": 450142,
-        "confirmed_source_split_cells": 19056,
-        "real_neural_executions": 0
+        "full18_train_source_units": 329169,
+        "neural_executions": 0,
+        "previous_version": {
+          "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
+          "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+          "prepared_from_all_month_files": 2382,
+          "full18_train_source_units": 450142,
+          "confirmed_source_split_cells": 19056,
+          "real_neural_executions": 0,
+          "status": "historical pre-padding eligibility"
+        }
       }
     }
   },
