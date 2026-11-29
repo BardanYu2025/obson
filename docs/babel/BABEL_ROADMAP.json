@@ -1908,7 +1908,8 @@
         "class_balance_reporting": {
           "metric": "Per-class recall and the arithmetic mean of the three recalls, with class counts and confusion. The always-low-direction rule has macro recall 1/3 if all classes occur.",
           "missing_class": "For a product/period missing any true class, give its count, mark that recall and three-class macro unavailable. Distinguish pooled natural endpoints from product-balanced scores.",
-          "baseline_population": "99.93% always-low accuracy on v2 pooled eligible endpoints. Reporting only; thresholds unchanged."
+          "baseline_population": "99.93% always-low accuracy on v2 pooled eligible endpoints. Reporting only; thresholds unchanged.",
+          "development_sample": "Default clean sample cannot measure either rare-class recall on this source snapshot. To evaluate classification use a prospective paired development cohort with class and time-block support. Respect sampling probabilities for natural-population metrics."
         }
       },
       "raw_label_convention": "Use qualified physical one-minute closes including the pre-window boundary. Let l_i=log(C_i), r_i=l_i-l_(i-1), net=l_last-l_start, abs-path=sum(abs(r_i)). Use finite, consistent FP64 physical label calculations for the pair check, fixed train-only target transforms for the heads and no future input. The synthetic example uses accurate summation and raw physical components.",
@@ -2905,6 +2906,36 @@
           "status": "historical pre-padding eligibility"
         }
       }
+    },
+    "pre_gpu_research_20261129": {
+      "question": "在当前市场覆盖、同等状态字节和既有训练设计下，如何判定可交付的历史读取及当前描述能力。",
+      "report": "experiments/20261129_state_allocation_v2/reports/20261129_pre_gpu_research/review.md",
+      "report_sha256": "32145fc127d6c30d0d0ad172cc7b1ca1e76932ef2b8787459f32839c62e877fe",
+      "evidence": {
+        "exchange_spot_check.json": "61beb57e418d286c3958f018c6d2f0c23e87e9819e4da9c921223e808ee652c8",
+        "market_support.json": "0f6f6f57b07d709de18ae555d07bb92863efabc09d93639e6d7447672fabc2e3",
+        "support.json": "1f0badfc2aaadbd1210525717920a45505563215badf6982af7278ac9339c603"
+      },
+      "source": "Full source-unit snapshot. Empirical slices use only nonheld fit/validation/development for this review. No real neural execution.",
+      "complete_description": "ag/au/sc, Shanghai closes 01:17–02:30 in all three inspected partitions",
+      "fit_six_targets_by_horizon": {
+        "16": [
+          26109598,
+          39
+        ],
+        "64": [
+          18774489,
+          39
+        ],
+        "256": [
+          329169,
+          3
+        ]
+      },
+      "fixed_summary": "60m strict max run 5 (16 required); four reserved blocks always zero on this cache. The 60m market view remains an encoder input.",
+      "direction_replay": "128 clean reads per split: 74 neutral / 54 ineligible in validation; 80 neutral / 48 ineligible in development. Neither included up or down.",
+      "official_spotcheck": "27 product-days, 27 OHLC matches. Local sums and last OI vs venue reports both 0.5 in 12 pre-2020 cases, 1 in 15 post-change cases. Evidence limited to sampled product-days.",
+      "decision": "Proceed with existing P2/P3 CUDA preflight. Interpret arm results by observed support and before/after projection, prespecify a shared development cohort with nonzero rare-class and market-week support for the classification claim. Horizon-specific supervision for broad daytime use is a separate prospective recipe."
     }
   },
   "route_audit_20261126": {
