@@ -5,6 +5,7 @@
 | 想了解什么 | 从这里开始 |
 |---|---|
 | 用一页了解项目用途、当前进度与分阶段交付 | [期货行情还原与识别项目简报（Word）](docs/babel/期货行情还原与识别项目简报.docx) |
+| 自己推进研究时，接下来做什么，拿到成绩怎样选 | [项目推进路线图（Word）](docs/babel/期货行情模型项目路线图.docx) |
 | 已经完成什么，接下来做什么 | [路线图](docs/babel/BABEL_ROADMAP.md#current-review) · [研究问题速查](docs/babel/BABEL_ROADMAP.md#research-questions) · [实际工作顺序](docs/babel/BABEL_ROADMAP.md#work-sequence) |
 | 怎样启动当前首批训练 | [AutoDL 运行说明](experiments/20261130_state_allocation_v4/README.md) · [代码审计](experiments/20261130_state_allocation_v4/reports/code_audit/review.md) |
 | 模型能看什么，怎样学习 | [模型架构与张量](docs/babel/BABEL_MODEL_ARCHITECTURE.md) · [混合训练](docs/babel/BABEL_ROADMAP.md#training-tasks) |
