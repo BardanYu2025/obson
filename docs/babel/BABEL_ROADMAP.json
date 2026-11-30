@@ -2,7 +2,7 @@
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-11-30",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "核对现行 v3 原始数据身份、全量样本资格和训练期聚合，沿用封存 P2/P3 研究比较；无模型改动、无新增分支。",
+  "current_iteration_scope": "首批代码全面审计，修正开发题配对、冻结读头缩放、历史计分、状态解码与中断导出；用户在 AutoDL 执行审计版本的 P2/P3 配对研究。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -409,19 +409,21 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "user_upload_then_first_batch",
+    "status": "audited_code_user_cuda_preflight_then_first_batch",
     "task_ids": [
+      "F01",
       "F02",
       "F04",
+      "F05",
       "F10",
       "F11",
       "V13"
     ],
-    "action": "上传同一套月份数据、主连时钟、映射，从当前分支启动首批。",
-    "ready_entrypoint": "experiments/20261129_state_allocation_v3/scripts/first_batch.sh",
+    "action": "上传同一套月份行情、主连时钟、官方映射，使用审计后的入口执行真实设备预检与四次训练。",
+    "ready_entrypoint": "experiments/20261130_state_allocation_v4/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
+    "qualification_report": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
     "deliverable_zh": "四次末步研究训练、逐臂开发评测及冻结读头的完整包。",
     "roadmap_anchor": "next-deliverable"
   },
@@ -469,7 +471,7 @@
         "separate frozen pools for clean, masked and three independently eligible description horizons; hide source minutes before all aggregates, first Value, metadata and summaries; hidden-value counterfactual"
       ],
       "status": "passed_for_frozen_source_unit_research_only",
-      "evidence": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
+      "evidence": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
       "remaining": "historical unit/calendar/asof-use expansion and exhaustive cross-view support not certified"
     },
     {
@@ -491,8 +493,8 @@
         "N/N_U/N_H, microbatch/precision, compute, disk, latency and restore",
         "qualify the proposed 32/16/16 task examples and 1/0.25/0.10 task-mean weights before scores; record qualified exposure and per-task cost"
       ],
-      "status": "locked_for_v3_source_unit_research",
-      "evidence": "experiments/20261129_state_allocation_v3/configs/protocol.json",
+      "status": "locked_for_audited_source_unit_research",
+      "evidence": "experiments/20261130_state_allocation_v4/configs/protocol.json",
       "remaining": "actual CUDA cost pending; optional diagnosis and formal deployment budget not authorized by this result"
     },
     {
@@ -513,8 +515,8 @@
         "AutoDL numerical/gradient/checkpoint preflight",
         "complete offsite asset SHA receipt"
       ],
-      "status": "released_and_cpu_verified_cuda_pending",
-      "evidence": "experiments/20261129_state_allocation_v3/release.json"
+      "status": "sealed_and_independently_tested_cuda_pending",
+      "evidence": "experiments/20261130_state_allocation_v4/release.json"
     }
   ],
   "operating_principles": {
@@ -756,32 +758,32 @@
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "保持历史保留与当前描述；本轮只核现行来源、范围和运行准备。",
+      "evidence": "核查同一状态的历史保留与当前描述能否公平计分，并用首跑入口覆盖恢复。",
       "remaining": "没有新模型能力结论。"
     },
     "architecture": {
-      "status": "unchanged",
-      "evidence": "v3 28 个封存文件 SHA 一致，P2/P3 架构和 768 维容量不改。",
+      "status": "verified_synthetic_cpu",
+      "evidence": "正式六层、12 头 P2/P3 在全窗三任务合成样本上完成反向；检查了逐层因果可见性和从状态本身解码。",
       "remaining": "真实设备前反向、数值和表示能力待回执。"
     },
     "training": {
       "status": "locked_for_research",
-      "evidence": "32/16/16 三任务配额、1/.25/.10 权重、分期限标签、四次各 1000 更新及上限已固定。",
+      "evidence": "两个种子、各 1000 步完整回放共 128000 份训练地址。三任务按 32/16/16 混入同一步，描述仅取所选期限的有效真值。",
       "remaining": "实际 CUDA 梯度与收敛待实测；不自动延长。"
     },
     "validation": {
-      "status": "passed_data_only",
-      "evidence": "全量资格复算与封存 v3 报告逐字节一致；固定开发面板身份未变。",
+      "status": "audited_common_cases_and_failure_accounting",
+      "evidence": "各档 128 个共同描述开发端点；固定 384 方向样本逐字节复算；合成缺失输出计入失败，完整冻结读头、对照与方向链路已演练。",
       "remaining": "模型分数、物理使用线、市场块独立性与最终留出验收均非本轮通过。"
     },
     "data": {
       "status": "passed_bounded_research_scope",
-      "evidence": "2382 月份、44 主连时钟、44 映射 SHA 相符；39 拟合品种的粗周期/屏蔽/短尾抽查通过。",
+      "evidence": "独立从 2382 个文件重建，资格与尺度同前；243 个窗口复算六个真值，39 品种共 78 次截去未来的可见输入与真值相同。",
       "remaining": "历史单位、跨段日历与当时可选合约限制用途；指数不参与首批。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "复用已封存独立 CPU 核验，不改源码、不重封版本、不新增分支；追加回执并引用同字节旧报告。",
+      "evidence": "独立修订目录及封存副本各通过 32 项合成测试，守卫自身 12 项测试通过；中断/损坏包及逐根回放已用反例验证。",
       "remaining": "用户 AutoDL 预检、训练包及离机 SHA 回执。"
     }
   },
@@ -819,10 +821,10 @@
         "F11",
         "V13"
       ],
-      "status": "v3_source_unit_scope_reverified_formal_use_scope_open",
-      "evidence": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
+      "status": "source_unit_scope_reverified_formal_use_scope_open",
+      "evidence": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
       "title_zh": "划定两套模型共用的样本范围",
-      "progress_zh": "v3 研究范围已封存，现行原始数据与全量资格复算通过；用途范围仍有边界。",
+      "progress_zh": "已复算全量资格和训练尺度，与前一发布一致。",
       "deliverable_zh": "核定按品种、时期和用途共用的正式样本范围。"
     },
     {
@@ -833,7 +835,7 @@
         "F05",
         "F11"
       ],
-      "status": "v3_research_resources_locked_formal_physical_limits_open",
+      "status": "research_resources_locked_formal_physical_limits_open",
       "title_zh": "锁定验收误差和运行预算",
       "progress_zh": "四次各 1000 更新与资源上限已封存；物理用途容差和独立确认仍开放。",
       "deliverable_zh": "两套模型共用一份验收表和运行说明，在看模型分数前定稿。"
@@ -847,10 +849,11 @@
         "F10",
         "F11"
       ],
-      "status": "first_code_released_synthetic_checks_passed_real_cuda_pending",
+      "status": "code_audited_sealed_and_synthetic_tested_real_cuda_pending",
       "title_zh": "实现模型并检查能否可靠运行",
-      "progress_zh": "首批代码与本地合成验证已交付，目标设备结果待用户运行。",
-      "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。"
+      "progress_zh": "已修订并封存首批代码，正式宽度的合成三任务反向和独立目录测试通过。",
+      "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。",
+      "evidence": "experiments/20261130_state_allocation_v4/reports/code_audit/review.md"
     },
     {
       "order": 4,
@@ -1409,7 +1412,8 @@
         "aggregation": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/aggregation_check.json",
         "scope": "source-unit retrospective-window research only; prospective universe, historical unit harmonization and deployment not qualified",
         "data_or_protocol_changed": false
-      }
+      },
+      "code_audit": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json"
     },
     "features": {
       "numeric_classes": 9,
@@ -1860,7 +1864,9 @@
         "identity": "R(P2 final) - R(P3 final) = (R(P2 final) - R(P3 provisional)) + (R(P3 provisional) - R(P3 final)). Also compute each of the relative-close and adjacent-return MSE terms with the same respective support, weights and training scales. Derive adjacent returns from each set of predicted closes.",
         "interpretation": "The last difference isolates application of the fixed correction to one trained P3. The first compares learned systems, including conditioning on the explicit facts and training with the correction. It does not identify encoder-only or multitask gains. Keep the current close as anchor, all common targets and the R_perp and order tests.",
         "additional_fits": 0
-      }
+      },
+      "eligible_failure_handling": "Persist truth support and failures separately; any failed eligible prediction invalidates its corresponding error cell, including residual block losses.",
+      "per_query_artifact": "Compressed development query arrays (address, valid targets, raw truth, weights and pre/post predictions), for trained and linear-history readouts."
     },
     "current_description": {
       "horizons_trade_minutes": [
@@ -1943,7 +1949,7 @@
           "development_sample": "Fixed 384-endpoint panel measures per-class and macro recall; natural source counts listed separately."
         },
         "frozen_development_panel": {
-          "file": "experiments/20261129_state_allocation_v3/configs/direction_panel.json",
+          "file": "experiments/20261130_state_allocation_v4/configs/direction_panel.json",
           "sha256": "e22af452e494ff698d351f72a2c8a3255eb1b4db2c82488f93d051d3610efbdf",
           "classes_order": [
             "down",
@@ -1984,7 +1990,8 @@
           "frozen probe A-prime",
           "delivery inverse transforms"
         ]
-      }
+      },
+      "development_pairing": "Identical deterministic 128 eligible addresses per available horizon for the joint head and frozen readouts in each development comparison; record denominators independently. The class-stratified 64-minute direction panel is a separate estimand."
     },
     "head_optimizer_defaults": {
       "name": "AdamW",
@@ -1999,7 +2006,7 @@
       "cosine_min_lr_ratio": 0.1,
       "effective_batch": 64,
       "decay_groups": "matrix/embedding weights yes; bias/norm no",
-      "input_normalization": "Fitted only on training frozen-cache input separately for each downstream representation; it must not overwrite the deployed history decoder interface.",
+      "input_normalization": "Fitted only on training frozen-cache input separately for each downstream representation; it must not overwrite the deployed history decoder interface. Training-constant columns map to zero in both fit and inference, including the restored probe.",
       "N_U": null,
       "frozen": false,
       "N_H_conditional": null,
@@ -2017,7 +2024,7 @@
       "zero_denominators": "predeclared absolute handling, no unstable ratio claims",
       "forecast_gate": false,
       "upper_and_lower_wick_each_max_degradation": 0.1,
-      "reference": "matched P2; relative source-unit comparison proposals frozen in v3 protocol; formal physical use acceptance remains unissued",
+      "reference": "matched P2; relative source-unit comparison proposals frozen in the audited protocol; formal physical use acceptance remains unissued",
       "current_U_reference": "P2",
       "price_gain_vs_P2": 0.05,
       "R_perp_max_degradation_vs_P2": 0.05,
@@ -2025,7 +2032,7 @@
       "uncertainty": "95% simultaneous paired block max-t bounds for upgrade/claim family, preserving contemporaneous products and fixed seeds; block size and twice that size; inadequate supports/SE -> inconclusive, V13 open.",
       "upgrade_estimator": "Release seed 42 relative R point gain at least .05 with simultaneous lower bound above zero and protected degradation simultaneous upper bounds within the caps; paired seed 43 direction confirmation. If only P3 meets all absolute deployment criteria it may be delivered for its qualified use separately from a comparative or incremental claim.",
       "source_unit_research": {
-        "protocol": "experiments/20261129_state_allocation_v3/configs/protocol.json",
+        "protocol": "experiments/20261130_state_allocation_v4/configs/protocol.json",
         "ready_after": "user CUDA preflight and bound card check",
         "scope": "relative performance on the frozen retrospectively selected source windows; no deployment acceptance",
         "automatic_budget_expansion": false,
@@ -2038,7 +2045,7 @@
         "F04",
         "F10"
       ],
-      "name": "verified_v3_source_scope_then_user_cuda",
+      "name": "audited_source_scope_then_user_cuda",
       "current_deliverable": "四次末步研究训练、逐臂开发评测及冻结读头的完整包。",
       "outputs": [
         {
@@ -2060,7 +2067,7 @@
       ],
       "order": [
         "completed: final source fingerprints, task-specific eligibility and boundary checks replayed on the current files",
-        "completed: v3 source-unit P2/P3 recipe, paired samples, resource limits and fixed development panel released",
+        "completed: revised P2/P3 recipe implementation, paired development readouts, resource caps and frozen direction addresses verified",
         "next: user uploads identical month files, clocks and mapping; executes CUDA preflight and four fixed-budget fits",
         "later use claim only: historical units/calendar/asof scope, physical error limits, independent evidence and offsite deliverable; not another preparation loop for this source-unit study"
       ],
@@ -2071,7 +2078,7 @@
       ],
       "not_new_basic_census": true,
       "neural_result": false,
-      "evidence": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
+      "evidence": "experiments/20261130_state_allocation_v4/reports/code_audit/review.md",
       "current_exit": "research data qualification passed; user CUDA preflight next; formal use claim remains conditional"
     },
     "directions": {
@@ -2948,13 +2955,13 @@
       "ready_for_common_run_card": "共同原始来源、分期限端点、小时事实、固定开发方向面板及首批研究预算已冻结。学到的效果待真实设备运行；部署的物理容差与最终独立确认按用途另签。",
       "claim_specific_evidence": "窄范围内仍可回答的问题与未达到原定覆盖的用途分别报告。指数资料和相同摘要及描述下顺序相反的配对只影响对应结论。核心历史或完整描述缺证据时不能签发相应用途。",
       "result_actions": "按 current_plan.acceptance 处理可交付、替换、局部取舍、明确失败和证据不足。开发集符合 current_plan.history_evaluation.conditional 时至多一批同读头定位，结论单列。重开依据与成果备份执行 operating_principles.decision_unit 和实验独立目录规则。",
-      "current_scope": "Retain v3 source-unit fixed-budget research. It can rank research candidates and show tradeoffs; relative scores alone do not establish independent superiority or practical usability."
+      "current_scope": "Retain the audited source-unit fixed-budget research. It can rank research candidates and show tradeoffs; relative scores alone do not establish independent superiority or practical usability."
     },
     "implementation_release": {
-      "experiment_id": "20261129_state_allocation_v3",
-      "path": "experiments/20261129_state_allocation_v3",
-      "runbook": "experiments/20261129_state_allocation_v3/README.md",
-      "release": "experiments/20261129_state_allocation_v3/release.json",
+      "experiment_id": "20261130_state_allocation_v4",
+      "path": "experiments/20261130_state_allocation_v4",
+      "runbook": "experiments/20261130_state_allocation_v4/README.md",
+      "release": "experiments/20261130_state_allocation_v4/release.json",
       "data_upload": [
         "month_contracts/bars",
         "main",
@@ -2974,15 +2981,16 @@
         "fresh frozen probes and matched controls",
         "deployment/use confirmation separate"
       ],
-      "local_checks": "23 synthetic tests, whole-source independent eligibility and prescore panel/hour audit",
+      "local_checks": "32 synthetic tests in working tree and separately restored sealed files; 12 guard unit tests; production-width P2/P3 three-task backward; independent real arithmetic and all scheduled task addresses",
       "formal_device_runs": 0,
       "pending": [
         "actual AutoDL CUDA results and off-machine receipts",
         "dated physical use claim and independent confirmation when applicable"
       ],
       "cpu_preparation_receipt": {
-        "report": "experiments/20261129_state_allocation_v3/reports/prescore/verification.json",
-        "hour_and_direction": "experiments/20261129_state_allocation_v3/reports/prescore/hour_and_direction.json",
+        "report": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
+        "raw_and_prefix": "experiments/20261130_state_allocation_v4/reports/code_audit/raw_and_prefix.json",
+        "full_schedule": "experiments/20261130_state_allocation_v4/reports/code_audit/training_schedule.json",
         "prepared_from_all_month_files": 2382,
         "train_endpoints_by_horizon": [
           26109598,
@@ -2991,24 +2999,40 @@
         ],
         "real_neural_executions": 0,
         "previous_version": {
-          "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
-          "release_commit": "0c71fdab1327b0ba3bbea9e74f5a1011f6369d58",
+          "report": "experiments/20261129_state_allocation_v3/reports/prescore/verification.json",
+          "hour_and_direction": "experiments/20261129_state_allocation_v3/reports/prescore/hour_and_direction.json",
           "prepared_from_all_month_files": 2382,
-          "full18_train_source_units": 329169,
-          "neural_executions": 0,
+          "train_endpoints_by_horizon": [
+            26109598,
+            18774489,
+            329169
+          ],
+          "real_neural_executions": 0,
           "previous_version": {
-            "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
-            "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+            "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
+            "release_commit": "0c71fdab1327b0ba3bbea9e74f5a1011f6369d58",
             "prepared_from_all_month_files": 2382,
-            "full18_train_source_units": 450142,
-            "confirmed_source_split_cells": 19056,
-            "real_neural_executions": 0,
-            "status": "historical pre-padding eligibility"
+            "full18_train_source_units": 329169,
+            "neural_executions": 0,
+            "previous_version": {
+              "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
+              "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+              "prepared_from_all_month_files": 2382,
+              "full18_train_source_units": 450142,
+              "confirmed_source_split_cells": 19056,
+              "real_neural_executions": 0,
+              "status": "historical pre-padding eligibility"
+            }
           }
         }
       },
-      "first_batch": "experiments/20261129_state_allocation_v3/scripts/first_batch.sh",
-      "mainline_recheck": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json"
+      "first_batch": "experiments/20261130_state_allocation_v4/scripts/first_batch.sh",
+      "mainline_recheck": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
+      "code_audit": {
+        "review": "experiments/20261130_state_allocation_v4/reports/code_audit/review.md",
+        "receipt": "experiments/20261130_state_allocation_v4/reports/code_audit/release_checks.json",
+        "release_sha256": "df41d3e56f38f20c2d072e5c20b6eece69caec3a9fad79e0c1b2c7f8fca19ff3"
+      }
     },
     "pre_gpu_research_20261129": {
       "question": "在当前市场覆盖、同等状态字节和既有训练设计下，如何判定可交付的历史读取及当前描述能力。",
