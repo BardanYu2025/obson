@@ -2,7 +2,7 @@
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-11-30",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "首批代码全面审计，修正开发题配对、冻结读头缩放、历史计分、状态解码与中断导出；用户在 AutoDL 执行审计版本的 P2/P3 配对研究。",
+  "current_iteration_scope": "首批逐行源码与方案复审。当前可独立做 AutoDL 设备预检，按已登记修订准备正式配对研究。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -398,7 +398,7 @@
       "F08"
     ]
   },
-  "active_phase": "source_unit_research_release_ready_for_user_cuda",
+  "active_phase": "independent_device_preflight_and_prescore_revision",
   "active_order": [
     "F01",
     "F02",
@@ -409,7 +409,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "audited_code_user_cuda_preflight_then_first_batch",
+    "status": "independent_device_preflight_prescore_revisions_before_paired_fits",
     "task_ids": [
       "F01",
       "F02",
@@ -419,13 +419,15 @@
       "F11",
       "V13"
     ],
-    "action": "上传同一套月份行情、主连时钟、官方映射，使用审计后的入口执行真实设备预检与四次训练。",
-    "ready_entrypoint": "experiments/20261130_state_allocation_v4/scripts/first_batch.sh",
+    "action": "独立设备预检可执行。正式配对首训前修订已证实隔夜边界的可见跳幅及共同坐标初始化，同一轮锁定评测分母、失败口径和统计规则。",
+    "ready_entrypoint": "experiments/20261130_state_allocation_v4/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
     "qualification_report": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
     "deliverable_zh": "四次末步研究训练、逐臂开发评测及冻结读头的完整包。",
-    "roadmap_anchor": "next-deliverable"
+    "roadmap_anchor": "next-deliverable",
+    "ready_subcommand": "preflight",
+    "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md"
   },
   "active_training_budget": {
     "authorized_cuda_runs_now": 0,
@@ -985,7 +987,7 @@
     }
   ],
   "current_plan": {
-    "status": "first_batch_implementation_released_cuda_and_scientific_result_pending",
+    "status": "core_implementation_released_prescore_input_and_comparison_revision_recommended",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -2081,7 +2083,7 @@
       "order": [
         "completed: final source fingerprints, task-specific eligibility and boundary checks replayed on the current files",
         "completed: revised P2/P3 recipe implementation, paired development readouts, resource caps and frozen direction addresses verified",
-        "next: user uploads identical month files, clocks and mapping; executes CUDA preflight and four fixed-budget fits",
+        "next: standalone device preflight; revise the witnessed session-gap input and pair homologous readout columns before the formal fits; freeze development analyses before scores",
         "later use claim only: historical units/calendar/asof scope, physical error limits, independent evidence and offsite deliverable; not another preparation loop for this source-unit study"
       ],
       "exits": [
@@ -2092,9 +2094,10 @@
       "not_new_basic_census": true,
       "neural_result": false,
       "evidence": "experiments/20261130_state_allocation_v4/reports/code_audit/review.md",
-      "current_exit": "Data qualification and the core training path passed. Device preflight can run separately. For a strictly paired first comparison, align homologous readout columns before training and predefine the development decision analysis before seeing scores.",
+      "current_exit": "Standalone GPU preflight is available. Verified overnight boundaries retain price supervision while the direct gap feature is missing. Shared-opening price paths are undercounted. Address the training-input and initialization differences before a strictly paired run, and close the evaluation gaps recorded in the source review.",
       "implementation_conformance_review": "experiments/20261130_state_allocation_v4/reports/20261130_plan_conformance/review.md",
-      "implementation_conformance_evidence": "experiments/20261130_state_allocation_v4/reports/20261130_plan_conformance/evidence.json"
+      "implementation_conformance_evidence": "experiments/20261130_state_allocation_v4/reports/20261130_plan_conformance/evidence.json",
+      "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md"
     },
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
@@ -2999,6 +3002,7 @@
       "local_checks": "32 synthetic tests in working tree and separately restored sealed files; 12 guard unit tests; production-width P2/P3 three-task backward; independent real arithmetic and all scheduled task addresses",
       "formal_device_runs": 0,
       "pending": [
+        "prescore source review: session gap input and paired readout initialization; align diagnostic support, failures, evidence inventory and decision statistics",
         "actual AutoDL CUDA results and off-machine receipts",
         "dated physical use claim and independent confirmation when applicable"
       ],
