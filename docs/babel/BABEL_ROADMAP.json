@@ -2,7 +2,7 @@
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-02",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "v6 使用新划分和批量训练，四次从头比较同等容量的 P2/P3。真实原始数据已核题，GPU 吞吐、冻结读数与下一阶段选型待 AutoDL。",
+  "current_iteration_scope": "用户已报告 v6 入口启动。本地已从唯一快照重做数据、两种子抽样与选型清单核验。设备回执与研究成绩待接收。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -398,7 +398,7 @@
       "F08"
     ]
   },
-  "active_phase": "v6_prescore_design_locked_awaiting_user_autodl",
+  "active_phase": "v6_operator_reported_pipeline_started_device_receipt_pending",
   "active_order": [
     "F01",
     "F02",
@@ -409,7 +409,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "v6_audited_user_autodl_ready",
+    "status": "awaiting_operator_run_evidence",
     "task_ids": [
       "F01",
       "F02",
@@ -419,7 +419,7 @@
       "F11",
       "V13"
     ],
-    "action": "正常停止另用旧划分的一键任务。复用已上传的数据和 Python 环境，启动 v6，一次完成设备吞吐校准和四次混训，再出开发选型与完整包。",
+    "action": "当前实例继续固定提交 9d5d5ae。收到完整运行包后核对身份、四次末步、逐项读数、选择和离机回执。",
     "ready_entrypoint": "experiments/20261202_state_allocation_v6/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
@@ -458,7 +458,7 @@
     "readout_seed": 314,
     "previous_plan_ref": "76b6ad2f758346caa5d2437f3b269106badf6713; 4+6, max8 optional; old unexecuted",
     "closed_form_order_fits": 6,
-    "train_only_pca": 2,
+    "train_only_pca": 1,
     "linear_history_decoder_families": 2,
     "proposed_task_examples_per_update": {
       "complete_history_readback": 32,
@@ -473,7 +473,8 @@
       "width": 256,
       "seed": 315,
       "within_frozen_hours": true
-    }
+    },
+    "pca_representations": 2
   },
   "execution_gates": [
     {
@@ -505,7 +506,7 @@
     {
       "gate": "budget",
       "items": [
-        "4 joint E/D/A fits (paired 2×2) plus 7 fresh frozen-description fits, 6 closed-form order fits, 2 PCA and 2 history ridge families",
+        "4 joint E/D/A fits (paired 2×2) plus 7 fresh frozen-description fits, 6 closed-form order fits, 1 train-only PCA fit for 2 representations and 2 history ridge families",
         "optional at most4 common direct history fits on development trigger only",
         "N/N_U/N_H, microbatch/precision, compute, disk, latency and restore",
         "qualify the proposed 32/16/16 task examples and 1/0.25/0.10 task-mean weights before scores; record qualified exposure and per-task cost"
@@ -881,7 +882,7 @@
       ],
       "status": "code_audited_sealed_and_synthetic_tested_real_cuda_pending",
       "title_zh": "实现模型并检查能否可靠运行",
-      "progress_zh": "v6 代码已审计。正式宽度实测合成梯度并复核封存副本，下一步由用户运行 AutoDL 设备预检。",
+      "progress_zh": "用户已启动 AutoDL 入口，设备预检是否完成待本次回执。",
       "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。",
       "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/review.md"
     },
@@ -894,9 +895,9 @@
         "F10",
         "F11"
       ],
-      "status": "not_started",
+      "status": "pipeline_started_step_unverified",
       "title_zh": "同批混训，再冻结比较",
-      "progress_zh": "设备实测共同微批后自动完成四次训练、冻结读头和研究选型。",
+      "progress_zh": "用户已报告入口启动，当前具体阶段、步数与末步结果待设备记录。",
       "deliverable_zh": "用同一批样本报告各项成绩与成本。现有样本能否支持“学到额外顺序信息”的结论，单独判断。"
     },
     {
@@ -1604,6 +1605,16 @@
         "source": "experiments/20261124_minute_audit_v1/reports/20261124/inventory.json.gz",
         "source_sha256": "f0a4a462fe5034a3efcc37a0ebcf045a5b7fb23b47c847923af4167ef58ab187",
         "later_deliveries": "Inventory supplied and derived indicator fields, source/inputs, warmup, availability and role. The current encoder uses the nine declared numerical fields plus context and flags. Extra EMA/RSI/MACD inputs remain conditional F12."
+      },
+      "realized_v6_scaling": {
+        "fully_fallback_minutes": [
+          15,
+          60
+        ],
+        "fallback_local_price_scale": 0.001,
+        "fit_5m_warm_bars": 6332,
+        "fit_5m_quote_bars": 4740612,
+        "source": "experiments/20261202_state_allocation_v6/reports/20261202_route_code_audit/evidence.json"
       }
     },
     "input": {
@@ -1947,7 +1958,7 @@
       },
       "default_history_refit": false,
       "closed_form_order_fits": 6,
-      "pca_fits": 2,
+      "pca_fits": 1,
       "linear_history_decoder_families": 2,
       "task_examples_per_update": {
         "complete_history_readback": 32,
@@ -1964,7 +1975,8 @@
         "frozen_stage_hours": 8,
         "frozen_disk_gib": 15,
         "operator": "user on AutoDL"
-      }
+      },
+      "pca_representations": 2
     },
     "fairness": {
       "matched": [
@@ -3177,7 +3189,7 @@
       "local_checks": "59 working-tree/isolated synthetic tests; 12 guard tests; checked full-width batched gradients, raw qualification, train-only scaling, paired initialization, full schedules, selection cases and market blocks.",
       "formal_device_runs": 0,
       "pending": [
-        "user-operated v6 device preflight, four fixed-budget fits, frozen scores, off-machine receipts",
+        "receive current-device preflight, four last-step packages, development/frozen evidence and off-machine receipts",
         "dated physical use limits and independent use confirmation"
       ],
       "cpu_preparation_receipt": {
@@ -3254,6 +3266,16 @@
         "review": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
         "receipt": "experiments/20261202_state_allocation_v6/reports/prescore/release_checks.json",
         "release_sha256": "652c064b0ef75ef97a481e295529638bf3e76633f9c4be058e29d7501468cd20"
+      },
+      "formal_device_runs_note": "Number of completed formal runs independently verified from receipts. Operator has started the pipeline.",
+      "route_code_audit": {
+        "commit": "9d5d5aef1f677fdda64d348fb1934ad7a22e1f04",
+        "review": "experiments/20261202_state_allocation_v6/reports/20261202_route_code_audit/review.md",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_route_code_audit/evidence.json",
+        "evidence_sha256": "7d81c52c2e309f06189a7132ab5d21842a3061f9e2773dff864ff7bec882dfdd",
+        "release_unchanged": true,
+        "decision": "continue published study with original choice thresholds; application claims require task-specific evidence",
+        "device_stage": "user reported startup; no v6 receipt or score reviewed"
       }
     },
     "pre_gpu_research_20261129": {
