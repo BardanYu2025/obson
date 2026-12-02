@@ -2,7 +2,7 @@
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-02",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "v5 已封存并完成 CPU 审计，正式首跑由用户在 AutoDL 启动。首批对比两种状态的历史保留与当前描述。",
+  "current_iteration_scope": "v6 使用新划分和批量训练，四次从头比较同等容量的 P2/P3。真实原始数据已核题，GPU 吞吐、冻结读数与下一阶段选型待 AutoDL。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -398,7 +398,7 @@
       "F08"
     ]
   },
-  "active_phase": "v5_released_awaiting_user_autodl_first_batch",
+  "active_phase": "v6_prescore_design_locked_awaiting_user_autodl",
   "active_order": [
     "F01",
     "F02",
@@ -409,7 +409,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "v5_audited_user_autodl_ready",
+    "status": "v6_audited_user_autodl_ready",
     "task_ids": [
       "F01",
       "F02",
@@ -419,20 +419,21 @@
       "F11",
       "V13"
     ],
-    "action": "复用已上传的原始行情和现有 Python 环境，启动 v5 一键入口。独立缓存及 CUDA 预检通过后执行四次主训练、逐臂开发评测和冻结读头。",
-    "ready_entrypoint": "experiments/20261202_state_allocation_v5/scripts/first_batch.sh",
+    "action": "正常停止另用旧划分的一键任务。复用已上传的数据和 Python 环境，启动 v6，一次完成设备吞吐校准和四次混训，再出开发选型与完整包。",
+    "ready_entrypoint": "experiments/20261202_state_allocation_v6/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json",
-    "deliverable_zh": "四次末步研究训练、逐臂开发评测及冻结读头的完整包。",
+    "qualification_report": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+    "deliverable_zh": "四次末步训练包、开发评测和冻结读头，以及选择 P2/P3 或证据失效的理由。",
     "roadmap_anchor": "next-deliverable",
     "ready_subcommand": null,
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261202_state_allocation_v5/reports/code_audit/review.md",
+    "audit": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
-    }
+    },
+    "selection_manifest": "experiments/20261202_state_allocation_v6/configs/selection_design.json"
   },
   "active_training_budget": {
     "authorized_cuda_runs_now": 0,
@@ -485,7 +486,7 @@
         "separate frozen pools for clean, masked and three independently eligible description horizons; hide source minutes before all aggregates, first Value, metadata and summaries; hidden-value counterfactual"
       ],
       "status": "passed_for_frozen_source_unit_research_only",
-      "evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json",
+      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
       "remaining": "historical unit/calendar/asof-use expansion and exhaustive cross-view support not certified"
     },
     {
@@ -496,10 +497,10 @@
         "held-out dates/products and market-time blocks; V13 open",
         "minimum support, class counts and detectable uncertainty before scores"
       ],
-      "status": "measured_insufficient_double_block_for_stable_upgrade",
+      "status": "development_complete_blocks_qualified_holdout_independence_open",
       "coverage_evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/market_weeks.csv.gz",
-      "development_evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/verified_inputs.json",
-      "study_result": "10 occupied 9-week and 6 occupied 18-week blocks. Minimum 8 at both scales; descriptive paired research remains eligible."
+      "development_evidence": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
+      "study_result": "512 precommitted cases. 9/18 weeks: 22/12 occupied and 20/10 whole blocks jointly supporting all 21 metrics, against a minimum of 8 whole blocks at each scale. Final confirmation is separate."
     },
     {
       "gate": "budget",
@@ -510,8 +511,8 @@
         "qualify the proposed 32/16/16 task examples and 1/0.25/0.10 task-mean weights before scores; record qualified exposure and per-task cost"
       ],
       "status": "locked_for_audited_source_unit_research",
-      "evidence": "experiments/20261202_state_allocation_v5/configs/protocol.json",
-      "remaining": "Actual v5 CUDA cost and a practical deployment budget remain open; any triggered direct-history diagnostic stays within the frozen-stage limit."
+      "evidence": "experiments/20261202_state_allocation_v6/configs/protocol.json",
+      "remaining": "Target-device throughput, actual training cost and deployment limits are measured separately. Paired prescore hardware trials select the common microbatch; diagnostic fits remain capped."
     },
     {
       "gate": "acceptance",
@@ -531,8 +532,8 @@
         "AutoDL numerical/gradient/checkpoint preflight",
         "complete offsite asset SHA receipt"
       ],
-      "status": "v5_sealed_independent_synthetic_checks_passed_awaiting_user_cuda",
-      "evidence": "experiments/20261202_state_allocation_v5/release.json"
+      "status": "v6_sealed_independent_synthetic_checks_awaiting_user_cuda",
+      "evidence": "experiments/20261202_state_allocation_v6/release.json"
     }
   ],
   "operating_principles": {
@@ -792,27 +793,27 @@
     },
     "architecture": {
       "status": "verified_synthetic_cpu",
-      "evidence": "512 槽、六层、12 头的合成因果和反向检查。正式模型两种子在五处入口各有 608/608 个共有学习坐标初始列一致。",
+      "evidence": "正式宽度 512 槽合成数据核过两臂的三任务前反向和批内遮挡。两种子在五处入口各 608/608 个共有学习坐标列相等。",
       "remaining": "真实设备前反向、数值和表示能力待回执。"
     },
     "training": {
       "status": "locked_for_research",
-      "evidence": "两个种子、各 1000 步完整回放共 128000 份训练地址。三任务按 32/16/16 混入同一步，描述仅取所选期限的有效真值。",
+      "evidence": "回放两种子各 1,000 步，共 128,000 份训练地址。串行/批量对照了三任务损失、逐参数梯度和一次更新。GPU 预检按实测速度和满窗峰值为两臂共同选择微批。",
       "remaining": "实际 CUDA 梯度与收敛待实测；不自动延长。"
     },
     "validation": {
-      "status": "audited_common_cases_and_failure_accounting",
-      "evidence": "每期限 128 个共同描述端点，真实三类均衡面板与按分钟总体还原频率的面板各 384 题。固定逐例误差、失败及日夜分层和配对比较。9/18 周分块分别有 10/6 块。",
-      "remaining": "模型分数、物理使用线、市场块独立性与最终留出验收均非本轮通过。"
+      "status": "prescore_cases_and_common_block_coverage_verified",
+      "evidence": "512 份主问题固定逐项真值覆盖，9/18 周分别有 20/10 个完整块共同覆盖 21 项指标。另锁两张各 384 道的真实涨跌表。合成效应在真实题目覆盖上分别得到 P3、保留 P2 和证据无效。",
+      "remaining": "实际改善大小、区间及运行稳定性待四次实测。最终留出、物理用途容差及 V13 单独验收。"
     },
     "data": {
       "status": "passed_bounded_research_scope",
-      "evidence": "独立复算 2,382 份月份文件的全量资格，重新用训练分区拟合 v5 尺度。复算 243 个窗口的六项真值、78 次时间前缀和 97,948 个可定位收盘。",
+      "evidence": "核 2,470 份来源文件、243 个六项窗口、78 次前缀回放及 96,346 个可定位收盘。使用 v6 拟合分区重算尺度、PCA 及两种子采样地址。",
       "remaining": "历史单位、跨段日历与当时可选合约限制用途；指数不参与首批。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "v5 工作目录与独立发布副本分别验证 50 项合成回归，另有 12 项守卫测试。新进程设备重载为 v5 首跑必经步骤。",
+      "evidence": "v6 共有 59 项合成检查，覆盖完整宽度、不同长度并行、抽样地址、梯度、打包恢复及显存不足回退。独立发布副本复验，另有 12 项守卫测试。",
       "remaining": "正式训练版本的设备核验、训练包及离机 SHA 回执。"
     }
   },
@@ -851,9 +852,9 @@
         "V13"
       ],
       "status": "source_unit_scope_reverified_formal_use_scope_open",
-      "evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json",
+      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
       "title_zh": "划定两套模型共用的样本范围",
-      "progress_zh": "已复算全量资格；严格描述和顺序资格沿用原定义，价格连接和训练尺度按 v5 重新计算。",
+      "progress_zh": "新训练/验证/开发日期已锁定。核完 2,382 份月份文件、两张涨跌表和逐期限训练曝光。",
       "deliverable_zh": "核定按品种、时期和用途共用的正式样本范围。"
     },
     {
@@ -866,7 +867,7 @@
       ],
       "status": "research_resources_locked_formal_physical_limits_open",
       "title_zh": "锁定验收误差和运行预算",
-      "progress_zh": "四次各 1000 更新与资源上限已封存；物理用途容差和独立确认仍开放。",
+      "progress_zh": "四次各 1,000 更新、共同开发题、两尺度选型判据和设备微批选择规则均已冻结。",
       "deliverable_zh": "两套模型共用一份验收表和运行说明，在看模型分数前定稿。"
     },
     {
@@ -880,9 +881,9 @@
       ],
       "status": "code_audited_sealed_and_synthetic_tested_real_cuda_pending",
       "title_zh": "实现模型并检查能否可靠运行",
-      "progress_zh": "v5 已独立封存，正式宽度、三任务、四次配对研究流程和条件诊断均用合成输入复核。",
+      "progress_zh": "v6 代码已审计。正式宽度实测合成梯度并复核封存副本，下一步由用户运行 AutoDL 设备预检。",
       "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。",
-      "evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/review.md"
+      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/review.md"
     },
     {
       "order": 4,
@@ -895,7 +896,7 @@
       ],
       "status": "not_started",
       "title_zh": "同批混训，再冻结比较",
-      "progress_zh": "等待用户启动 v5 一键入口，通过本版本设备预检后自动开始。",
+      "progress_zh": "设备实测共同微批后自动完成四次训练、冻结读头和研究选型。",
       "deliverable_zh": "用同一批样本报告各项成绩与成本。现有样本能否支持“学到额外顺序信息”的结论，单独判断。"
     },
     {
@@ -1001,7 +1002,7 @@
     }
   ],
   "current_plan": {
-    "status": "audited_v5_released_ready_for_user_autodl",
+    "status": "v6_released_prescore_selection_locked_ready_for_user_autodl",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -1018,7 +1019,7 @@
     "data": {
       "source": "/Users/bardan/private/tqdata_2015/month_contracts/bars",
       "audit": "experiments/20261124_minute_audit_v1/reports/20261124",
-      "new_check": "2026-11-30 all 2382 month, 44 main-clock and 44 mapping SHA match v3; full independent raw-minute eligibility replay is byte-identical to prescore verification. Bounded train-only coarse-bar aggregation checks passed.",
+      "new_check": "All 2,470 source fingerprints reverified. A separate raw pass checked all 2,382 month files and all split/product eligibility cells. The released design replays the new calendar without fitting any neural weights locally.",
       "main_and_index": "Only month-contract prices and activity enter P2/P3. Main supplies timestamps only. Official mapping supplies trading dates and roll boundaries. Index is an independent observed family.",
       "identity": "Bar observation key: exchange, product, unambiguous full delivery-year/month contract identity, period and interval start/end in a fixed time zone.",
       "aggregation": "O first,H max,L min,C last,V sum,OI start/end; historical session qualification, no every-N-rows grouping",
@@ -1442,7 +1443,122 @@
         "scope": "source-unit retrospective-window research only; prospective universe, historical unit harmonization and deployment not qualified",
         "data_or_protocol_changed": false
       },
-      "code_audit": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json"
+      "code_audit": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+      "current_qualification": {
+        "source": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+        "by_split": {
+          "0": {
+            "clean": 24016260,
+            "mask": 23965099,
+            "description": 251856,
+            "order": 18832630,
+            "direction": 15431787,
+            "desc16": 21449112,
+            "desc64": 15431787,
+            "consecutive_256_including_current_after_purge": 255611,
+            "down": 4561,
+            "middle": 15420917,
+            "up": 6309
+          },
+          "1": {
+            "clean": 820973,
+            "mask": 818604,
+            "description": 12849,
+            "order": 640446,
+            "direction": 521923,
+            "desc16": 730789,
+            "desc64": 521923,
+            "consecutive_256_including_current_after_purge": 13030,
+            "down": 153,
+            "middle": 521488,
+            "up": 282
+          },
+          "2": {
+            "clean": 15044036,
+            "mask": 15015049,
+            "description": 231879,
+            "order": 11957327,
+            "direction": 9795930,
+            "desc16": 13572489,
+            "desc64": 9795930,
+            "consecutive_256_including_current_after_purge": 235085,
+            "down": 2864,
+            "middle": 9789473,
+            "up": 3593
+          },
+          "3": {
+            "clean": 454284,
+            "mask": 453120,
+            "description": 8923,
+            "order": 363265,
+            "direction": 297775,
+            "desc16": 412186,
+            "desc64": 297775,
+            "consecutive_256_including_current_after_purge": 9044,
+            "down": 264,
+            "middle": 297352,
+            "up": 159
+          },
+          "4": {
+            "clean": 2406574,
+            "mask": 2398559,
+            "description": 0,
+            "order": 1684127,
+            "direction": 1342209,
+            "desc16": 1991139,
+            "desc64": 1342209,
+            "consecutive_256_including_current_after_purge": 0,
+            "down": 549,
+            "middle": 1341064,
+            "up": 596
+          },
+          "5": {
+            "clean": 98915,
+            "mask": 98370,
+            "description": 0,
+            "order": 79479,
+            "direction": 65905,
+            "desc16": 89532,
+            "desc64": 65905,
+            "consecutive_256_including_current_after_purge": 0,
+            "down": 2,
+            "middle": 65883,
+            "up": 20
+          },
+          "6": {
+            "clean": 1800148,
+            "mask": 1793492,
+            "description": 0,
+            "order": 1448221,
+            "direction": 1201992,
+            "desc16": 1629318,
+            "desc64": 1201992,
+            "consecutive_256_including_current_after_purge": 0,
+            "down": 273,
+            "middle": 1201211,
+            "up": 508
+          },
+          "7": {
+            "clean": 47136,
+            "mask": 46796,
+            "description": 0,
+            "order": 38036,
+            "direction": 31459,
+            "desc16": 42767,
+            "desc64": 31459,
+            "consecutive_256_including_current_after_purge": 0,
+            "down": 77,
+            "middle": 31378,
+            "up": 4
+          }
+        },
+        "fit_endpoints_16_64_256": [
+          21449112,
+          15431787,
+          251856
+        ],
+        "note": "final_delivery_20261129 tables retain the historical split and source provenance; these are the v6 split counts."
+      }
     },
     "features": {
       "numeric_classes": 9,
@@ -1775,17 +1891,29 @@
       "weight_decay": 0.01,
       "clip_norm": 1,
       "schedule": "5% linear warmup then cosine to10%peak; one scheduler step per optimizer update",
-      "precision": "uniform BF16 only if device/numeric qualified; critical targets/metrics sufficient precision",
-      "status": "proposal_not_run_no_grid",
+      "precision": "FP32 encoder and learned heads, FP64 physical constraints and relevant losses/metrics; CUDA TF32 disabled.",
+      "status": "locked_for_source_unit_study",
       "limits": "AdamW decoupled parameter shrinkage not global optimum guarantee; record g_task dot actual_delta_theta alongside gradient cosines, with first-order/remainder limits",
       "effective_batch": 64,
       "decay_groups": "matrices and learned embeddings decay; biases, norm and alpha scalars no decay",
-      "gradient_accumulation": "Accumulate 1/32 for each clean, .25/16 for each masked, .10/(3*n_h) for each description example on unchanged parameters. Clip each module once, then one update."
+      "gradient_accumulation": "Accumulate 1/32 for each clean, .25/16 for each masked, .10/(3*n_h) for each description example on unchanged parameters. Clip each module once, then one update.",
+      "microbatch_selection": {
+        "candidates": [
+          1,
+          4,
+          8,
+          16
+        ],
+        "timed_updates": 2,
+        "memory_fraction": 0.8,
+        "near_fastest_ratio": 1.03,
+        "method": "Same two arms, fixed training addresses, one warm-up then two synchronized 64-endpoint regular updates per candidate. Include a 512-slot backward memory probe. Select smallest safe size within 3% of fastest combined median time. Lock for all four fits and resumes."
+      }
     },
     "split_proposal": {
-      "train": "2016-2023",
-      "val": "2024",
-      "development": "2025 through 2026-09-12 03:00 Asia/Shanghai inclusive by source minute start",
+      "train": "2016-01-01 through 2022-09-30 inclusive",
+      "val": "2022 Q4",
+      "development": "2023-01-01 through 2026-09-12 03:00 Asia/Shanghai inclusive by source minute start",
       "final_time_after": "2026-09-12 03:00 Asia/Shanghai",
       "heldout_products": [
         "IF",
@@ -1797,7 +1925,7 @@
       "qualification": "current: all input/warmup/historical-query support within assigned partition; no future60 requirement. Later forecast uses separately locked label-support inventory; no train/stat/pretrain final holdout.",
       "reporting": "Report disjoint cells for previously seen instruments on final dates, held-out instruments on pre-final development dates, and their intersection (held-out instruments on final dates). Freeze cells in advance, never select on the held-out instruments, and avoid counting the intersection twice as evidence.",
       "cutoff_applied": "The sealed monthly index uses minute_start_local > cutoff for later_time and held_product_later_time. An equal minute start belongs to the development era. Purge whole input, warmup and label spans separately.",
-      "independence_status": "Per-cell ground-truth counts and coverage were inspected. Historical exposure and the number of usable market-time blocks for each claim remain to be checked. Candidate outcomes have not been observed."
+      "independence_status": "Pretraining arithmetic confirms 20/10 complete jointly supported development blocks at 9/18 weeks. Later time and the five held-out products remain separate. Independent use certification/V13 is open."
     },
     "budget": {
       "encoder_runs": 4,
@@ -1978,17 +2106,17 @@
           "development_sample": "Balanced non-overlapping 3×128 panel for class recall, separate 3×128 stratified SRSWOR with N_c/128 inclusion weights for natural contract-minute accuracy and confusion."
         },
         "frozen_development_panel": {
-          "file": "experiments/20261202_state_allocation_v5/configs/direction_panel.json",
-          "sha256": "e22af452e494ff698d351f72a2c8a3255eb1b4db2c82488f93d051d3610efbdf",
+          "file": "experiments/20261202_state_allocation_v6/configs/direction_panel.json",
+          "sha256": "6e1a7f0a1bf2df916becfd35f0357e566e1c965351be8d39d174541e47d8ca26",
           "classes_order": [
             "down",
             "low_efficiency",
             "up"
           ],
           "population": [
-            1257,
-            4414338,
-            1946
+            2864,
+            9789473,
+            3593
           ],
           "selected": [
             128,
@@ -1996,9 +2124,9 @@
             128
           ],
           "weeks": [
-            70,
-            88,
-            77
+            128,
+            128,
+            128
           ],
           "readouts": [
             "D",
@@ -2008,12 +2136,12 @@
           "no_overlap": "65-close intervals within same contract are disjoint across all classes"
         },
         "natural_development_panel": {
-          "file": "experiments/20261202_state_allocation_v5/configs/direction_natural.json",
-          "sha256": "522008e11d3cda443b37184bdb0c510f77b2f5639111b0a3bfb3cbd41a6adbaf",
+          "file": "experiments/20261202_state_allocation_v6/configs/direction_natural.json",
+          "sha256": "cb6ce8e998e4b3694e88f59f9da27e40275ae1d27989a83eba71adfe6f257b8e",
           "class_population_down_neutral_up": [
-            1257,
-            4414338,
-            1946
+            2864,
+            9789473,
+            3593
           ],
           "per_class": 128,
           "seed": 120264
@@ -2073,20 +2201,32 @@
       "uncertainty": "95% simultaneous paired block max-t bounds for upgrade/claim family, preserving contemporaneous products and fixed seeds; block size and twice that size; inadequate supports/SE -> inconclusive, V13 open.",
       "upgrade_estimator": "Release seed 42 relative R point gain at least .05 with simultaneous lower bound above zero and protected degradation simultaneous upper bounds within the caps; paired seed 43 direction confirmation. If only P3 meets all absolute deployment criteria it may be delivered for its qualified use separately from a comparative or incremental claim.",
       "source_unit_research": {
-        "protocol": "experiments/20261202_state_allocation_v5/configs/protocol.json",
+        "protocol": "experiments/20261202_state_allocation_v6/configs/protocol.json",
         "ready_after": "user CUDA preflight and bound card check",
         "scope": "relative performance on the frozen retrospectively selected source windows; no deployment acceptance",
         "automatic_budget_expansion": false,
         "optional_diagnostic_budget_locked": true,
-        "block_evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/verified_inputs.json",
+        "block_evidence": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
         "base_weeks": 9,
         "double_weeks": 18,
         "occupied_blocks": [
-          10,
-          6
+          22,
+          12
         ],
         "min_occupied": 8,
-        "heldout_confirmation": "open"
+        "heldout_confirmation": "open",
+        "complete_joint_blocks": [
+          20,
+          10
+        ],
+        "minimum_complete_joint_blocks": 8,
+        "development_questions": 512,
+        "selected_for_next_stage": {
+          "P3": "seed 42 clears prespecified historical gain and both-scale simultaneous bounds; seed 43 confirms the direction; protections satisfied",
+          "P2": "valid comparison where P3 does not clear every upgrade condition; keep P2 as research reference",
+          "invalid": "review existing evidence/checkpoints, no selection"
+        },
+        "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
     "first_action": {
@@ -2096,7 +2236,7 @@
         "F10"
       ],
       "name": "audited_source_scope_then_user_cuda",
-      "current_deliverable": "四次末步研究训练、逐臂开发评测及冻结读头的完整包。",
+      "current_deliverable": "四次末步训练包、开发评测和冻结读头，以及选择 P2/P3 或证据失效的理由。",
       "outputs": [
         {
           "name": "snapshot_manifest and conventions",
@@ -2118,7 +2258,7 @@
       "order": [
         "completed: final source fingerprints, task-specific eligibility and boundary checks replayed on the current files",
         "completed: revised P2/P3 recipe implementation, paired development readouts, resource caps and frozen direction addresses verified",
-        "next: run v5 first_batch; verify paired encoder gradients and clean-interpreter package replay on CUDA before starting four fixed-budget fits.",
+        "next: on AutoDL run v6 first_batch; verify development mask, calibrate GPU, check gradients and restore, then complete four independent fits and frozen readouts.",
         "later use claim only: historical units/calendar/asof scope, physical error limits, independent evidence and offsite deliverable; not another preparation loop for this source-unit study"
       ],
       "exits": [
@@ -2128,8 +2268,8 @@
       ],
       "not_new_basic_census": true,
       "neural_result": false,
-      "evidence": "experiments/20261202_state_allocation_v5/reports/code_audit/review.md",
-      "current_exit": "v5 closes the audited witnessed-gap, shared-opening, paired-conditioning, and development evidence issues. Prospective comparison registered. User-operated AutoDL device run and scores pending.",
+      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
+      "current_exit": "The research selection design and market coverage are locked before the four new fits. The GPU selects a common microbatch on disposable preflight trials. Device results and formal scores pending.",
       "implementation_conformance_review": "experiments/20261130_state_allocation_v4/reports/20261130_plan_conformance/review.md",
       "implementation_conformance_evidence": "experiments/20261130_state_allocation_v4/reports/20261130_plan_conformance/evidence.json",
       "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md"
@@ -3005,16 +3145,16 @@
       "anchor": "first-batch-decision",
       "question": "在同一状态容量、相同可见行情和同一步三任务训练下，哪套状态能够达到历史与当前描述的使用要求，给已知摘要留空间是否值得？",
       "study_unit": "两种状态、匹配对照与配对种子作为一批研究，共用获准后冻结的一个实验版本，各次运行独立记录。",
-      "ready_for_common_run_card": "共同原始来源、分期限端点、小时事实、固定开发方向面板及首批研究预算已冻结。学到的效果待真实设备运行；部署的物理容差与最终独立确认按用途另签。",
+      "ready_for_common_run_card": "同源配对、分期限真值、512 道选型题、9/18 周时间块、两张涨跌表及 GPU 微批选择均已封存。",
       "claim_specific_evidence": "窄范围内仍可回答的问题与未达到原定覆盖的用途分别报告。指数资料和相同摘要及描述下顺序相反的配对只影响对应结论。核心历史或完整描述缺证据时不能签发相应用途。",
-      "result_actions": "按 current_plan.acceptance 处理可交付、替换、局部取舍、明确失败和证据不足。开发集符合 current_plan.history_evaluation.conditional 时至多一批同读头定位，结论单列。重开依据与成果备份执行 operating_principles.decision_unit 和实验独立目录规则。",
+      "result_actions": "研究选型见 acceptance.source_unit_research。评分有效且通过替换线选 P3，否则保留 P2；证据无效复查原权重。正式用途按独立误差线验收。",
       "current_scope": "Retain the audited source-unit fixed-budget research. It can rank research candidates and show tradeoffs; relative scores alone do not establish independent superiority or practical usability."
     },
     "implementation_release": {
-      "experiment_id": "20261202_state_allocation_v5",
-      "path": "experiments/20261202_state_allocation_v5",
-      "runbook": "experiments/20261202_state_allocation_v5/README.md",
-      "release": "experiments/20261202_state_allocation_v5/release.json",
+      "experiment_id": "20261202_state_allocation_v6",
+      "path": "experiments/20261202_state_allocation_v6",
+      "runbook": "experiments/20261202_state_allocation_v6/README.md",
+      "release": "experiments/20261202_state_allocation_v6/release.json",
       "data_upload": [
         "month_contracts/bars",
         "main",
@@ -3027,34 +3167,37 @@
         "P2-43"
       ],
       "stage_order": [
-        "verify source, build new v5 cache, replay balanced and population-weighted panels",
-        "CUDA two-arm gradients, checkpoint, clean-interpreter package replay",
-        "lock source-unit pre-score resource card",
-        "four paired fits and per-arm development evidence",
-        "frozen readouts, matched controls, paired block statistics, only pre-triggered direct-head diagnostics",
+        "verify data and scales, replay the two direction panels, lock the exact 512 development cases and support",
+        "paired GPU tuning 1/4/8/16, target-device gradients and independent-process checkpoint replay",
+        "lock one common microbatch and resource card",
+        "four fresh fits and per-arm development evidence",
+        "frozen probes and controls; decide P2/P3 on both block lengths or identify invalid evidence; optional predeclared diagnostic",
         "independent use confirmation and off-instance weight receipts"
       ],
-      "local_checks": "50 synthetic tests in the working tree and from a clean release copy; 12 guard tests; formal-width paired conditioning; raw eligibility, price graph and both full training schedules verified.",
+      "local_checks": "59 working-tree/isolated synthetic tests; 12 guard tests; checked full-width batched gradients, raw qualification, train-only scaling, paired initialization, full schedules, selection cases and market blocks.",
       "formal_device_runs": 0,
       "pending": [
-        "user-operated v5 AutoDL preflight, four fixed-budget fits, frozen readouts and off-machine package receipts",
-        "extra independent market periods for a stable comparative claim; dated physical use limits and independent confirmation as applicable"
+        "user-operated v6 device preflight, four fixed-budget fits, frozen scores, off-machine receipts",
+        "dated physical use limits and independent use confirmation"
       ],
       "cpu_preparation_receipt": {
-        "report": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json",
-        "raw_and_prefix": "experiments/20261202_state_allocation_v5/reports/code_audit/raw_and_prefix.json",
-        "full_schedule": "experiments/20261202_state_allocation_v5/reports/code_audit/schedule.json",
+        "report": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+        "raw_and_prefix": "experiments/20261202_state_allocation_v6/reports/prescore/raw_and_prefix.json",
+        "full_schedule": "experiments/20261202_state_allocation_v6/reports/prescore/schedule.json",
         "prepared_from_all_month_files": 2382,
         "train_endpoints_by_horizon": [
-          26109598,
-          18774489,
-          329169
+          21449112,
+          15431787,
+          251856
         ],
         "real_neural_executions": 0,
+        "price_and_support": "experiments/20261202_state_allocation_v6/reports/prescore/input_and_blocks.json",
+        "paired_initialization_and_decision_rehearsal": "experiments/20261202_state_allocation_v6/reports/prescore/decision_rehearsal.json",
+        "locked_cases_and_coverage": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
         "previous_version": {
-          "report": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
-          "raw_and_prefix": "experiments/20261130_state_allocation_v4/reports/code_audit/raw_and_prefix.json",
-          "full_schedule": "experiments/20261130_state_allocation_v4/reports/code_audit/training_schedule.json",
+          "report": "experiments/20261202_state_allocation_v5/reports/code_audit/qualification.json",
+          "raw_and_prefix": "experiments/20261202_state_allocation_v5/reports/code_audit/raw_and_prefix.json",
+          "full_schedule": "experiments/20261202_state_allocation_v5/reports/code_audit/schedule.json",
           "prepared_from_all_month_files": 2382,
           "train_endpoints_by_horizon": [
             26109598,
@@ -3063,8 +3206,9 @@
           ],
           "real_neural_executions": 0,
           "previous_version": {
-            "report": "experiments/20261129_state_allocation_v3/reports/prescore/verification.json",
-            "hour_and_direction": "experiments/20261129_state_allocation_v3/reports/prescore/hour_and_direction.json",
+            "report": "experiments/20261130_state_allocation_v4/reports/code_audit/qualification.json",
+            "raw_and_prefix": "experiments/20261130_state_allocation_v4/reports/code_audit/raw_and_prefix.json",
+            "full_schedule": "experiments/20261130_state_allocation_v4/reports/code_audit/training_schedule.json",
             "prepared_from_all_month_files": 2382,
             "train_endpoints_by_horizon": [
               26109598,
@@ -3073,32 +3217,43 @@
             ],
             "real_neural_executions": 0,
             "previous_version": {
-              "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
-              "release_commit": "0c71fdab1327b0ba3bbea9e74f5a1011f6369d58",
+              "report": "experiments/20261129_state_allocation_v3/reports/prescore/verification.json",
+              "hour_and_direction": "experiments/20261129_state_allocation_v3/reports/prescore/hour_and_direction.json",
               "prepared_from_all_month_files": 2382,
-              "full18_train_source_units": 329169,
-              "neural_executions": 0,
+              "train_endpoints_by_horizon": [
+                26109598,
+                18774489,
+                329169
+              ],
+              "real_neural_executions": 0,
               "previous_version": {
-                "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
-                "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+                "report": "experiments/20261129_state_allocation_v2/reports/final_download_20261129/verification.json",
+                "release_commit": "0c71fdab1327b0ba3bbea9e74f5a1011f6369d58",
                 "prepared_from_all_month_files": 2382,
-                "full18_train_source_units": 450142,
-                "confirmed_source_split_cells": 19056,
-                "real_neural_executions": 0,
-                "status": "historical pre-padding eligibility"
+                "full18_train_source_units": 329169,
+                "neural_executions": 0,
+                "previous_version": {
+                  "report": "experiments/20261127_state_allocation_v1/reports/20261127_cpu_preparation/verification.json",
+                  "release_commit": "d4ad07f39eb6737fd31b430b145e4b730959b22f",
+                  "prepared_from_all_month_files": 2382,
+                  "full18_train_source_units": 450142,
+                  "confirmed_source_split_cells": 19056,
+                  "real_neural_executions": 0,
+                  "status": "historical pre-padding eligibility"
+                }
               }
             }
-          }
-        },
-        "price_and_support": "experiments/20261202_state_allocation_v5/reports/code_audit/verified_inputs.json",
-        "paired_initialization": "experiments/20261202_state_allocation_v5/reports/code_audit/paired_initialization.json"
+          },
+          "price_and_support": "experiments/20261202_state_allocation_v5/reports/code_audit/verified_inputs.json",
+          "paired_initialization": "experiments/20261202_state_allocation_v5/reports/code_audit/paired_initialization.json"
+        }
       },
-      "first_batch": "experiments/20261202_state_allocation_v5/scripts/first_batch.sh",
+      "first_batch": "experiments/20261202_state_allocation_v6/scripts/first_batch.sh",
       "mainline_recheck": "experiments/20261129_state_allocation_v3/reports/mainline_recheck_20261130/source_identity.json",
       "code_audit": {
-        "review": "experiments/20261202_state_allocation_v5/reports/code_audit/review.md",
-        "receipt": "experiments/20261202_state_allocation_v5/reports/code_audit/release_checks.json",
-        "release_sha256": "4cd9a91d82b90a2010bd0204723e321abf912c1575b90a4ab0220cc7f2c041aa"
+        "review": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
+        "receipt": "experiments/20261202_state_allocation_v6/reports/prescore/release_checks.json",
+        "release_sha256": "652c064b0ef75ef97a481e295529638bf3e76633f9c4be058e29d7501468cd20"
       }
     },
     "pre_gpu_research_20261129": {
