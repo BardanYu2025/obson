@@ -1,0 +1,50 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261202_reconstruction_fidelity_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "predecessor": {
+    "experiment": "20261202_state_allocation_v6",
+    "code_source": "configs/source.json",
+    "weights": []
+  },
+  "entrypoints": {
+    "train": "scripts/first_batch.sh",
+    "evaluate": "scripts/autodl.sh",
+    "export": "src/assets.py",
+    "verify_restore": "src/package.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/assets.py",
+    "src/calendar_rules.py",
+    "src/common.py",
+    "src/dataset.py",
+    "src/metrics.py",
+    "src/model.py",
+    "src/monitor.py",
+    "src/objective.py",
+    "src/package.py",
+    "src/path_loss.py",
+    "src/reconciliation.py",
+    "src/scales.py",
+    "src/scope.py",
+    "src/train.py",
+    "src/views.py"
+  ],
+  "data_manifests": [
+    "configs/snapshot.json.gz",
+    "configs/validation.json",
+    "configs/fit_scales.json",
+    "configs/study.json",
+    "configs/path_scales.json"
+  ],
+  "source_weights": []
+}

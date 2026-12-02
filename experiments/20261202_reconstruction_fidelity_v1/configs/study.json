@@ -1,0 +1,47 @@
+{
+  "initialization": "random_from_step_zero",
+  "source_weights": [],
+  "arms": [
+    "P2",
+    "P3"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "recipes": [
+    "original",
+    "path64"
+  ],
+  "stage": 3000,
+  "cap": 5000,
+  "monitor_every": 500,
+  "checkpoint_every": 100,
+  "microbatch": 8,
+  "effective_batch": 64,
+  "encoder": {
+    "width": 768,
+    "heads": 12,
+    "ffn": 3072,
+    "layers": 6,
+    "film_width": 256
+  },
+  "path_coefficients": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "scale_fit_endpoints": 1024,
+  "scale_seed": 1847,
+  "gate": {
+    "price_ratio_max": 0.7,
+    "span_lower": 0.7,
+    "span_upper": 1.3,
+    "span_fraction_min": 0.7,
+    "correlation_min": 0.8,
+    "balanced_recall_min": 0.6,
+    "guard_ratio_max": 1.1
+  },
+  "gpu_hours_per_run": 12,
+  "run_disk_gib": 20
+}

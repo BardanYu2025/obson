@@ -1,8 +1,24 @@
 {
+  "active_reconstruction_release": {
+    "experiment": "experiments/20261202_reconstruction_fidelity_v1",
+    "release_sha256": "929bfecd084b1a05efcdf9d16be2806f460af5aa6645f63f02e53c363066cfab",
+    "initialization": "from step zero, zero old parameter or optimizer inputs",
+    "status": "released_user_cuda_pending",
+    "entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F10",
+      "F11"
+    ],
+    "stage_end": 3000,
+    "cap": 5000,
+    "readme": "experiments/20261202_reconstruction_fidelity_v1/README.md"
+  },
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-02",
   "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "用户已报告 v6 入口启动。本地已从唯一快照重做数据、两种子抽样与选型清单核验。设备回执与研究成绩待接收。",
+  "current_iteration_scope": "两种架构从零随机初始化，旧四权重仅作历史成绩解释。同样训练地址与步数比较原损失、逐根走势监督，先验证两臂各自的历史还原。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -398,7 +414,7 @@
       "F08"
     ]
   },
-  "active_phase": "v6_operator_reported_pipeline_started_device_receipt_pending",
+  "active_phase": "paired_fresh_reconstruction_cuda_pending",
   "active_order": [
     "F01",
     "F02",
@@ -409,7 +425,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "awaiting_operator_run_evidence",
+    "status": "paired_fresh_reconstruction_cuda_pending",
     "task_ids": [
       "F01",
       "F02",
@@ -419,14 +435,14 @@
       "F11",
       "V13"
     ],
-    "action": "当前实例继续固定提交 9d5d5ae。收到完整运行包后核对身份、四次末步、逐项读数、选择和离机回执。",
-    "ready_entrypoint": "experiments/20261202_state_allocation_v6/scripts/first_batch.sh",
+    "action": "用户在 AutoDL 对 P2、P3 运行同一起点的原损失/走势监督对照，从零开始。",
+    "ready_entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
     "qualification_report": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
     "deliverable_zh": "四次末步训练包、开发评测和冻结读头，以及选择 P2/P3 或证据失效的理由。",
     "roadmap_anchor": "next-deliverable",
-    "ready_subcommand": null,
+    "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
     "audit": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
     "previous_v4_preflight": {
