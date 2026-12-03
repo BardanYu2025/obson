@@ -8,13 +8,21 @@
 
 <a name="current-review"></a>
 
+<a name="block-experts"></a>
+
+### 当前实验 · 用一份状态同时记住价位和块内转折
+
+每 16 根由一个分支定位价位，保留 P3 的已知粗走势，两个专家共同读分钟细节。一边各占一半，一边按可见行情分配权重。沿用两个 5,000 步 P3 父模型，双种子各两路，每路 2,048 步。原始数据、缓存和父模型继续从原位置读取，新权重与导出默认写系统盘。用户可直接在 AutoDL 预检并启动。[运行说明](../../experiments/20261203_block_detail_experts_v1/README.md)
+
+同一批 512 段有 10,781 个块内峰谷和 1,123 个接缝峰谷。门控在两个种子上都要比固定路和原父模型至少多命中 540 个块内峰谷，并通过误报、价位及旧任务保护。用训练期各块龄平均门值替换动态门值后，再核查至少 108 个块内命中是否确实来自按行情变化的分工。本机已核缓存、真值及合成四路恢复；真实 CUDA 与效果尚待运行。[预先锁定的决定](../../experiments/20261203_block_detail_experts_v1/DECISION.md) · [此前的双状态组合证据](../../experiments/20261202_reconstruction_fidelity_v1/reports/20261203_level_shape_mix_8a8bb933/review.md) · [P2、P3 的误差分解](../../experiments/20261202_reconstruction_fidelity_v1/reports/20261203_shape_error_8a8bb933/review.md)
+
 <a name="adjacent-state"></a>
 
-### 当前实验 · 逐分钟写入的变化，过了几十分钟还能否读回
+### 已结案 · 逐分钟写入的变化，过了几十分钟还能否读回
 
-P2、P3 各取两个种子的 5,000 步起点。每份模型同预算分两路继续训练；两路都解相邻状态之间的价格变化，只有实验路让该误差回到编码器。每路 1,024 步，原三任务和历史回读一并保留。连续分钟的原始四价已核回合约文件；本批开盘均为前收，实际变化由实体和上下影线提供。[训练与 AutoDL 命令](../../experiments/20261203_adjacent_state_supervision_v1/README.md)
+四份父模型分别完成有、无差分梯度的两路继续训练。对 512 对相邻验证分钟，实验路还原刚发生的 bar 时，四组的最高、最低和收盘误差均下降，其中收盘误差相对同预算对照下降 11.1%～30.0%。开盘直接由前收给定。
 
-验收只给最后一个状态。在同一批 512 段内，完整历史相对两种参照各要多画对至少 596 个同刻峰谷。再单看距当前 33～64 根的部分，相对同预算对照还要多画对至少 174 个，同时守住误报、周稳定性、四价和原训练任务。预算到即停。真实设备预检与成绩待用户执行。[完整判据](../../experiments/20261203_adjacent_state_supervision_v1/DECISION.md) · [开训前复核](../../experiments/20261203_adjacent_state_supervision_v1/reports/prescore/review.md)
+实际只给最后一个状态时，完整历史比对照多命中的同刻峰谷，P2 两次为 2、7 个，P3 两次为 1、4 个，事前门槛为 596 个。距当前 33～64 根的部分，四组最多多命中 16 个，门槛为 174 个。P2 种子 43 的当前实体误差还越过保护线。本配方按预算结束，局部回读作为独立发现留存；暂无新训练排队。[结案与证据](../../experiments/20261203_adjacent_state_supervision_v1/reports/20261203_decision_fe91b012/review.md) · [封存判据](../../experiments/20261203_adjacent_state_supervision_v1/DECISION.md)
 
 <a name="frozen-readout"></a>
 
