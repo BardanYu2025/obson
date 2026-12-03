@@ -1,8 +1,19 @@
 {
+  "active_adjacent_release": {
+    "experiment": "experiments/20261203_adjacent_state_supervision_v1",
+    "release_sha256": "15324614611feef810a1023709f0981ff0fd3ac9c49c6bc3052216160453f5ed",
+    "status": "sealed_awaiting_user_cuda",
+    "entrypoint": "experiments/20261203_adjacent_state_supervision_v1/scripts/first_batch.sh",
+    "decision": "experiments/20261203_adjacent_state_supervision_v1/DECISION.md",
+    "readme": "experiments/20261203_adjacent_state_supervision_v1/README.md",
+    "prescore": "experiments/20261203_adjacent_state_supervision_v1/reports/prescore/review.md",
+    "parent_manifest": "experiments/20261203_adjacent_state_supervision_v1/configs/parents.json",
+    "last_result": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md"
+  },
   "active_readout_release": {
     "experiment": "experiments/20261203_frozen_readout_v1",
     "release_sha256": "6803160acd68c31d9565a174ed9f4899db0a28c3378846c341b8af5e2a5a9774",
-    "status": "sealed_waiting_for_user_cuda",
+    "status": "closed_no_reproducible_gain",
     "entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
     "readme": "experiments/20261203_frozen_readout_v1/README.md",
     "decision": "experiments/20261203_frozen_readout_v1/DECISION.md",
@@ -14,7 +25,9 @@
       "F02",
       "F10",
       "F11"
-    ]
+    ],
+    "decision_receipt_sha256": "ce7888b76394b45c2c278f89b3e4520f9bd3cb8f31e2968b8c8a70ba0a99186a",
+    "result_review": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md"
   },
   "active_reconstruction_release": {
     "experiment": "experiments/20261202_reconstruction_fidelity_v1",
@@ -35,8 +48,8 @@
   },
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-03",
-  "current_iteration": "paired_frozen_state_readout",
-  "current_iteration_scope": "固定 P2、P3 用于已见历史的状态，只比较分钟地址各自读出与 64 个地址协同读出。",
+  "current_iteration": "paired_adjacent_state_supervision",
+  "current_iteration_scope": "配对继续训练四份父模型，仅改变差分损失能否回传编码器，单端点验收 64 根历史及年龄 33–64 的转折。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -432,7 +445,7 @@
       "F08"
     ]
   },
-  "active_phase": "frozen_pointwise_and_joint_readout_awaiting_user_cuda",
+  "active_phase": "adjacent_supervision_awaiting_user_cuda",
   "active_order": [
     "F01",
     "F02",
@@ -443,7 +456,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "sealed_frozen_readouts_awaiting_user_cuda",
+    "status": "sealed_adjacent_supervision",
     "task_ids": [
       "F01",
       "F02",
@@ -453,16 +466,16 @@
       "F11",
       "V13"
     ],
-    "action": "固定 P2、P3 用于已见历史的状态，只比较分钟地址各自读出与 64 个地址协同读出。",
-    "ready_entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
+    "action": "用户在 AutoDL 运行八路固定预算，按开训前双种子和年龄判据决定。",
+    "ready_entrypoint": "experiments/20261203_adjacent_state_supervision_v1/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261203_frozen_readout_v1/reports/prescore/eligibility.json",
-    "deliverable_zh": "比较两种读头的分钟真实转折、假峰谷与原价。用户在 AutoDL 运行后，取 readout-decision.json 与四份包回执。",
-    "roadmap_anchor": "frozen-readout",
+    "qualification_report": "experiments/20261203_adjacent_state_supervision_v1/reports/prescore/support.json",
+    "deliverable_zh": "相邻价格诊断、单状态重建及 33–64 根转折、原任务保护、八个可恢复包。",
+    "roadmap_anchor": "adjacent-state",
     "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261203_frozen_readout_v1/reports/prescore/review.md",
+    "audit": "experiments/20261203_adjacent_state_supervision_v1/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
@@ -470,7 +483,8 @@
     "selection_manifest": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
     "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
     "time_scale_audit": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_multiscale_audit/review.md",
-    "full_turn_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md"
+    "full_turn_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md",
+    "result_review": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md"
   },
   "active_training_budget": {
     "authorized_cuda_runs_now": 0,
@@ -3484,7 +3498,65 @@
       "control": "相同初值、题序、损失、投影、末步；原读头另作只读参照。",
       "stop": "每来源同刻召回对两个参照均提高至少 5 个百分点且守住误报与原能力。每架构两个种子分别通过；到预算即结束。",
       "independent_holdout_used": false,
-      "training_executed": false
+      "training_executed": true,
+      "result_review": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md",
+      "decision": "stop_no_reproducible_gain",
+      "decision_receipt_sha256": "ce7888b76394b45c2c278f89b3e4520f9bd3cb8f31e2968b8c8a70ba0a99186a",
+      "eligible_for_independent_confirmation": false,
+      "remote_reported_packages": {
+        "P2-42": {
+          "file": "P2-42-8e3b458e6cc4.tar.gz",
+          "sha256": "cce459ef7399b4f0a3da9c9c2cb5bfd5834ffa744fec5be5e117bf8e7a0a714b"
+        },
+        "P2-43": {
+          "file": "P2-43-fa58d18a6f04.tar.gz",
+          "sha256": "925d3cc2ce4f9acf3465c133ab25cc683035c3ae6144966d8b0c5cbe95f640ce"
+        },
+        "P3-42": {
+          "file": "P3-42-254eef125a64.tar.gz",
+          "sha256": "7b9294f1c3d9652d1b57ae49f74936e402647edfd2b3aa59cea86d9a3d43f7fd"
+        },
+        "P3-43": {
+          "file": "P3-43-87d9f1fc3c5f.tar.gz",
+          "sha256": "7d9a655e2bb065418e0fa5d86f239521960f0724ee22e56308524bdb8e23b4f8"
+        }
+      },
+      "off_instance_packages_verified": false,
+      "matched_gain_hits": {
+        "P2-42": 5,
+        "P2-43": -24,
+        "P3-42": -13,
+        "P3-43": 47
+      }
+    },
+    "adjacent_state_supervision": {
+      "initialization": "four pinned path64 step-5000 parents; common fresh AdamW and transition head per pair",
+      "arms": [
+        "P2",
+        "P3"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "steps_per_run": 1024,
+      "runs": 8,
+      "trainable_difference": "adjacent-state price loss may reach the encoder in delta; control detaches both state endpoints",
+      "fit_pairs": 8192,
+      "fit_open_nonzero": 0,
+      "single_state_decision": {
+        "windows": 512,
+        "true_turns": 11904,
+        "required_additional_hits_vs_control_and_parent": 596,
+        "far_ages": [
+          33,
+          64
+        ],
+        "far_true_turns": 5782,
+        "required_far_additional_hits_vs_control": 174
+      },
+      "automatic_extension": false,
+      "real_training_executed": false
     }
   },
   "route_audit_20261126": {
