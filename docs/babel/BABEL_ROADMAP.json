@@ -1,9 +1,26 @@
 {
+  "active_readout_release": {
+    "experiment": "experiments/20261203_frozen_readout_v1",
+    "release_sha256": "6803160acd68c31d9565a174ed9f4899db0a28c3378846c341b8af5e2a5a9774",
+    "status": "sealed_waiting_for_user_cuda",
+    "entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
+    "readme": "experiments/20261203_frozen_readout_v1/README.md",
+    "decision": "experiments/20261203_frozen_readout_v1/DECISION.md",
+    "prescore": "experiments/20261203_frozen_readout_v1/reports/prescore/review.md",
+    "panel_sha256": "a07e1a15a3307a4a6f69dcc4bea5cc958d250a36fe11a99d3bc7197d3599fd4e",
+    "source_checkpoints": "experiments/20261203_frozen_readout_v1/configs/parents.json",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F10",
+      "F11"
+    ]
+  },
   "active_reconstruction_release": {
     "experiment": "experiments/20261202_reconstruction_fidelity_v1",
     "release_sha256": "929bfecd084b1a05efcdf9d16be2806f460af5aa6645f63f02e53c363066cfab",
     "initialization": "from step zero, zero old parameter or optimizer inputs",
-    "status": "released_user_cuda_pending",
+    "status": "stopped_at_cap_no_architecture_qualified",
     "entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
     "task_ids": [
       "F01",
@@ -13,12 +30,13 @@
     ],
     "stage_end": 3000,
     "cap": 5000,
-    "readme": "experiments/20261202_reconstruction_fidelity_v1/README.md"
+    "readme": "experiments/20261202_reconstruction_fidelity_v1/README.md",
+    "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md"
   },
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-02",
-  "current_iteration": "fixed_budget_observable_and_learned_state",
-  "current_iteration_scope": "两种架构从零随机初始化，旧四权重仅作历史成绩解释。同样训练地址与步数比较原损失、逐根走势监督，先验证两臂各自的历史还原。",
+  "updated": "2026-12-03",
+  "current_iteration": "paired_frozen_state_readout",
+  "current_iteration_scope": "固定 P2、P3 用于已见历史的状态，只比较分钟地址各自读出与 64 个地址协同读出。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -414,7 +432,7 @@
       "F08"
     ]
   },
-  "active_phase": "paired_fresh_reconstruction_cuda_pending",
+  "active_phase": "frozen_pointwise_and_joint_readout_awaiting_user_cuda",
   "active_order": [
     "F01",
     "F02",
@@ -425,7 +443,7 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "paired_fresh_reconstruction_cuda_pending",
+    "status": "sealed_frozen_readouts_awaiting_user_cuda",
     "task_ids": [
       "F01",
       "F02",
@@ -435,21 +453,24 @@
       "F11",
       "V13"
     ],
-    "action": "用户在 AutoDL 对 P2、P3 运行同一起点的原损失/走势监督对照，从零开始。",
-    "ready_entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
+    "action": "固定 P2、P3 用于已见历史的状态，只比较分钟地址各自读出与 64 个地址协同读出。",
+    "ready_entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
-    "deliverable_zh": "四次末步训练包、开发评测和冻结读头，以及选择 P2/P3 或证据失效的理由。",
-    "roadmap_anchor": "next-deliverable",
+    "qualification_report": "experiments/20261203_frozen_readout_v1/reports/prescore/eligibility.json",
+    "deliverable_zh": "比较两种读头的分钟真实转折、假峰谷与原价。用户在 AutoDL 运行后，取 readout-decision.json 与四份包回执。",
+    "roadmap_anchor": "frozen-readout",
     "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261202_state_allocation_v6/reports/prescore/review.md",
+    "audit": "experiments/20261203_frozen_readout_v1/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
     },
-    "selection_manifest": "experiments/20261202_state_allocation_v6/configs/selection_design.json"
+    "selection_manifest": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
+    "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
+    "time_scale_audit": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_multiscale_audit/review.md",
+    "full_turn_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md"
   },
   "active_training_budget": {
     "authorized_cuda_runs_now": 0,
@@ -3324,6 +3345,146 @@
       "official_spotcheck": "27 product-days, 27 OHLC matches. Local sums and last OI vs venue reports both 0.5 in 12 pre-2020 cases, 1 in 15 post-change cases. Evidence limited to sampled product-days.",
       "decision": "Proceed with existing P2/P3 CUDA preflight. Interpret arm results by observed support and before/after projection, prespecify a shared development cohort with nonzero rare-class and market-week support for the classification claim. Horizon-specific supervision for broad daytime use is a separate prospective recipe.",
       "historical_scope": "Diagnosis of the previous immutable implementation; changes adopted in the current release."
+    },
+    "reconstruction_fidelity": {
+      "status": "stopped_at_cap_no_architecture_qualified",
+      "result": {
+        "review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
+        "evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/evidence.json",
+        "matched_comparisons": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/matched-comparisons.json",
+        "input_sha256": "607e010f0cef6c4486299e9274e20730a16054b4cf953dc4efc084be94a08b9f",
+        "status": "stopped_at_cap",
+        "selected_training_recipe": "path64",
+        "steps_completed": 32000,
+        "eligible_windows": 119,
+        "weeks": 11,
+        "promoted_arms": [],
+        "independent_confirmation_started": false,
+        "off_instance_weight_archive_verified": false,
+        "per_run": {
+          "path64-P2-42": {
+            "passed_price_span_correlation_direction": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "span_eligible": 36,
+            "median_correlation": 0.8114723463371938,
+            "balanced_direction_recall": 0.5550124993932334
+          },
+          "path64-P2-43": {
+            "passed_price_span_correlation_direction": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "span_eligible": 50,
+            "median_correlation": 0.8306042670108451,
+            "balanced_direction_recall": 0.5713921654288627
+          },
+          "path64-P3-42": {
+            "passed_price_span_correlation_direction": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "span_eligible": 89,
+            "median_correlation": 0.9049516672040661,
+            "balanced_direction_recall": 0.5991638755400224
+          },
+          "path64-P3-43": {
+            "passed_price_span_correlation_direction": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "span_eligible": 85,
+            "median_correlation": 0.8899740106581197,
+            "balanced_direction_recall": 0.592222464928887
+          }
+        }
+      },
+      "multiscale_audit": {
+        "review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_multiscale_audit/review.md",
+        "evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_multiscale_audit/evidence.json",
+        "input_periods_minutes": [
+          1,
+          5,
+          15,
+          60
+        ],
+        "input_caps": [
+          256,
+          128,
+          64,
+          64
+        ],
+        "base_history_reconstructs_all_input_periods": true,
+        "minute_auxiliary_and_absolute_gate_past_slots": 64,
+        "minute_only_ohlc_invertible_on_qualified_panel": 7616,
+        "direction_pairs_invariant_under_final_P3_projection": [
+          4628,
+          6076
+        ],
+        "complete_windows_with_session_break": [
+          71,
+          119
+        ],
+        "additional_training": 0
+      },
+      "fixed_turn_review": {
+        "report": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_fixed_turns/review.md",
+        "evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_fixed_turns/evidence.json",
+        "model_windows_evaluated": 4,
+        "complete_truth_windows": 119,
+        "complete_truth_turns": 2712,
+        "complete_truth_five_minute_parents": 1428,
+        "full_model_scores_pending": false,
+        "additional_training": 0,
+        "full_panel_followup": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md"
+      },
+      "full_turn_review": {
+        "report": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md",
+        "evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/evidence.json",
+        "input_sha256": "8a8bb9336698cea232aead7d704cf655be905515db83f05b3542de39385bfba1",
+        "query_files": 512,
+        "complete_windows": 119,
+        "true_turns": 2712,
+        "exact_matches_by_run": {
+          "P2-42": 67,
+          "P2-43": 115,
+          "P3-42": 338,
+          "P3-43": 326
+        },
+        "complete_5m_queries": 1428,
+        "lower_ohlc_mae_all_fields_all_four": "aggregate reconstructed minute bars on complete near64 partitions",
+        "prior_fixed_four_narrowed_P2_seed43_exact_hits": 4,
+        "additional_real_training": 0
+      }
+    },
+    "frozen_readout_comparison": {
+      "question": "固定 P2、P3 用于已见历史的状态，只比较分钟地址各自读出与 64 个地址协同读出。",
+      "source_step": 5000,
+      "parent_states": 4,
+      "seeds": [
+        42,
+        43
+      ],
+      "trained_readouts": 8,
+      "updates_per_head": 2048,
+      "fit_windows": 8192,
+      "decision_windows": 512,
+      "decision_true_turns": 11904,
+      "eligible_weeks": 11,
+      "required_winning_weeks": 8,
+      "control": "相同初值、题序、损失、投影、末步；原读头另作只读参照。",
+      "stop": "每来源同刻召回对两个参照均提高至少 5 个百分点且守住误报与原能力。每架构两个种子分别通过；到预算即结束。",
+      "independent_holdout_used": false,
+      "training_executed": false
     }
   },
   "route_audit_20261126": {

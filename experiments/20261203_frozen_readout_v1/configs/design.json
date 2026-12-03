@@ -1,0 +1,59 @@
+{
+  "question": "同一冻结端点状态和相同的价差监督，逐地址与整段近64分钟读头的可读性差异",
+  "fit_windows": 8192,
+  "decision_windows": 512,
+  "panel_seed": 120316,
+  "order_seed": 120317,
+  "head_seed": 120318,
+  "steps": 2048,
+  "batch": 32,
+  "encode_batch": 8,
+  "save_every": 128,
+  "lr": 0.0002,
+  "warmup": 100,
+  "end_lr_ratio": 0.1,
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "head_width": 256,
+  "head_hours": 2,
+  "pair_disk_gib": 4,
+  "bank_hours_per_state": 3,
+  "min_weeks": 8,
+  "min_turns_per_week": 40,
+  "weekly_positive_fraction": 0.6666666666666666,
+  "min_turn_recall_gain": 0.05,
+  "max_precision_drop": 0.02,
+  "max_extra_false_turns_per_true": 0.1,
+  "max_flat_false_half_tick_increase": 0.02,
+  "max_price_error_multiplier": 1.05,
+  "max_span_pass_drop": 0.03,
+  "max_correlation_drop": 0.02,
+  "max_direction_recall_drop": 0.02,
+  "absolute_gate": {
+    "max_price_ratio": 0.7,
+    "span_band": [
+      0.7,
+      1.3
+    ],
+    "min_span_fraction": 0.7,
+    "min_correlation": 0.8,
+    "min_direction_recall": 0.6
+  },
+  "lag_weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "past_slots": 64,
+  "head_types": [
+    "point",
+    "joint"
+  ],
+  "sources": [
+    "P2-42",
+    "P2-43",
+    "P3-42",
+    "P3-43"
+  ],
+  "independent_holdout_used": false
+}

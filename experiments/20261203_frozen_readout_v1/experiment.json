@@ -1,0 +1,78 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261203_frozen_readout_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "predecessor": {
+    "experiment": "20261202_reconstruction_fidelity_v1",
+    "code_source": "configs/source.json",
+    "weights": "configs/parents.json"
+  },
+  "entrypoints": {
+    "train": "scripts/first_batch.sh",
+    "evaluate": "scripts/autodl.sh",
+    "export": "src/train.py",
+    "verify_restore": "src/package.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/assets.py",
+    "src/bank.py",
+    "src/calendar_rules.py",
+    "src/common.py",
+    "src/dataset.py",
+    "src/model.py",
+    "src/package.py",
+    "src/path_loss.py",
+    "src/readout.py",
+    "src/scales.py",
+    "src/scope.py",
+    "src/scoring.py",
+    "src/train.py",
+    "src/views.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/fit_scales.json",
+    "configs/panels.json.gz",
+    "configs/parents.json",
+    "configs/path_scales.json",
+    "configs/probes.json",
+    "configs/protocol.json",
+    "configs/snapshot.json.gz",
+    "configs/source.json"
+  ],
+  "source_weights": [
+    {
+      "source": "P2-42",
+      "step": 5000,
+      "run": "c9e383c9dfd9003fae5a0c27d5efc7633dd55a456eb017cee091c8c5cfff7fe0",
+      "sha256": "b4ae43212ff68d69983a031df4abbff30f8f879f3be4b5caef53d69b9481b164"
+    },
+    {
+      "source": "P2-43",
+      "step": 5000,
+      "run": "70bcb45d82c7e3b56887937f2361c906591c453e828b20edc0153b451861d70e",
+      "sha256": "dc80f3665844b7afbca8f77a5388296aeba79a3fe764f6412a6e84ad42233e5a"
+    },
+    {
+      "source": "P3-42",
+      "step": 5000,
+      "run": "71c877e87d0f7785fd48232b42f425d579e3e7a4fb8c2593a73e636f5a5a541f",
+      "sha256": "db4ba923a302f5bd57856ef67e841a8a25ac7c1cef52a5a8e547fee9ca37536c"
+    },
+    {
+      "source": "P3-43",
+      "step": 5000,
+      "run": "89d86ff60d6d0fa439c0985c3fa81208faf6d7f30381bd5a23cdee71991f0a17",
+      "sha256": "27e5f25d013fad5c5d4cfb2f57b20a4f931bdd1f49fae357ea9931ac2bd2e2e9"
+    }
+  ]
+}
