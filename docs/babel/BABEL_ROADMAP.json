@@ -513,16 +513,16 @@
       "F10",
       "F11"
     ],
-    "action": "用户在 AutoDL 启动本轮 matrix，同卡预检后运行双架构双种子。",
-    "ready_entrypoint": "experiments/20261205_kline_embedding_v1/scripts/first_batch.sh",
+    "action": "用户在 AutoDL 启动 v2 的 matrix，按对应步号完成预检后从零训练，读取四价与峰谷联合诊断。",
+    "ready_entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
+    "qualification_report": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
     "deliverable_zh": "单卡预检、四份可恢复运行、配对开发结论、全量报价与固定行情图。",
     "roadmap_anchor": "kline-embedding-design",
     "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
+    "audit": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
@@ -889,34 +889,34 @@
   },
   "review": {
     "purpose": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "本轮开发配对判断待四路末步。"
     },
     "architecture": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "单状态与张量已核，实卡结果待运行。"
     },
     "training": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "转折反例与完整混训通过，真实训练效果待运行。"
     },
     "validation": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "诊断与原始真值已核，独立留出仍封存。"
     },
     "data": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "六类任务资格已锁并核验。"
     },
     "engineering": {
-      "status": "reviewed_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-      "remaining": "目标 CUDA 预检、四路训练、开发选择及独立确认均待进行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+      "remaining": "合成恢复与两步配额已核，实卡预检待执行。"
     }
   },
   "design_rationale": {
@@ -2342,7 +2342,7 @@
         "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
-    "first_action": "用户在 AutoDL 启动本轮 matrix，同卡预检后运行双架构双种子。",
+    "first_action": "用户在 AutoDL 启动 v2 的 matrix，按对应步号完成预检后从零训练，读取四价与峰谷联合诊断。",
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
       "priority2": "diagnose uncovered details, ordered history and actual coarse/fine truth, no automatic second architecture",
@@ -3758,17 +3758,26 @@
         "independent_confirmation_required": true
       },
       "release": {
-        "experiment": "experiments/20261205_kline_embedding_v1",
-        "release_sha256": "006a581cf03aa9cbd447774d399730edd0ef04657b04d0673748658f1e59bdd4",
+        "experiment": "experiments/20261205_kline_embedding_v2",
+        "release_sha256": "a52cf56dde05d0df774eed3cd5c9df1a11f55da60804d1c468b9993258fc7522",
         "status": "awaiting_user_cuda",
-        "readme": "experiments/20261205_kline_embedding_v1/README.md",
-        "decision": "experiments/20261205_kline_embedding_v1/DECISION.md",
-        "entrypoint": "experiments/20261205_kline_embedding_v1/scripts/first_batch.sh",
-        "prescore": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-        "reference": "experiments/20261205_kline_embedding_v1/configs/reference.json",
+        "readme": "experiments/20261205_kline_embedding_v2/README.md",
+        "decision": "experiments/20261205_kline_embedding_v2/DECISION.md",
+        "entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
+        "prescore": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+        "reference": "experiments/20261205_kline_embedding_v2/configs/reference.json",
         "real_new_runs": 0,
         "frozen_training_from_scratch": true,
-        "independent_confirmation": "unopened"
+        "independent_confirmation": "unopened",
+        "predecessor": {
+          "experiment": "experiments/20261205_kline_embedding_v1",
+          "release_sha256": "006a581cf03aa9cbd447774d399730edd0ef04657b04d0673748658f1e59bdd4",
+          "status": "superseded_before_training",
+          "user_confirmed_no_training": true,
+          "audit": "experiments/20261205_kline_embedding_v1/reports/20261205_postrelease_audit/review.md"
+        },
+        "training_pool_manifest": "experiments/20261205_kline_embedding_v2/configs/training_pools.json",
+        "training_effect_evaluated": false
       },
       "budget": {
         "operator": "user_on_autodl",
@@ -4716,16 +4725,25 @@
     "pca_representations": 2
   },
   "active_kline_embedding_release": {
-    "experiment": "experiments/20261205_kline_embedding_v1",
-    "release_sha256": "006a581cf03aa9cbd447774d399730edd0ef04657b04d0673748658f1e59bdd4",
+    "experiment": "experiments/20261205_kline_embedding_v2",
+    "release_sha256": "a52cf56dde05d0df774eed3cd5c9df1a11f55da60804d1c468b9993258fc7522",
     "status": "awaiting_user_cuda",
-    "readme": "experiments/20261205_kline_embedding_v1/README.md",
-    "decision": "experiments/20261205_kline_embedding_v1/DECISION.md",
-    "entrypoint": "experiments/20261205_kline_embedding_v1/scripts/first_batch.sh",
-    "prescore": "experiments/20261205_kline_embedding_v1/reports/prescore/review.md",
-    "reference": "experiments/20261205_kline_embedding_v1/configs/reference.json",
+    "readme": "experiments/20261205_kline_embedding_v2/README.md",
+    "decision": "experiments/20261205_kline_embedding_v2/DECISION.md",
+    "entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
+    "prescore": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+    "reference": "experiments/20261205_kline_embedding_v2/configs/reference.json",
     "real_new_runs": 0,
     "frozen_training_from_scratch": true,
-    "independent_confirmation": "unopened"
+    "independent_confirmation": "unopened",
+    "predecessor": {
+      "experiment": "experiments/20261205_kline_embedding_v1",
+      "release_sha256": "006a581cf03aa9cbd447774d399730edd0ef04657b04d0673748658f1e59bdd4",
+      "status": "superseded_before_training",
+      "user_confirmed_no_training": true,
+      "audit": "experiments/20261205_kline_embedding_v1/reports/20261205_postrelease_audit/review.md"
+    },
+    "training_pool_manifest": "experiments/20261205_kline_embedding_v2/configs/training_pools.json",
+    "training_effect_evaluated": false
   }
 }

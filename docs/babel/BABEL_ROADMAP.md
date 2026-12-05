@@ -12,9 +12,11 @@
 
 ### 当前可跑 · 一个 768 维状态能否把每根 K 线与峰谷画准
 
-六层编码器把同一合约的多周期价格和量仓汇入 768 个数。其中 16 个局部槽保留过去 64 分钟的细节。读回时只给模型这份状态、当前收盘锚和公开时间地址，由三个头合成四价。每一步同时练习历史还原、相邻变化、同端点相似、遮挡补全和当前描述。[完整设计与张量维度](kline_embedding/README.md) · [架构图](kline_embedding/architecture.svg)
+同一份状态概括多周期价量，用 16 个局部槽保留过去 64 分钟，再从状态、当前收盘锚和公开时间地址读出四价。每次更新同时学习历史还原、相邻变化、同端点相似、遮挡补全与当前描述。[设计与张量维度](kline_embedding/README.md) · [架构图](kline_embedding/architecture.svg)
 
-**现在由用户在 AutoDL 启动。** 普通编码器与第 3、6 层带专家的编码器各从零跑两个种子，每路 8,192 步。24 GiB 单卡先实测共同微批、显存与用时。已有数据和预处理缓存可直接沿用。每 512 步以训练区 32 段看进展；末步才比较同一批 512 段开发行情。两个种子各自至少比固定 P3 多画准 1,639 根四价和 540 个同刻块内峰谷，同时满足误报、价位和跨周保护，才给新方案独立确认资格。代码已封存，尚待真实训练结果。[AutoDL 命令与输出](../../experiments/20261205_kline_embedding_v1/README.md) · [开训前锁定的判据](../../experiments/20261205_kline_embedding_v1/DECISION.md) · [复核记录](../../experiments/20261205_kline_embedding_v1/reports/prescore/review.md)
+**上一版未开训，现用修复版从零训练。** 峰谷画反时，转折损失已能把中间收盘往正确方向推。每道题先核实地址资格，再按品种、合约、月份均衡取样。预检使用正式种子 42 的前两步题目。开发报告另外列出同刻峰谷且中心四价准确的根数；远近分档覆盖全部 11,904 个真转折。固定 P3 的两次联合命中为 52、57 个。[原复审](../../experiments/20261205_kline_embedding_v1/reports/20261205_postrelease_audit/review.md) · [修复证据](../../experiments/20261205_kline_embedding_v2/reports/prescore/review.md)
+
+**当前一步是用户在 24 GiB AutoDL 启动。** 普通编码器与编码器专家各两个种子，每路 8,192 步。每 512 步用训练区行情看进展，末步按同一批 512 段开发行情选型。两个种子各自至少比固定 P3 多画准 1,639 根四价、540 个块内真峰谷，并满足误报、价位及跨周保护，才取得独立确认资格。[AutoDL 命令与输出](../../experiments/20261205_kline_embedding_v2/README.md) · [锁定的判据](../../experiments/20261205_kline_embedding_v2/DECISION.md)
 
 <a name="block-experts"></a>
 
