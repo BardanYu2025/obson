@@ -8,13 +8,23 @@
 
 <a name="current-review"></a>
 
+<a name="kline-embedding-design"></a>
+
+### 当前可跑 · 一个 768 维状态能否把每根 K 线与峰谷画准
+
+六层编码器把同一合约的多周期价格和量仓汇入 768 个数。其中 16 个局部槽保留过去 64 分钟的细节。读回时只给模型这份状态、当前收盘锚和公开时间地址，由三个头合成四价。每一步同时练习历史还原、相邻变化、同端点相似、遮挡补全和当前描述。[完整设计与张量维度](kline_embedding/README.md) · [架构图](kline_embedding/architecture.svg)
+
+**现在由用户在 AutoDL 启动。** 普通编码器与第 3、6 层带专家的编码器各从零跑两个种子，每路 8,192 步。24 GiB 单卡先实测共同微批、显存与用时。已有数据和预处理缓存可直接沿用。每 512 步以训练区 32 段看进展；末步才比较同一批 512 段开发行情。两个种子各自至少比固定 P3 多画准 1,639 根四价和 540 个同刻块内峰谷，同时满足误报、价位和跨周保护，才给新方案独立确认资格。代码已封存，尚待真实训练结果。[AutoDL 命令与输出](../../experiments/20261205_kline_embedding_v1/README.md) · [开训前锁定的判据](../../experiments/20261205_kline_embedding_v1/DECISION.md) · [复核记录](../../experiments/20261205_kline_embedding_v1/reports/prescore/review.md)
+
 <a name="block-experts"></a>
 
-### 当前实验 · 用一份状态同时记住价位和块内转折
+### 已完成的参照 · 保留 P3 固定各半方案，独立确认历史价位
 
-每 16 根由一个分支定位价位，保留 P3 的已知粗走势，两个专家共同读分钟细节。一边各占一半，一边按可见行情分配权重。沿用两个 5,000 步 P3 父模型，双种子各两路，每路 2,048 步。原始数据、缓存和父模型继续从原位置读取，新权重与导出默认写系统盘。用户可直接在 AutoDL 预检并启动。[运行说明](../../experiments/20261203_block_detail_experts_v1/README.md)
+双种子、固定各半与动态门控四路已完成，每路 2,048 步。每次只从一个 P3 状态读回最近 64 根历史分钟线。在 512 段相同行情上，固定方案把每 16 根的平均价位误差由 9.50、9.61 bp 降到 8.31、8.26 bp。相对原 P3，块内峰谷净增 34、51 个，误报也净增 170、307 个。按预定用途保留这套价位重建方案。逐分钟转折仍只能命中约 11%～12%。[开发结案与实盘图](../../experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/review.md)
 
-同一批 512 段有 10,781 个块内峰谷和 1,123 个接缝峰谷。门控在两个种子上都要比固定路和原父模型至少多命中 540 个块内峰谷，并通过误报、价位及旧任务保护。用训练期各块龄平均门值替换动态门值后，再核查至少 108 个块内命中是否确实来自按行情变化的分工。本机已核缓存、真值及合成四路恢复；真实 CUDA 与效果尚待运行。[预先锁定的决定](../../experiments/20261203_block_detail_experts_v1/DECISION.md) · [此前的双状态组合证据](../../experiments/20261202_reconstruction_fidelity_v1/reports/20261203_level_shape_mix_8a8bb933/review.md) · [P2、P3 的误差分解](../../experiments/20261202_reconstruction_fidelity_v1/reports/20261203_shape_error_8a8bb933/review.md)
+动态门控相对固定各半只净增 −21、+4 个块内命中，双种子门槛各为 +540。把同一门控模型的权重按块龄取常数后，动态读取的净优势为 0、−1，门槛为 +108。停止这份门控配方。下一步用独立留出行情确认冻结的固定方案；四份整包已有机内恢复回执，离机验 SHA 待完成。没有续训排队。[预先锁定的决定](../../experiments/20261203_block_detail_experts_v1/DECISION.md) · [逐根复算](../../experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/verification.json)
+
+逐根还原的瓶颈已定位到神经编码和读取这一段。在同一面板上，从编码器可见输入和当前收盘锚直接算回全部 32,768 根；只给固定模型补足真实逐分钟收盘，四价均在一跳以内的分钟仍只有约 18%。建议另以同一读头交叉比较“只读末端状态或可读分钟表示”和“原目标或逐根目标”，尚未开训。保留既定价位独立确认。[误差拆解与下一轮判别方法](../../experiments/20261203_block_detail_experts_v1/reports/20261205_minute_bottleneck/review.md)
 
 <a name="adjacent-state"></a>
 

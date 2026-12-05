@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180" role="img" aria-labelledby="title desc"><title id="title">K 线 embedding 的读写路径</title><desc id="desc">同区间价量对齐、因果编码与专家路由、一个 768 维状态，三个读头合成过去 64 根一分钟四价。</desc><defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#57737e"/></marker></defs><rect width="1500" height="1180" fill="#f6f8f8"/><g font-family="PingFang SC,Hiragino Sans GB,Arial,sans-serif">
+<text x="58" y="62" font-size="38" font-weight="600" fill="#142f40">从同一合约的多周期行情，到一份可读取的状态</text>
+<text x="59" y="102" font-size="22" font-weight="400" fill="#223b48">B 为端点数，L 为有效或补齐的行情位置数（上限 512）。表中时间均按已收盘边界对齐。</text>
+<text x="58" y="157" font-size="19" font-weight="600" fill="#17786f">01</text>
+<text x="102" y="157" font-size="25" font-weight="600" fill="#163849">同区间对齐</text>
+<rect x="58" y="179" width="426" height="84" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="78" y="211" font-size="24" font-weight="600" fill="#143847">价格  [B,L,16] → [B,L,128]</text>
+<text x="78" y="242" font-size="20" font-weight="400" fill="#405d69">跳空、实体、影线、尺度与掩码</text>
+<rect x="536" y="179" width="426" height="84" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="556" y="211" font-size="24" font-weight="600" fill="#143847">量仓  [B,L,12] → [B,L,128]</text>
+<text x="556" y="242" font-size="20" font-weight="400" fill="#405d69">成交量、期初和期末持仓及变化</text>
+<rect x="1014" y="179" width="428" height="84" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="1034" y="211" font-size="24" font-weight="600" fill="#143847">时间与粗周期背景</text>
+<text x="1034" y="242" font-size="20" font-weight="400" fill="#405d69">公开区间地址，已收完的粗周期</text>
+<path d="M271 263V283" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M749 263V283" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1228 263V283" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M271 283H1228" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M749 283V302" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="245" y="304" width="1010" height="82" rx="13" fill="#e8f4f2" stroke="#a4cdc6" stroke-width="1.5"/>
+<text x="265" y="336" font-size="24" font-weight="600" fill="#143847">价格 P、量仓 A、逐通道交互 P⊙A、粗周期 S</text>
+<text x="265" y="367" font-size="20" font-weight="400" fill="#405d69">4 × 128 拼为 [B,L,512]，投影到 [B,L,768] 并加时间和周期信息</text>
+<path d="M749 386V419" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="58" y="437" font-size="19" font-weight="600" fill="#17786f">02</text>
+<text x="102" y="437" font-size="25" font-weight="600" fill="#163849">因果编码</text>
+<rect x="245" y="424" width="1010" height="84" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="265" y="456" font-size="24" font-weight="600" fill="#143847">6 层因果注意力  ·  12 头  ·  每头 64 维</text>
+<text x="265" y="487" font-size="20" font-weight="400" fill="#405d69">第 3、6 层用共享前馈 + 四选二专家。各位置独立路由，输出 [B,L,768]。</text>
+<path d="M749 508V573" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="58" y="563" font-size="19" font-weight="600" fill="#17786f">03</text>
+<text x="102" y="563" font-size="25" font-weight="600" fill="#163849">写入状态</text>
+<rect x="58" y="582" width="1384" height="165" rx="13" fill="#193f49" stroke="#193f49" stroke-width="1.5"/>
+<text x="83" y="625" font-size="29" font-weight="600" fill="#ffffff">z(t)   [B,768]   ·   每端点 3,072 字节 FP32</text>
+<rect x="82" y="643" width="375" height="82" rx="7" fill="#e9f4f1" stroke="#e9f4f1" stroke-width="1.5"/>
+<text x="96" y="675" font-size="23" font-weight="600" fill="#17494e">事实 F  ·  160</text>
+<text x="96" y="705" font-size="19" font-weight="400" fill="#28535a">32 组 ×（4 个值 + 有效位）</text>
+<rect x="474" y="643" width="425" height="82" rx="7" fill="#e9f4f1" stroke="#e9f4f1" stroke-width="1.5"/>
+<text x="488" y="675" font-size="23" font-weight="600" fill="#17494e">全局 G  ·  224</text>
+<text x="488" y="705" font-size="19" font-weight="400" fill="#28535a">128 维相似度 + 96 维动态</text>
+<rect x="916" y="643" width="500" height="82" rx="7" fill="#e9f4f1" stroke="#e9f4f1" stroke-width="1.5"/>
+<text x="930" y="675" font-size="23" font-weight="600" fill="#17494e">局部 M  ·  384</text>
+<text x="930" y="705" font-size="19" font-weight="400" fill="#28535a">16 个时间槽 × 24 维，每槽覆盖 4 根</text>
+<path d="M749 747V787" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="58" y="807" font-size="19" font-weight="600" fill="#17786f">04</text>
+<text x="102" y="807" font-size="25" font-weight="600" fill="#163849">按地址并行读取</text>
+<rect x="321" y="792" width="1000" height="84" rx="13" fill="#e9f1f8" stroke="#adc5d7" stroke-width="1.5"/>
+<text x="341" y="824" font-size="24" font-weight="600" fill="#143847">64 个分钟地址 × 状态记忆  →  [B,64,256]</text>
+<text x="341" y="855" font-size="20" font-weight="400" fill="#405d69">只读 z(t) 与公开地址。历史隐向量、路由权重及逐分钟锚点均不随状态交付。</text>
+<path d="M749 876V897" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M271 897H1228" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M271 897V914" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M749 897V914" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1228 897V914" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="58" y="918" width="426" height="83" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="78" y="950" font-size="24" font-weight="600" fill="#143847">价位头  [B,4,1]</text>
+<text x="78" y="981" font-size="20" font-weight="400" fill="#405d69">每 16 根给一个平均对数收盘</text>
+<rect x="536" y="918" width="426" height="83" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="556" y="950" font-size="24" font-weight="600" fill="#143847">路径头  [B,4,16]</text>
+<text x="556" y="981" font-size="20" font-weight="400" fill="#405d69">给出块内各分钟的收盘偏移</text>
+<rect x="1014" y="918" width="428" height="83" rx="13" fill="#ffffff" stroke="#c2d1d7" stroke-width="1.5"/>
+<text x="1034" y="950" font-size="24" font-weight="600" fill="#143847">实体与影线头  [B,64,3]</text>
+<text x="1034" y="981" font-size="20" font-weight="400" fill="#405d69">实体有符号，双侧影线非负</text>
+<path d="M271 1001V1020" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M749 1001V1020" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1228 1001V1020" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M271 1020H1228" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M749 1020V1040" fill="none" stroke="#57737e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="142" y="1044" width="1216" height="91" rx="13" fill="#ddede9" stroke="#a4cdc6" stroke-width="1.5"/>
+<text x="172" y="1081" font-size="28" font-weight="600" fill="#173f42">合成唯一一条历史路径   [B,64,4]   ·   以当前收盘锚换回实价</text>
+<text x="172" y="1115" font-size="21" font-weight="400" fill="#223b48">先得收盘，再合成开盘与高低价。峰谷直接由这条收盘曲线判定。</text>
+</g></svg>
