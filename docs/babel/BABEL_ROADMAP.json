@@ -90,8 +90,8 @@
   },
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-06",
-  "current_iteration": "moe_continuation_from_8192",
-  "current_iteration_scope": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
+  "current_iteration": "20261206_moe_minute_memory_v1",
+  "current_iteration_scope": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -116,8 +116,8 @@
     "model": "P2 shared interval-relation and first-Value backbone, 768 learned coordinates, joint clean+mask+description pretraining, direct historical readout",
     "weights": "not_created",
     "historical_reference": "Macro reports remain; original weights absent; see archive; no claim of globally best model",
-    "active_weight_manifest": null,
-    "active_weight_description": "固定 P3 两个种子继续作历史价位的开发参照，分钟转折读头诊断已结案。",
+    "active_weight_manifest": "experiments/20261206_moe_minute_memory_v1/configs/design.json",
+    "active_weight_description": "本轮同种子 16,384 步 MoE 父权重及同预算继续训练组；固定 P3 只作历史记录。",
     "selected_development_candidate": {
       "models": [
         "P3-42-fixed",
@@ -495,7 +495,7 @@
       "F08"
     ]
   },
-  "active_phase": "moe_continuation_awaiting_user_cuda",
+  "active_phase": "moe_minute_memory_ready_for_user_cuda",
   "active_order": [
     "F01",
     "F02",
@@ -506,23 +506,23 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "ready_for_moe_continuation",
+    "status": "moe_minute_memory_ready_for_user_cuda",
     "task_ids": [
       "F01",
       "F02",
       "F10",
       "F11"
     ],
-    "action": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
-    "ready_entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
+    "action": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
+    "ready_entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-    "deliverable_zh": "双种子的前后报价与配对判定、可恢复训练整包及回执。",
-    "roadmap_anchor": "moe-continuation",
+    "qualification_report": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+    "deliverable_zh": "双种子四组末步逐根报价、结构与训练的分项效应和整包回放回执。",
+    "roadmap_anchor": "moe-minute-memory",
     "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+    "audit": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
@@ -549,16 +549,23 @@
       ],
       "new_training_queued": false
     },
-    "latest_development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md",
-    "diagnostic_review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md"
+    "latest_development_review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
+    "diagnostic_review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+    "continuation_review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md"
   },
   "active_training_budget": {
     "seeds": [
       42,
       43
     ],
+    "variants": [
+      "control",
+      "memory",
+      "order",
+      "combined"
+    ],
     "additional_steps_per_run": 8192,
-    "total_additional_steps": 16384,
+    "total_additional_steps": 65536,
     "completed_runs": 0,
     "automatic_extensions": false,
     "operator": "user_on_autodl"
@@ -875,34 +882,34 @@
   },
   "review": {
     "purpose": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "待同一开发行情配对判定。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "开发效果及独立确认。"
     },
     "architecture": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "真实父权重、状态及报价恢复待实卡校验。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "AutoDL 真实父包初始报价等价。"
     },
     "training": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "实卡续段尚未执行。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "八路正式更新与同种子曝光链。"
     },
     "validation": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "开发末步与独立确认均待实测。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "同面板八份终点评分，随后才考虑独立确认。"
     },
     "data": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "实卡逐文件重验缓存，父报价已在本地复算。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "AutoDL 运行数据及缓存身份。"
     },
     "engineering": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "remaining": "合成中断恢复通过，真实 CUDA 资源及两份新整包的恢复待执行。"
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "remaining": "真实 CUDA 资源、每路整包重放及离机 SHA。"
     }
   },
   "design_rationale": {
@@ -1090,7 +1097,7 @@
     }
   ],
   "current_plan": {
-    "status": "moe_continuation_awaiting_user_cuda",
+    "status": "moe_minute_memory_ready_for_user_cuda",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -2328,7 +2335,7 @@
         "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
-    "first_action": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
+    "first_action": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
       "priority2": "diagnose uncovered details, ordered history and actual coarse/fine truth, no automatic second architecture",
@@ -3826,7 +3833,7 @@
       "readme": "experiments/20261206_moe_continuation_v1/README.md",
       "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
       "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "status": "awaiting_user_cuda",
+      "status": "completed_partial_gains_below_gate",
       "seeds": [
         42,
         43
@@ -3835,9 +3842,13 @@
       "final_step": 16384,
       "updates_per_seed": 8192,
       "lr": 2e-05,
-      "completed_runs": 0,
+      "completed_runs": 2,
       "comparator": "own_8192",
-      "independent_confirmation": "unopened"
+      "independent_confirmation": "unopened",
+      "result": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/continuation-decision.json",
+      "review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
+      "decision": "partial_gains_below_gate",
+      "new_fit_queued": false
     },
     "kline_embedding_cumulative_findings": {
       "reference_use": "固定 P3 对照历史价位，逐根四价一跳内约 6%。",
@@ -3895,7 +3906,40 @@
         "p3_role": "选择交付版本时参考已有的同面板成绩。",
         "training_queued": true
       }
-    }
+    },
+    "moe_minute_memory": {
+      "experiment": "experiments/20261206_moe_minute_memory_v1",
+      "release_sha256": "b39ee0caad88d19d020de420a361ee47e3c03df5279b186b50ef9d3bbbf0d206",
+      "readme": "experiments/20261206_moe_minute_memory_v1/README.md",
+      "decision_rules": "experiments/20261206_moe_minute_memory_v1/DECISION.md",
+      "entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
+      "audit": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+      "status": "moe_minute_memory_ready_for_user_cuda",
+      "variants": [
+        "control",
+        "memory",
+        "order",
+        "combined"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "parent_step": 16384,
+      "final_step": 24576,
+      "additional_updates_per_run": 8192,
+      "total_updates": 65536,
+      "lr": 2e-05,
+      "parameters": [
+        50023747,
+        61844809
+      ],
+      "state_dim": 768,
+      "completed_runs": 0,
+      "independent_confirmation": "unopened",
+      "automatic_extension": false
+    },
+    "active_specification": "moe_minute_memory"
   },
   "route_audit_20261126": {
     "date": "2026-11-26",
@@ -4868,7 +4912,7 @@
     "readme": "experiments/20261206_moe_continuation_v1/README.md",
     "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
     "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-    "status": "awaiting_user_cuda",
+    "status": "completed_partial_gains_below_gate",
     "seeds": [
       42,
       43
@@ -4877,8 +4921,44 @@
     "final_step": 16384,
     "updates_per_seed": 8192,
     "lr": 2e-05,
-    "completed_runs": 0,
+    "completed_runs": 2,
     "comparator": "own_8192",
-    "independent_confirmation": "unopened"
+    "independent_confirmation": "unopened",
+    "result": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/continuation-decision.json",
+    "review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
+    "decision": "partial_gains_below_gate",
+    "new_fit_queued": false
+  },
+  "active_moe_minute_memory": {
+    "experiment": "experiments/20261206_moe_minute_memory_v1",
+    "release_sha256": "b39ee0caad88d19d020de420a361ee47e3c03df5279b186b50ef9d3bbbf0d206",
+    "readme": "experiments/20261206_moe_minute_memory_v1/README.md",
+    "decision_rules": "experiments/20261206_moe_minute_memory_v1/DECISION.md",
+    "entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
+    "audit": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+    "status": "moe_minute_memory_ready_for_user_cuda",
+    "variants": [
+      "control",
+      "memory",
+      "order",
+      "combined"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "parent_step": 16384,
+    "final_step": 24576,
+    "additional_updates_per_run": 8192,
+    "total_updates": 65536,
+    "lr": 2e-05,
+    "parameters": [
+      50023747,
+      61844809
+    ],
+    "state_dim": 768,
+    "completed_runs": 0,
+    "independent_confirmation": "unopened",
+    "automatic_extension": false
   }
 }

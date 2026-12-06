@@ -1,0 +1,76 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261206_moe_minute_memory_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "predecessor": {
+    "experiment": "20261206_moe_continuation_v1",
+    "release_sha256": "19a6fa896255247291da76f4dead778b867293c0dc3ea812916eee652ffd7b5e",
+    "impact": "2x2 price/order supervision and expanded ordered minute writer, continued from verified step 16384."
+  },
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/decision.py",
+    "export": "src/train.py",
+    "verify_restore": "src/package.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/assets.py",
+    "src/calendar_rules.py",
+    "src/common.py",
+    "src/data.py",
+    "src/dataset.py",
+    "src/decision.py",
+    "src/evaluation.py",
+    "src/model.py",
+    "src/package.py",
+    "src/parent.py",
+    "src/price_metrics.py",
+    "src/runtime.py",
+    "src/sampling.py",
+    "src/scales.py",
+    "src/scope.py",
+    "src/train.py",
+    "src/training.py",
+    "src/views.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/fit_monitor.json",
+    "configs/fit_scales.json",
+    "configs/fit_targets.json",
+    "configs/panels.json.gz",
+    "configs/protocol.json",
+    "configs/snapshot.json.gz",
+    "configs/sources.json",
+    "configs/training_pools.json"
+  ],
+  "source_weights": [
+    {
+      "seed": 42,
+      "name": "moe-42-02c5cc58b495.tar.gz",
+      "sha256": "d0d09b41afe3545fc0b237a6a2a2c9a92157b67dc34da9571165edc9a6ae3b35",
+      "run": "9e07e390eb977444ca03652b362643296f208b7ab32be0323e2c97f54126572c",
+      "exposure": "8f985ef0c9a61ea4571b60632cafe31eabc33ad0f436b4ae3514c1a7b8a1c301",
+      "four_hits": 2735,
+      "turn_hits": 1379
+    },
+    {
+      "seed": 43,
+      "name": "moe-43-26ec7033c02f.tar.gz",
+      "sha256": "2a21f7b172f2ccfdcef37e4681c4528f864ebcf26594a8cdd2429a7eebe12b3e",
+      "run": "df46ab3f1e06699791f60d43afb2b065abe8ea4c3a184ed07a048632eedae887",
+      "exposure": "9b4042de0e906d1982b7586bacee8c362fc4755ede42af6e547fde633f2879f0",
+      "four_hits": 2135,
+      "turn_hits": 1303
+    }
+  ]
+}
