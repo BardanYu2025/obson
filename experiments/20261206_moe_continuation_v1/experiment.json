@@ -1,0 +1,76 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261206_moe_continuation_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "predecessor": {
+    "experiment": "20261205_kline_embedding_v2",
+    "release_sha256": "a52cf56dde05d0df774eed3cd5c9df1a11f55da60804d1c468b9993258fc7522",
+    "impact": "Two full-state MoE continuations at fixed final learning rate. Each development comparison uses its own seed at step 8192."
+  },
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/decision.py",
+    "export": "src/train.py",
+    "verify_restore": "src/package.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/assets.py",
+    "src/calendar_rules.py",
+    "src/common.py",
+    "src/data.py",
+    "src/dataset.py",
+    "src/decision.py",
+    "src/evaluation.py",
+    "src/model.py",
+    "src/package.py",
+    "src/parent.py",
+    "src/price_metrics.py",
+    "src/runtime.py",
+    "src/sampling.py",
+    "src/scales.py",
+    "src/scope.py",
+    "src/train.py",
+    "src/training.py",
+    "src/views.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/fit_monitor.json",
+    "configs/fit_scales.json",
+    "configs/fit_targets.json",
+    "configs/panels.json.gz",
+    "configs/protocol.json",
+    "configs/snapshot.json.gz",
+    "configs/sources.json",
+    "configs/training_pools.json"
+  ],
+  "source_weights": [
+    {
+      "name": "moe-42-d625b32d140b.tar.gz",
+      "sha256": "0b21a0371d838f3758f49f02d8126932d21a7de71192876caaaf5932c5f71e2e",
+      "restored_scores_match": true,
+      "run": "62c68ddf77553b8615711cf12f838cd36b9e757ca576325e89ac5e973195dbc6",
+      "exposure": "1903cb15297b8c94a2480928fd76c6bf88f9790ef2ee5e0b71211785b7263729",
+      "four_hits": 2188,
+      "turn_hits": 1381
+    },
+    {
+      "name": "moe-43-bdb40f32e9b3.tar.gz",
+      "sha256": "3c46ca44dc755cba81a1079c7dde3a2f59575b1595558cbff8ff89df00817e88",
+      "restored_scores_match": true,
+      "run": "1b76ee05b60a1367a633a771afd1a57119c750f4ba1841e8a03c901039c7f635",
+      "exposure": "d0646e5590b7693708f43d48b8bd0a699a41a294078648d4f5f7b85a2f30b6eb",
+      "four_hits": 1282,
+      "turn_hits": 1355
+    }
+  ]
+}

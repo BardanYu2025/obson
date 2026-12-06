@@ -90,8 +90,8 @@
   },
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-06",
-  "current_iteration": "frozen_p3_moe_minute_turn_localization",
-  "current_iteration_scope": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
+  "current_iteration": "moe_continuation_from_8192",
+  "current_iteration_scope": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -117,7 +117,7 @@
     "weights": "not_created",
     "historical_reference": "Macro reports remain; original weights absent; see archive; no claim of globally best model",
     "active_weight_manifest": null,
-    "active_weight_description": "固定 P3 双种子保留开发参考资格。只读这两份及两份 MoE 正式末步的权重定位分钟转折。",
+    "active_weight_description": "固定 P3 两个种子继续作历史价位的开发参照，分钟转折读头诊断已结案。",
     "selected_development_candidate": {
       "models": [
         "P3-42-fixed",
@@ -193,6 +193,7 @@
     }
   ],
   "current_task_ids": [
+    "F01",
     "F02",
     "F10",
     "F11"
@@ -494,7 +495,7 @@
       "F08"
     ]
   },
-  "active_phase": "frozen_source_diagnostic_awaiting_cuda",
+  "active_phase": "moe_continuation_awaiting_user_cuda",
   "active_order": [
     "F01",
     "F02",
@@ -505,22 +506,23 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "ready_for_frozen_diagnostic",
+    "status": "ready_for_moe_continuation",
     "task_ids": [
+      "F01",
       "F02",
       "F10",
       "F11"
     ],
-    "action": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
-    "ready_entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
+    "action": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
+    "ready_entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
-    "qualification_report": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-    "deliverable_zh": "四个来源的配对诊断结论，各来源完整读头、逐根报价与恢复回执。",
-    "roadmap_anchor": "minute-turn-localization",
-    "ready_subcommand": null,
+    "qualification_report": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+    "deliverable_zh": "双种子的前后报价与配对判定、可恢复训练整包及回执。",
+    "roadmap_anchor": "moe-continuation",
+    "ready_subcommand": "matrix",
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
-    "audit": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
+    "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
     "previous_v4_preflight": {
       "console_summary": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/console_summary.json",
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
@@ -547,14 +549,16 @@
       ],
       "new_training_queued": false
     },
-    "latest_development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md"
+    "latest_development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md",
+    "diagnostic_review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md"
   },
   "active_training_budget": {
-    "frozen_encoders": 4,
-    "encoder_updates": 0,
-    "reader_runs": 8,
-    "updates_per_reader": 1024,
-    "total_updates": 8192,
+    "seeds": [
+      42,
+      43
+    ],
+    "additional_steps_per_run": 8192,
+    "total_additional_steps": 16384,
     "completed_runs": 0,
     "automatic_extensions": false,
     "operator": "user_on_autodl"
@@ -871,34 +875,34 @@
   },
   "review": {
     "purpose": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "固定 P3 / MoE 的汇总与读出对照待运行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "待同一开发行情配对判定。"
     },
     "architecture": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "分钟位置与状态提取通过合成核验。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "真实父权重、状态及报价恢复待实卡校验。"
     },
     "training": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "仅训练诊断读头，四个原编码器冻结。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "实卡续段尚未执行。"
     },
     "validation": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "两种错配负对照及双种子门槛已固定。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "开发末步与独立确认均待实测。"
     },
     "data": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "拟合 2,048 段与开发 512 段核验；合约与交易周均无交集。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "实卡逐文件重验缓存，父报价已在本地复算。"
     },
     "engineering": {
-      "status": "verified_before_frozen_diagnostic",
-      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
-      "remaining": "合成导出恢复通过，四份原权重的真实 CUDA 回放待执行。"
+      "status": "verified_before_cuda",
+      "evidence": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "remaining": "合成中断恢复通过，真实 CUDA 资源及两份新整包的恢复待执行。"
     }
   },
   "design_rationale": {
@@ -1086,7 +1090,7 @@
     }
   ],
   "current_plan": {
-    "status": "frozen_source_diagnostic_awaiting_cuda",
+    "status": "moe_continuation_awaiting_user_cuda",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -2324,7 +2328,7 @@
         "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
-    "first_action": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
+    "first_action": "两个 MoE 从各自 8,192 步的完整 AdamW 状态继续至 16,384 步，相对自己的起点判断 K 线还原进步。代码与判据已冻结，等待用户在 AutoDL 启动。",
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
       "priority2": "diagnose uncovered details, ordered history and actual coarse/fine truth, no automatic second architecture",
@@ -3793,7 +3797,7 @@
     "minute_turn_localization": {
       "experiment": "experiments/20261206_minute_turn_localization_v1",
       "release_sha256": "61924560205891b430d02244dd9c59b89b896813866111fa3d8d79f585b2742f",
-      "status": "awaiting_user_cuda",
+      "status": "completed_inconclusive_stop",
       "readme": "experiments/20261206_minute_turn_localization_v1/README.md",
       "entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
       "fixed_sources": [
@@ -3805,9 +3809,92 @@
       "encoder_updates": 0,
       "reader_runs": 8,
       "steps_per_reader": 1024,
-      "completed_reads": 0,
+      "completed_reads": 8,
       "output_timing": "experiments/20261206_minute_turn_localization_v1/reports/output_timing/results.json",
+      "independent_confirmation": "unopened",
+      "review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+      "result": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/turn-localization.json",
+      "decisions": {
+        "P3": "inconclusive_stop",
+        "MoE": "inconclusive_stop"
+      },
+      "automatic_extension": false
+    },
+    "moe_continuation": {
+      "experiment": "experiments/20261206_moe_continuation_v1",
+      "release_sha256": "19a6fa896255247291da76f4dead778b867293c0dc3ea812916eee652ffd7b5e",
+      "readme": "experiments/20261206_moe_continuation_v1/README.md",
+      "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
+      "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "status": "awaiting_user_cuda",
+      "seeds": [
+        42,
+        43
+      ],
+      "parent_step": 8192,
+      "final_step": 16384,
+      "updates_per_seed": 8192,
+      "lr": 2e-05,
+      "completed_runs": 0,
+      "comparator": "own_8192",
       "independent_confirmation": "unopened"
+    },
+    "kline_embedding_cumulative_findings": {
+      "reference_use": "固定 P3 对照历史价位，逐根四价一跳内约 6%。",
+      "retained_findings": [
+        {
+          "evidence": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_decision_fe91b012/review.md",
+          "scope": "相邻状态与真实前收可用时，四份模型均改善刚发生一根的高低收。"
+        },
+        {
+          "evidence": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md",
+          "scope": "新配方从单状态还原单根高低差的误差下降，不能把差异单独归因于 MoE。"
+        },
+        {
+          "evidence": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+          "scope": "汇总前分钟隐藏向量正确对齐时比错位多中且少误报，单状态的同等能力仍待验证。"
+        }
+      ],
+      "corrects_proposal_in": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+      "implemented_baseline": {
+        "source": "experiments/20261205_kline_embedding_v2/src/model.py",
+        "recent_minutes": 64,
+        "groups": 16,
+        "minutes_per_group": 4,
+        "coordinates_per_group": 24,
+        "write": "weighted_pool_then_project"
+      },
+      "untested_alternative": "固定状态总长度、每组 24 维及解码接口，在组内按时间顺序拼接四个六维投影；对照原有的组内加权汇总。",
+      "training_queued": false,
+      "continuation_question": {
+        "priority": "registered_user_operated",
+        "sources": [
+          "moe-42",
+          "moe-43"
+        ],
+        "baseline": "same seed, step 8192",
+        "question": "现有 MoE 延长训练能否改善单状态 K 线重建？",
+        "fixed": [
+          "architecture",
+          "training_objectives",
+          "development_panel"
+        ],
+        "predeclare": [
+          "additional_update_budget",
+          "learning_rate_schedule",
+          "acceptance_and_stop"
+        ],
+        "readouts": [
+          "four_price_within_one_tick",
+          "interior_turns",
+          "false_turns",
+          "flat_false",
+          "bar_range_error"
+        ],
+        "previous_diagnostic_encoder_updates": 0,
+        "p3_role": "选择交付版本时参考已有的同面板成绩。",
+        "training_queued": true
+      }
     }
   },
   "route_audit_20261126": {
@@ -4752,7 +4839,7 @@
   "active_minute_turn_localization": {
     "experiment": "experiments/20261206_minute_turn_localization_v1",
     "release_sha256": "61924560205891b430d02244dd9c59b89b896813866111fa3d8d79f585b2742f",
-    "status": "awaiting_user_cuda",
+    "status": "completed_inconclusive_stop",
     "readme": "experiments/20261206_minute_turn_localization_v1/README.md",
     "entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
     "fixed_sources": [
@@ -4764,8 +4851,34 @@
     "encoder_updates": 0,
     "reader_runs": 8,
     "steps_per_reader": 1024,
-    "completed_reads": 0,
+    "completed_reads": 8,
     "output_timing": "experiments/20261206_minute_turn_localization_v1/reports/output_timing/results.json",
+    "independent_confirmation": "unopened",
+    "review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+    "result": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/turn-localization.json",
+    "decisions": {
+      "P3": "inconclusive_stop",
+      "MoE": "inconclusive_stop"
+    },
+    "automatic_extension": false
+  },
+  "active_moe_continuation": {
+    "experiment": "experiments/20261206_moe_continuation_v1",
+    "release_sha256": "19a6fa896255247291da76f4dead778b867293c0dc3ea812916eee652ffd7b5e",
+    "readme": "experiments/20261206_moe_continuation_v1/README.md",
+    "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
+    "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+    "status": "awaiting_user_cuda",
+    "seeds": [
+      42,
+      43
+    ],
+    "parent_step": 8192,
+    "final_step": 16384,
+    "updates_per_seed": 8192,
+    "lr": 2e-05,
+    "completed_runs": 0,
+    "comparator": "own_8192",
     "independent_confirmation": "unopened"
   }
 }
