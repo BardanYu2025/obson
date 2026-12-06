@@ -89,9 +89,9 @@
     "level_shape_output_mix_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_level_shape_mix_8a8bb933/review.md"
   },
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-05",
-  "current_iteration": "single_kline_embedding_from_scratch",
-  "current_iteration_scope": "768 维状态、同一步五项自监督、最后按过去 64 根原始四价与峰谷选择普通编码器或专家编码器。",
+  "updated": "2026-12-06",
+  "current_iteration": "frozen_p3_moe_minute_turn_localization",
+  "current_iteration_scope": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
   "current_work_mode": {
     "mode": "first_batch_code_and_user_operated_autodl",
     "requested_on": "2026-11-27",
@@ -117,7 +117,7 @@
     "weights": "not_created",
     "historical_reference": "Macro reports remain; original weights absent; see archive; no claim of globally best model",
     "active_weight_manifest": null,
-    "active_weight_description": "新两臂从零初始化。固定 P3 的双种子末步只作为开发评分的既有参照。",
+    "active_weight_description": "固定 P3 双种子保留开发参考资格。只读这两份及两份 MoE 正式末步的权重定位分钟转折。",
     "selected_development_candidate": {
       "models": [
         "P3-42-fixed",
@@ -193,7 +193,6 @@
     }
   ],
   "current_task_ids": [
-    "F01",
     "F02",
     "F10",
     "F11"
@@ -495,7 +494,7 @@
       "F08"
     ]
   },
-  "active_phase": "released_awaiting_user_autodl",
+  "active_phase": "frozen_source_diagnostic_awaiting_cuda",
   "active_order": [
     "F01",
     "F02",
@@ -506,21 +505,20 @@
     "V13"
   ],
   "next_after_active": {
-    "status": "ready_for_user_autodl",
+    "status": "ready_for_frozen_diagnostic",
     "task_ids": [
-      "F01",
       "F02",
       "F10",
       "F11"
     ],
-    "action": "用户在 AutoDL 启动 v2 的 matrix，按对应步号完成预检后从零训练，读取四价与峰谷联合诊断。",
-    "ready_entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
+    "action": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
+    "ready_entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
     "qualification_report": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-    "deliverable_zh": "单卡预检、四份可恢复运行、配对开发结论、全量报价与固定行情图。",
-    "roadmap_anchor": "kline-embedding-design",
-    "ready_subcommand": "matrix",
+    "deliverable_zh": "四个来源的配对诊断结论，各来源完整读头、逐根报价与恢复回执。",
+    "roadmap_anchor": "minute-turn-localization",
+    "ready_subcommand": null,
     "source_readthrough": "experiments/20261130_state_allocation_v4/reports/20261130_source_readthrough/review.md",
     "audit": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
     "previous_v4_preflight": {
@@ -548,34 +546,18 @@
         "same readout, original vs tick-and-turn-aligned path objective"
       ],
       "new_training_queued": false
-    }
+    },
+    "latest_development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md"
   },
   "active_training_budget": {
-    "operator": "user_on_autodl",
-    "authorized_user_runs": 4,
-    "authorized_assistant_cuda_runs": 0,
-    "optimizer_updates_per_run": 8192,
-    "total_updates": 32768,
-    "seeds": [
-      42,
-      43
-    ],
-    "modes": [
-      "dense",
-      "moe"
-    ],
-    "primary_endpoints_per_step": 64,
-    "views_per_step": 96,
-    "matrix_order": [
-      "dense-42",
-      "moe-42",
-      "dense-43",
-      "moe-43"
-    ],
-    "gpu_training_hours_cap_per_run": 96,
-    "allocator_cap_gib": 20.4,
+    "frozen_encoders": 4,
+    "encoder_updates": 0,
+    "reader_runs": 8,
+    "updates_per_reader": 1024,
+    "total_updates": 8192,
+    "completed_runs": 0,
     "automatic_extensions": false,
-    "completed_runs": 0
+    "operator": "user_on_autodl"
   },
   "execution_gates": [
     {
@@ -889,34 +871,34 @@
   },
   "review": {
     "purpose": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "本轮开发配对判断待四路末步。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "固定 P3 / MoE 的汇总与读出对照待运行。"
     },
     "architecture": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "单状态与张量已核，实卡结果待运行。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "分钟位置与状态提取通过合成核验。"
     },
     "training": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "转折反例与完整混训通过，真实训练效果待运行。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "仅训练诊断读头，四个原编码器冻结。"
     },
     "validation": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "诊断与原始真值已核，独立留出仍封存。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "两种错配负对照及双种子门槛已固定。"
     },
     "data": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "六类任务资格已锁并核验。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "拟合 2,048 段与开发 512 段核验；合约与交易周均无交集。"
     },
     "engineering": {
-      "status": "verified_before_cuda",
-      "evidence": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
-      "remaining": "合成恢复与两步配额已核，实卡预检待执行。"
+      "status": "verified_before_frozen_diagnostic",
+      "evidence": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "remaining": "合成导出恢复通过，四份原权重的真实 CUDA 回放待执行。"
     }
   },
   "design_rationale": {
@@ -1104,7 +1086,7 @@
     }
   ],
   "current_plan": {
-    "status": "released_awaiting_user_autodl",
+    "status": "frozen_source_diagnostic_awaiting_cuda",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -2342,7 +2324,7 @@
         "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
-    "first_action": "用户在 AutoDL 启动 v2 的 matrix，按对应步号完成预检后从零训练，读取四价与峰谷联合诊断。",
+    "first_action": "冻结固定 P3 和 MoE 的两份种子，仅拟合分钟路径诊断读头，分别判断状态可读性与压缩前分钟表示的增量。独立留出继续封存。",
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
       "priority2": "diagnose uncovered details, ordered history and actual coarse/fine truth, no automatic second architecture",
@@ -3660,13 +3642,13 @@
       }
     },
     "kline_embedding_design_20261205": {
-      "status": "released_awaiting_user_cuda",
-      "review_date": "2026-12-05",
+      "status": "development_complete_fixed_p3_retained",
+      "review_date": "2026-12-06",
       "document": "docs/babel/kline_embedding/README.md",
       "architecture_figure": "docs/babel/kline_embedding/architecture.png",
       "figure_vector": "docs/babel/kline_embedding/architecture.svg",
       "implemented": true,
-      "trained": false,
+      "trained": true,
       "queued": false,
       "task_ids": [
         "F01",
@@ -3760,13 +3742,13 @@
       "release": {
         "experiment": "experiments/20261205_kline_embedding_v2",
         "release_sha256": "a52cf56dde05d0df774eed3cd5c9df1a11f55da60804d1c468b9993258fc7522",
-        "status": "awaiting_user_cuda",
+        "status": "development_complete_fixed_p3_retained",
         "readme": "experiments/20261205_kline_embedding_v2/README.md",
         "decision": "experiments/20261205_kline_embedding_v2/DECISION.md",
         "entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
         "prescore": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
         "reference": "experiments/20261205_kline_embedding_v2/configs/reference.json",
-        "real_new_runs": 0,
+        "real_new_runs": 4,
         "frozen_training_from_scratch": true,
         "independent_confirmation": "unopened",
         "predecessor": {
@@ -3777,7 +3759,8 @@
           "audit": "experiments/20261205_kline_embedding_v1/reports/20261205_postrelease_audit/review.md"
         },
         "training_pool_manifest": "experiments/20261205_kline_embedding_v2/configs/training_pools.json",
-        "training_effect_evaluated": false
+        "training_effect_evaluated": true,
+        "development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md"
       },
       "budget": {
         "operator": "user_on_autodl",
@@ -3804,8 +3787,27 @@
         "gpu_training_hours_cap_per_run": 96,
         "allocator_cap_gib": 20.4,
         "automatic_extensions": false,
-        "completed_runs": 0
+        "completed_runs": 4
       }
+    },
+    "minute_turn_localization": {
+      "experiment": "experiments/20261206_minute_turn_localization_v1",
+      "release_sha256": "61924560205891b430d02244dd9c59b89b896813866111fa3d8d79f585b2742f",
+      "status": "awaiting_user_cuda",
+      "readme": "experiments/20261206_minute_turn_localization_v1/README.md",
+      "entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
+      "fixed_sources": [
+        "P3-42",
+        "MoE-42",
+        "P3-43",
+        "MoE-43"
+      ],
+      "encoder_updates": 0,
+      "reader_runs": 8,
+      "steps_per_reader": 1024,
+      "completed_reads": 0,
+      "output_timing": "experiments/20261206_minute_turn_localization_v1/reports/output_timing/results.json",
+      "independent_confirmation": "unopened"
     }
   },
   "route_audit_20261126": {
@@ -4727,13 +4729,13 @@
   "active_kline_embedding_release": {
     "experiment": "experiments/20261205_kline_embedding_v2",
     "release_sha256": "a52cf56dde05d0df774eed3cd5c9df1a11f55da60804d1c468b9993258fc7522",
-    "status": "awaiting_user_cuda",
+    "status": "development_complete_fixed_p3_retained",
     "readme": "experiments/20261205_kline_embedding_v2/README.md",
     "decision": "experiments/20261205_kline_embedding_v2/DECISION.md",
     "entrypoint": "experiments/20261205_kline_embedding_v2/scripts/first_batch.sh",
     "prescore": "experiments/20261205_kline_embedding_v2/reports/prescore/review.md",
     "reference": "experiments/20261205_kline_embedding_v2/configs/reference.json",
-    "real_new_runs": 0,
+    "real_new_runs": 4,
     "frozen_training_from_scratch": true,
     "independent_confirmation": "unopened",
     "predecessor": {
@@ -4744,6 +4746,26 @@
       "audit": "experiments/20261205_kline_embedding_v1/reports/20261205_postrelease_audit/review.md"
     },
     "training_pool_manifest": "experiments/20261205_kline_embedding_v2/configs/training_pools.json",
-    "training_effect_evaluated": false
+    "training_effect_evaluated": true,
+    "development_review": "experiments/20261205_kline_embedding_v2/reports/20261206_development_4c2781a3/review.md"
+  },
+  "active_minute_turn_localization": {
+    "experiment": "experiments/20261206_minute_turn_localization_v1",
+    "release_sha256": "61924560205891b430d02244dd9c59b89b896813866111fa3d8d79f585b2742f",
+    "status": "awaiting_user_cuda",
+    "readme": "experiments/20261206_minute_turn_localization_v1/README.md",
+    "entrypoint": "experiments/20261206_minute_turn_localization_v1/scripts/autodl.sh",
+    "fixed_sources": [
+      "P3-42",
+      "MoE-42",
+      "P3-43",
+      "MoE-43"
+    ],
+    "encoder_updates": 0,
+    "reader_runs": 8,
+    "steps_per_reader": 1024,
+    "completed_reads": 0,
+    "output_timing": "experiments/20261206_minute_turn_localization_v1/reports/output_timing/results.json",
+    "independent_confirmation": "unopened"
   }
 }

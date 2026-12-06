@@ -1,0 +1,48 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261206_minute_turn_localization_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "question": "同一冻结模型的分钟转折损失能否由状态读头挽回，额外开放对齐分钟表示是否另有收益？",
+  "sources": "configs/source.json",
+  "weight_assets": "configs/diagnostic.json",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/scoring.py",
+    "export": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/assets.py",
+    "src/calendar_rules.py",
+    "src/common.py",
+    "src/data.py",
+    "src/dataset.py",
+    "src/experts.py",
+    "src/frozen.py",
+    "src/moe.py",
+    "src/p3.py",
+    "src/price_metrics.py",
+    "src/probe.py",
+    "src/run.py",
+    "src/scales.py",
+    "src/scope.py",
+    "src/scoring.py",
+    "src/views.py"
+  ],
+  "data_manifests": [
+    "configs/diagnostic.json",
+    "configs/fit.json",
+    "configs/fit_scales.json",
+    "configs/panels.json.gz",
+    "configs/protocol.json",
+    "configs/snapshot.json.gz",
+    "configs/source.json"
+  ]
+}
