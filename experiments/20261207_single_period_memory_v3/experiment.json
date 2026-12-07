@@ -1,0 +1,54 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261207_single_period_memory_v3",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F10",
+    "F11"
+  ],
+  "predecessor": {
+    "experiment": "20261207_single_period_memory_v2",
+    "commit": "e96a59412489fe2397cf3e5e1617b3f8fbeb87da",
+    "release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
+    "impact": "PyTorch 2.8 current visible CUDA ordinal for the allocator. Preserves scientific configuration, two fresh seeds and final-step evaluation."
+  },
+  "initialization": "Independent random seeds; new native-period sample protocol; no prior weights.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/package.py",
+    "inference": "src/inference.py",
+    "verify_restore": "src/cli.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/evaluate.py",
+    "src/gallery.py",
+    "src/inference.py",
+    "src/loss.py",
+    "src/model.py",
+    "src/package.py",
+    "src/prepare.py",
+    "src/readout.py",
+    "src/runtime.py",
+    "src/score.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/exposure.json",
+    "configs/provenance.json",
+    "configs/qualified.json",
+    "configs/sources.json.gz"
+  ]
+}
