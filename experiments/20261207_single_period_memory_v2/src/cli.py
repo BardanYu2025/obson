@@ -1,0 +1,269 @@
+"""AutoDL entry. Preparation is deterministic CPU arithmetic; real neural operations require CUDA."""
+
+import argparse
+import fcntl
+import gc
+import json
+import os
+import time
+import shutil
+from pathlib import Path
+
+import torch
+
+from .common import DESIGN, EVALUATION, ROOT, atomic, release, save_json, sha
+from .data import Market, batch, qualification
+from .evaluate import (
+    calibrate,
+    evaluate,
+    latent_diagnostics,
+    read_modules,
+    shared_scope,
+)
+from .model import Learner
+from .package import export, restore, review_package, witness
+from .prepare import prepare
+from .readout import load_reader_states, save_reader_states
+from .runtime import device_setup, preflight, read_checkpoint, train
+
+
+def score_seed(market, work, identity, seed, device, split, allowed=None):
+    folder = work / f"seed-{seed}"
+    dest = folder / split
+    done = dest / "complete.json"
+    existing = read_checkpoint(folder, identity, seed)
+    if existing is None or existing["step"] != DESIGN["updates"]:
+        raise ValueError("Full training checkpoint required for scoring")
+    checkpoint = sha(folder / json.loads((folder / "latest.json").read_text())["file"])
+    reader_file = folder / "readers.pt"
+    if split == "final":
+        development = json.loads((folder / "development" / "complete.json").read_text())
+        if development["checkpoint"] != checkpoint or development["readers"] != sha(
+            reader_file
+        ):
+            raise ValueError("Final scoring requires the readers frozen at development")
+    if done.exists():
+        rec = json.loads(done.read_text())
+        if (
+            rec["checkpoint"] != checkpoint
+            or rec["scope"] != allowed
+            or rec["readers"] != sha(folder / "readers.pt")
+            or any(sha(dest / name) != h for name, h in rec["outputs"].items())
+        ):
+            raise ValueError("Completed score identity mismatch")
+        return json.loads((dest / "metrics.json").read_text())
+    net = Learner().to(device).eval()
+    net.load_state_dict(existing["model"])
+    del existing
+    net.requires_grad_(False)
+    if reader_file.exists():
+        readers = read_modules(load_reader_states(reader_file, checkpoint), device)
+    elif split == "development":
+        readers = calibrate(market, net.encoder, device, seed)
+        save_reader_states(reader_file, readers, checkpoint)
+    else:
+        raise ValueError("Final scoring uses the development-frozen readers")
+    if split == "development":
+        address = market.training(1)[:1]
+        x = batch(market, address, False, device)["x"]
+        anchor = torch.tensor(
+            [market.get(address[0], 512)["value"][0, 0]],
+            dtype=torch.float64,
+            device=device,
+        )
+        state, prices = witness(net, readers, x, anchor)
+        with atomic(folder / "witness.pt") as temp:
+            torch.save(
+                {"input": x.cpu(), "anchor": anchor.cpu(), "z": state, "price": prices},
+                temp,
+            )
+    result = evaluate(market, net.encoder, readers, device, dest, split, allowed)
+    if split == "development":
+        save_json(
+            dest / "latent-diagnostics.json", latent_diagnostics(market, net, device)
+        )
+    outputs = {
+        f.name: sha(f)
+        for f in dest.iterdir()
+        if f.suffix in (".npz", ".json", ".svg") and f != done
+    }
+    save_json(
+        done,
+        {
+            "checkpoint": checkpoint,
+            "readers": sha(reader_file),
+            "scope": allowed,
+            "outputs": outputs,
+        },
+    )
+    del net, readers
+    gc.collect()
+    torch.cuda.empty_cache()
+    return result
+
+
+def execute(args):
+    seal = release()
+    if args.action == "restore":
+        restore(args.package)
+        return
+    work = Path(args.work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    with (work / "process.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        cache = work / "cache"
+        if args.action == "prepare" or not (cache / "catalog.json").exists():
+            if not (Path(args.data) / "month_contracts" / "bars").is_dir():
+                raise FileNotFoundError(
+                    f"Expected qualified source root at {args.data}"
+                )
+            if shutil.disk_usage(work).free < 4 * (1 << 30):
+                raise OSError("Allow at least 4 GiB for CPU preparation")
+            prepare(Path(args.data), cache)
+        market = Market(cache)
+        approved = json.loads((ROOT / "configs/qualified.json").read_text())
+        if market.receipt != approved["catalog_sha256"]:
+            raise ValueError(
+                "Prepared source differs from the approved raw qualification"
+            )
+        if not (work / "qualification.json").exists():
+            save_json(work / "qualification.json", qualification(market))
+        if sha(work / "qualification.json") != approved["qualification_sha256"]:
+            raise ValueError(
+                "Qualification denominators differ from the reviewed source"
+            )
+        print(
+            "Verified full windows and market splits. Training periods:",
+            approved["training_periods"],
+            flush=True,
+        )
+        if args.action == "prepare":
+            return
+        device = device_setup()
+        ident = {
+            "release": seal,
+            "catalog": market.receipt,
+            "torch": str(torch.__version__),
+            "cuda": torch.version.cuda,
+            "capability": list(torch.cuda.get_device_capability(device)),
+        }
+        card = preflight(market, work, ident, device)
+        if args.action == "preflight":
+            return
+        download = work / "download"
+        if args.action == "confirm":
+            prior = json.loads((download / "development-decision.json").read_text())
+            if prior["identity"] != ident or not prior["confirmable_scope"]:
+                raise ValueError("No qualified development scope for confirmation")
+            allowed = prior["confirmable_scope"]
+            results = [
+                score_seed(market, work, ident, s, device, "final", allowed)
+                for s in DESIGN["seeds"]
+            ]
+            passed = shared_scope(results)
+            for period, by_band in passed.items():
+                for band, uses in list(by_band.items()):
+                    by_band[band] = [u for u in uses if u in allowed[period][band]]
+            confirmed = {
+                p: {b: u for b, u in v.items() if u}
+                for p, v in passed.items()
+                if any(v.values())
+            }
+            save_json(
+                download / "confirmation.json",
+                {
+                    "identity": ident,
+                    "eligible": allowed,
+                    "confirmed": confirmed,
+                    "turn_deadband_log_bp": EVALUATION["turn_deadband_log_bp"],
+                },
+            )
+            review_package(work, "final", download / "confirmation.json")
+            return
+        results = []
+        for seed in DESIGN["seeds"]:
+            if args.action in ("run", "train"):
+                train(market, work, ident, seed, card["micro_pairs"], device)
+            if args.action in ("run", "evaluate"):
+                results.append(
+                    score_seed(market, work, ident, seed, device, "development")
+                )
+                export(work / f"seed-{seed}", download, work / "preflight.json")
+        if results:
+            scope = shared_scope(results)
+            confirmable = {
+                p: v
+                for p, v in scope.items()
+                if int(p) in approved["confirmable_periods"]
+            }
+            verdict = {
+                "identity": ident,
+                "scope": scope,
+                "seeds": DESIGN["seeds"],
+                "retrieval_diagnostics": {
+                    "archive": "development-review.tar.gz",
+                    "members": [
+                        f"seed-{s}/latent-diagnostics.json" for s in DESIGN["seeds"]
+                    ],
+                    "use": "Training-interface diagnostics on 16 development pairs per eligible period; no effect on capability selection.",
+                },
+                "steps": DESIGN["updates"],
+                "confirmable_scope": confirmable,
+                "turn_deadband_log_bp": EVALUATION["turn_deadband_log_bp"],
+                "final_scored": False,
+                "automatic_extension": False,
+            }
+            save_json(download / "development-decision.json", verdict)
+            review_package(work, "development", download / "development-decision.json")
+            print("Development complete; qualified scope:", scope, flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "action",
+        choices=[
+            "prepare",
+            "preflight",
+            "train",
+            "evaluate",
+            "run",
+            "confirm",
+            "restore",
+        ],
+    )
+    ap.add_argument(
+        "--data", default=os.getenv("BABEL_DATA_ROOT", "/root/autodl-tmp/tqdata_2015")
+    )
+    ap.add_argument(
+        "--work", default=os.getenv("BABEL_WORK", "/root/babel-single-period-v2")
+    )
+    ap.add_argument("--package", type=Path)
+    args = ap.parse_args()
+    try:
+        execute(args)
+    except (Exception, KeyboardInterrupt) as error:
+        if args.action != "restore" and not isinstance(error, BlockingIOError):
+            work = Path(args.work)
+            if work.is_dir():
+                pointers = {
+                    p.parent.name: json.loads(p.read_text())
+                    for p in work.glob("seed-*/latest.json")
+                }
+                try:
+                    save_json(
+                        work / "download" / f"interrupted-{time.time_ns()}.json",
+                        {
+                            "stage": args.action,
+                            "error_type": type(error).__name__,
+                            "error": str(error),
+                            "checkpoints": pointers,
+                        },
+                    )
+                except OSError:
+                    pass
+        raise
+
+
+if __name__ == "__main__":
+    main()

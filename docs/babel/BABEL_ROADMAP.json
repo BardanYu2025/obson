@@ -28,7 +28,7 @@
       "F10",
       "F11"
     ],
-    "ready_entrypoint": "experiments/20261207_single_period_memory_v1/scripts/autodl.sh",
+    "ready_entrypoint": "experiments/20261207_single_period_memory_v2/scripts/autodl.sh",
     "automatic_reruns": false,
     "roadmap_anchor": "current-next",
     "remote_run_started": false
@@ -420,12 +420,12 @@
         "score": "对两条预测涨跌检索行分别汇总正、零、负候选的概率。乘积打分给出峰=u_i*d_(i+1)，谷=d_i*u_(i+1)，余量为非转折。两行均只从末状态读出。该计分选择不假设市场本身的相邻收益独立。",
         "decomposition": "a_i 为真实涨跌幅的等价列概率和，T_i 为真实中心类别的概率。形态损失 t=-log(T_i)，形态内的精确度 h=-log(a_i*a_(i+1)/T_i)，二者之和严格等于两条边原有的精确值损失之和。",
         "overlap": "每条涨跌先有五档归一权重 w。每个合法且候选有辨别力的中心从两腿各取 c_i=min(w_i,w_(i+1))/2。余量 w_i-c_(i-1)-c_i 用于该边精确值损失。无合法或无辨别力的中心 c=0，仍按实际资格报评价。",
-        "path_loss": "sum_i (w_i-c_(i-1)-c_i)*(-log a_i) + sum_i 2*c_i*(alpha*t_i+(1-alpha)*h_i)。系数合计1。alpha=0.5还原原涨跌检索损失及梯度，0.6为显式倾向转折的未冻结示例。",
+        "path_loss": "sum_i (w_i-c_(i-1)-c_i)*(-log a_i) + sum_i 2*c_i*(alpha*t_i+(1-alpha)*h_i)。系数合计1。alpha=0.5还原原涨跌检索损失及梯度，0.6为锁定值，展开条件数值后，净倾斜系数为2×0.6−1=0.2，仅作用于可分中心额度。",
         "illustrative_center_share": {
           "turn": 0.6,
           "exact_values_given_turn": 0.4
         },
-        "acceptance": "有候选的转折训练与冻结后从无候选还原收盘线取同位峰谷分开验收。",
+        "acceptance": "训练用原始三根符号。冻结验收分别报告0.5对数基点容差的正式成绩及严格原始方向的诊断。",
         "implementation_alpha": 0.6
       },
       "raw_delta_candidate": {
@@ -440,7 +440,7 @@
       "rolling_geometry_candidate": {
         "status": "soft_auxiliary_on_learned_projection_not_fitted",
         "operation": "对 G=(s,A) 的二阶对数签名坐标定义 G*H=(s+t,A+B+0.5 s wedge t)，G^-1=(-s,-A)。在同一坐标系中 G(2..513)=G(1)^-1 * G(1..512) * G(513) 对同根增量的数学签名严格成立。",
-        "learned_loss": "从独立编码的旧、新满窗投影到几何坐标，独立编码进出端。令 M=inv(g_exit)*g_old。例题四种候选为 M*g_entry、g_entry*M、M*g_wrong1、M*g_wrong2。对每种 h 用 inv(h)*g_new 的分阶尺度化残差平方和取负作为分数；温度softmax后取真项的负对数，另报正例残差。先后对照取观测可核实的非等价情形。",
+        "learned_loss": "旧窗去头，分别右接、左接进入栏或右接错栏。每栏三项步量预除sqrt(512)。将每个候选与新窗投影的群残差六个坐标直接平方求和，再作温度softmax。几何等价候选合并为正例，记录几何检索损失和加权梯度。",
         "boundary": "同根增量使用稳定尺度且无需窗外观测。跨栏跳空或休市如纳入几何量，旧窗首边一起退出，新窗尾边一起加入。不可将原始OHLC当作已知的单根内先后。",
         "limits": "二阶量存在碰撞。每步量为1，价变[1,-1,-1,1]与[0,0,0,0]的总变化和面积相同，路径不同。"
       },
@@ -536,7 +536,7 @@
       "single_state": "冻结后小读法只接收一个满窗状态和地址。真实候选仅用于检索题，逐价还原不提供候选、前后缀或逐栏真前收。",
       "price": "在与最终留出隔离的时段拟合统一读法。相对形态以基点核验，原价明示单一窗内报价锚，在可核跳值样本按跳数验收。",
       "wicks": "分别评上下影长的绝对误差、有影漏报和零影误报。列出实体相近而影不同样本的覆盖，并与零影、同条件典型影长比较。",
-      "turns": "从读出的收盘序列判定。相邻三根已收盘、两腿各至少一跳才构成严格峰或谷。按同位同方向报精确率和召回，并报平收与单边段假转折。留出不跨换月或无效边界。",
+      "turns": "从真值、重建及对照收盘各自算两腿对数涨跌。绝对值不超过0.5基点视为平，两腿异向且均超出才计峰或谷。中心位置和方向均须正确。另报严格零容差下各类分母、精确率、召回及误报。窗首尾无中心。",
       "shortcut_check": "价格保持原样，以同合约同周期且活跃度相近的另一不重叠时段替换整段量仓后重算状态。记录价格成绩对替换的敏感度，并与只给量仓和地址的基线比较。不同题型分别验收。",
       "verified_neural_results": false,
       "primary": "仅按各自原生周期、从冻结单状态无候选还原K线。独立校准使用各参照可比的读取机会。绝对报价只给一笔窗首开盘锚。",
@@ -572,7 +572,7 @@
       ],
       "market_uncertainty": "以共同市场时间块估计配对差异，种子分别报告。相邻窗与同源跨周期不能作为独立市场计数。",
       "completion": "预算内逐周期、距离档核对预先冻结的物理容差、最低增益、远端与误报保护线和支持。支持不足为无法判断，只对通过的范围进行至多一次预定留出确认。",
-      "protocol": "experiments/20261207_single_period_memory_v1/DECISION.md",
+      "protocol": "experiments/20261207_single_period_memory_v2/DECISION.md",
       "confirmable_periods": [
         1,
         5
@@ -583,7 +583,10 @@
         "15": 84,
         "60": 84
       },
-      "minimum_blocks": 8
+      "minimum_blocks": 8,
+      "turn_deadband_log_bp": 0.5,
+      "strict_quote_order": "diagnostic_only",
+      "attribution": "实际评分检验冻结状态与固定小读出的联合能力。一次失败不能分开定位编码损失与读出损失。"
     },
     "previous_fixed_address_price_supervised_proposal": {
       "status": "prior_design_discussion_not_run",
@@ -987,9 +990,9 @@
       "decision_card_locked": true,
       "full_window_qualification_complete": true,
       "heldout_score_available": false,
-      "experiment": "experiments/20261207_single_period_memory_v1",
-      "implementation": "experiments/20261207_single_period_memory_v1/README.md",
-      "decision_card": "experiments/20261207_single_period_memory_v1/DECISION.md"
+      "experiment": "experiments/20261207_single_period_memory_v2",
+      "implementation": "experiments/20261207_single_period_memory_v2/README.md",
+      "decision_card": "experiments/20261207_single_period_memory_v2/DECISION.md"
     }
   },
   "review": {
@@ -1010,8 +1013,8 @@
     },
     "validation": {
       "status": "open",
-      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
-      "remaining": "历史判断规则/面板已封定，1和5分钟有独立支持，15分钟仅开发支持，小时线无窗。"
+      "evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md",
+      "remaining": "容差与严格评分在真实训练期行情复核，独立面板为25/20/2/0块。真实神经成绩及读出局限仍待实测。"
     },
     "data": {
       "status": "pass_for_scope",
@@ -1020,7 +1023,7 @@
     },
     "engineering": {
       "status": "pass_for_local_scope",
-      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md",
       "remaining": "真实CUDA预检、干净进程恢复和离机SHA未产生。"
     }
   },
@@ -1231,20 +1234,29 @@
   ],
   "revision_record": {
     "date": "2026-12-07",
-    "topic": "核对同周期路线、完成全量资格并实现32G单卡代码",
+    "topic": "复核独立审查，在开分前修正峰谷的价格尺度和评分身份",
+    "parent_event": "20261207_single_period_512_memory_release_5bca74b0",
     "previous_record": {
       "date": "2026-12-07",
-      "topic": "同周期满窗末状态路线整合",
-      "scope": "统一当前阶段、图、任务、评分与各阅读入口。保留历次实验的冻结事实及固定编号。",
-      "parent_event": "20261207_all_fields_and_center_turn_budget",
-      "previous_operational_tables": "historical_operational_snapshot_before_route_consolidation",
+      "topic": "核对同周期路线、完成全量资格并实现32G单卡代码",
+      "previous_record": {
+        "date": "2026-12-07",
+        "topic": "同周期满窗末状态路线整合",
+        "scope": "统一当前阶段、图、任务、评分与各阅读入口。保留历次实验的冻结事实及固定编号。",
+        "parent_event": "20261207_all_fields_and_center_turn_budget",
+        "previous_operational_tables": "historical_operational_snapshot_before_route_consolidation",
+        "new_training": false,
+        "new_neural_code": false
+      },
+      "parent_event": "20261207_integrated_single_period_embedding_roadmap",
+      "source_experiment": "experiments/20261207_single_period_memory_v1",
       "new_training": false,
-      "new_neural_code": false
+      "new_neural_code": true
     },
-    "parent_event": "20261207_integrated_single_period_embedding_roadmap",
-    "source_experiment": "experiments/20261207_single_period_memory_v1",
+    "source_experiment": "experiments/20261207_single_period_memory_v2",
     "new_training": false,
-    "new_neural_code": true
+    "new_encoder_or_training_loss": false,
+    "scoring_evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md"
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
