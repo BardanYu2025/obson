@@ -1,0 +1,44 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261207_field_readback_alignment_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "question": "在同一冻结状态、同一独立开发窗和栏地址上，检索、固定基点读数与无候选重建分别取回了什么？",
+  "predecessor": {
+    "experiment": "20261207_single_period_memory_v2",
+    "commit": "e96a59412489fe2397cf3e5e1617b3f8fbeb87da",
+    "release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
+    "scope": "Post-training development audit of both fixed 4096-step checkpoints. No training, model changes, acceptance changes or final access."
+  },
+  "entrypoints": {
+    "audit": "scripts/autodl.sh",
+    "evaluate": "src/compare.py",
+    "export": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/align.py",
+    "src/assets.py",
+    "src/common.py",
+    "src/compare.py",
+    "src/features.py",
+    "src/gallery.py",
+    "src/model.py",
+    "src/reader.py",
+    "src/report.py",
+    "src/run.py",
+    "src/turns.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/protocol.json",
+    "configs/provenance.json"
+  ]
+}

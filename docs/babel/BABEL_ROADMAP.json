@@ -586,7 +586,27 @@
       "minimum_blocks": 8,
       "turn_deadband_log_bp": 0.5,
       "strict_quote_order": "diagnostic_only",
-      "attribution": "实际评分检验冻结状态与固定小读出的联合能力。一次失败不能分开定位编码损失与读出损失。"
+      "attribution": "实际评分检验冻结状态与固定小读出的联合能力。一次失败不能分开定位编码损失与读出损失。",
+      "same_bar_diagnostic": {
+        "experiment": "experiments/20261207_field_readback_alignment_v1",
+        "parent": "experiments/20261207_single_period_memory_v2",
+        "parent_release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
+        "implementation": "ready_for_autodl",
+        "execution": "awaiting_frozen_parent_development_outputs",
+        "conclusion": "尚无真实状态逐根检索与还原的对照成绩。",
+        "seeds": [42, 43],
+        "steps_each": 4096,
+        "additional_training_steps": 0,
+        "split": "development",
+        "windows_each_period": 256,
+        "periods_minutes": [1, 5, 15],
+        "paired_windows_by_period": [238, 95, 45],
+        "market_blocks_by_period": [27, 25, 8],
+        "evidence": ["same_window_candidates", "fixed_numeric_grid", "frozen_quote_reader", "wrong_nonoverlapping_state", "previous_close_drift"],
+        "unit": "one state, same address and timestamp per bar; exact equivalent field rank, simple basis points and turn at the same center",
+        "decision_role": "diagnostic only; joint failure cannot identify encoder loss",
+        "entrypoint": "experiments/20261207_field_readback_alignment_v1/scripts/autodl.sh"
+      }
     },
     "previous_fixed_address_price_supervised_proposal": {
       "status": "prior_design_discussion_not_run",
@@ -1256,7 +1276,14 @@
     "source_experiment": "experiments/20261207_single_period_memory_v2",
     "new_training": false,
     "new_encoder_or_training_loss": false,
-    "scoring_evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md"
+    "scoring_evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md",
+    "same_bar_diagnostic_added": {
+      "date": "2026-12-07",
+      "parent_event": "20261207_single_period_turn_scoring_72f717e0",
+      "source_experiment": "experiments/20261207_field_readback_alignment_v1",
+      "evidence": "experiments/20261207_field_readback_alignment_v1/reports/prescore/review.md",
+      "scope": "同一冻结开发窗逐栏查询、固定刻度、四价读出和价位漂移。正式验收沿用父实验。"
+    }
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
