@@ -1,0 +1,44 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261207_field_readback_alignment_v3",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "question": "在同一冻结状态、同一独立开发窗和栏地址上，检索、固定基点读数与无候选重建分别取回了什么？",
+  "predecessor": {
+    "experiment": "20261207_field_readback_alignment_v2",
+    "commit": "fd6193e3cac414777e69bc2ac9cb237ffcfcae4a",
+    "release_sha256": "a0cdd08d5600e8ef8c5f771118c474745848fcce9518ba5085881afafc9c576f",
+    "impact": "Indexed CUDA allocation on the frozen readback path. Accepts the pinned corrected training release and its compatible predecessor with original per-run checks."
+  },
+  "entrypoints": {
+    "audit": "scripts/autodl.sh",
+    "evaluate": "src/compare.py",
+    "export": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/align.py",
+    "src/assets.py",
+    "src/common.py",
+    "src/compare.py",
+    "src/features.py",
+    "src/gallery.py",
+    "src/model.py",
+    "src/reader.py",
+    "src/report.py",
+    "src/run.py",
+    "src/turns.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/protocol.json",
+    "configs/provenance.json"
+  ]
+}

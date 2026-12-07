@@ -9,7 +9,7 @@
     "new_experiment_queue": false,
     "remote_operation": false
   },
-  "active_phase": "qualified_and_implemented_awaiting_user_cuda_preflight",
+  "active_phase": "remote_data_qualified_cuda_device_fix_awaiting_retry",
   "active_order": [],
   "active_training_budget": {
     "runs_planned_if_started_by_user": 2,
@@ -19,7 +19,7 @@
     "automatic_extensions": false
   },
   "next_after_active": {
-    "status": "awaiting_user_cuda_preflight",
+    "status": "cuda_allocator_device_fixed_after_setup_failure",
     "task_ids": [
       "F01",
       "F02",
@@ -28,12 +28,14 @@
       "F10",
       "F11"
     ],
-    "ready_entrypoint": "experiments/20261207_single_period_memory_v2/scripts/autodl.sh",
-    "training_work_argument": ["--work", "/root/autodl-tmp/babel-single-period-v2"],
-    "autodl_disk_instructions": "experiments/20261207_field_readback_alignment_v2/README.md#autodl",
+    "ready_entrypoint": "experiments/20261207_single_period_memory_v3/scripts/autodl.sh",
+    "training_work_argument": ["--work", "/root/autodl-tmp/babel-single-period-v3"],
+    "reuse_qualified_data_argument": ["--reuse-prepared", "/root/autodl-tmp/babel-single-period-v2"],
+    "autodl_disk_instructions": "experiments/20261207_field_readback_alignment_v3/README.md#autodl",
     "automatic_reruns": false,
     "roadmap_anchor": "current-next",
-    "remote_run_started": false
+    "remote_run_started": true,
+    "last_reported_attempt": {"experiment": "experiments/20261207_single_period_memory_v2", "stage": "CUDA allocator setup", "qualification_passed": true, "optimizer_updates": 0, "error": "unindexed cuda device rejected by torch 2.8", "corrected_release_run_on_gpu": false}
   },
   "current_task_ids": [
     "F01",
@@ -574,7 +576,7 @@
       ],
       "market_uncertainty": "以共同市场时间块估计配对差异，种子分别报告。相邻窗与同源跨周期不能作为独立市场计数。",
       "completion": "预算内逐周期、距离档核对预先冻结的物理容差、最低增益、远端与误报保护线和支持。支持不足为无法判断，只对通过的范围进行至多一次预定留出确认。",
-      "protocol": "experiments/20261207_single_period_memory_v2/DECISION.md",
+      "protocol": "experiments/20261207_single_period_memory_v3/DECISION.md",
       "confirmable_periods": [
         1,
         5
@@ -590,10 +592,11 @@
       "strict_quote_order": "diagnostic_only",
       "attribution": "实际评分检验冻结状态与固定小读出的联合能力。一次失败不能分开定位编码损失与读出损失。",
       "same_bar_diagnostic": {
-        "experiment": "experiments/20261207_field_readback_alignment_v2",
-        "preceding_diagnostic": "experiments/20261207_field_readback_alignment_v1",
-        "parent": "experiments/20261207_single_period_memory_v2",
-        "parent_release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
+        "experiment": "experiments/20261207_field_readback_alignment_v3",
+        "preceding_diagnostic": "experiments/20261207_field_readback_alignment_v2",
+        "parent": "experiments/20261207_single_period_memory_v3",
+        "parent_release_sha256": "793433da4d0bc1863a67ccbb26777e27fce0c3873d1226bd101284582a77a41b",
+        "compatible_predecessor_release": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
         "implementation": "ready_for_autodl",
         "execution": "awaiting_frozen_parent_development_outputs",
         "conclusion": "尚无真实状态逐根检索与还原的对照成绩。",
@@ -608,9 +611,9 @@
         "evidence": ["same_window_candidates", "fixed_numeric_grid", "frozen_quote_reader", "wrong_nonoverlapping_state", "previous_close_drift"],
         "unit": "one state, same address and timestamp per bar; exact equivalent field rank, simple basis points and turn at the same center",
         "decision_role": "diagnostic only; joint failure cannot identify encoder loss",
-        "entrypoint": "experiments/20261207_field_readback_alignment_v2/scripts/autodl.sh",
+        "entrypoint": "experiments/20261207_field_readback_alignment_v3/scripts/autodl.sh",
         "default_output": "/root/autodl-tmp/babel-field-readback",
-        "training_input_search_order": ["/root/autodl-tmp/babel-single-period-v2", "BABEL_WORK", "/root/babel-single-period-v2"],
+        "training_input_search_order": ["/root/autodl-tmp/babel-single-period-v3", "BABEL_WORK", "/root/autodl-tmp/babel-single-period-v2", "/root/babel-single-period-v2"],
         "review_package": "/root/autodl-tmp/babel-field-readback/field-readback-review.tar.gz"
       }
     },
@@ -1007,8 +1010,8 @@
       ]
     },
     "implementation_boundary": {
-      "status": "code_and_source_qualified_cuda_open",
-      "release_sha256": "5bca74b0364f8f00837d5479ef7d4e5d5f383df46b1d8a92d342dcf1ccff7184",
+      "status": "real_data_qualified_corrected_cuda_setup_open",
+      "release_sha256": "793433da4d0bc1863a67ccbb26777e27fce0c3873d1226bd101284582a77a41b",
       "gpu_marketed_gb": 32,
       "allocator_ceiling_gib": 28,
       "allocator_fraction_upper": 0.9,
@@ -1016,9 +1019,9 @@
       "decision_card_locked": true,
       "full_window_qualification_complete": true,
       "heldout_score_available": false,
-      "experiment": "experiments/20261207_single_period_memory_v2",
-      "implementation": "experiments/20261207_single_period_memory_v2/README.md",
-      "decision_card": "experiments/20261207_single_period_memory_v2/DECISION.md"
+      "experiment": "experiments/20261207_single_period_memory_v3",
+      "implementation": "experiments/20261207_single_period_memory_v3/README.md",
+      "decision_card": "experiments/20261207_single_period_memory_v3/DECISION.md"
     }
   },
   "review": {
@@ -1049,8 +1052,8 @@
     },
     "engineering": {
       "status": "pass_for_local_scope",
-      "evidence": "experiments/20261207_single_period_memory_v2/reports/prescore/review.md",
-      "remaining": "真实CUDA预检、干净进程恢复和离机SHA未产生。"
+      "evidence": "experiments/20261207_single_period_memory_v3/reports/20261207_cuda_repair/cache-and-device.json",
+      "remaining": "原版本在设备初始化中断。修正版已用原行情验证缓存复用，真实CUDA预检、干净进程恢复和离机SHA待回执。"
     }
   },
   "design_rationale": {
