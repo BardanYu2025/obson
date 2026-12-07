@@ -630,6 +630,14 @@
         "implementation": "ready_for_autodl",
         "execution": "both_4096_step_checkpoints_scored_development",
         "conclusion": "末根的部分价格字段带有状态信息，长区间精确还原不足。1分钟43,916个峰谷双种子零命中，5与15分钟亦未达到分档召回门槛。",
+        "posthoc_fixed_grid_control": {
+          "report": "experiments/20261207_field_readback_alignment_v3/reports/20261208_classification_localization/review.md",
+          "period_minutes": 1,
+          "actual_turns": 43916,
+          "correct_from_uncompressed_bar_cpu_bf16_rounded": 43593,
+          "correct_from_learned_queries_seed42_seed43": [40, 2550],
+          "role": "Classifier resolution control. Compression and trained address reading are bypassed only in the input control. No learned score or selection was updated."
+        },
         "seeds": [42, 43],
         "steps_each": 4096,
         "additional_training_steps": 0,
