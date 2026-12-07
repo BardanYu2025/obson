@@ -1,0 +1,55 @@
+"""Experiment-local paths, integrity checks and atomic publication."""
+
+import hashlib
+import json
+import os
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DESIGN = json.loads((ROOT / "configs/design.json").read_text())
+BLOCK_DAYS = json.loads((ROOT / "configs/evaluation.json").read_text())[
+    "market_block_days"
+]
+SPLITS = ("train", "calibration", "development", "final")
+FIELDS = ("open", "high", "low", "close", "volume", "open_oi", "close_oi")
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+@contextmanager
+def atomic(path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
+    os.close(fd)
+    tmp = Path(name)
+    try:
+        yield tmp
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def save_json(path, obj):
+    with atomic(path) as tmp:
+        tmp.write_text(
+            json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            + "\n"
+        )
+
+
+def release():
+    path = ROOT / "release.json"
+    manifest = json.loads(path.read_text())
+    for name, wanted in manifest["files"].items():
+        if sha(ROOT / name) != wanted:
+            raise ValueError(f"Published file changed: {name}")
+    return sha(path)

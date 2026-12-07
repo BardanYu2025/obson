@@ -1,0 +1,49 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261207_single_period_memory_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F10",
+    "F11"
+  ],
+  "predecessor": null,
+  "initialization": "Independent random seeds; new native-period sample protocol; no prior weights.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/package.py",
+    "inference": "src/inference.py",
+    "verify_restore": "src/cli.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/evaluate.py",
+    "src/gallery.py",
+    "src/inference.py",
+    "src/loss.py",
+    "src/model.py",
+    "src/package.py",
+    "src/prepare.py",
+    "src/readout.py",
+    "src/runtime.py",
+    "src/score.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/exposure.json",
+    "configs/provenance.json",
+    "configs/qualified.json",
+    "configs/sources.json.gz"
+  ]
+}

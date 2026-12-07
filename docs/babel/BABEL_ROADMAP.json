@@ -1,131 +1,1034 @@
 {
-  "active_block_experts_release": {
-    "experiment": "experiments/20261203_block_detail_experts_v1",
-    "release_sha256": "eb131dc8d10c4f6372a3e9fece2d6fb7d27e157c76b71bea4751c4509c9d4165",
-    "status": "completed_fixed_selected_for_independent_confirmation",
-    "decision": "experiments/20261203_block_detail_experts_v1/DECISION.md",
-    "readme": "experiments/20261203_block_detail_experts_v1/README.md",
-    "entrypoint": "experiments/20261203_block_detail_experts_v1/scripts/first_batch.sh",
-    "prescore": "experiments/20261203_block_detail_experts_v1/reports/prescore/review.md",
-    "parents": "experiments/20261203_block_detail_experts_v1/configs/parents.json",
-    "developed": true,
-    "cuda_execution_evidenced": true,
-    "scientific_outcome": "fixed",
-    "result_review": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/review.md",
-    "decision_receipt": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/expert-decision.json",
-    "prices_sha256": "34cd7176ae9cee881f5945803929777fc98dc5415d53d2f75f10a0744e995efb",
-    "two_seed_results": {
-      "level_reduction_percent": [
-        12.56,
-        14.08
-      ],
-      "fixed_net_interior_hits_vs_parent": [
-        34,
-        51
-      ],
-      "gated_net_interior_hits_vs_fixed": [
-        -21,
-        4
-      ],
-      "gated_net_interior_hits_vs_static": [
-        0,
-        -1
+  "schema": "babel-roadmap-v2-current-only",
+  "updated": "2026-12-07",
+  "current_iteration": "single_period_bar_sequence_implementation",
+  "current_iteration_scope": "每条样本为同一真实合约和同一周期的512根。单一768维末状态承载历史。六字段、三根转折、完整滑窗差及有序几何在同一步学习。阶段验收只用独立行情上的K线还原。",
+  "current_work_mode": {
+    "mode": "implementation_delivered_user_operates_autodl",
+    "training_code": true,
+    "new_experiment_queue": false,
+    "remote_operation": false
+  },
+  "active_phase": "qualified_and_implemented_awaiting_user_cuda_preflight",
+  "active_order": [],
+  "active_training_budget": {
+    "runs_planned_if_started_by_user": 2,
+    "steps_per_seed": 4096,
+    "total_additional_steps": 8192,
+    "launched_by_assistant": 0,
+    "automatic_extensions": false
+  },
+  "next_after_active": {
+    "status": "awaiting_user_cuda_preflight",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F10",
+      "F11"
+    ],
+    "ready_entrypoint": "experiments/20261207_single_period_memory_v1/scripts/autodl.sh",
+    "automatic_reruns": false,
+    "roadmap_anchor": "current-next",
+    "remote_run_started": false
+  },
+  "current_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F10",
+    "F11"
+  ],
+  "current_reference": {
+    "status": "implemented_no_real_weights",
+    "prior_evidence": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
+    "scope": "旧多周期输入、最近64根分钟评分只作历史机制证据。新单周期512满窗没有实测权重。",
+    "partial_progress_evidence": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md"
+  },
+  "document_policy": {
+    "execution_entry": "docs/babel/BABEL_ROADMAP.md",
+    "machine_mirror": "docs/babel/BABEL_ROADMAP.json",
+    "folder_entry": "README.md",
+    "history": "pinned Git evidence only; no legacy checkout/import dependency",
+    "new_duplicate_explanation_documents": false,
+    "legacy_paths": "not shipped on clean branch",
+    "bound_evidence": "unchanged",
+    "current_branch": "codex/babel-next",
+    "current_integrated_plan": "current_plan",
+    "archived_roadmap_appendix": "https://github.com/BardanYu2025/obson/blob/044597e06001d175293559237ffb52a8daf86e14/docs/babel/BABEL_ROADMAP.md#L832-L921",
+    "project_brief": {
+      "file": "docs/babel/期货行情还原与识别项目简报.docx",
+      "as_of": "2026-11-30",
+      "scope": "面向管理层的一页项目全景，覆盖最终用途、当前进度、基础模型与应用的分阶段交付，以及需另行立项的未来走势研究",
+      "technical_source": "docs/babel/BABEL_ROADMAP.md"
+    },
+    "owner_roadmap": {
+      "file": "docs/babel/期货行情模型项目路线图.docx",
+      "as_of": "2026-11-30",
+      "scope": "面向项目负责人的研究路线图，以同一收盘时刻串起项目进度、数据处理、模型架构、价格与投影的数学原理、同轮混训、评测选型和分用途交付",
+      "technical_source": "docs/babel/BABEL_ROADMAP.md"
+    },
+    "historical_architecture_figure": {
+      "roadmap_anchor": "model-architecture",
+      "image": "docs/babel/figures/babel_state_architecture.png",
+      "editable_source": "docs/babel/figures/babel_state_architecture.mmd",
+      "scope": "Per arm/seed one E and one shared D with four serial FiLM blocks for readback and completion. A maps the clean state to 18 descriptions during the same optimizer step. Dashed edge shows fresh post-freeze probes.",
+      "details": [
+        {
+          "roadmap_anchor": "interval-attention",
+          "image": "docs/babel/figures/babel_interval_attention.png",
+          "editable_source": "docs/babel/figures/babel_interval_attention.mmd"
+        },
+        {
+          "roadmap_anchor": "film-history-decoder",
+          "image": "docs/babel/figures/babel_film_decoder.png",
+          "editable_source": "docs/babel/figures/babel_film_decoder.mmd"
+        }
       ]
     },
-    "automatic_extension": false,
-    "independent_confirmation": "pending",
-    "off_instance_weight_sha256_verified": 0
-  },
-  "active_adjacent_release": {
-    "experiment": "experiments/20261203_adjacent_state_supervision_v1",
-    "release_sha256": "15324614611feef810a1023709f0981ff0fd3ac9c49c6bc3052216160453f5ed",
-    "status": "completed_stop_no_reproducible_gain",
-    "entrypoint": "experiments/20261203_adjacent_state_supervision_v1/scripts/first_batch.sh",
-    "decision": "experiments/20261203_adjacent_state_supervision_v1/DECISION.md",
-    "readme": "experiments/20261203_adjacent_state_supervision_v1/README.md",
-    "prescore": "experiments/20261203_adjacent_state_supervision_v1/reports/prescore/review.md",
-    "parent_manifest": "experiments/20261203_adjacent_state_supervision_v1/configs/parents.json",
-    "last_result": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md",
-    "latest_partial_report": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_disk_interruption_a9206084/review.md",
-    "final_report": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_decision_fe91b012/review.md",
-    "source_receipt_sha256": "fe91b012ec621197ec0bb16fe759a6da645c700929d1a526cb37e1955f773210"
-  },
-  "active_readout_release": {
-    "experiment": "experiments/20261203_frozen_readout_v1",
-    "release_sha256": "6803160acd68c31d9565a174ed9f4899db0a28c3378846c341b8af5e2a5a9774",
-    "status": "closed_no_reproducible_gain",
-    "entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
-    "readme": "experiments/20261203_frozen_readout_v1/README.md",
-    "decision": "experiments/20261203_frozen_readout_v1/DECISION.md",
-    "prescore": "experiments/20261203_frozen_readout_v1/reports/prescore/review.md",
-    "panel_sha256": "a07e1a15a3307a4a6f69dcc4bea5cc958d250a36fe11a99d3bc7197d3599fd4e",
-    "source_checkpoints": "experiments/20261203_frozen_readout_v1/configs/parents.json",
-    "task_ids": [
-      "F01",
-      "F02",
-      "F10",
-      "F11"
-    ],
-    "decision_receipt_sha256": "ce7888b76394b45c2c278f89b3e4520f9bd3cb8f31e2968b8c8a70ba0a99186a",
-    "result_review": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md"
-  },
-  "active_reconstruction_release": {
-    "experiment": "experiments/20261202_reconstruction_fidelity_v1",
-    "release_sha256": "929bfecd084b1a05efcdf9d16be2806f460af5aa6645f63f02e53c363066cfab",
-    "initialization": "from step zero, zero old parameter or optimizer inputs",
-    "status": "stopped_at_cap_no_architecture_qualified",
-    "entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
-    "task_ids": [
-      "F01",
-      "F02",
-      "F10",
-      "F11"
-    ],
-    "stage_end": 3000,
-    "cap": 5000,
-    "readme": "experiments/20261202_reconstruction_fidelity_v1/README.md",
-    "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
-    "price_shape_decomposition_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_shape_error_8a8bb933/review.md",
-    "level_shape_output_mix_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_level_shape_mix_8a8bb933/review.md"
-  },
-  "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-06",
-  "current_iteration": "20261206_moe_minute_memory_v1",
-  "current_iteration_scope": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
-  "current_work_mode": {
-    "mode": "first_batch_code_and_user_operated_autodl",
-    "requested_on": "2026-11-27",
-    "allowed": [
-      "方案、数据算术、独立实验代码、合成测试、提交与推送",
-      "首批训练、评测、恢复及导出程序供用户在 AutoDL 使用"
-    ],
-    "not_authorized_now": [
-      "助手代为启动真实模型训练或消耗用户 GPU 预算",
-      "自动扩展预测分支"
-    ],
-    "ordinary_continue": "继续方案工作，不自动恢复旧实现授权",
-    "implementation_transition": "本次已明确授权首批代码，用户负责上传数据及启动真实 CUDA。",
-    "completed_scoped_request_20261127": {
-      "request": "用户只要求核对已下载完整的部分，指数尚在下载。",
-      "scope": "已完成月份合约的本地 CPU 原价、分类和顺序样本资格核对。",
-      "model_training": false,
-      "report": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md"
-    }
-  },
-  "current_reference": {
-    "model": "P2 shared interval-relation and first-Value backbone, 768 learned coordinates, joint clean+mask+description pretraining, direct historical readout",
-    "weights": "not_created",
-    "historical_reference": "Macro reports remain; original weights absent; see archive; no claim of globally best model",
-    "active_weight_manifest": "experiments/20261206_moe_minute_memory_v1/configs/design.json",
-    "active_weight_description": "本轮同种子 16,384 步 MoE 父权重及同预算继续训练组；固定 P3 只作历史记录。",
-    "selected_development_candidate": {
-      "models": [
-        "P3-42-fixed",
-        "P3-43-fixed"
+    "current_body": "正文为现行五阶段、数据、纯编码器图、同一步损失、冻结后价格还原与已知边界。后附技术推导及折叠历史。",
+    "architecture_figure": {
+      "roadmap_anchor": "current-encoder",
+      "format": "Mermaid",
+      "public_output_shape": [
+        "batch",
+        768
+      ]
+    },
+    "architecture_decisions": {
+      "roadmap_anchor": "current-encoder",
+      "review_anchor": "current-evidence"
+    },
+    "current_review_anchor": "current-evidence",
+    "reader_guide": {
+      "roadmap_anchor": "single-period-sequence",
+      "first_read_anchors": [
+        "current-stages",
+        "current-data",
+        "current-encoder",
+        "current-training",
+        "current-acceptance",
+        "current-evidence",
+        "current-next"
       ],
-      "packages_receipt": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/expert-decision.json",
-      "confirmation": "pending"
+      "research_questions_anchor": "current-evidence",
+      "work_sequence_anchor": "current-stages",
+      "next_deliverable_anchor": "current-next",
+      "technical_appendix": "current-technical",
+      "historical_design_appendix": "fixed-address-prefix",
+      "historical_experiment_appendix": "current-review",
+      "active_order_meaning": "目前没有启动或排队的新实验。",
+      "experiment_analysis": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#analysis-principles",
+      "user_replies": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#reply-principles"
+    },
+    "historical_release_fields": [
+      "active_block_experts_release",
+      "active_adjacent_release",
+      "active_readout_release",
+      "active_reconstruction_release",
+      "active_kline_embedding_release",
+      "active_minute_turn_localization",
+      "active_moe_continuation",
+      "active_moe_minute_memory"
+    ],
+    "historical_release_fields_meaning": "为历史发布和回执保留原键名，阶段和新运行队列只见active_phase、stage_sequence、active_order。"
+  },
+  "stage_sequence": [
+    {
+      "order": 1,
+      "name": "define_window_and_state",
+      "ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F10",
+        "F11"
+      ],
+      "title_zh": "定义行情状态和研究边界",
+      "status": "design_and_source_inventory_recorded",
+      "deliverable_zh": "同合约同周期满窗、末状态、损失分工、验收边界及来源清单。",
+      "roadmap_anchor": "current-encoder"
+    },
+    {
+      "order": 2,
+      "name": "qualify_windows_and_lock_decision",
+      "ids": [
+        "F02",
+        "F10",
+        "F11",
+        "V13"
+      ],
+      "title_zh": "核定哪些历史确实能考",
+      "status": "all_sources_qualified_and_card_locked",
+      "deliverable_zh": "全来源资格表和冻结决策卡已交付。三个周期有训练样本，小时线无满窗。",
+      "roadmap_anchor": "current-next"
+    },
+    {
+      "order": 3,
+      "name": "implement_and_measure",
+      "ids": [
+        "F01",
+        "F03",
+        "F05",
+        "F10"
+      ],
+      "title_zh": "把设计做成可开训的版本",
+      "status": "implemented_synthetic_verified_cuda_open",
+      "deliverable_zh": "16层全宽768的独立实现、合成反传以及干净目录测试通过。32G单卡CUDA资源和正式恢复仍待回执。",
+      "roadmap_anchor": "current-stages"
+    },
+    {
+      "order": 4,
+      "name": "train_freeze_and_evaluate",
+      "ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F11"
+      ],
+      "title_zh": "训练并独立检验记忆",
+      "status": "not_started",
+      "deliverable_zh": "按封定预算训练、冻结编码器、在校准期拟合读取网络，交付隔离行情的四价、影线与转折、对照和误差区间。",
+      "roadmap_anchor": "current-acceptance"
+    },
+    {
+      "order": 5,
+      "name": "publish_scoped_capability",
+      "ids": [
+        "F02",
+        "F10",
+        "F11"
+      ],
+      "title_zh": "交付有证据的用途",
+      "status": "conditional_on_independent_confirmation",
+      "deliverable_zh": "经独立确认的周期、距离和能力范围，失败边界，可恢复编码器和离机回执。描述、检索与概率未来分别验证。",
+      "roadmap_anchor": "current-evidence"
     }
+  ],
+  "execution_gates": [
+    {
+      "gate": "raw_support_and_isolation",
+      "status": "all_sources_verified_support_by_native_period",
+      "items": [
+        "清单行数仅作上界，按四个周期、品种、时间分区和剔除原因核实合法512单窗及513相邻窗对。",
+        "按原始分钟支持隔离训练、校准、开发和最终留出，核实窗首屏蔽、换月、休市与缺失。",
+        "列出五个地址距离档与各类影线、峰、谷、非转折的有效支持以及独立时间块。"
+      ],
+      "roadmap_anchor": "current-data"
+    },
+    {
+      "gate": "precommit",
+      "status": "locked_before_neural_scores",
+      "items": [
+        "开分前封定覆盖与独立支持、物理误差容限、超出参照的最低改善、远端与假转折保护线。",
+        "匹配对照的状态容量、输入、相同锚、校准时段与读法预算。封定种子、价格读法和训练停止预算。"
+      ],
+      "roadmap_anchor": "current-next"
+    },
+    {
+      "gate": "implementation_and_feasibility",
+      "status": "implementation_verified_cuda_open",
+      "items": [
+        "复算同一步全字段合法列、等价正例、权重，独立重新编码后的窗首范围与梯度。",
+        "在用户32G设备预检完整更新，分配器上限28 GiB或实卡容量的90%，取较小值。"
+      ],
+      "roadmap_anchor": "current-training"
+    },
+    {
+      "gate": "scientific_acceptance",
+      "status": "no_heldout_model_score",
+      "items": [
+        "冻结编码器后，隔离校准、最终留出无真候选，从单状态和地址逐价重画。仅原价换算另给一次窗首锚。",
+        "分周期和距离比较四价误差、影线漏报与误报、准确中心位置和方向的峰谷、平段与单边段误报。",
+        "按市场时间块评不确定性并分别列出各种子。支持不足暂无法判断，只有部分达线只认对应能力。",
+        "预算内失败结束配方，受信息泄漏的结论撤回。达线后最多一次预定独立确认，再作限定范围交付。"
+      ],
+      "roadmap_anchor": "current-acceptance"
+    }
+  ],
+  "current_plan": {
+    "status": "released_for_user_cuda_preflight_no_neural_market_run",
+    "roadmap_anchor": "single-period-sequence",
+    "goal": "在每根收盘时生成一个可复用的同周期512根历史状态。先验证局部和远端路径、影线与同位转折，再确定行情描述用途。",
+    "latest_architecture_candidate": {
+      "status": "implemented_prescore",
+      "roadmap_anchor": "current-encoder",
+      "state": "Z_t = last(E(x_[t-511:t]))。正常使用只导出这一份768维的末状态。在第513根需与独立编码第2..513根等价，时间和回看地址为输入或查询条件。",
+      "clock": "按bar序号做因果RoPE。另给同段已核实休市时长。窗首屏蔽外部休市及前收。",
+      "observed_idle_minutes": {
+        "IC1906_2019_05_17_lunch": 90,
+        "IC1906_2019_05_17_to_20_weekend": 3990
+      },
+      "bar_token": "价格输入使用本根实体、上下影相对开盘的比值与合法的开盘跳幅。量仓使用同根成交量和起末持仓及有效位。直接数值通道可补以线性或两层映射。原始四价保留作真值。标价锚在状态外单列。",
+      "relative_price": {
+        "body": "(C-O)/O",
+        "upper_wick": "(H-max(O,C))/O",
+        "lower_wick": "(min(O,C)-L)/O",
+        "opening_gap": "O_i/C_(i-1)-1",
+        "close_return": "(1+opening_gap)*(1+body)-1",
+        "first_bar": "屏蔽窗外前收，仍保留实体与影线。",
+        "scale": "比值乘100是百分数。正价、同段有效边，未取整的比值加一笔窗内已知报价可恢复原价。报价整体乘正数时各比值相同。按原生聚合周期先合成四价再算比值。"
+      },
+      "tensor_flow": [
+        [
+          "batch",
+          512,
+          12
+        ],
+        [
+          "batch",
+          512,
+          768
+        ],
+        [
+          "batch",
+          512,
+          768
+        ],
+        [
+          "batch",
+          768
+        ]
+      ],
+      "output_projection": "最后一个768维隐藏态经全宽FP32线性投影。",
+      "open_choices": [],
+      "layers": 16,
+      "heads": 12,
+      "head_dim": 64,
+      "ff_width": 2048,
+      "encoder_parameters": 114267264,
+      "training_parameters": 115668614
+    },
+    "training": {
+      "scope": "只对表示间的相似度、排序和一致性算损失。报价、峰谷、描述的数值回归不向编码器反传。",
+      "price_reconstruction_gradient": false,
+      "future_target_gradient": false,
+      "optimizer_updates_per_mixed_batch": 1,
+      "candidate_tasks": [
+        "同一末状态并行逐字段检索全部合法位置，直接从两行涨跌概率训练三根收盘的转折",
+        "原始状态差分开检索新栏的价格与活动，滚窗有序几何拼接独立计分"
+      ],
+      "main_query": "每个满窗一次编码。给同一末状态、回看地址及字段名，六种字段分别与同窗同字段候选比较。收盘涨跌幅从有合法前收的栏开始。真实类别只用于评分。",
+      "sampling_proposal": {
+        "frozen": true,
+        "scope": "每窗所有地址同时做全部合格字段，所有合格三根中心直接评分。字段之间不轮换。",
+        "input_bars": 512,
+        "primary_target_bars_per_question": 1,
+        "training_query_lag_bands_inclusive": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            16
+          ],
+          [
+            17,
+            64
+          ],
+          [
+            65,
+            256
+          ],
+          [
+            257,
+            511
+          ]
+        ],
+        "targets_per_band": [
+          1,
+          16,
+          48,
+          192,
+          255
+        ],
+        "addresses_per_window": 512,
+        "main_questions_per_window": 3071,
+        "main_questions_in_the_pair": 6142,
+        "turn_centers_per_clean_window": 510,
+        "turn_centers_in_clean_pair": 1020,
+        "example_padded_score_shape": [
+          2,
+          6,
+          512,
+          512
+        ],
+        "score_axes": [
+          "window",
+          "single_field",
+          "query_address",
+          "candidate_position"
+        ],
+        "roadmap_anchor": "all-fields-and-turns",
+        "query_example": "从共享 Z、地址及字段名产生查询。每个位置可一次生成全部字段的读向量，分块打分保留同一参数和每行完整合法候选。",
+        "fields": [
+          "body_return_from_open",
+          "upper_wick_from_open",
+          "lower_wick_from_open",
+          "close_to_close_signed_return",
+          "volume",
+          "close_oi_minus_open_oi"
+        ],
+        "clean_valid_counts_by_field": [
+          512,
+          512,
+          512,
+          511,
+          512,
+          512
+        ],
+        "clean_return_counts_by_age_band": [
+          1,
+          16,
+          48,
+          192,
+          254
+        ],
+        "clean_turn_counts_by_center_age_band": [
+          0,
+          16,
+          48,
+          192,
+          254
+        ],
+        "candidate_design": "每字段候选只取本字段。收盘对前收的涨跌幅使用一条合法窗内相邻边，缺失的首行和首列均不评分。按原始报价精度或量仓单位合并等价列。",
+        "aggregation": "普通字段先取行损失再在各有效距离档内求均值，档间等权、两窗等权。涨跌项把同一份权重分给精确值和中心转折。缺失量仓不填零，记录有效行和候选。",
+        "scoring": "最高分并列时按可接受列占并列列的份额计分。每行随机基线为该题的可接受列数除以合法列数。唯一身份命中和内容等价命中各报分母。",
+        "primary_encodings_per_window": 1,
+        "primary_windows_per_paired_example": 2,
+        "same_parameter_updates_per_pair_batch": 1,
+        "supported_training_periods": [
+          1,
+          5,
+          15
+        ],
+        "pairs_per_step": 16,
+        "period_mix": "6/5/5 rotating by global step",
+        "seeds": [
+          42,
+          43
+        ],
+        "steps_per_seed": 4096
+      },
+      "return_and_turn": {
+        "labels": "三根已闭合且相邻的收盘只产生两次涨跌。正负为峰、负正为谷，同方向或有零为非转折。中心两侧均在窗内。无效边、未知缺数或换月切断支持。",
+        "score": "对两条预测涨跌检索行分别汇总正、零、负候选的概率。乘积打分给出峰=u_i*d_(i+1)，谷=d_i*u_(i+1)，余量为非转折。两行均只从末状态读出。该计分选择不假设市场本身的相邻收益独立。",
+        "decomposition": "a_i 为真实涨跌幅的等价列概率和，T_i 为真实中心类别的概率。形态损失 t=-log(T_i)，形态内的精确度 h=-log(a_i*a_(i+1)/T_i)，二者之和严格等于两条边原有的精确值损失之和。",
+        "overlap": "每条涨跌先有五档归一权重 w。每个合法且候选有辨别力的中心从两腿各取 c_i=min(w_i,w_(i+1))/2。余量 w_i-c_(i-1)-c_i 用于该边精确值损失。无合法或无辨别力的中心 c=0，仍按实际资格报评价。",
+        "path_loss": "sum_i (w_i-c_(i-1)-c_i)*(-log a_i) + sum_i 2*c_i*(alpha*t_i+(1-alpha)*h_i)。系数合计1。alpha=0.5还原原涨跌检索损失及梯度，0.6为显式倾向转折的未冻结示例。",
+        "illustrative_center_share": {
+          "turn": 0.6,
+          "exact_values_given_turn": 0.4
+        },
+        "acceptance": "有候选的转折训练与冻结后从无候选还原收盘线取同位峰谷分开验收。",
+        "implementation_alpha": 0.6
+      },
+      "raw_delta_candidate": {
+        "query": "整个768维的 Z_(t+1)-Z_t，查询端仅给这个差向量。",
+        "target": "新栏的同根价形与活动分别使用各自的候选编码与损失，再取均值。",
+        "main_window_encodings": 2,
+        "distinct_source_bars_in_pair": 513,
+        "common_source_bars": 511,
+        "interpretation": "检验纯差是否能找回新栏的价格与活动，分别报分。与滚动几何共用两个独立状态。",
+        "stabilization": "完整FP32状态之差送入查询，投影u除以sqrt(64+||u||^2)，防止差值趋零时梯度放大。"
+      },
+      "rolling_geometry_candidate": {
+        "status": "soft_auxiliary_on_learned_projection_not_fitted",
+        "operation": "对 G=(s,A) 的二阶对数签名坐标定义 G*H=(s+t,A+B+0.5 s wedge t)，G^-1=(-s,-A)。在同一坐标系中 G(2..513)=G(1)^-1 * G(1..512) * G(513) 对同根增量的数学签名严格成立。",
+        "learned_loss": "从独立编码的旧、新满窗投影到几何坐标，独立编码进出端。令 M=inv(g_exit)*g_old。例题四种候选为 M*g_entry、g_entry*M、M*g_wrong1、M*g_wrong2。对每种 h 用 inv(h)*g_new 的分阶尺度化残差平方和取负作为分数；温度softmax后取真项的负对数，另报正例残差。先后对照取观测可核实的非等价情形。",
+        "boundary": "同根增量使用稳定尺度且无需窗外观测。跨栏跳空或休市如纳入几何量，旧窗首边一起退出，新窗尾边一起加入。不可将原始OHLC当作已知的单根内先后。",
+        "limits": "二阶量存在碰撞。每步量为1，价变[1,-1,-1,1]与[0,0,0,0]的总变化和面积相同，路径不同。"
+      },
+      "joint_optimizer_step_example": {
+        "roadmap_anchor": "all-fields-and-turns",
+        "main_input_encodings": 2,
+        "main_input_length_each": 512,
+        "source_union_bars": 513,
+        "overlap_bars": 511,
+        "raw_delta_loss": "以全768维差为唯一查询，分别在价格与活动的单栏候选里找真正进入栏，合并这两项的负对数概率。",
+        "weight_order": [
+          "body",
+          "upper_wick",
+          "lower_wick",
+          "close_return_including_turn",
+          "volume",
+          "oi_change",
+          "raw_delta",
+          "geometry"
+        ],
+        "optimization": "按各字段及三根题的实际支持归一，两窗等权。中心的损失由涨跌份额支付。两窗差和几何各算一次，同一参数下合并更新一次。系数及实测梯度贡献分开报告。",
+        "frozen_weights": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.2,
+          0.1,
+          0.1
+        ],
+        "turn_alpha": 0.6
+      },
+      "observed_rolling_pair": {
+        "contract": "CFFEX.IC1906",
+        "period_minutes": 1,
+        "consecutive_traded_bars": 513,
+        "exit_volume": 602,
+        "entry_volume": 371,
+        "old_window_volume": 154479,
+        "new_window_volume": 154248,
+        "volume_delta": -231,
+        "source_bar_position": 312,
+        "old_lag": 200,
+        "new_lag": 201,
+        "integer_signature_identity_verified": true,
+        "neural_training": false
+      },
+      "observed_first_window_candidates": {
+        "bars": 512,
+        "distinct_ohlc_tuples": 512,
+        "bars_unique_by_close_oi_alone": 498,
+        "bars_unique_by_exact_body_ratio_alone": 497,
+        "equal_close_lags": [
+          200,
+          201
+        ],
+        "equal_close": 4943.0,
+        "high_low_by_lag": [
+          [
+            4947.0,
+            4941.2
+          ],
+          [
+            4943.6,
+            4936.2
+          ]
+        ],
+        "2019_05_17_1041_body_upper_lower_percent": [
+          0,
+          0.08092251669,
+          0.03641513251
+        ],
+        "2019_05_17_1042_through_1044_closes": [
+          4944.2,
+          4947.4,
+          4941.6
+        ],
+        "exact_roundtrip_from_one_first_open_windows": 2,
+        "strict_close_centers": {
+          "peak": 123,
+          "valley": 127,
+          "other_including_ties": 260
+        },
+        "basis": "真实IC1906月份分钟行情。唯一性、可逆性与严格收盘峰谷从报价核对，属于数据算术。"
+      },
+      "earlier_prefix_example": "在共同起点的增长前缀上，A=2..5、B=6..10 独立编码后曾提出位置对齐的差分检索。保留为解释恒等式的算例；满窗主任务与滚动几何见上。",
+      "nontriviality": "用 z10-z5 代替独立的 E(B) 会成为恒等式。不给时间戳或样本身份，同长同周期同休市模式，匹配价位、净变化，比较中途路径/影线；控制位置基准、常量坍缩与次序交换。",
+      "scope_limits": "满窗原始差受到进入、退出和上下文变化影响。有序几何是对学习投影的辅助约束。全窗检索和辅助题成绩均不替代冻结后的价格还原。"
+    },
+    "evaluation": {
+      "relation": "分表、题型、周期、距离和资格报分。均匀随机基线为正确列数/合法列数。保留原来的不重叠末状态替换对照。",
+      "single_state": "冻结后小读法只接收一个满窗状态和地址。真实候选仅用于检索题，逐价还原不提供候选、前后缀或逐栏真前收。",
+      "price": "在与最终留出隔离的时段拟合统一读法。相对形态以基点核验，原价明示单一窗内报价锚，在可核跳值样本按跳数验收。",
+      "wicks": "分别评上下影长的绝对误差、有影漏报和零影误报。列出实体相近而影不同样本的覆盖，并与零影、同条件典型影长比较。",
+      "turns": "从读出的收盘序列判定。相邻三根已收盘、两腿各至少一跳才构成严格峰或谷。按同位同方向报精确率和召回，并报平收与单边段假转折。留出不跨换月或无效边界。",
+      "shortcut_check": "价格保持原样，以同合约同周期且活跃度相近的另一不重叠时段替换整段量仓后重算状态。记录价格成绩对替换的敏感度，并与只给量仓和地址的基线比较。不同题型分别验收。",
+      "verified_neural_results": false,
+      "primary": "仅按各自原生周期、从冻结单状态无候选还原K线。独立校准使用各参照可比的读取机会。绝对报价只给一笔窗首开盘锚。",
+      "diagnostics": "六字段检索、纯差和几何得分另列，不能抵偿价格形态或峰谷的失败。",
+      "readout_example": "冻结后按地址给出b、u、d和合法的r。仅外给O1，C1=O1(1+b1)，之后Ci=Cprev(1+ri)，Oi=Ci/(1+bi)，由非负上下影得Hi、Li。相对形状和累计的原价漂移分别报告。",
+      "age_bands_inclusive": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          17,
+          64
+        ],
+        [
+          65,
+          256
+        ],
+        [
+          257,
+          511
+        ]
+      ],
+      "comparators": [
+        "equal_capacity_linear_compression",
+        "activity_only",
+        "matched_nonoverlapping_state_shuffle",
+        "zero_or_train_typical_wicks"
+      ],
+      "market_uncertainty": "以共同市场时间块估计配对差异，种子分别报告。相邻窗与同源跨周期不能作为独立市场计数。",
+      "completion": "预算内逐周期、距离档核对预先冻结的物理容差、最低增益、远端与误报保护线和支持。支持不足为无法判断，只对通过的范围进行至多一次预定留出确认。",
+      "protocol": "experiments/20261207_single_period_memory_v1/DECISION.md",
+      "confirmable_periods": [
+        1,
+        5
+      ],
+      "market_block_days": {
+        "1": 28,
+        "5": 28,
+        "15": 84,
+        "60": 84
+      },
+      "minimum_blocks": 8
+    },
+    "previous_fixed_address_price_supervised_proposal": {
+      "status": "prior_design_discussion_not_run",
+      "roadmap_anchor": "fixed-address-prefix",
+      "scope": "历史设计。固定地址版本曾用原始报价单位、当根权重分摊和四价误差训练。previous_relative_group_price_supervised_architecture 记录更早的首开锚版本。现行关系训练另见 latest_architecture_candidate 和 training。",
+      "state": {
+        "global_context_dims": 206,
+        "physical_slots": 33,
+        "bars_per_absolute_group": 16,
+        "dims_per_slot": 17,
+        "per_bar_write_dims": 8,
+        "cursor_dims": 1,
+        "total_dims": 768,
+        "fp32_bytes": 3072
+      },
+      "addresses": "合格段内 bar 序号 i 从 1 起。p_i=(i-1) mod 528，物理槽为 p_i div 16，组内位置为 p_i mod 16。重叠切窗沿用同一合约、同一原生周期、同一连续段的相位。窗长 min(t,512)。相减前两状态保持相同的物理坐标。",
+      "local_writer": "同一 bar 的当根量价与有效位经逐根网络变成稳定的 u_i。每槽存 [有效根数, sum(u_i), sum(W_r u_i)]，W_r 为按 16 个组内位置共享于所有组的 8x8 矩阵。求和只含该时点有效窗内成员。重叠部分用同一次干净写入，拼接后保留原坐标。",
+      "global_writer": "因果 RoPE 主干及局部量价卷积作用于当前可见的最多 512 根。全局输出可以随端点更新。有相似度用途时用全局表示的投影。",
+      "price_coordinates": "当根对数收盘取原始报价单位，实体、上下影取同根比值，只用训练部分拟合共同中心及尺度。写入向量只取同根量价。前收跳空在全局主干内用当前窗中相邻真实 bar 计算。两头解码原报价，额外行情输入为空。",
+      "delta_head": "仅收完整的 768 维 z_t-z_(t-1)。唯一计数差 +1 槽的 delta_sum 在实数算术下等于 u_t。可同时读该槽 delta_ordered_sum 和全局 delta_g。满窗退出根落在另一槽，其计数差为 -1。合格段首无差分样本。",
+      "history_head": "只收 z_t 与回看 k，0<=k<sum(slot_counts)。取 a=(p_t-k) mod 528，在对应槽以组内位置查询摘要，并结合全局状态输出收盘、实体及非负影线，再合成原价 OHLC。",
+      "single_state_read_example": {
+        "status": "illustrative_design_no_weights_or_run",
+        "roadmap_anchor": "one-state-lag-200",
+        "state_dims_by_role": {
+          "cursor_and_counts": 34,
+          "learned_local_sums": 528,
+          "learned_global": 206
+        },
+        "shared_price_weights": "输入侧 E 为 222x4，接收四个标准化价形坐标。读出侧用同一 E 的转置作四次乘加，再反标准化、约束非负影线、合成 OHLC。两端共同学习这 888 个权重，无独立报价网络。",
+        "historical_operands": "从所选槽取 [S,T]/n 的16个数，按组内 r 对应的16阶 Walsh-Hadamard 符号行逐项变号。g 的103对坐标按回看 k 采用角度 k*10000^(-2j/206) 旋转，j=0..102。两部分拼成222维。",
+        "delta_operands": "只从完整相邻状态差取计数加一槽的8维 delta_S、8维 delta_T 和206维 delta_g，按相同顺序拼接，使用同一 E 的转置。",
+        "bar_example": {
+          "source_file": "month_contracts/bars/IC/CFFEX_IC1906_2019-05-09_2019-06-27.parquet",
+          "source_calendar": "mapping/IC.csv",
+          "start_bar_time_shanghai": "2019-05-16 09:30:00",
+          "end_bar_time_shanghai": "2019-05-20 10:01:00",
+          "ohlc_valid_positive_volume_bars": 512,
+          "lag_from_latest_zero": 200,
+          "window_position_one_based": 312,
+          "slot_zero_based": 19,
+          "offset_zero_based": 7,
+          "target_bar_time_shanghai": "2019-05-17 10:41:00",
+          "true_ohlc": [
+            4943.0,
+            4947.0,
+            4941.2,
+            4943.0
+          ],
+          "model_ohlc": null
+        }
+      },
+      "full_window_pair": "第 513 根到来时，状态分别由 1..512 和 2..513 生成。两窗合计涉及 513 根，每份状态各自只见 512 根。增量移除需要编码侧的退出原 bar 或 u_i，亦可由本窗重算。编码器缓存与计算开销单列。两读头均无法访问缓存。",
+      "training_and_evaluation": "合格当根查询的两个读头仍分用原有四价权重。窗首四价都由模型预测，全计分。正式历史评价用单个末端状态展开本周期所有地址，报同位峰谷与四价联合命中及误报，另看跨固定组边界、远端、平收。对照必须共用相同报价条件。",
+      "address_arithmetic_check": {
+        "synthetic_integer_steps": 1056,
+        "full_window_evictions": 544,
+        "all_eligible_lag_addresses": 409856,
+        "new_write_recovered_on_each_update": true,
+        "market_price_accuracy_measured": false
+      },
+      "limits": "地址与新写入码的分离是代数性质，浮点求和有舍入。组的有序摘要有损，分钟价格与转折在压缩后的可恢复程度尚待实测。"
+    },
+    "requirements_fixed_by_user": {
+      "context_bars": 512,
+      "public_state": "一个满窗只取末位置向量，下一根使用移过一根的512根输入",
+      "one_contract_and_one_period_per_sequence": true,
+      "period_feature": false,
+      "position": "RoPE on bar index in causal attention",
+      "mixed_period_examples_per_update": true,
+      "training_loss_domain": "embedding space only",
+      "evaluation": "本阶段能力只由冻结后、留出行情的K线还原验收。训练检索、差值和几何成绩为诊断。",
+      "public_state_dimension": 768
+    },
+    "data": {
+      "source": "/Users/bardan/private/tqdata_2015/month_contracts/bars",
+      "native_periods_minutes": [
+        1,
+        5,
+        15,
+        60
+      ],
+      "aggregation": "同合约、按历史交易时段完整聚合，首开最高最低末收、成交量求和、起末持仓。时段尾部不足一个周期时单列并排除出本周期的满窗。",
+      "isolation": "先按原始市场时间切开训练、读出校准、开发和最终留出。共享底层分钟的各周期视图归同一分区，跨分区的512窗及513对舍弃。换合约、未知缺数、无效价和源端补齐栏切段。",
+      "input": "以训练部分拟合共同字段变换，同根量价及有效位有直接通路。周期仅用于组织样本；绝对时间与合约标签不作为记忆检索线索。已核实的休市时长为提议的额外输入。",
+      "price_origin_proposal": "使用实体、上下影相对本根开盘的比值以及合法开盘跳幅。原始报价另存作真值。实际价位只在评测或使用时外给一笔窗首开盘锚。",
+      "row_support_upper_bound": {
+        "basis": "逐文件大小及Parquet行数与封存清单核对，再按完整交割年月合约合计。这是合约行数上界，尚未核满窗资格。",
+        "source_index": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/source_index.json.gz",
+        "source_index_sha256": "cfb804704dcff8b8ef41a17ba9168dd173d1e97d5ee1e210320063a36e2e1b4f",
+        "files": 2382,
+        "files_with_size_or_row_mismatch": 0,
+        "contracts": 2379,
+        "minute_rows": 46224030,
+        "per_period": {
+          "1": {
+            "minimum_rows": 512,
+            "possible_contracts": 2376,
+            "possible_products": 44
+          },
+          "5": {
+            "minimum_rows": 2560,
+            "possible_contracts": 2370,
+            "possible_products": 44
+          },
+          "15": {
+            "minimum_rows": 7680,
+            "possible_contracts": 1952,
+            "possible_products": 44
+          },
+          "60": {
+            "minimum_rows": 30720,
+            "possible_contracts": 535,
+            "possible_products": 33
+          }
+        }
+      },
+      "calendar": "交易日取官方 mapping，按历史交易时段验证实际覆盖。",
+      "next_qualification": [],
+      "official_sources": "真实交割月分钟为样本唯一价格来源，只覆盖官方主力窗口与换月前后各五个交易日的并集。mapping定交易日，主连和33/44指数不补样。",
+      "qualified_sources": {
+        "experiment": "experiments/20261207_single_period_memory_v1",
+        "receipt": {
+          "catalog_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539",
+          "qualification_sha256": "0c733652539d25e974380c10f6872b5b309f3b16875f9ddc997a9c22e7860127",
+          "training_periods": [
+            1,
+            5,
+            15
+          ],
+          "periods_without_full_window": [
+            60
+          ],
+          "confirmable_periods": [
+            1,
+            5
+          ]
+        },
+        "training_pairs": {
+          "1": 18926857,
+          "5": 2729626,
+          "15": 556912,
+          "60": 0
+        },
+        "largest_hourly_run": 260,
+        "panels": {
+          "calibration": {
+            "1": {
+              "windows": 1024
+            },
+            "5": {
+              "windows": 237
+            },
+            "15": {
+              "windows": 35
+            },
+            "60": {
+              "windows": 0
+            }
+          },
+          "development": {
+            "1": {
+              "windows": 256,
+              "matched_inside": 238,
+              "blocks": 27
+            },
+            "5": {
+              "windows": 256,
+              "matched_inside": 95,
+              "blocks": 25
+            },
+            "15": {
+              "windows": 256,
+              "matched_inside": 45,
+              "blocks": 8
+            },
+            "60": {
+              "windows": 0
+            }
+          },
+          "final": {
+            "1": {
+              "windows": 256,
+              "matched_inside": 237,
+              "blocks": 25
+            },
+            "5": {
+              "windows": 256,
+              "matched_inside": 78,
+              "blocks": 20
+            },
+            "15": {
+              "windows": 88,
+              "matched_inside": 6,
+              "blocks": 2
+            },
+            "60": {
+              "windows": 0
+            }
+          }
+        },
+        "historical_tick_scope": "no dated tick evidence sealed; report basis points"
+      }
+    },
+    "previous_relative_group_price_supervised_architecture": {
+      "width": 384,
+      "layers": 8,
+      "attention_heads": 6,
+      "head_width": 64,
+      "local_expert_raw_bars": 5,
+      "gate": "当时可见的量价控制局部和上下文残差，共享全局因果注意力始终可用。",
+      "state_per_bar": 768,
+      "global_dim": 256,
+      "groups": 16,
+      "bars_per_group": 32,
+      "features_per_group": 32,
+      "writer": "m_s = sum_r W_r v_(s-r), r=0..31。z_t 拼接 g_t 和 m_(t-32j)，j=0..15。逐位置有符号矩阵按组共享，窗外屏蔽。",
+      "prefix": "窗内第 i 个状态只见前 i 根，满窗滚动参考须重新定首开和实际历史范围。",
+      "decoder": "只读 z_t 与回看 k。按 divmod(k,32) 选组和地址，从预测组均价与零均值残差重建相对收盘，再从带符号实体和非负上下影合成四价。",
+      "input_token": {
+        "scope": "设计建议；一个同周期 bar 对应一个连续 token，两支共享于所有位置与样本。",
+        "price": {
+          "values": [
+            "log(C_i/O_first)",
+            "log(O_i/C_prev_valid)",
+            "log(C_i/O_i)",
+            "log(H_i/max(O_i,C_i))",
+            "log(min(O_i,C_i)/L_i)"
+          ],
+          "value_and_valid_dim": 10,
+          "learned_mlp_dims": [
+            10,
+            128,
+            246
+          ],
+          "output_dim": 256
+        },
+        "activity": {
+          "values": [
+            "log1p(V)",
+            "log1p(open_oi)",
+            "log1p(close_oi)",
+            "asinh((close_oi-open_oi)/s_train)"
+          ],
+          "value_and_valid_dim": 8,
+          "learned_mlp_dims": [
+            8,
+            64,
+            120
+          ],
+          "output_dim": 128
+        },
+        "projection": "数值按训练部分的共同字段尺度做仿射变换，拼同字段有效位。保留这些输入坐标并拼上使用 SiLU 的两层 MLP 输出，两支沿特征轴拼接。",
+        "missing": "未定义字段填变换后的零且有效位为零。首根前收跳幅屏蔽，真实零变化保留有效位。",
+        "shapes": {
+          "content": [
+            "B",
+            512,
+            384
+          ],
+          "qkv_each": [
+            "B",
+            6,
+            512,
+            64
+          ]
+        },
+        "position": "RoPE 在各层作用于 Q、K，位置使用 0..511 的 bar 序号。"
+      },
+      "adjacent_delta_decoder": {
+        "input": "z_t - z_(t-1)，同一次干净因果前向得到的完整可导出状态逐坐标相减。",
+        "input_dim": 768,
+        "additional_market_inputs": [],
+        "output": "第 t 根 OHLC，用与历史读头相同的首开价格坐标和合法四价合成规则。",
+        "scope": "随端点平移的局部组也参与相减。差向量中可读出的当根内容由实测判定。"
+      }
+    },
+    "previous_price_supervised_training": {
+      "self_supervised": true,
+      "optimizer_updates_per_mixed_batch": 1,
+      "clean_primary": [
+        "合法当根查询的四价额度在 D(z_t,0) 和 D_delta(z_t-z_(t-1)) 间分配；首根或不合格相邻对仅由 D(z_t,0) 作答。",
+        "同一解码器 D(z_t,k) 查询历史，1<=k<t，按四个非零距离档分层；对同一状态报价的合法相邻差和峰谷计损失。"
+      ],
+      "auxiliary": [
+        "独立遮挡视图的端点补全历史段，先遮原始字段再重算依赖",
+        "已有真值的 16/64/256 根描述和量仓",
+        "小投影按不重叠、同长度、归一收盘路径相似度排序，平坦段单列"
+      ],
+      "weighting": "先确定各周期、距离档、有效报价查询的权重，再在每道合法当根题内拆给两个读头。其余任务仍按各自分母计。实际分配比例尚未锁定。",
+      "future_target_gradient": false,
+      "turn_loss": "在已证实跳值、两腿各至少一跳的真峰(s=1)或谷(s=-1)上，从同一重建收盘面板计算 tick 单位的 d_prev/d_next。使用 relu(0.5-s*d_prev)+relu(0.5+s*d_next)，所有有效价差另计幅度误差，平收目标为零。",
+      "prefix_reconstruction": {
+        "valid_queries": "0<=k<t，目标索引 j=t-k，t 从 1 开始。所有视图遵守各自的可见性。",
+        "grouping": "当根与四个严格正距离档分别按有效字段/地址归一。每个 (t,k) 有一个原有四价额度；合法 k=0 的两个读法共享该额度，块、价差和峰谷查询不重复增加四价额度。",
+        "first_bar": "只计首根 H、L、C，首开为公开锚，无前收价差；任何状态读回首根时也排除已知开盘。",
+        "path_difference": "固定 z_t，对同一状态画出的相邻两根做对数收盘差，目标 log(C_j/C_(j-1))。仅对已闭合、同段、2<=j<=t 的有效对计一次并按对数目归一。",
+        "state_difference": "差分读头仅从同窗同锚的完整 768 维相邻状态差还原当根四价，同时单状态历史读头还原已见各根。梯度通过减法回到两端，合并损失后一次反传、一次更新。",
+        "all_pairs_if_dense": {
+          "context": 512,
+          "valid_query_count": 131328,
+          "age0": 512,
+          "age511": 1
+        },
+        "direct_delta_coordinate_note": "一个预测块均值和 n-1 个相邻差可等价表示 n 个收盘。只作数学说明。现行建议从同一组还原报价上算价位与差值损失。",
+        "older_evidence": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_decision_fe91b012/review.md",
+        "joint_ohlc_weight": {
+          "reference": "adjacent-and-history-joint-loss",
+          "error_per_bar": "对可学的相对首开对数 OHLC 先按各字段训练期尺度标准化，再取平均 Huber。首根排除已知开盘，真实前收不另给读头。",
+          "valid_current_pair": "当根保留 (1-alpha)*w 给单状态历史读头，alpha*w 给差分读头；0<alpha<1。",
+          "other_queries": "单状态历史读头取得原查询全部 w。首根无差分样本。",
+          "example_only": {
+            "base_weight_each_bar": 0.5,
+            "delta_fraction_of_current": 0.5,
+            "history_bar1": 0.5,
+            "history_bar2": 0.25,
+            "delta_bar2": 0.25
+          },
+          "across_endpoints": "每根真实 bar 在所有选定回看年龄原有的系数之和不因加入差分头而增加。实际梯度范数另计。"
+        }
+      }
+    },
+    "previous_price_supervised_evaluation": {
+      "official_input": "冻结的单个状态、回看位置及后处理公开首开锚",
+      "separate": [
+        "各自状态回读本根",
+        "完整末端状态单独恢复全窗",
+        "相同实际 bar 在不同回看距离分别计误差与覆盖"
+      ],
+      "age_bands_in_native_bars": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          17,
+          64
+        ],
+        [
+          65,
+          256
+        ],
+        [
+          257,
+          511
+        ]
+      ],
+      "scoring": "按原生周期分别报四价跳数误差及尾部、四价均在一跳内、同刻同方向真峰谷及中心四价同时命中、精确率、平收假波动。首根已知开盘不计功，其余三价单报。缺失可靠跳值时只报可核基点。",
+      "comparisons": [
+        "同公开锚平线",
+        "同字节线性压缩",
+        "同机会普通因果RoPE模型",
+        "存512个收盘、剩256个数编码其余形态的容量参照",
+        "保持锚与查询，换入匹配的不重叠行情状态"
+      ],
+      "inference": "原市场时间块配对，分种子。只认合格周期及距离，联合命中和四价需获益，误报/平收/近端须受保护。实际资格、实用改善幅度和容差尚未锁定。",
+      "tick_rule": "连续报价误差 <= 一跳。方向/峰谷/平收用就近合法报价，半跳向高取整。",
+      "causality_checks": [
+        "改后缀不改干净前缀状态",
+        "替换被遮盖的原字段，不改遮挡视图及其状态"
+      ]
+    },
+    "primary_sources": [
+      "https://doi.org/10.2307/1969671",
+      "https://proceedings.mlr.press/v139/morrill21b.html",
+      "https://proceedings.neurips.cc/paper/2019/hash/d2cdf047a6674cef251d56544a3cf029-Abstract.html",
+      "https://arxiv.org/html/2104.09864v5",
+      "https://arxiv.org/abs/2106.10466",
+      "https://arxiv.org/abs/2105.04906",
+      "https://papers.nips.cc/paper_files/paper/2022/hash/9e9f0ffc3d836836ca96cbf8fe14b105-Abstract-Conference.html",
+      "https://arxiv.org/abs/2301.08871",
+      "https://arxiv.org/abs/2508.02739"
+    ],
+    "implementation_authorized": true,
+    "executed": false,
+    "new_runs_queued": 0,
+    "conditional_directions": {
+      "not_in_current_update": [
+        "额外遮挡视图",
+        "以时间远近直接定义相似度",
+        "跨周期对齐损失",
+        "指标监督"
+      ],
+      "follow_on_uses": [
+        "趋势、波动与回撤的当前描述",
+        "相似片段检索和采用预定规则的技术形态",
+        "单独验证的概率未来及外部信息"
+      ]
+    },
+    "implementation_boundary": {
+      "status": "code_and_source_qualified_cuda_open",
+      "release_sha256": "5bca74b0364f8f00837d5479ef7d4e5d5f383df46b1d8a92d342dcf1ccff7184",
+      "gpu_marketed_gb": 32,
+      "allocator_ceiling_gib": 28,
+      "allocator_fraction_upper": 0.9,
+      "parameters_and_steps_frozen": true,
+      "decision_card_locked": true,
+      "full_window_qualification_complete": true,
+      "heldout_score_available": false,
+      "experiment": "experiments/20261207_single_period_memory_v1",
+      "implementation": "experiments/20261207_single_period_memory_v1/README.md",
+      "decision_card": "experiments/20261207_single_period_memory_v1/DECISION.md"
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_implementation",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "实际用途需按冻结后同周期行情验收。"
+    },
+    "architecture": {
+      "status": "pass_for_implementation",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "全尺寸合成通过，新模型真实权重仍待训练。"
+    },
+    "training": {
+      "status": "pass_for_implementation",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "真实GPU梯度、吞吐与预算回执待运行。"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "历史判断规则/面板已封定，1和5分钟有独立支持，15分钟仅开发支持，小时线无窗。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "本次没有历史生效跳值证据。"
+    },
+    "engineering": {
+      "status": "pass_for_local_scope",
+      "evidence": "experiments/20261207_single_period_memory_v1/reports/prescore/review.md",
+      "remaining": "真实CUDA预检、干净进程恢复和离机SHA未产生。"
+    }
+  },
+  "design_rationale": {
+    "data": "每样本单合约单周期，原始分钟先分区再聚合，训练与评测说的是同一段已发生行情。",
+    "architecture": "共享同根量价映射和因果注意力，行情内容只从最后一个768维状态流出。按地址读取可分别检验近远位置。",
+    "training": "六个字段拆开消除候选中的跨字段捷径。涨跌与转折复用概率和预算；相邻差与去头接尾的先后约束分别检验滑窗变化。",
+    "evaluation": "旧MoE的四价和总峰谷命中出现相反变化。独立校准、冻结无候选回读同时检验价位、影线、时点与假转折。"
   },
   "requirements": [
     {
@@ -159,8 +1062,8 @@
     {
       "id": "N05",
       "title": "状态可复用，可支持分类/趋势/波动等用途",
-      "requirement": "当前主验收之一：冻结embedding验证多种只依赖过去的行情描述/复用，匹配简单统计/PCA/原始输入与读头机会；不把某一规则拟合当全部目标。",
-      "acceptance": "同权重、同读取机会及事前门槛；历史状态描述不等于未来收益或开仓建议。",
+      "requirement": "长期目标为冻结状态描述当前行情及后续复用。本阶段只用K线还原验收；趋势、波动、技术形态等各自另设用途验证。",
+      "acceptance": "同权重、同等读取预算且事前封定用途门槛。通过还原后仍要独立验证描述与检索。",
       "status": "ongoing_contract_not_blanket_accepted"
     },
     {
@@ -192,22 +1095,16 @@
       "status": "ongoing_contract_not_blanket_accepted"
     }
   ],
-  "current_task_ids": [
-    "F01",
-    "F02",
-    "F10",
-    "F11"
-  ],
   "future_branches": [
     {
       "id": "F01",
-      "reader_question": "每一步怎样混训三项任务",
+      "reader_question": "每一步怎样混训逐根读写和历史辅助任务",
       "title": "从头混合训练与完整历史覆盖",
       "current_status": "design_active",
-      "current_role": "两组从第一次更新起就用相同的回读、填空、行情描述样本和损失。P3 的额外校正只增加内部查询。",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_role": "同一次更新从同周期满窗的末状态辨认全部合法字段，结合相邻状态差和顺序几何。遮挡与描述拟合保留作条件方向。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0"
     },
     {
@@ -215,29 +1112,29 @@
       "reader_question": "一个状态看多远、看多细",
       "title": "可变历史、长短状态与在线记忆",
       "current_status": "design_active_with_conditional_extensions",
-      "current_role": "有名义时间地址的多尺度窗口、近远记忆分配；递归条件保留。",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_role": "分1、5、15、60分钟及五个回看距离档，以冻结状态的四价、影线与同位峰谷判断记忆范围。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1"
     },
     {
       "id": "F03",
-      "reader_question": "新来一根 K 线后怎样保留共同历史",
+      "reader_question": "相邻满窗的整体差能辨认新栏吗，移出的行情怎样影响窗口关系",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "retained_not_queued",
-      "current_role": "旧共同内容配方已收束；重叠历史/状态增量假设保留",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_status": "design_only_not_queued",
+      "current_role": "独立编码1～512及2～513两窗，完整状态差只用于辨认进入栏。去头接尾的有序几何另作辅助。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2"
     },
     {
       "id": "F04",
       "reader_question": "同段行情在不同周期能否对齐",
       "title": "15/30/60跨分辨率共同内容",
-      "current_status": "design_active_with_conditional_extensions",
-      "current_role": "首批用同源 1、5、15、60 分钟视图核对共同区间的聚合真值，已观察的同周期块有确定性内容约束。原题名中的 30 分钟线也可由同一来源聚合。",
+      "current_status": "data_aggregation_in_scope_representation_alignment_conditional",
+      "current_role": "同源分钟各合成为单周期样本，在不同样本间混合。跨周期表示等价另待可核验的用途。",
       "implementation": "not_started_for_new_design",
       "execution": "not_started_for_new_design",
       "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
@@ -248,10 +1145,10 @@
       "reader_question": "模型怎样分配有限的记忆容量",
       "title": "宽度、层数、头数与信息组织",
       "current_status": "design_active",
-      "current_role": "P2 自由学习与 P3 160 个摘要/有效位加 608 学习坐标，单一有界对照。",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_role": "一个768维的学习状态，无手工槽位或预置语义坐标。内部宽度、深度和专家路由需根据待回答的问题确定。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4"
     },
     {
@@ -281,7 +1178,7 @@
       "reader_question": "预测误差要不要参与训练编码器",
       "title": "预测目标联合更新编码器",
       "current_status": "retained_conditional_not_current_stage",
-      "current_role": "未来目标联合更新编码器条件保留；当前两配方均无未来，不回答本编号",
+      "current_role": "未来目标联合更新编码器保留为单独的条件研究，本阶段编码器只学习已发生的行情。",
       "implementation": "not_started_for_new_design",
       "execution": "not_started_for_new_design",
       "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
@@ -303,10 +1200,10 @@
       "reader_question": "价格、成交量和持仓量保留多少",
       "title": "价量/持仓联合状态与更细交易行为",
       "current_status": "design_active",
-      "current_role": "非负成交总量和持仓起末约束；影线、量仓原单位与困难组各自评分。",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_role": "同根百分比量价对齐，六个字段分表。实际价位按冻结状态加单一外部报价锚核验。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/9"
     },
     {
@@ -314,10 +1211,10 @@
       "reader_question": "冻结后的状态能做什么、何时交付",
       "title": "冻结用途、重建阶段退出与可用模型交付",
       "current_status": "design_active",
-      "current_role": "在新行情检验历史和已学描述，用未教的顺序另检复用，按既有条件独立确认与离机恢复。",
-      "implementation": "not_started_for_new_design",
-      "execution": "not_started_for_new_design",
-      "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
+      "current_role": "冻结后按原生周期的512个地址无候选重画四价。按距离、影线、同位峰谷与误报收窄可交付范围。",
+      "implementation": "released_prescore",
+      "execution": "cuda_training_not_started",
+      "conclusion": "new_model_scientific_result_open",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10"
     },
     {
@@ -325,13 +1222,65 @@
       "reader_question": "技术指标与辅助监督能否改善表征",
       "title": "指标上下文、PCA教师、渐进监督和影线保真",
       "current_status": "retained_not_queued",
-      "current_role": "指标输入、PCA 教师、渐进监督与影线配方条件保留。本轮训练集拟合的 PCA 仅作表示对照。",
+      "current_role": "指标和PCA教师等监督留作条件方向。当前等容量线性压缩作对照，影线保真属于四价验收。",
       "implementation": "not_started_for_new_design",
       "execution": "not_started_for_new_design",
       "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/11"
     }
   ],
+  "revision_record": {
+    "date": "2026-12-07",
+    "topic": "核对同周期路线、完成全量资格并实现32G单卡代码",
+    "previous_record": {
+      "date": "2026-12-07",
+      "topic": "同周期满窗末状态路线整合",
+      "scope": "统一当前阶段、图、任务、评分与各阅读入口。保留历次实验的冻结事实及固定编号。",
+      "parent_event": "20261207_all_fields_and_center_turn_budget",
+      "previous_operational_tables": "historical_operational_snapshot_before_route_consolidation",
+      "new_training": false,
+      "new_neural_code": false
+    },
+    "parent_event": "20261207_integrated_single_period_embedding_roadmap",
+    "source_experiment": "experiments/20261207_single_period_memory_v1",
+    "new_training": false,
+    "new_neural_code": true
+  },
+  "previous_work_mode_20261206": {
+    "mode": "first_batch_code_and_user_operated_autodl",
+    "requested_on": "2026-11-27",
+    "allowed": [
+      "方案、数据算术、独立实验代码、合成测试、提交与推送",
+      "首批训练、评测、恢复及导出程序供用户在 AutoDL 使用"
+    ],
+    "not_authorized_now": [
+      "助手代为启动真实模型训练或消耗用户 GPU 预算",
+      "自动扩展预测分支"
+    ],
+    "ordinary_continue": "继续方案工作，不自动恢复旧实现授权",
+    "implementation_transition": "本次已明确授权首批代码，用户负责上传数据及启动真实 CUDA。",
+    "completed_scoped_request_20261127": {
+      "request": "用户只要求核对已下载完整的部分，指数尚在下载。",
+      "scope": "已完成月份合约的本地 CPU 原价、分类和顺序样本资格核对。",
+      "model_training": false,
+      "report": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md"
+    }
+  },
+  "historical_reference_through_20261206": {
+    "model": "P2 and P3, each at its own sealed 1000-step state for two seeds; original relative choice retained solely as historical evidence.",
+    "weights": "Four main packages restored locally; best/last verified against inventory and last checkpoint hashes cross-checked against frozen package. Source outer digests pending for the four main archives.",
+    "historical_reference": "Macro reports remain; original weights absent; see archive; no claim of globally best model",
+    "active_weight_manifest": "experiments/20261206_moe_minute_memory_v1/configs/design.json",
+    "active_weight_description": "本轮同种子 16,384 步 MoE 父权重及同预算继续训练组；固定 P3 只作历史记录。",
+    "selected_development_candidate": {
+      "models": [
+        "P3-42-fixed",
+        "P3-43-fixed"
+      ],
+      "packages_receipt": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/expert-decision.json",
+      "confirmation": "pending"
+    }
+  },
   "repair_tasks": [
     {
       "id": "V01",
@@ -495,8 +1444,7 @@
       "F08"
     ]
   },
-  "active_phase": "moe_minute_memory_ready_for_user_cuda",
-  "active_order": [
+  "historical_order_through_20261206": [
     "F01",
     "F02",
     "F04",
@@ -505,15 +1453,15 @@
     "F11",
     "V13"
   ],
-  "next_after_active": {
-    "status": "moe_minute_memory_ready_for_user_cuda",
+  "previous_next_after_active_20261206": {
+    "status": "moe_minute_memory_training_in_progress",
     "task_ids": [
       "F01",
       "F02",
       "F10",
       "F11"
     ],
-    "action": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
+    "action": "让八路按既定预算完成，相对各自起点及同预算原配方核对逐根四价、较早交易栏峰谷和误报。",
     "ready_entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
     "old_commands_active": false,
     "automatic_reruns": false,
@@ -528,11 +1476,17 @@
       "off_instance_verification": "experiments/20261130_state_allocation_v4/reports/preflight-57fadd44498a/off_instance_verification.json"
     },
     "selection_manifest": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
+    "development_review": "experiments/20261202_state_allocation_v6/reports/20261202_paired_070a01deef5b/review.md",
+    "frozen_review": "experiments/20261202_state_allocation_v6/reports/20261202_frozen_6f43dcd22a1ba68e/review.md",
+    "off_instance_review": "experiments/20261202_state_allocation_v6/reports/20261202_off_instance_e5cd957b5a23/review.md",
+    "mechanism_review": "experiments/20261202_state_allocation_v6/reports/20261202_mechanism_review/review.md",
+    "p2_price_review": "experiments/20261202_state_allocation_v6/reports/20261202_p2_price_gallery/review.md",
+    "paired_price_review": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/review.md",
+    "validation_addresses": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/validation-addresses.json",
     "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
     "time_scale_audit": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_multiscale_audit/review.md",
     "full_turn_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_full_turns_8a8bb933/review.md",
     "result_review": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/review.md",
-    "kline_embedding_design": "docs/babel/kline_embedding/README.md",
     "minute_fidelity_diagnostic_proposal": {
       "status": "cpu_input_output_review_complete_neural_attribution_proposed",
       "review": "experiments/20261203_block_detail_experts_v1/reports/20261205_minute_bottleneck/review.md",
@@ -549,11 +1503,12 @@
       ],
       "new_training_queued": false
     },
+    "kline_embedding_design": "docs/babel/kline_embedding/README.md",
     "latest_development_review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
     "diagnostic_review": "experiments/20261206_minute_turn_localization_v1/reports/20261206_development_30ba455e/review.md",
     "continuation_review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md"
   },
-  "active_training_budget": {
+  "previous_training_budget_20261206": {
     "seeds": [
       42,
       43
@@ -570,69 +1525,8 @@
     "automatic_extensions": false,
     "operator": "user_on_autodl"
   },
-  "execution_gates": [
-    {
-      "gate": "data",
-      "items": [
-        "reconciled stable delivery, duplicate/revision provenance, calendar, versioned units and as-of scope",
-        "complete history/warmup support; no future labels",
-        "calendar slots, per-endpoint block ceiling, valid facts from shared inputs, price-to-anchor connectivity, per-field loss support and coverage",
-        "parent/child identities, 37-minute natural label support and eligibility for legal full-summary collision pairs",
-        "separate frozen pools for clean, masked and three independently eligible description horizons; hide source minutes before all aggregates, first Value, metadata and summaries; hidden-value counterfactual"
-      ],
-      "status": "passed_for_frozen_source_unit_research_only",
-      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
-      "remaining": "historical unit/calendar/asof-use expansion and exhaustive cross-view support not certified"
-    },
-    {
-      "gate": "independent_support",
-      "items": [
-        "original-content and source-weight exposure",
-        "train-only scales and all baselines",
-        "held-out dates/products and market-time blocks; V13 open",
-        "minimum support, class counts and detectable uncertainty before scores"
-      ],
-      "status": "development_complete_blocks_qualified_holdout_independence_open",
-      "coverage_evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/market_weeks.csv.gz",
-      "development_evidence": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
-      "study_result": "512 precommitted cases. 9/18 weeks: 22/12 occupied and 20/10 whole blocks jointly supporting all 21 metrics, against a minimum of 8 whole blocks at each scale. Final confirmation is separate."
-    },
-    {
-      "gate": "budget",
-      "items": [
-        "4 joint E/D/A fits (paired 2×2) plus 7 fresh frozen-description fits, 6 closed-form order fits, 1 train-only PCA fit for 2 representations and 2 history ridge families",
-        "optional at most4 common direct history fits on development trigger only",
-        "N/N_U/N_H, microbatch/precision, compute, disk, latency and restore",
-        "qualify the proposed 32/16/16 task examples and 1/0.25/0.10 task-mean weights before scores; record qualified exposure and per-task cost"
-      ],
-      "status": "locked_for_audited_source_unit_research",
-      "evidence": "experiments/20261202_state_allocation_v6/configs/protocol.json",
-      "remaining": "Target-device throughput, actual training cost and deployment limits are measured separately. Paired prescore hardware trials select the common microbatch; diagnostic fits remain capped."
-    },
-    {
-      "gate": "acceptance",
-      "items": [
-        "per-field raw O/H/L/C physical tolerances and coverage for promised scope, and physical tolerances for the exact packaged descriptive readout; set before scores",
-        "R/U, near/wicks/activity/tails and residual noninferiority",
-        "separate learned benefit over matched analytic controls; familywise paired bounds",
-        "stop decisions and near-zero handling predeclared"
-      ],
-      "status": "relative_research_protocol_locked_formal_use_open"
-    },
-    {
-      "gate": "implementation",
-      "items": [
-        "explicit implementation authorization",
-        "independent released version and pushed identity",
-        "AutoDL numerical/gradient/checkpoint preflight",
-        "complete offsite asset SHA receipt"
-      ],
-      "status": "v6_sealed_independent_synthetic_checks_awaiting_user_cuda",
-      "evidence": "experiments/20261202_state_allocation_v6/release.json"
-    }
-  ],
   "operating_principles": {
-    "goal": "每根已收盘 bar 产生可复用的因果价量状态。首批验证历史保留和当前描述。概率未来及外部因子融合按后续用途另立项。",
+    "goal": "每根已收盘 bar 产生可复用的因果价量状态。现阶段只以 K 线还原验证历史保留。当前行情描述、概率未来及外部因子融合分别作后续用途验证。",
     "goal_boundaries": [
       "不要求无损重建",
       "规则一致/重建/概率预测/交易价值分开",
@@ -706,307 +1600,9 @@
     "historical_log_url": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/BABEL_PROGRESS_LOG.jsonl",
     "disposition": "旧失败/修复/未完成假设保留于固定Git版本；不是新分支前置任务。原始数据和旧工作目录未修改。"
   },
-  "document_policy": {
-    "execution_entry": "docs/babel/BABEL_ROADMAP.md",
-    "machine_mirror": "docs/babel/BABEL_ROADMAP.json",
-    "folder_entry": "README.md",
-    "current_body": "sections 0–9 current; section 10 links to immutable November 26 audit",
-    "history": "pinned Git evidence only; no legacy checkout/import dependency",
-    "new_duplicate_explanation_documents": false,
-    "legacy_paths": "not shipped on clean branch",
-    "bound_evidence": "unchanged",
-    "current_branch": "codex/babel-next",
-    "current_integrated_plan": "current_plan",
-    "architecture_figure": {
-      "roadmap_anchor": "model-architecture",
-      "image": "docs/babel/figures/babel_state_architecture.png",
-      "editable_source": "docs/babel/figures/babel_state_architecture.mmd",
-      "scope": "Per arm/seed one E and one shared D with four serial FiLM blocks for readback and completion. A maps the clean state to 18 descriptions during the same optimizer step. Dashed edge shows fresh post-freeze probes.",
-      "details": [
-        {
-          "roadmap_anchor": "interval-attention",
-          "image": "docs/babel/figures/babel_interval_attention.png",
-          "editable_source": "docs/babel/figures/babel_interval_attention.mmd"
-        },
-        {
-          "roadmap_anchor": "film-history-decoder",
-          "image": "docs/babel/figures/babel_film_decoder.png",
-          "editable_source": "docs/babel/figures/babel_film_decoder.mmd"
-        }
-      ]
-    },
-    "architecture_decisions": {
-      "roadmap_anchor": "architecture-decisions",
-      "review_anchor": "architecture-checks",
-      "rule": "When a mechanism is changed or condensed, keep its purpose, current disposition, and immutable design/decision source in the existing roadmap."
-    },
-    "current_review_anchor": "current-review",
-    "reader_guide": {
-      "roadmap_anchor": "current-review",
-      "predecessor": {
-        "commit": "76b6ad2f758346caa5d2437f3b269106badf6713",
-        "markdown_source": "https://github.com/BardanYu2025/obson/blob/76b6ad2f758346caa5d2437f3b269106badf6713/docs/babel/BABEL_ROADMAP.md#L34-L43",
-        "status": "superseded_before_training",
-        "roles": [
-          "reference",
-          "candidate"
-        ],
-        "recipes": [
-          {
-            "id": "P0",
-            "structure": "plain causal transformer",
-            "E_and_D_loss": "L_clean"
-          },
-          {
-            "id": "P1",
-            "structure": "interval_relation_and_first_layer_Value",
-            "E_and_D_loss": "L_clean+0.25L_mask"
-          }
-        ]
-      },
-      "current_matrix": "current_plan.matrix",
-      "relationship": "Both current arms inherit P1 interval and first-Value paths and use the same three tasks each update. The comparison concerns memory allocation plus readout. P0/P1 and the superseded full-history-only P2/P3 protocol each have immutable source records.",
-      "first_read_anchors": [
-        "current-review",
-        "research-questions",
-        "work-sequence",
-        "input-views",
-        "model-architecture",
-        "training-tasks",
-        "delivery-criteria"
-      ],
-      "requirements_anchor": "requirement-fit",
-      "model_recipes_anchor": "model-recipes",
-      "research_questions_anchor": "research-questions",
-      "work_sequence_anchor": "work-sequence",
-      "next_deliverable_anchor": "next-deliverable",
-      "order_source": "stage_sequence",
-      "active_order_meaning": "既有字段 active_order 列出参与本轮的议题。实际工作先后见 stage_sequence，一个阶段可同时涉及多个议题。",
-      "completed_milestones": [
-        {
-          "date": "2026-11-24",
-          "work": "逐文件盘点真实月份合约，固定来源、时间与哈希。",
-          "kind": "data_inventory_completed",
-          "evidence": "experiments/20261124_minute_audit_v1/reports/20261124/summary.json"
-        },
-        {
-          "date_from": "2026-11-25",
-          "date_through": "2026-11-27",
-          "work": "隔离旧研究，写定首批两套状态的模型设计、同一步三任务及冻结后评测方案。",
-          "kind": "design_documented",
-          "evidence": "docs/babel/BABEL_ROADMAP.md#model-architecture"
-        },
-        {
-          "date": "2026-11-27",
-          "work": "已下载月份合约的原价可回读范围、分类与顺序标签资格已按端点核对并复算。",
-          "kind": "completed_months_source_qualification",
-          "evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md"
-        },
-        {
-          "date": "2026-11-27",
-          "work": "核对严格完整描述的品种和分期覆盖、后期构造配对的市场周，整理每项用途当前的可验证范围。",
-          "kind": "completed_months_use_scope_review",
-          "evidence": "docs/babel/BABEL_ROADMAP.md#next-deliverable"
-        }
-      ],
-      "experiment_analysis": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#analysis-principles",
-      "user_replies": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#reply-principles",
-      "first_batch_decision_anchor": "first-batch-decision"
-    },
-    "architecture_reference": {
-      "path": "docs/babel/BABEL_MODEL_ARCHITECTURE.md",
-      "purpose": "User-requested standalone tensor walkthrough and implementation checks for the P2/P3 comparison. The roadmap and current_plan remain the research protocol.",
-      "architecture_anchor": "tensor-walk",
-      "code_checks_anchor": "implementation-checks",
-      "arithmetic_anchor": "arithmetic-fixtures",
-      "arithmetic_command": ".venv/bin/python -m doctest -v docs/babel/BABEL_MODEL_ARCHITECTURE.md"
-    },
-    "archived_roadmap_appendix": "https://github.com/BardanYu2025/obson/blob/044597e06001d175293559237ffb52a8daf86e14/docs/babel/BABEL_ROADMAP.md#L832-L921",
-    "project_brief": {
-      "file": "docs/babel/期货行情还原与识别项目简报.docx",
-      "as_of": "2026-11-30",
-      "scope": "面向管理层的一页项目全景，覆盖最终用途、当前进度、基础模型与应用的分阶段交付，以及需另行立项的未来走势研究",
-      "technical_source": "docs/babel/BABEL_ROADMAP.md"
-    },
-    "owner_roadmap": {
-      "file": "docs/babel/期货行情模型项目路线图.docx",
-      "as_of": "2026-11-30",
-      "scope": "面向项目负责人的研究路线图，以同一收盘时刻串起项目进度、数据处理、模型架构、价格与投影的数学原理、同轮混训、评测选型和分用途交付",
-      "technical_source": "docs/babel/BABEL_ROADMAP.md"
-    }
-  },
   "workflow": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
   "progress_log": "docs/babel/BABEL_PROGRESS_LOG.jsonl",
   "priority_policy": "New user instructions > current roadmap and locked active protocol > historical chronological suggestions. Changes recorded, original evidence never overwritten.",
-  "revision_record": {
-    "reason": "用户要求以现有路线为基础，系统优化 K 线表征。固定容量的学习价值须独立于已写入统计检验。",
-    "supersedes_unexecuted_design_commit": "76b6ad2f758346caa5d2437f3b269106badf6713",
-    "superseded_scope": "Unexecuted P0/P1 recipes with confounded architecture and mask usage, 4+6 and optional width grid. P2 and P3 share the backbone and sampling protocol.",
-    "completed_experiments_reinterpreted": false,
-    "new_neural_code": false,
-    "new_infrastructure_code": false,
-    "new_training": false,
-    "joint_pretraining_revision": {
-      "date": "2026-11-27",
-      "previous_P2_P3_commit": "8a15f57c6e1780e97b3cb17d236593d416aad87a",
-      "previous_scope": "Both arms used clean readback only; masked history was conditional and description was post-freeze only. Superseded before any training.",
-      "current_scope": "Same P2/P3 model comparison; both use simultaneous three-task updates. Cite model ID and source revision to identify a protocol.",
-      "new_training": false
-    },
-    "requirements_review_20261127": {
-      "parent_commit": "015f3768e33da49f734021f6736e33fdceda5093",
-      "question": "Do the actual inputs, mixed update and delivery tests answer the stated historical reconstruction and current-market description needs?",
-      "status": "design_and_bounded_arithmetic",
-      "changes": "Correct earlier single-task prose and plain-Transformer comparison wording, specify raw quote and delivered descriptor readout checks, test what the held-out order label adds beyond trained descriptors. No change to the two-arm matrix, primary training objective or existing upgrade thresholds."
-    },
-    "source_qualification_20261127": {
-      "source_commit": "95026dcd7d10e8924e03cc30d83a065f3d5152c8",
-      "summary": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/summary.json",
-      "neural_code": false,
-      "model_trained": false
-    },
-    "route_and_principles_20261127": {
-      "base_commit": "024b2c828437b9f59c5b27999ef5c97b1c4573e9",
-      "scope": "Use-specific source coverage and analysis/reporting protocol before index delivery.",
-      "evidence_key": "current_plan.data.scope_review_20261127",
-      "design_changes": [
-        "Joint task populations and scope",
-        "Physical-source cutoff wording",
-        "Attribution of output correction without refitting",
-        "Three-class macro recall and missing-class handling",
-        "Controlled-pair market-week support",
-        "Attention cost/preflight and equal-information check"
-      ],
-      "new_experiment_or_model_fit": false
-    }
-  },
-  "review": {
-    "purpose": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "开发效果及独立确认。"
-    },
-    "architecture": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "AutoDL 真实父包初始报价等价。"
-    },
-    "training": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "八路正式更新与同种子曝光链。"
-    },
-    "validation": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "同面板八份终点评分，随后才考虑独立确认。"
-    },
-    "data": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "AutoDL 运行数据及缓存身份。"
-    },
-    "engineering": {
-      "status": "pass_for_scope",
-      "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "remaining": "真实 CUDA 资源、每路整包重放及离机 SHA。"
-    }
-  },
-  "design_rationale": {
-    "data": {
-      "why": "固定日历槽避免缺口压缩时间；相同观察才能公平核对确定性事实。",
-      "old_lesson": "单合约、尺度/预热可追溯、缺失不当零。",
-      "new_reasoning": "16 根同周期完整块及严格早于 t 的寻址，缺块保留单根评价，三个训练期文件算术有限。"
-    },
-    "architecture": {
-      "why": "用等字数比较自由学习和部分显式储存的整套状态。",
-      "old_lesson": "内部位置不冒充完整bar状态、避免旁路、固定头差不等于信息丢失。",
-      "new_reasoning": "共享区间主干及物理相位；P3 的正交/单纯形/边界投影可核实，缓存和有效位计入成本。"
-    },
-    "training": {
-      "why": "把还原、上下文填空和直接概括行情的梯度给同一个状态，两套架构在每一步拥有相同的任务和读出机会。",
-      "old_lesson": "完整上下文与所有合格位置、真实梯度诊断、同起点同预算。",
-      "new_reasoning": "同标签和更新机会。P3 的兄弟查询只在校正中使用，展开梯度、吞吐与费用如实计入。"
-    },
-    "evaluation": {
-      "why": "对照由历史重建后计算的答案、直接描述和新用途；U 检验已学描述的泛化，顺序题独立验收。",
-      "old_lesson": "共同题目、新读头公平机会、尾部保护、独立留出与工程/科学状态区分。",
-      "new_reasoning": "同摘要 PCA、正交剩余价格和冻结顺序任务防止把写入数字重读一遍称为学习突破。"
-    }
-  },
-  "stage_sequence": [
-    {
-      "order": 1,
-      "name": "data_and_question",
-      "ids": [
-        "F01",
-        "F02",
-        "F04",
-        "F10",
-        "F11",
-        "V13"
-      ],
-      "status": "source_unit_scope_reverified_formal_use_scope_open",
-      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
-      "title_zh": "划定两套模型共用的样本范围",
-      "progress_zh": "新训练/验证/开发日期已锁定。核完 2,382 份月份文件、两张涨跌表和逐期限训练曝光。",
-      "deliverable_zh": "核定按品种、时期和用途共用的正式样本范围。"
-    },
-    {
-      "order": 2,
-      "name": "architecture_information_flow_and_bounded_run_card",
-      "ids": [
-        "F01",
-        "F05",
-        "F11"
-      ],
-      "status": "research_resources_locked_formal_physical_limits_open",
-      "title_zh": "锁定验收误差和运行预算",
-      "progress_zh": "四次各 1,000 更新、共同开发题、两尺度选型判据和设备微批选择规则均已冻结。",
-      "deliverable_zh": "两套模型共用一份验收表和运行说明，在看模型分数前定稿。"
-    },
-    {
-      "order": 3,
-      "name": "implementation_and_real_preflight",
-      "ids": [
-        "F01",
-        "F05",
-        "F10",
-        "F11"
-      ],
-      "status": "code_audited_sealed_and_synthetic_tested_real_cuda_pending",
-      "title_zh": "实现模型并检查能否可靠运行",
-      "progress_zh": "用户已启动 AutoDL 入口，设备预检是否完成待本次回执。",
-      "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。",
-      "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/review.md"
-    },
-    {
-      "order": 4,
-      "name": "matched_three_task_pretraining_then_fresh_frozen_readouts",
-      "ids": [
-        "F01",
-        "F05",
-        "F10",
-        "F11"
-      ],
-      "status": "pipeline_started_step_unverified",
-      "title_zh": "同批混训，再冻结比较",
-      "progress_zh": "用户已报告入口启动，当前具体阶段、步数与末步结果待设备记录。",
-      "deliverable_zh": "用同一批样本报告各项成绩与成本。现有样本能否支持“学到额外顺序信息”的结论，单独判断。"
-    },
-    {
-      "order": 5,
-      "name": "independent_confirmation_and_asset_delivery",
-      "ids": [
-        "F11",
-        "V13"
-      ],
-      "status": "not_started",
-      "title_zh": "独立确认并交付",
-      "progress_zh": "待有候选及足够独立样本",
-      "deliverable_zh": "交付通过验收的用途、覆盖和失效范围，附可恢复资产及离机哈希回执。"
-    }
-  ],
   "branch_policy": {
     "active": "codex/babel-next",
     "source": "e060ca98f660579f0784c9f72a2ead6f31f13502",
@@ -1096,8 +1692,8 @@
       "status": "unexecuted_P0_P1_superseded_not_queued"
     }
   ],
-  "current_plan": {
-    "status": "moe_minute_memory_ready_for_user_cuda",
+  "historical_plan_through_20261206": {
+    "status": "moe_minute_memory_training_in_progress",
     "goal": "Causal reusable K-line state; compare explicit observable summaries plus learned detail against fully learned state at equal stored length; historical/current first.",
     "public_state": {
       "z_dim": 768,
@@ -2335,7 +2931,7 @@
         "selection_design_sha256": "0f5c2e2a899804529a814569f0005877f8bfe7371727401983c9ced745999cbb"
       }
     },
-    "first_action": "在 AutoDL 用两个 16,384 步 MoE 父包做四组配对，各再训 8,192 步。先校验初始状态、报价和显存，固定末步比较远端峰谷、四价和误报。",
+    "first_action": "让八路按既定预算完成，相对各自起点及同预算原配方核对逐根四价、较早交易栏峰谷和误报。",
     "directions": {
       "priority1": "single bounded P2/P3 memory-allocation comparison (F01/F02/F04/F05/F10/F11)",
       "priority2": "diagnose uncovered details, ordered history and actual coarse/fine truth, no automatic second architecture",
@@ -2463,7 +3059,7 @@
       }
     },
     "implementation_authorized": true,
-    "executed": false,
+    "executed": true,
     "deployment_selection": "seed42 default deployment, seed43 stability check, fixed before holdout; ensemble would count extra state/compute and requires protocol change; deliver the specific frozen A-prime readout assessed by U for the selected representation, including its fitted transforms",
     "study_sources": [
       {
@@ -3210,7 +3806,49 @@
       "ready_for_common_run_card": "同源配对、分期限真值、512 道选型题、9/18 周时间块、两张涨跌表及 GPU 微批选择均已封存。",
       "claim_specific_evidence": "窄范围内仍可回答的问题与未达到原定覆盖的用途分别报告。指数资料和相同摘要及描述下顺序相反的配对只影响对应结论。核心历史或完整描述缺证据时不能签发相应用途。",
       "result_actions": "研究选型见 acceptance.source_unit_research。评分有效且通过替换线选 P3，否则保留 P2；证据无效复查原权重。正式用途按独立误差线验收。",
-      "current_scope": "Retain the audited source-unit fixed-budget research. It can rank research candidates and show tradeoffs; relative scores alone do not establish independent superiority or practical usability."
+      "current_scope": "Retain the audited source-unit fixed-budget research. It can rank research candidates and show tradeoffs; relative scores alone do not establish independent superiority or practical usability.",
+      "development_result": {
+        "selected_for_next_stage": "P2",
+        "conditional_direct_heads": true,
+        "source": "experiments/20261202_state_allocation_v6/reports/20261202_paired_070a01deef5b/paired-development.json",
+        "source_sha256": "070a01deef5b2fd12d086174630fd58cd95d3189c1f171c5834956287b8b33e5",
+        "review": "experiments/20261202_state_allocation_v6/reports/20261202_paired_070a01deef5b/review.md",
+        "frozen_completion_verified": true,
+        "frozen_review": "experiments/20261202_state_allocation_v6/reports/20261202_frozen_6f43dcd22a1ba68e/review.md",
+        "frozen_export_sha256": "e5cd957b5a2376f2412de203a490594c002edc5a7d707ccf564895956092b900",
+        "off_instance_frozen_archive_verified": true,
+        "matched_last_checkpoints": 4,
+        "direct_history_relative_gain_P3": [
+          0.1257027148140536,
+          0.14159173722455742
+        ],
+        "off_instance_review": "experiments/20261202_state_allocation_v6/reports/20261202_off_instance_e5cd957b5a23/review.md",
+        "mechanism_review": "experiments/20261202_state_allocation_v6/reports/20261202_mechanism_review/review.md",
+        "mechanism_evidence": "experiments/20261202_state_allocation_v6/reports/20261202_mechanism_review/evidence.json",
+        "training_budget_scope": "same four fits at 1000 updates only; longer budget not tested",
+        "validation_curve_review": "experiments/20261202_state_allocation_v6/reports/20261202_training_budget_review/review.md",
+        "joint_level_and_shape_diagnostic": {
+          "report": "experiments/20261202_state_allocation_v6/reports/20261202_combining_level_and_shape/review.md",
+          "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_combining_level_and_shape/evidence.json",
+          "scope": "two-state postscore readout; 125 complete recent-minute blocks and 128 whole-history cases",
+          "single_state_trained": false,
+          "automatic_run": false,
+          "current_disposition": "paused_by_user"
+        },
+        "p2_price_gallery": {
+          "report": "experiments/20261202_state_allocation_v6/reports/20261202_p2_price_gallery/review.md",
+          "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_p2_price_gallery/evidence.json",
+          "viewer": "experiments/20261202_state_allocation_v6/reports/20261202_p2_price_gallery/p2-kline.html",
+          "development_cases": 128,
+          "complete_recent64": 121,
+          "median_reconstructed_to_true_close_span_by_seed": {
+            "42": 0.07839377900158222,
+            "43": 0.12013154460357457
+          },
+          "additional_real_training": 0
+        },
+        "decision_scope_now": "Historical relative choice at 1000 steps. Subsequent architecture decision paused until both methods demonstrate reconstruction."
+      }
     },
     "implementation_release": {
       "experiment_id": "20261202_state_allocation_v6",
@@ -3237,9 +3875,9 @@
         "independent use confirmation and off-instance weight receipts"
       ],
       "local_checks": "59 working-tree/isolated synthetic tests; 12 guard tests; checked full-width batched gradients, raw qualification, train-only scaling, paired initialization, full schedules, selection cases and market blocks.",
-      "formal_device_runs": 0,
+      "formal_device_runs": 4,
       "pending": [
-        "receive current-device preflight, four last-step packages, development/frozen evidence and off-machine receipts",
+        "collect four originating main archive SHA receipts and verify clean-process restored final computations on CUDA as authorized",
         "dated physical use limits and independent use confirmation"
       ],
       "cpu_preparation_receipt": {
@@ -3317,7 +3955,7 @@
         "receipt": "experiments/20261202_state_allocation_v6/reports/prescore/release_checks.json",
         "release_sha256": "652c064b0ef75ef97a481e295529638bf3e76633f9c4be058e29d7501468cd20"
       },
-      "formal_device_runs_note": "Number of completed formal runs independently verified from receipts. Operator has started the pipeline.",
+      "formal_device_runs_note": "Four completed.json final steps, study identity, preflight identity, checkpoints and bound development outputs reviewed from local archives.",
       "route_code_audit": {
         "commit": "9d5d5aef1f677fdda64d348fb1934ad7a22e1f04",
         "review": "experiments/20261202_state_allocation_v6/reports/20261202_route_code_audit/review.md",
@@ -3326,7 +3964,8 @@
         "release_unchanged": true,
         "decision": "continue published study with original choice thresholds; application claims require task-specific evidence",
         "device_stage": "user reported startup; no v6 receipt or score reviewed"
-      }
+      },
+      "runs_evidenced_by_paired_comparison": 4
     },
     "pre_gpu_research_20261129": {
       "question": "在当前市场覆盖、同等状态字节和既有训练设计下，如何判定可交付的历史读取及当前描述能力。",
@@ -3361,6 +4000,124 @@
     },
     "reconstruction_fidelity": {
       "status": "stopped_at_cap_no_architecture_qualified",
+      "anchor": "reconstruction-first",
+      "question": "两个独立状态能否都把最近 64 根真实 K 线还原到同一研究门槛？",
+      "scope": "history first, current anchor supplied and unscored; no fusion or downstream progression until both arms qualify; no future gradient",
+      "source": {
+        "release": {
+          "release_sha256": "652c064b0ef75ef97a481e295529638bf3e76633f9c4be058e29d7501468cd20",
+          "commit": "9d5d5aef1f677fdda64d348fb1934ad7a22e1f04"
+        },
+        "baseline_report": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/review.md",
+        "baseline_evidence": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/evidence.json",
+        "paired_before_after_shape": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/before_and_after_shape.json",
+        "historical_checkpoints_evidence_only": {
+          "P2-42": "73455f7e1058e8b060f1e0f5855778cf60845537ffd6d90c2f2ddb9679b468f5",
+          "P2-43": "5f2494eb3c17da5e88eef72923a6e69db1f95fc9ded00f7d5dac10b279a3eabc",
+          "P3-42": "0604535009e89a4a406a0208b73e07ccfb4af08b47bd95f6a09a614ebfafb81e",
+          "P3-43": "fc855a3557ff16b4d7ae7d2eb0efc876ab36de6ac92d1235f4caad9606b51f2a"
+        },
+        "new_weight_inputs": []
+      },
+      "budget": {
+        "start_step": 0,
+        "arms": [
+          "P2",
+          "P3"
+        ],
+        "seeds": [
+          42,
+          43
+        ],
+        "matched_loss_recipes": [
+          "original",
+          "original_plus_dense_64"
+        ],
+        "common_stage_end": 3000,
+        "chosen_recipe_final_cap": 5000,
+        "monitor_every": 500,
+        "max_additional_updates_all_runs": 32000,
+        "lr": {
+          "peak": 0.0002,
+          "warmup_steps": 250,
+          "end": 2e-05,
+          "schedule": "shared from scratch through 5000 absolute steps"
+        },
+        "optimizer": "New AdamW and fresh seeded parameters for each arm/seed/recipe; same-run crash recovery only."
+      },
+      "change": {
+        "tasks_per_step": [
+          32,
+          16,
+          16
+        ],
+        "original_task_coefficients": [
+          1,
+          0.25,
+          0.1
+        ],
+        "dense_aux_on": "original clean endpoints only; previous 64 one-minute slots with valid relative original price; no current or future price as target",
+        "terms_and_coefficients": {
+          "anchored_log_ohlc": 0.5,
+          "close_delta_1": 0.25,
+          "close_delta_4": 0.25
+        },
+        "normalization": "fit-only fixed per field and lag, Smooth L1. Mean over eligible positions and fields per endpoint per term, empty terms zero, mean over all 32 clean endpoints. Add with coefficient one. Differences from the same predicted close curve, only continuous eligible minutes within the same segment."
+      },
+      "monitor": {
+        "address_file": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/validation-addresses.json",
+        "sha256": "78302c19613c8ca80c30cdbce91823e3cc0f560016209a5f2f337ac1b63e9e3d",
+        "partition": "split1_2022Q4",
+        "endpoints": 128,
+        "complete_recent64": 119,
+        "weeks_with_complete_recent64": 11,
+        "original_indices_for_fixed_plots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "development_gallery_role": "already inspected descriptive baseline only",
+        "initial_step": 0,
+        "learned_state_diagnostic": "26 within-product distinct-contract pairs >=14 calendar days apart; P2 swaps all learned coordinates and P3 retains original first 160 facts."
+      },
+      "target": {
+        "stage": "proposed first research gate; independent confirmation and physical-use tolerances are separate",
+        "each_arm_each_seed_all_criteria": true,
+        "four_price_mae_reduction_each_vs_constant_anchor_min": 0.3,
+        "span_ratio_interval": [
+          0.7,
+          1.3
+        ],
+        "fraction_nonflat_endpoints_inside_min": 0.7,
+        "median_close_correlation_min": 0.8,
+        "pooled_up_down_macro_recall_min": 0.6,
+        "guard_metrics": [
+          "R",
+          "masked_history_error",
+          "trained_description_mean_error",
+          "current_body",
+          "upper",
+          "lower"
+        ],
+        "max_each_guard_ratio_to_same_1000_step_validation": 1.1,
+        "invalidate_on_nonfinite_or_lost_truth_support": true,
+        "report_scope": "separate 1/5/15/60-minute and age buckets; confirm near64 separately",
+        "guard_reference": "fresh original loss of the same arm/seed at step 1000; masked historical guard uses original-unit close MAE"
+      },
+      "decision": {
+        "at_3000": "If a recipe passes all four gates and safeguards for every run, freeze it. Prefer original if both pass. Else exclude recipes breaching safeguards; rank remaining by minimum over four runs of number of passed gate families, then smallest worst run-and-field model/flat four-price error ratio, then prefer original. If neither is safeguard-eligible stop. Continue selected common recipe in all four runs to 5000.",
+        "at_5000": "if any run fails stop and diagnose; no automatic extension, fusion, selection or downstream work",
+        "confirmation": "frozen checkpoint; confirm separately on later time and reserved products, report market-block uncertainty, insufficient evidence remains open"
+      },
+      "additional_real_training": 32000,
+      "implementation": {
+        "experiment": "experiments/20261202_reconstruction_fidelity_v1",
+        "entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
+        "real_updates": 32000,
+        "cpu_evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/prescore/replay.json",
+        "release_sha256": "929bfecd084b1a05efcdf9d16be2806f460af5aa6645f63f02e53c363066cfab"
+      },
       "result": {
         "review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
         "evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/evidence.json",
@@ -3827,29 +4584,6 @@
       },
       "automatic_extension": false
     },
-    "moe_continuation": {
-      "experiment": "experiments/20261206_moe_continuation_v1",
-      "release_sha256": "19a6fa896255247291da76f4dead778b867293c0dc3ea812916eee652ffd7b5e",
-      "readme": "experiments/20261206_moe_continuation_v1/README.md",
-      "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
-      "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
-      "status": "completed_partial_gains_below_gate",
-      "seeds": [
-        42,
-        43
-      ],
-      "parent_step": 8192,
-      "final_step": 16384,
-      "updates_per_seed": 8192,
-      "lr": 2e-05,
-      "completed_runs": 2,
-      "comparator": "own_8192",
-      "independent_confirmation": "unopened",
-      "result": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/continuation-decision.json",
-      "review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
-      "decision": "partial_gains_below_gate",
-      "new_fit_queued": false
-    },
     "kline_embedding_cumulative_findings": {
       "reference_use": "固定 P3 对照历史价位，逐根四价一跳内约 6%。",
       "retained_findings": [
@@ -3878,7 +4612,7 @@
       "untested_alternative": "固定状态总长度、每组 24 维及解码接口，在组内按时间顺序拼接四个六维投影；对照原有的组内加权汇总。",
       "training_queued": false,
       "continuation_question": {
-        "priority": "registered_user_operated",
+        "priority": "completed_development",
         "sources": [
           "moe-42",
           "moe-43"
@@ -3904,8 +4638,32 @@
         ],
         "previous_diagnostic_encoder_updates": 0,
         "p3_role": "选择交付版本时参考已有的同面板成绩。",
-        "training_queued": true
+        "training_queued": false,
+        "development_review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md"
       }
+    },
+    "moe_continuation": {
+      "experiment": "experiments/20261206_moe_continuation_v1",
+      "release_sha256": "19a6fa896255247291da76f4dead778b867293c0dc3ea812916eee652ffd7b5e",
+      "readme": "experiments/20261206_moe_continuation_v1/README.md",
+      "entrypoint": "experiments/20261206_moe_continuation_v1/scripts/autodl.sh",
+      "audit": "experiments/20261206_moe_continuation_v1/reports/prescore/review.md",
+      "status": "completed_partial_gains_below_gate",
+      "seeds": [
+        42,
+        43
+      ],
+      "parent_step": 8192,
+      "final_step": 16384,
+      "updates_per_seed": 8192,
+      "lr": 2e-05,
+      "completed_runs": 2,
+      "comparator": "own_8192",
+      "independent_confirmation": "unopened",
+      "result": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/continuation-decision.json",
+      "review": "experiments/20261206_moe_continuation_v1/reports/20261206_development_146b96d1/review.md",
+      "decision": "partial_gains_below_gate",
+      "new_fit_queued": false
     },
     "moe_minute_memory": {
       "experiment": "experiments/20261206_moe_minute_memory_v1",
@@ -3914,7 +4672,7 @@
       "decision_rules": "experiments/20261206_moe_minute_memory_v1/DECISION.md",
       "entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
       "audit": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-      "status": "moe_minute_memory_ready_for_user_cuda",
+      "status": "moe_minute_memory_training_in_progress",
       "variants": [
         "control",
         "memory",
@@ -3949,6 +4707,35 @@
         "verified_close_anchors": 512,
         "far_turns_beyond_64_wall_minutes": 2609,
         "real_child_runs_reviewed": 0
+      },
+      "latest_run_status": {
+        "source": "user_pasted_autodl_console",
+        "first_formal_run": "control-42",
+        "last_reported_global_step": 16580,
+        "additional_updates_observed": 196,
+        "estimate_full_matrix_updates_hours": 30.0,
+        "completed_runs_evidenced": 0,
+        "development_verdict_available": false
+      },
+      "multiscale_scope_review": {
+        "report": "experiments/20261206_moe_minute_memory_v1/reports/20261206_multiscale_support/review.md",
+        "report_sha256": "e52fe68f647152a1b7dff3786ab548582bffee3a535a166d0dffb28a90eb758f",
+        "windows": 512,
+        "windows_with_at_least_8_bars_older_than_all_finer_inputs": {
+          "5m": 445,
+          "15m": 352,
+          "60m": 271
+        },
+        "status": "development_target_availability_only",
+        "new_training_queued": false
+      },
+      "single_frequency_training_option": {
+        "status": "proposal_with_data_arithmetic",
+        "report": "experiments/20261206_moe_minute_memory_v1/reports/20261206_minute_sequence_scope/review.md",
+        "report_sha256": "7f6460d3f6a9ca1ab1b965f19c0d518af3a76a2d13b212056f3fed6b04ddf8cf",
+        "median_minute_slots_covering_explicit_inputs": 3166,
+        "panel_size": 512,
+        "additional_training_queued": false
       }
     },
     "active_specification": "moe_minute_memory"
@@ -4867,7 +5654,467 @@
       "seed": 315,
       "within_frozen_hours": true
     },
-    "pca_representations": 2
+    "pca_representations": 2,
+    "scope": "Archived first-batch budget; active from-scratch limits are in current_plan.reconstruction_fidelity.budget."
+  },
+  "historical_operational_snapshot_before_route_consolidation": {
+    "execution_gates": [
+      {
+        "gate": "data",
+        "items": [
+          "reconciled stable delivery, duplicate/revision provenance, calendar, versioned units and as-of scope",
+          "complete history/warmup support; no future labels",
+          "calendar slots, per-endpoint block ceiling, valid facts from shared inputs, price-to-anchor connectivity, per-field loss support and coverage",
+          "parent/child identities, 37-minute natural label support and eligibility for legal full-summary collision pairs",
+          "separate frozen pools for clean, masked and three independently eligible description horizons; hide source minutes before all aggregates, first Value, metadata and summaries; hidden-value counterfactual"
+        ],
+        "status": "passed_for_frozen_source_unit_research_only",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+        "remaining": "historical unit/calendar/asof-use expansion and exhaustive cross-view support not certified"
+      },
+      {
+        "gate": "independent_support",
+        "items": [
+          "original-content and source-weight exposure",
+          "train-only scales and all baselines",
+          "held-out dates/products and market-time blocks; V13 open",
+          "minimum support, class counts and detectable uncertainty before scores"
+        ],
+        "status": "development_complete_blocks_qualified_holdout_independence_open",
+        "coverage_evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/market_weeks.csv.gz",
+        "development_evidence": "experiments/20261202_state_allocation_v6/configs/selection_design.json",
+        "study_result": "512 precommitted cases. 9/18 weeks: 22/12 occupied and 20/10 whole blocks jointly supporting all 21 metrics, against a minimum of 8 whole blocks at each scale. Final confirmation is separate."
+      },
+      {
+        "gate": "budget",
+        "items": [
+          "4 joint E/D/A fits (paired 2×2) plus 7 fresh frozen-description fits, 6 closed-form order fits, 1 train-only PCA fit for 2 representations and 2 history ridge families",
+          "optional at most4 common direct history fits on development trigger only",
+          "N/N_U/N_H, microbatch/precision, compute, disk, latency and restore",
+          "qualify the proposed 32/16/16 task examples and 1/0.25/0.10 task-mean weights before scores; record qualified exposure and per-task cost"
+        ],
+        "status": "locked_for_audited_source_unit_research",
+        "evidence": "experiments/20261202_state_allocation_v6/configs/protocol.json",
+        "remaining": "Target-device throughput, actual training cost and deployment limits are measured separately. Paired prescore hardware trials select the common microbatch; diagnostic fits remain capped."
+      },
+      {
+        "gate": "acceptance",
+        "items": [
+          "per-field raw O/H/L/C physical tolerances and coverage for promised scope, and physical tolerances for the exact packaged descriptive readout; set before scores",
+          "R/U, near/wicks/activity/tails and residual noninferiority",
+          "separate learned benefit over matched analytic controls; familywise paired bounds",
+          "stop decisions and near-zero handling predeclared"
+        ],
+        "status": "retain_P2_on_development_formal_use_open"
+      },
+      {
+        "gate": "implementation",
+        "items": [
+          "explicit implementation authorization",
+          "independent released version and pushed identity",
+          "AutoDL numerical/gradient/checkpoint preflight",
+          "complete offsite asset SHA receipt"
+        ],
+        "status": "four_main_checkpoints_matched_frozen_outer_verified_main_outer_pending",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_off_instance_e5cd957b5a23/review.md"
+      }
+    ],
+    "stage_sequence": [
+      {
+        "order": 1,
+        "name": "data_and_question",
+        "ids": [
+          "F01",
+          "F02",
+          "F04",
+          "F10",
+          "F11",
+          "V13"
+        ],
+        "status": "source_unit_scope_reverified_formal_use_scope_open",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/prescore/qualification.json",
+        "title_zh": "划定两套模型共用的样本范围",
+        "progress_zh": "新训练/验证/开发日期已锁定。核完 2,382 份月份文件、两张涨跌表和逐期限训练曝光。",
+        "deliverable_zh": "核定按品种、时期和用途共用的正式样本范围。"
+      },
+      {
+        "order": 2,
+        "name": "architecture_information_flow_and_bounded_run_card",
+        "ids": [
+          "F01",
+          "F05",
+          "F11"
+        ],
+        "status": "research_resources_locked_formal_physical_limits_open",
+        "title_zh": "锁定验收误差和运行预算",
+        "progress_zh": "四次各 1,000 更新、共同开发题、两尺度选型判据和设备微批选择规则均已冻结。",
+        "deliverable_zh": "两套模型共用一份验收表和运行说明，在看模型分数前定稿。"
+      },
+      {
+        "order": 3,
+        "name": "implementation_and_real_preflight",
+        "ids": [
+          "F01",
+          "F05",
+          "F10",
+          "F11"
+        ],
+        "status": "cuda_preflight_and_four_runs_evidenced",
+        "title_zh": "实现模型并检查能否可靠运行",
+        "progress_zh": "四份开发训练包中的预检身份、四个末步和冻结包引用一致。",
+        "deliverable_zh": "可从固定版本恢复的独立实验，以及 AutoDL CUDA 运行前检查记录。",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_off_instance_e5cd957b5a23/review.md"
+      },
+      {
+        "order": 4,
+        "name": "matched_three_task_pretraining_then_fresh_frozen_readouts",
+        "ids": [
+          "F01",
+          "F05",
+          "F10",
+          "F11"
+        ],
+        "status": "stopped_at_cap_no_architecture_qualified",
+        "title_zh": "同批混训，再冻结比较",
+        "progress_zh": "8 组均完成 3,000 步，加强逐根监督的 4 组完成 5,000 步。P2 未过波幅及分钟方向，P3 未过分钟方向。",
+        "deliverable_zh": "用同一批样本报告各项成绩与成本。现有样本能否支持“学到额外顺序信息”的结论，单独判断。",
+        "evidence": "experiments/20261202_state_allocation_v6/reports/20261202_off_instance_e5cd957b5a23/review.md",
+        "p2_price_review": "experiments/20261202_state_allocation_v6/reports/20261202_p2_price_gallery/review.md",
+        "paired_price_review": "experiments/20261202_state_allocation_v6/reports/20261202_paired_price_baseline/review.md",
+        "reconstruction_evidence": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md"
+      },
+      {
+        "order": 5,
+        "name": "independent_confirmation_and_asset_delivery",
+        "ids": [
+          "F11",
+          "V13"
+        ],
+        "status": "reconstruction_not_qualified_independent_confirmation_unopened",
+        "title_zh": "独立确认并交付",
+        "progress_zh": "本轮已核 12 份阶段导出回执。完整权重包的离机校验待办，近期重建没有触发独立确认。",
+        "deliverable_zh": "交付通过验收的用途、覆盖和失效范围，附可恢复资产及离机哈希回执。"
+      }
+    ],
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "开发效果及独立确认。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "AutoDL 真实父包初始报价等价。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "八路正式更新与同种子曝光链。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "同面板八份终点评分，随后才考虑独立确认。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "AutoDL 运行数据及缓存身份。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
+        "remaining": "真实 CUDA 资源、每路整包重放及离机 SHA。"
+      }
+    },
+    "design_rationale": {
+      "data": {
+        "why": "固定日历槽避免缺口压缩时间；相同观察才能公平核对确定性事实。",
+        "old_lesson": "单合约、尺度/预热可追溯、缺失不当零。",
+        "new_reasoning": "16 根同周期完整块及严格早于 t 的寻址，缺块保留单根评价，三个训练期文件算术有限。"
+      },
+      "architecture": {
+        "why": "用等字数比较自由学习和部分显式储存的整套状态。",
+        "old_lesson": "内部位置不冒充完整bar状态、避免旁路、固定头差不等于信息丢失。",
+        "new_reasoning": "共享区间主干及物理相位；P3 的正交/单纯形/边界投影可核实，缓存和有效位计入成本。"
+      },
+      "training": {
+        "why": "把还原、上下文填空和直接概括行情的梯度给同一个状态，两套架构在每一步拥有相同的任务和读出机会。",
+        "old_lesson": "完整上下文与所有合格位置、真实梯度诊断、同起点同预算。",
+        "new_reasoning": "同标签和更新机会。P3 的兄弟查询只在校正中使用，展开梯度、吞吐与费用如实计入。"
+      },
+      "evaluation": {
+        "why": "对照由历史重建后计算的答案、直接描述和新用途；U 检验已学描述的泛化，顺序题独立验收。",
+        "old_lesson": "共同题目、新读头公平机会、尾部保护、独立留出与工程/科学状态区分。",
+        "new_reasoning": "同摘要 PCA、正交剩余价格和冻结顺序任务防止把写入数字重读一遍称为学习突破。"
+      }
+    },
+    "document_policy": {
+      "execution_entry": "docs/babel/BABEL_ROADMAP.md",
+      "machine_mirror": "docs/babel/BABEL_ROADMAP.json",
+      "folder_entry": "README.md",
+      "current_body": "rolling-end-state 为满窗末状态与两项训练建议。latent-only-relations 保留时间和输入约定，短前缀仅为早期算例。旧报价架构与实验分别保留当时口径。",
+      "history": "pinned Git evidence only; no legacy checkout/import dependency",
+      "new_duplicate_explanation_documents": false,
+      "legacy_paths": "not shipped on clean branch",
+      "bound_evidence": "unchanged",
+      "current_branch": "codex/babel-next",
+      "current_integrated_plan": "current_plan",
+      "architecture_figure": {
+        "roadmap_anchor": "single-period-architecture",
+        "format": "Mermaid for the earlier price-supervised proposal",
+        "current_design_text": "rolling-end-state"
+      },
+      "architecture_decisions": {
+        "roadmap_anchor": "architecture-decisions",
+        "review_anchor": "architecture-checks",
+        "rule": "When a mechanism is changed or condensed, keep its purpose, current disposition, and immutable design/decision source in the existing roadmap."
+      },
+      "current_review_anchor": "rolling-end-state",
+      "reader_guide": {
+        "roadmap_anchor": "single-period-sequence",
+        "predecessor": {
+          "commit": "76b6ad2f758346caa5d2437f3b269106badf6713",
+          "markdown_source": "https://github.com/BardanYu2025/obson/blob/76b6ad2f758346caa5d2437f3b269106badf6713/docs/babel/BABEL_ROADMAP.md#L34-L43",
+          "status": "superseded_before_training",
+          "roles": [
+            "reference",
+            "candidate"
+          ],
+          "recipes": [
+            {
+              "id": "P0",
+              "structure": "plain causal transformer",
+              "E_and_D_loss": "L_clean"
+            },
+            {
+              "id": "P1",
+              "structure": "interval_relation_and_first_layer_Value",
+              "E_and_D_loss": "L_clean+0.25L_mask"
+            }
+          ]
+        },
+        "current_matrix": "current_plan.matrix",
+        "relationship": "Both current arms inherit P1 interval and first-Value paths and use the same three tasks each update. The comparison concerns memory allocation plus readout. P0/P1 and the superseded full-history-only P2/P3 protocol each have immutable source records.",
+        "first_read_anchors": [
+          "current-review",
+          "research-questions",
+          "work-sequence",
+          "input-views",
+          "model-architecture",
+          "training-tasks",
+          "delivery-criteria"
+        ],
+        "requirements_anchor": "requirement-fit",
+        "model_recipes_anchor": "model-recipes",
+        "research_questions_anchor": "research-questions",
+        "work_sequence_anchor": "work-sequence",
+        "next_deliverable_anchor": "next-deliverable",
+        "order_source": "stage_sequence",
+        "active_order_meaning": "既有字段 active_order 列出参与本轮的议题。实际工作先后见 stage_sequence，一个阶段可同时涉及多个议题。",
+        "completed_milestones": [
+          {
+            "date": "2026-11-24",
+            "work": "逐文件盘点真实月份合约，固定来源、时间与哈希。",
+            "kind": "data_inventory_completed",
+            "evidence": "experiments/20261124_minute_audit_v1/reports/20261124/summary.json"
+          },
+          {
+            "date_from": "2026-11-25",
+            "date_through": "2026-11-27",
+            "work": "隔离旧研究，写定首批两套状态的模型设计、同一步三任务及冻结后评测方案。",
+            "kind": "design_documented",
+            "evidence": "docs/babel/BABEL_ROADMAP.md#model-architecture"
+          },
+          {
+            "date": "2026-11-27",
+            "work": "已下载月份合约的原价可回读范围、分类与顺序标签资格已按端点核对并复算。",
+            "kind": "completed_months_source_qualification",
+            "evidence": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/qualification.md"
+          },
+          {
+            "date": "2026-11-27",
+            "work": "核对严格完整描述的品种和分期覆盖、后期构造配对的市场周，整理每项用途当前的可验证范围。",
+            "kind": "completed_months_use_scope_review",
+            "evidence": "docs/babel/BABEL_ROADMAP.md#next-deliverable"
+          }
+        ],
+        "experiment_analysis": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#analysis-principles",
+        "user_replies": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#reply-principles",
+        "first_batch_decision_anchor": "first-batch-decision"
+      },
+      "architecture_reference": {
+        "path": "docs/babel/BABEL_MODEL_ARCHITECTURE.md",
+        "purpose": "User-requested standalone tensor walkthrough and implementation checks for the P2/P3 comparison. The roadmap and current_plan remain the research protocol.",
+        "architecture_anchor": "tensor-walk",
+        "code_checks_anchor": "implementation-checks",
+        "arithmetic_anchor": "arithmetic-fixtures",
+        "arithmetic_command": ".venv/bin/python -m doctest -v docs/babel/BABEL_MODEL_ARCHITECTURE.md"
+      },
+      "archived_roadmap_appendix": "https://github.com/BardanYu2025/obson/blob/044597e06001d175293559237ffb52a8daf86e14/docs/babel/BABEL_ROADMAP.md#L832-L921",
+      "project_brief": {
+        "file": "docs/babel/期货行情还原与识别项目简报.docx",
+        "as_of": "2026-11-30",
+        "scope": "面向管理层的一页项目全景，覆盖最终用途、当前进度、基础模型与应用的分阶段交付，以及需另行立项的未来走势研究",
+        "technical_source": "docs/babel/BABEL_ROADMAP.md"
+      },
+      "owner_roadmap": {
+        "file": "docs/babel/期货行情模型项目路线图.docx",
+        "as_of": "2026-11-30",
+        "scope": "面向项目负责人的研究路线图，以同一收盘时刻串起项目进度、数据处理、模型架构、价格与投影的数学原理、同轮混训、评测选型和分用途交付",
+        "technical_source": "docs/babel/BABEL_ROADMAP.md"
+      },
+      "historical_architecture_figure": {
+        "roadmap_anchor": "model-architecture",
+        "image": "docs/babel/figures/babel_state_architecture.png",
+        "editable_source": "docs/babel/figures/babel_state_architecture.mmd",
+        "scope": "Per arm/seed one E and one shared D with four serial FiLM blocks for readback and completion. A maps the clean state to 18 descriptions during the same optimizer step. Dashed edge shows fresh post-freeze probes.",
+        "details": [
+          {
+            "roadmap_anchor": "interval-attention",
+            "image": "docs/babel/figures/babel_interval_attention.png",
+            "editable_source": "docs/babel/figures/babel_interval_attention.mmd"
+          },
+          {
+            "roadmap_anchor": "film-history-decoder",
+            "image": "docs/babel/figures/babel_film_decoder.png",
+            "editable_source": "docs/babel/figures/babel_film_decoder.mmd"
+          }
+        ]
+      }
+    },
+    "revision_record": {
+      "reason": "用户要求以现有路线为基础，系统优化 K 线表征。固定容量的学习价值须独立于已写入统计检验。",
+      "supersedes_unexecuted_design_commit": "76b6ad2f758346caa5d2437f3b269106badf6713",
+      "superseded_scope": "Unexecuted P0/P1 recipes with confounded architecture and mask usage, 4+6 and optional width grid. P2 and P3 share the backbone and sampling protocol.",
+      "completed_experiments_reinterpreted": false,
+      "new_neural_code": false,
+      "new_infrastructure_code": false,
+      "new_training": false,
+      "joint_pretraining_revision": {
+        "date": "2026-11-27",
+        "previous_P2_P3_commit": "8a15f57c6e1780e97b3cb17d236593d416aad87a",
+        "previous_scope": "Both arms used clean readback only; masked history was conditional and description was post-freeze only. Superseded before any training.",
+        "current_scope": "Same P2/P3 model comparison; both use simultaneous three-task updates. Cite model ID and source revision to identify a protocol.",
+        "new_training": false
+      },
+      "requirements_review_20261127": {
+        "parent_commit": "015f3768e33da49f734021f6736e33fdceda5093",
+        "question": "Do the actual inputs, mixed update and delivery tests answer the stated historical reconstruction and current-market description needs?",
+        "status": "design_and_bounded_arithmetic",
+        "changes": "Correct earlier single-task prose and plain-Transformer comparison wording, specify raw quote and delivered descriptor readout checks, test what the held-out order label adds beyond trained descriptors. No change to the two-arm matrix, primary training objective or existing upgrade thresholds."
+      },
+      "source_qualification_20261127": {
+        "source_commit": "95026dcd7d10e8924e03cc30d83a065f3d5152c8",
+        "summary": "experiments/20261127_history_qualification_v1/reports/completed_months_20261127/summary.json",
+        "neural_code": false,
+        "model_trained": false
+      },
+      "route_and_principles_20261127": {
+        "base_commit": "024b2c828437b9f59c5b27999ef5c97b1c4573e9",
+        "scope": "Use-specific source coverage and analysis/reporting protocol before index delivery.",
+        "evidence_key": "current_plan.data.scope_review_20261127",
+        "design_changes": [
+          "Joint task populations and scope",
+          "Physical-source cutoff wording",
+          "Attribution of output correction without refitting",
+          "Three-class macro recall and missing-class handling",
+          "Controlled-pair market-week support",
+          "Attention cost/preflight and equal-information check"
+        ],
+        "new_experiment_or_model_fit": false
+      }
+    }
+  },
+  "active_block_experts_release": {
+    "experiment": "experiments/20261203_block_detail_experts_v1",
+    "release_sha256": "eb131dc8d10c4f6372a3e9fece2d6fb7d27e157c76b71bea4751c4509c9d4165",
+    "status": "completed_fixed_selected_for_independent_confirmation",
+    "decision": "experiments/20261203_block_detail_experts_v1/DECISION.md",
+    "readme": "experiments/20261203_block_detail_experts_v1/README.md",
+    "entrypoint": "experiments/20261203_block_detail_experts_v1/scripts/first_batch.sh",
+    "prescore": "experiments/20261203_block_detail_experts_v1/reports/prescore/review.md",
+    "parents": "experiments/20261203_block_detail_experts_v1/configs/parents.json",
+    "developed": true,
+    "cuda_execution_evidenced": true,
+    "scientific_outcome": "fixed",
+    "result_review": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/review.md",
+    "decision_receipt": "experiments/20261203_block_detail_experts_v1/reports/20261205_decision_1770d9ef/expert-decision.json",
+    "prices_sha256": "34cd7176ae9cee881f5945803929777fc98dc5415d53d2f75f10a0744e995efb",
+    "two_seed_results": {
+      "level_reduction_percent": [
+        12.56,
+        14.08
+      ],
+      "fixed_net_interior_hits_vs_parent": [
+        34,
+        51
+      ],
+      "gated_net_interior_hits_vs_fixed": [
+        -21,
+        4
+      ],
+      "gated_net_interior_hits_vs_static": [
+        0,
+        -1
+      ]
+    },
+    "automatic_extension": false,
+    "independent_confirmation": "pending",
+    "off_instance_weight_sha256_verified": 0
+  },
+  "active_adjacent_release": {
+    "experiment": "experiments/20261203_adjacent_state_supervision_v1",
+    "release_sha256": "15324614611feef810a1023709f0981ff0fd3ac9c49c6bc3052216160453f5ed",
+    "status": "completed_stop_no_reproducible_gain",
+    "entrypoint": "experiments/20261203_adjacent_state_supervision_v1/scripts/first_batch.sh",
+    "decision": "experiments/20261203_adjacent_state_supervision_v1/DECISION.md",
+    "readme": "experiments/20261203_adjacent_state_supervision_v1/README.md",
+    "prescore": "experiments/20261203_adjacent_state_supervision_v1/reports/prescore/review.md",
+    "parent_manifest": "experiments/20261203_adjacent_state_supervision_v1/configs/parents.json",
+    "last_result": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md",
+    "latest_partial_report": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_disk_interruption_a9206084/review.md",
+    "final_report": "experiments/20261203_adjacent_state_supervision_v1/reports/20261203_decision_fe91b012/review.md",
+    "source_receipt_sha256": "fe91b012ec621197ec0bb16fe759a6da645c700929d1a526cb37e1955f773210"
+  },
+  "active_readout_release": {
+    "experiment": "experiments/20261203_frozen_readout_v1",
+    "release_sha256": "6803160acd68c31d9565a174ed9f4899db0a28c3378846c341b8af5e2a5a9774",
+    "status": "closed_no_reproducible_gain",
+    "entrypoint": "experiments/20261203_frozen_readout_v1/scripts/first_batch.sh",
+    "readme": "experiments/20261203_frozen_readout_v1/README.md",
+    "decision": "experiments/20261203_frozen_readout_v1/DECISION.md",
+    "prescore": "experiments/20261203_frozen_readout_v1/reports/prescore/review.md",
+    "panel_sha256": "a07e1a15a3307a4a6f69dcc4bea5cc958d250a36fe11a99d3bc7197d3599fd4e",
+    "source_checkpoints": "experiments/20261203_frozen_readout_v1/configs/parents.json",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F10",
+      "F11"
+    ],
+    "decision_receipt_sha256": "ce7888b76394b45c2c278f89b3e4520f9bd3cb8f31e2968b8c8a70ba0a99186a",
+    "result_review": "experiments/20261203_frozen_readout_v1/reports/20261203_decision_ce7888b7/review.md"
+  },
+  "active_reconstruction_release": {
+    "experiment": "experiments/20261202_reconstruction_fidelity_v1",
+    "release_sha256": "929bfecd084b1a05efcdf9d16be2806f460af5aa6645f63f02e53c363066cfab",
+    "initialization": "from step zero, zero old parameter or optimizer inputs",
+    "status": "stopped_at_cap_no_architecture_qualified",
+    "entrypoint": "experiments/20261202_reconstruction_fidelity_v1/scripts/first_batch.sh",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F10",
+      "F11"
+    ],
+    "stage_end": 3000,
+    "cap": 5000,
+    "readme": "experiments/20261202_reconstruction_fidelity_v1/README.md",
+    "validation_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_validation_607e010f/review.md",
+    "price_shape_decomposition_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_shape_error_8a8bb933/review.md",
+    "level_shape_output_mix_review": "experiments/20261202_reconstruction_fidelity_v1/reports/20261203_level_shape_mix_8a8bb933/review.md"
   },
   "active_kline_embedding_release": {
     "experiment": "experiments/20261205_kline_embedding_v2",
@@ -4948,7 +6195,7 @@
     "decision_rules": "experiments/20261206_moe_minute_memory_v1/DECISION.md",
     "entrypoint": "experiments/20261206_moe_minute_memory_v1/scripts/autodl.sh",
     "audit": "experiments/20261206_moe_minute_memory_v1/reports/prescore/review.md",
-    "status": "moe_minute_memory_ready_for_user_cuda",
+    "status": "stop_requested_last_remote_process_state_unconfirmed",
     "variants": [
       "control",
       "memory",
@@ -4983,6 +6230,35 @@
       "verified_close_anchors": 512,
       "far_turns_beyond_64_wall_minutes": 2609,
       "real_child_runs_reviewed": 0
+    },
+    "latest_run_status": {
+      "source": "user_pasted_autodl_console",
+      "first_formal_run": "control-42",
+      "last_reported_global_step": 16580,
+      "additional_updates_observed": 196,
+      "estimate_full_matrix_updates_hours": 30.0,
+      "completed_runs_evidenced": 0,
+      "development_verdict_available": false
+    },
+    "multiscale_scope_review": {
+      "report": "experiments/20261206_moe_minute_memory_v1/reports/20261206_multiscale_support/review.md",
+      "report_sha256": "e52fe68f647152a1b7dff3786ab548582bffee3a535a166d0dffb28a90eb758f",
+      "windows": 512,
+      "windows_with_at_least_8_bars_older_than_all_finer_inputs": {
+        "5m": 445,
+        "15m": 352,
+        "60m": 271
+      },
+      "status": "development_target_availability_only",
+      "new_training_queued": false
+    },
+    "single_frequency_training_option": {
+      "status": "proposal_with_data_arithmetic",
+      "report": "experiments/20261206_moe_minute_memory_v1/reports/20261206_minute_sequence_scope/review.md",
+      "report_sha256": "7f6460d3f6a9ca1ab1b965f19c0d518af3a76a2d13b212056f3fed6b04ddf8cf",
+      "median_minute_slots_covering_explicit_inputs": 3166,
+      "panel_size": 512,
+      "additional_training_queued": false
     }
   }
 }
