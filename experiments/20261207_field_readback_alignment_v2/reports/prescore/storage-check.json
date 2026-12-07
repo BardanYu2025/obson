@@ -1,0 +1,42 @@
+{
+  "isolated_cpu_tests_passed": 6,
+  "cuda_run": false,
+  "training_started": false,
+  "published_training_release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
+  "previous_diagnostic_release_sha256": "b2469ef39774923f8df547dfb7dc02fdb918127aa6d689711c4896e6ac11c650",
+  "predecessor_file_differences": [
+    "README.md",
+    "configs/provenance.json",
+    "experiment.json",
+    "scripts/autodl.sh",
+    "src/run.py",
+    "tests/test_alignment.py"
+  ],
+  "paths_checked": [
+    "fresh data disk with complete parent",
+    "incomplete data-disk copy falls back to complete system-disk parent",
+    "explicit parent wins or reports first missing file",
+    "BABEL_WORK fallback",
+    "explicit output, default output",
+    "reused previous complete audit, missing member or changed hash refused"
+  ],
+  "startup_command_blocks_bash_checked": 2,
+  "autodl_script_argument_forwarding": {
+    "training": [
+      "-m",
+      "src.cli",
+      "run",
+      "--work",
+      "/root/autodl-tmp/babel-single-period-v2"
+    ],
+    "diagnostic": [
+      "-m",
+      "src.run",
+      "--parent",
+      "<input>",
+      "--output",
+      "<destination>"
+    ]
+  },
+  "wrapper_check": "Shell launchers exercised using an argument-recording interpreter. No GPU or market weights were used."
+}

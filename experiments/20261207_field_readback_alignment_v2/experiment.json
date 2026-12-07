@@ -1,0 +1,44 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261207_field_readback_alignment_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F10",
+    "F11"
+  ],
+  "question": "在同一冻结状态、同一独立开发窗和栏地址上，检索、固定基点读数与无候选重建分别取回了什么？",
+  "predecessor": {
+    "experiment": "20261207_field_readback_alignment_v1",
+    "commit": "dd13129243a5d9d5aa336dc8b5a61ce5f0e0b8ed",
+    "release_sha256": "b2469ef39774923f8df547dfb7dc02fdb918127aa6d689711c4896e6ac11c650",
+    "scope": "AutoDL storage paths and reuse of verified completed diagnostics. Identical frozen training parent, fields, scoring and panels."
+  },
+  "entrypoints": {
+    "audit": "scripts/autodl.sh",
+    "evaluate": "src/compare.py",
+    "export": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/align.py",
+    "src/assets.py",
+    "src/common.py",
+    "src/compare.py",
+    "src/features.py",
+    "src/gallery.py",
+    "src/model.py",
+    "src/reader.py",
+    "src/report.py",
+    "src/run.py",
+    "src/turns.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/protocol.json",
+    "configs/provenance.json"
+  ]
+}

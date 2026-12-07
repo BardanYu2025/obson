@@ -29,6 +29,8 @@
       "F11"
     ],
     "ready_entrypoint": "experiments/20261207_single_period_memory_v2/scripts/autodl.sh",
+    "training_work_argument": ["--work", "/root/autodl-tmp/babel-single-period-v2"],
+    "autodl_disk_instructions": "experiments/20261207_field_readback_alignment_v2/README.md#autodl",
     "automatic_reruns": false,
     "roadmap_anchor": "current-next",
     "remote_run_started": false
@@ -588,7 +590,8 @@
       "strict_quote_order": "diagnostic_only",
       "attribution": "实际评分检验冻结状态与固定小读出的联合能力。一次失败不能分开定位编码损失与读出损失。",
       "same_bar_diagnostic": {
-        "experiment": "experiments/20261207_field_readback_alignment_v1",
+        "experiment": "experiments/20261207_field_readback_alignment_v2",
+        "preceding_diagnostic": "experiments/20261207_field_readback_alignment_v1",
         "parent": "experiments/20261207_single_period_memory_v2",
         "parent_release_sha256": "72f717e054fcfafeaf0370624260bfe159f9dcfa7e55ed8f57ba21a7f0b00932",
         "implementation": "ready_for_autodl",
@@ -605,7 +608,10 @@
         "evidence": ["same_window_candidates", "fixed_numeric_grid", "frozen_quote_reader", "wrong_nonoverlapping_state", "previous_close_drift"],
         "unit": "one state, same address and timestamp per bar; exact equivalent field rank, simple basis points and turn at the same center",
         "decision_role": "diagnostic only; joint failure cannot identify encoder loss",
-        "entrypoint": "experiments/20261207_field_readback_alignment_v1/scripts/autodl.sh"
+        "entrypoint": "experiments/20261207_field_readback_alignment_v2/scripts/autodl.sh",
+        "default_output": "/root/autodl-tmp/babel-field-readback",
+        "training_input_search_order": ["/root/autodl-tmp/babel-single-period-v2", "BABEL_WORK", "/root/babel-single-period-v2"],
+        "review_package": "/root/autodl-tmp/babel-field-readback/field-readback-review.tar.gz"
       }
     },
     "previous_fixed_address_price_supervised_proposal": {
