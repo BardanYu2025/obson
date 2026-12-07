@@ -22,7 +22,9 @@
 
 2026-12-06 四路单状态重建完成，保留固定 P3。该轮 F02/F10/F11 用 20261206_minute_turn_localization_v1 对固定 P3 与 MoE 各两种子做机制诊断。原编码器全程冻结，真实权重仍由用户在 AutoDL 运行。
 
-2026-12-07 起，当前路线与下一项交付见 [同周期满窗方案](docs/babel/BABEL_ROADMAP.md#current-stages)。上文各次实验按其当时协议归档。该次交付为方案整理。用户随后授权编码并指定 32G 单卡。当前实施入口为 [同周期满窗实验](experiments/20261207_single_period_memory_v3/README.md)，真实训练由用户在 AutoDL 启动。
+2026-12-07 起，当前路线与下一项交付见 [同周期满窗方案](docs/babel/BABEL_ROADMAP.md#current-stages)。上文各次实验按其当时协议归档。该次交付为方案整理。用户随后授权编码并指定 32G 单卡。当时实施入口为 [同周期满窗实验](experiments/20261207_single_period_memory_v3/README.md)，真实训练由用户在 AutoDL 启动。
+
+2026-12-08 用户授权纯价格、等深编码解码。现行实验为 [512 根端到端价格重建](experiments/20261208_price_autoencoder_v1/README.md)。单状态 768 维，编码与解码各 16 层，双种子各 8,192 步，由用户在 32G 单卡 AutoDL 启动。
 
 ## 每个实验是独立版本目录（强制）
 
