@@ -1,0 +1,72 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261208_price_autoencoder_96g_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261208_price_autoencoder_v1",
+    "commit": "5797bfde5542323f4bc21880742a543cf2de3c1a",
+    "release_sha256": "31ac23a982f02fc51f8f9b54f2350c2bd314969137d0a08125b0f7a768e877dc",
+    "impact": "Independent 96 GB, 24-hour width and training scale trial. Same 512→768 price-only topology, 16+16 depth, objective, frozen panels and thresholds. Fresh formal seeds and timing-only preselected common horizon."
+  },
+  "initialization": "independent fresh seeds 42 and 43",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/package.py",
+    "inference": "src/inference.py",
+    "verify_restore": "src/cli.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/baseline.py",
+    "src/budget.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/evaluate.py",
+    "src/gallery.py",
+    "src/inference.py",
+    "src/input_audit.py",
+    "src/loss.py",
+    "src/model.py",
+    "src/package.py",
+    "src/prepare.py",
+    "src/prescore.py",
+    "src/prices.py",
+    "src/probe.py",
+    "src/runtime.py",
+    "src/score.py",
+    "src/supervise.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/exposure.json",
+    "configs/market-source.json",
+    "configs/panels.json",
+    "configs/probe.json",
+    "configs/provenance.json",
+    "configs/qualified.json",
+    "configs/scales.json",
+    "configs/sources.json.gz"
+  ]
+}

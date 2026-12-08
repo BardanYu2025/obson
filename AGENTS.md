@@ -24,7 +24,9 @@
 
 2026-12-07 起，当前路线与下一项交付见 [同周期满窗方案](docs/babel/BABEL_ROADMAP.md#current-stages)。上文各次实验按其当时协议归档。该次交付为方案整理。用户随后授权编码并指定 32G 单卡。当时实施入口为 [同周期满窗实验](experiments/20261207_single_period_memory_v3/README.md)，真实训练由用户在 AutoDL 启动。
 
-2026-12-08 用户授权纯价格、等深编码解码。现行实验为 [512 根端到端价格重建](experiments/20261208_price_autoencoder_v1/README.md)。单状态 768 维，编码与解码各 16 层，双种子各 8,192 步，由用户在 32G 单卡 AutoDL 启动。
+2026-12-08 用户授权纯价格、等深编码解码。原 32G 实验为 [512 根端到端价格重建](experiments/20261208_price_autoencoder_v1/README.md)。单状态 768 维，编码与解码各 16 层，双种子各 8,192 步，由用户在 32G 单卡 AutoDL 启动。
+
+2026-12-08 用户说明仅可申请 96G RTX PRO 6000，希望全程在 24 小时内。现行[大卡限时试训](experiments/20261208_price_autoencoder_96g_v1/README.md)仍由用户在 AutoDL 启动。两个正式种子共用开训前按速度选择的预算。正式训练、开发与可能的独立确认均受同一截止时间约束。
 
 ## 每个实验是独立版本目录（强制）
 

@@ -1,52 +1,86 @@
 {
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-08",
-  "current_iteration": "single_period_price_autoencoder",
-  "current_iteration_scope": "从一个768维状态端到端还原同合约同周期512根K线。纯价格与时间边界输入，训练与推理共用等深解码器。",
+  "current_iteration": "single_period_price_autoencoder_wide_96g_24h",
+  "current_iteration_scope": "单卡24小时，在一个768维状态、相同的512根和三组价格损失上验证加宽等深架构；主问题为1分钟回看65–256根的价位与同位转折。",
   "current_work_mode": {
-    "mode": "price_autoencoder_release_ready_for_user_autodl",
+    "mode": "width_scaled_price_autoencoder_ready_for_user_autodl",
     "training_code": true,
     "remote_operation": false
   },
-  "active_phase": "implementation_and_data_arithmetic_complete_awaiting_cuda",
+  "active_phase": "implementation_ready_96g_24h_awaiting_gpu",
   "active_order": [
-    "单卡预检与恢复",
-    "双种子从零各8192步",
-    "末步开发还原",
-    "仅入围的1或5分钟格子允许独立确认"
+    "限时启动，核验缓存、吞吐与重放",
+    "开训前锁定双种子同一步数",
+    "只在训练期做四窗拟合检查",
+    "两种子从零训练及同位末步开发检验",
+    "按启动时的选项在共同通过的范围独立确认和打包"
   ],
   "active_training_budget": {
     "seeds": [
       42,
       43
     ],
-    "steps_per_seed": 8192,
-    "total_planned_updates": 16384,
+    "step_tiers_per_seed": [
+      32768,
+      24576,
+      16384,
+      12288,
+      8192
+    ],
+    "steps_per_seed": "selected before either formal seed from measured timings",
+    "total_planned_updates_range": [
+      16384,
+      65536
+    ],
     "formal_steps_completed": 0,
+    "wall_hours": 24,
+    "wall_includes": [
+      "dependency setup",
+      "cache verification/preparation",
+      "throughput preflight",
+      "training-only fit control",
+      "both training seeds",
+      "development",
+      "exports and clean restores",
+      "requested conditional confirmation"
+    ],
+    "scope": "first script launch through termination, same deadline on resume",
     "pairs_per_update": 16,
     "windows_per_update": 32,
-    "windows_per_seed": 262144,
-    "training_clock": "one AdamW update after both windows in all 16 pairs",
-    "automatic_extensions": false,
+    "windows_per_seed_range": [
+      262144,
+      1048576
+    ],
+    "reserve_seconds": 10800,
+    "rate_margin": 1.2,
     "checkpoint_every": 256,
     "fit_diagnostics_steps": [
       0,
       256,
       1024,
       4096,
-      8192
-    ]
+      8192,
+      12288,
+      16384,
+      24576,
+      32768
+    ],
+    "automatic_extensions": false
   },
   "next_after_active": {
-    "action": "user_runs_autodl",
-    "entrypoint": "experiments/20261208_price_autoencoder_v1/scripts/autodl.sh",
+    "action": "user_runs_autodl_96g",
+    "entrypoint": "experiments/20261208_price_autoencoder_96g_v1/scripts/autodl.sh",
     "args": [
-      "run"
+      "run",
+      "--confirm-if-qualified"
     ],
-    "work": "/root/autodl-tmp/babel-price-autoencoder-v1",
+    "work": "/root/autodl-tmp/babel-price-autoencoder-96g",
     "review": "download/development-review.tar.gz",
+    "conditional_confirmation": "download/final-review.tar.gz",
+    "budget_stop": "download/time-budget-stop.json",
     "ready_for_cuda": true,
-    "cuda_started": false
+    "cuda_started_by_assistant": false
   },
   "current_task_ids": [
     "F01",
@@ -61,7 +95,7 @@
       0,
       0
     ],
-    "input_and_dct_arithmetic": "experiments/20261208_price_autoencoder_v1/reports/prescore/input-inverse.json",
+    "input_and_dct_arithmetic": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/input-inverse.json",
     "previous_recipe_status": "预算结束；旧价位和影线的细分范围有待旧父报告。"
   },
   "document_policy": {
@@ -144,7 +178,7 @@
     },
     {
       "stage": 2,
-      "deliverable": "纯价格等深架构、训练和预设判据",
+      "deliverable": "96G 加宽等深模型、双种子限时训练和预设判据",
       "status": "implemented"
     },
     {
@@ -164,16 +198,16 @@
     }
   ],
   "execution_gates": [
-    "verify release, actual raw/cache SHA and support",
-    "probe full update, all three gradients, two-step optimizer and single-state price replay",
-    "run two fixed seeds and confirm pre-bound exposure at every checkpoint",
-    "evaluate last checkpoints against fixed addresses and comparators",
-    "confirm eligible joint scope once; off-instance SHA required for asset delivery"
+    "persist one 24h clock from launcher before environment setup",
+    "verify source/cache and replay two actual optimizer updates",
+    "select common target by guarded timing only, freeze plan before 4-window fit control",
+    "two fresh seeds, same precommitted examples and horizon",
+    "development, optionally confirm qualified 1/5min cells, clean-restore packages; no verdict from incomplete jobs"
   ],
   "current_plan": {
     "status": "sealed_for_user_gpu",
     "roadmap_anchor": "current-encoder",
-    "experiment": "experiments/20261208_price_autoencoder_v1",
+    "experiment": "experiments/20261208_price_autoencoder_96g_v1",
     "implementation_authorized": true,
     "data": {
       "family": "month_contracts",
@@ -195,14 +229,14 @@
       ],
       "no_period_identifier": true,
       "quantity_inputs_or_targets": false,
-      "sources": "experiments/20261208_price_autoencoder_v1/configs/sources.json.gz",
-      "frozen_cache": "experiments/20261208_price_autoencoder_v1/configs/qualified.json"
+      "sources": "experiments/20261208_price_autoencoder_96g_v1/configs/sources.json.gz",
+      "frozen_cache": "experiments/20261208_price_autoencoder_96g_v1/configs/qualified.json"
     },
     "encoder": {
       "depth": 16,
-      "width": 768,
-      "heads": 12,
-      "ff": 2048,
+      "width": 1024,
+      "heads": 16,
+      "ff": 2816,
       "state_shape": [
         "B",
         768
@@ -211,12 +245,12 @@
     },
     "decoder": {
       "depth": 16,
-      "width": 384,
-      "heads": 6,
-      "ff": 1024,
+      "width": 768,
+      "heads": 12,
+      "ff": 2048,
       "addresses": 512,
       "read_per_address": 16,
-      "flow": "z -> [B,512,16] distinct learned full-state projections -> 384+address -> 16 bidirectional self-attention blocks conditioned by z -> 4 outputs",
+      "flow": "z -> [B,512,16] distinct full-state projections -> 768+address -> 16 bidirectional blocks conditioned by z -> 4 continuous fields",
       "output_log_bp": [
         "log(close/first_open)",
         "log(close/open)",
@@ -225,7 +259,7 @@
       ],
       "output_scale": 10000,
       "anchor": "first-open used after decoder; level[0]=body[0]",
-      "learnable_parameters": 158369028,
+      "learnable_parameters": 345616900,
       "public_state_bytes": 3072
     },
     "training": {
@@ -250,9 +284,24 @@
         8.978004493525882,
         15.856838751228167
       ],
-      "source": "experiments/20261208_price_autoencoder_v1/src/loss.py",
-      "formal_updates_per_seed": 8192,
-      "selection": "last only; no reader calibration or auxiliary classification"
+      "source": "experiments/20261208_price_autoencoder_96g_v1/src/loss.py",
+      "selection": "last only; no reader calibration or auxiliary classification",
+      "formal_step_tiers": [
+        32768,
+        24576,
+        16384,
+        12288,
+        8192
+      ],
+      "fit_control": {
+        "seed": 6301,
+        "steps": 128,
+        "training_source_pairs": 4,
+        "selects_model_or_budget": false
+      },
+      "budget_file": "plan.json",
+      "device_gib": 96,
+      "allocator_max_gib": 84
     },
     "evaluation": {
       "groups": [
@@ -312,11 +361,14 @@
       "turn_precision": 0.55,
       "turn_recall": 0.5,
       "maximum_false_rate": 0.15,
-      "protocol": "experiments/20261208_price_autoencoder_v1/DECISION.md",
-      "two_seeds_required": true
+      "protocol": "experiments/20261208_price_autoencoder_96g_v1/DECISION.md",
+      "two_seeds_required": true,
+      "primary": "1-minute, ages 65–256: both seeds independently pass price and exact-center turning-point gates",
+      "full_range": "Pass every eligible age band for that capability; turn has no center at age zero",
+      "confirm": "only the development-nominated intersection; explicit run switch, same deadline"
     },
-    "release_sha256": "31ac23a982f02fc51f8f9b54f2350c2bd314969137d0a08125b0f7a768e877dc",
-    "prescore_review": "experiments/20261208_price_autoencoder_v1/reports/prescore/review.md"
+    "prescore_review": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/review.md",
+    "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903"
   },
   "review": {
     "purpose": {
@@ -326,17 +378,17 @@
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "6→198→768；16层因果末位置；一个768维状态经各位置投影、16层位置自注意力和全状态调制产生512组四个连续量。",
+      "evidence": "16/16层，1024/768宽，历史仅通过一个768维末状态；全宽合成前向实测。",
       "remaining": "真实 CUDA 显存、吞吐及可读距离等待运行。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "路径、实体影线、带方向的相邻变化三等份；转折边并集。两种子的8192步源地址、三种周期的固定尺度已封存。",
+      "evidence": "相同损失、面板与前8192步采样摘要，可延至32768步；两种子同档，独立四窗拟合检查。",
       "remaining": "双种子的优化与真实报价表现待运行。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "按同一锚和市场时间块对照 DCT、平线和错配状态，分别判定价位、影线、同位峰谷。",
+      "evidence": "沿用固定物理判据，事前指定一分钟65–256档的价位与转折，独立确认只打开共同达线范围。",
       "remaining": "15 分钟确认仅两块；60 分钟无满窗；最终集未打开。"
     },
     "data": {
@@ -346,13 +398,13 @@
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "21项独立实验测试、12项仓库守卫测试、完整尺寸合成前向、独立进程合成权重恢复、真实缓存及配置复算；真实单卡入口内置两次完整更新与价格重放。",
-      "remaining": "用户的 CUDA 预检、真实完整包恢复与离机校验待回执。"
+      "evidence": "标准库限时启动、同一截止时间、实测吞吐择档、独立子进程恢复、超时打断进程组与未完成状态。",
+      "remaining": "等待真实96G卡的预检、实际档位、双种子结果及离机哈希。"
     }
   },
   "design_rationale": {
     "data": "同一周期在原生分辨率训练和评分。",
-    "architecture": "每个位置可读整个末状态，深层解码协调相邻走势。",
+    "architecture": "等深结构加宽以检验该方法的规模上限，固定一个768维输出、地址读法和三项物理损失。",
     "training": "相同物理输出同时接受价位、形态、有符号转折监督。",
     "evaluation": "同容量数学压缩、错配状态与固定真实面板区分贴价与记住分钟峰谷。"
   },
@@ -429,7 +481,7 @@
       "title": "从头混合训练与完整历史覆盖",
       "current_status": "ready_for_cuda",
       "current_role": "同一步回传路径、实体影线、带转折的相邻涨跌三组连续损失。",
-      "implementation": "experiments/20261208_price_autoencoder_v1",
+      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
       "execution": "awaiting_user_gpu",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0"
@@ -440,7 +492,7 @@
       "title": "可变历史、长短状态与在线记忆",
       "current_status": "ready_for_cuda",
       "current_role": "按五个历史距离核对同一末状态的行情。",
-      "implementation": "experiments/20261208_price_autoencoder_v1",
+      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
       "execution": "awaiting_user_gpu",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1"
@@ -473,7 +525,7 @@
       "title": "宽度、层数、头数与信息组织",
       "current_status": "ready_for_cuda",
       "current_role": "从单个768维状态定址512根，等深解码共同训练。",
-      "implementation": "experiments/20261208_price_autoencoder_v1",
+      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
       "execution": "awaiting_user_gpu",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4"
@@ -539,7 +591,7 @@
       "title": "冻结用途、重建阶段退出与可用模型交付",
       "current_status": "ready_for_cuda",
       "current_role": "真实价位、影线、同位峰谷分别确认与交付。",
-      "implementation": "experiments/20261208_price_autoencoder_v1",
+      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
       "execution": "awaiting_user_gpu",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10"
@@ -558,11 +610,10 @@
   ],
   "revision_record": {
     "date": "2026-12-08",
-    "topic": "price_only_equal_depth_autoencoder",
-    "previous_active_commit": "eb555dcf6b8dde74150df00b829de4a8c5c72cad",
-    "previous_active_json": "https://github.com/BardanYu2025/obson/blob/eb555dcf6b8dde74150df00b829de4a8c5c72cad/docs/babel/BABEL_ROADMAP.json",
-    "previous_event": "20261208_same_panel_classification_localization",
-    "new_experiment": "experiments/20261208_price_autoencoder_v1",
+    "topic": "96g_24h_bounded_scale_trial",
+    "previous_event": "20261208_price_autoencoder_prescore_release",
+    "previous_active_commit": "5797bfde5542323f4bc21880742a543cf2de3c1a",
+    "new_experiment": "experiments/20261208_price_autoencoder_96g_v1",
     "trained_neural_models": 0
   },
   "previous_work_mode_20261206": {
@@ -5579,5 +5630,13 @@
       "panel_size": 512,
       "additional_training_queued": false
     }
+  },
+  "previous_price_autoencoder_32g": {
+    "experiment": "experiments/20261208_price_autoencoder_v1",
+    "release_sha256": "31ac23a982f02fc51f8f9b54f2350c2bd314969137d0a08125b0f7a768e877dc",
+    "source_commit": "5797bfde5542323f4bc21880742a543cf2de3c1a",
+    "parameters": 158369028,
+    "steps_per_seed": 8192,
+    "cuda_result_received": false
   }
 }
