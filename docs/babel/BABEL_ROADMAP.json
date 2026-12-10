@@ -451,6 +451,44 @@
           "43": 27
         },
         "attribution": "分钟输出对换窗反应极弱。原涨跌损失能区分所检验的局部起伏方向。编码汇总与解码读取的贡献尚未分离。"
+      },
+      "output_level_loss_gradient": {
+        "report": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.md",
+        "data": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.json",
+        "period_min": 1,
+        "lag_centers": [
+          65,
+          256
+        ],
+        "matched_windows": 238,
+        "paired_market_blocks": 27,
+        "turns_by_seed": {
+          "42": {
+            "peak": {
+              "observed": 8218,
+              "hits_before_any_change": 0,
+              "both_legs_pushed_in_true_directions": 8100
+            },
+            "valley": {
+              "observed": 8198,
+              "hits_before_any_change": 0,
+              "both_legs_pushed_in_true_directions": 8088
+            }
+          },
+          "43": {
+            "peak": {
+              "observed": 8218,
+              "hits_before_any_change": 0,
+              "both_legs_pushed_in_true_directions": 8100
+            },
+            "valley": {
+              "observed": 8198,
+              "hits_before_any_change": 0,
+              "both_legs_pushed_in_true_directions": 8087
+            }
+          }
+        },
+        "interpretation": "将各窗的输出收盘作为可分别调节的变量。98.6% 的真实峰谷在两腿上都有同向局部修正。实际网络参数能否实现这些修正尚待定位。"
       }
     }
   },
