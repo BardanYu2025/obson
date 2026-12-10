@@ -28,6 +28,8 @@
 
 2026-12-08 用户说明仅可申请 96G RTX PRO 6000，希望全程在 24 小时内。现行[大卡限时试训](experiments/20261208_price_autoencoder_96g_v1/README.md)仍由用户在 AutoDL 启动。两个正式种子共用开训前按速度选择的预算。正式训练、开发与可能的独立确认均受同一截止时间约束。
 
+2026-12-10 的[开发复核](experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md)已关闭 96G 纯价格配方。两个种子均完成 32,768 步，最终留出封存，完整权重离机回执仍待核对。当前无排队训练。
+
 ## 每个实验是独立版本目录（强制）
 
 1. 所有实验放在`experiments/<YYYYMMDD>_<question>_vN/`。一个有界问题及其匹配对照同目录，不为每个seed复制实验。

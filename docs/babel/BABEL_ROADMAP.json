@@ -1,21 +1,16 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "current_iteration": "single_period_price_autoencoder_wide_96g_24h",
   "current_iteration_scope": "单卡24小时，在一个768维状态、相同的512根和三组价格损失上验证加宽等深架构；主问题为1分钟回看65–256根的价位与同位转折。",
   "current_work_mode": {
-    "mode": "width_scaled_price_autoencoder_ready_for_user_autodl",
+    "mode": "96g_price_reconstruction_development_closed",
     "training_code": true,
-    "remote_operation": false
+    "remote_operation": false,
+    "new_training_queued": false
   },
-  "active_phase": "implementation_ready_96g_24h_awaiting_gpu",
-  "active_order": [
-    "限时启动，核验缓存、吞吐与重放",
-    "开训前锁定双种子同一步数",
-    "只在训练期做四窗拟合检查",
-    "两种子从零训练及同位末步开发检验",
-    "按启动时的选项在共同通过的范围独立确认和打包"
-  ],
+  "active_phase": "development_closed_no_qualified_scope",
+  "active_order": [],
   "active_training_budget": {
     "seeds": [
       42,
@@ -28,12 +23,12 @@
       12288,
       8192
     ],
-    "steps_per_seed": "selected before either formal seed from measured timings",
+    "steps_per_seed": 32768,
     "total_planned_updates_range": [
       16384,
       65536
     ],
-    "formal_steps_completed": 0,
+    "formal_steps_completed": 65536,
     "wall_hours": 24,
     "wall_includes": [
       "dependency setup",
@@ -66,21 +61,26 @@
       24576,
       32768
     ],
-    "automatic_extensions": false
+    "automatic_extensions": false,
+    "formal_steps_by_seed": {
+      "42": 32768,
+      "43": 32768
+    },
+    "windows_per_seed": 1048576,
+    "selected_micro_pairs": 16,
+    "remaining_authorized_updates": 0,
+    "expected_hours_after_lock": 9.14098335271279,
+    "observed_hours_launch_to_development_receipt": 6.089124362137582
   },
   "next_after_active": {
-    "action": "user_runs_autodl_96g",
-    "entrypoint": "experiments/20261208_price_autoencoder_96g_v1/scripts/autodl.sh",
-    "args": [
-      "run",
-      "--confirm-if-qualified"
+    "action": "retain_and_verify_off_instance_archives",
+    "new_training_queued": false,
+    "remote_packages": [
+      "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-42.tar.gz",
+      "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-43.tar.gz"
     ],
-    "work": "/root/autodl-tmp/babel-price-autoencoder-96g",
-    "review": "download/development-review.tar.gz",
-    "conditional_confirmation": "download/final-review.tar.gz",
-    "budget_stop": "download/time-budget-stop.json",
-    "ready_for_cuda": true,
-    "cuda_started_by_assistant": false
+    "evidence": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+    "conditional_mechanism_question": "固定原权重，在同一批分钟转折上比较汇总前局部编码和 768 维末状态。新的读出能从末状态找回转折才支持原读法受限，两路都失败不充分定位。"
   },
   "current_task_ids": [
     "F01",
@@ -96,7 +96,8 @@
       0
     ],
     "input_and_dct_arithmetic": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/input-inverse.json",
-    "previous_recipe_status": "预算结束；旧价位和影线的细分范围有待旧父报告。"
+    "previous_recipe_status": "预算结束；旧价位和影线的细分范围有待旧父报告。",
+    "latest_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -179,17 +180,17 @@
     {
       "stage": 2,
       "deliverable": "96G 加宽等深模型、双种子限时训练和预设判据",
-      "status": "implemented"
+      "status": "trained_two_fresh_seeds"
     },
     {
       "stage": 3,
       "deliverable": "双种子CUDA训练与分距离开发输出",
-      "status": "awaiting_run"
+      "status": "development_recounted_no_gates_met"
     },
     {
       "stage": 4,
       "deliverable": "入围范围独立确认和可重放权重",
-      "status": "conditional"
+      "status": "final_unopened_remote_restores_passed_off_instance_receipts_pending"
     },
     {
       "stage": 5,
@@ -205,7 +206,7 @@
     "development, optionally confirm qualified 1/5min cells, clean-restore packages; no verdict from incomplete jobs"
   ],
   "current_plan": {
-    "status": "sealed_for_user_gpu",
+    "status": "completed_development_recipe_closed",
     "roadmap_anchor": "current-encoder",
     "experiment": "experiments/20261208_price_autoencoder_96g_v1",
     "implementation_authorized": true,
@@ -368,38 +369,100 @@
       "confirm": "only the development-nominated intersection; explicit run switch, same deadline"
     },
     "prescore_review": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/review.md",
-    "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903"
+    "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903",
+    "result": {
+      "review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+      "recount": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/audit.json",
+      "code": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
+      "outer_sha256": "8232febd66d3cf22b3ca9a3c1025d82fb0322a5aafab34d13ef9fbd89ff3e5a5",
+      "primary_one_minute_65_to_256": {
+        "status": "joint_gate_not_met",
+        "price": false,
+        "wicks": false,
+        "turn": false,
+        "by_seed": {
+          "42": {
+            "price": false,
+            "wicks": false,
+            "turn": false
+          },
+          "43": {
+            "price": false,
+            "wicks": false,
+            "turn": false
+          }
+        }
+      },
+      "qualified_scope": {},
+      "final_scored": false,
+      "eligible_primary_windows": 238,
+      "primary_market_blocks": 27,
+      "primary_true_peaks": 8218,
+      "primary_true_valleys": 8198,
+      "primary_peak_hits": [
+        0,
+        0
+      ],
+      "primary_valley_hits": [
+        0,
+        0
+      ],
+      "age_200_four_within_5bp": {
+        "seed_42": 7,
+        "seed_43": 1,
+        "dct_768": 178,
+        "flat": 3,
+        "of": 238
+      },
+      "four_seen_training_windows_fit_check": true,
+      "independent_raw_recount": {
+        "contracts": 334,
+        "verified_raw_parquets": 334,
+        "checked_windows": 768,
+        "bar_occurrences": 393216,
+        "maximum_raw_ohlc_difference": 0.0
+      },
+      "clean_cuda_restores": [
+        42,
+        43
+      ],
+      "off_instance_full_weight_checksums_pending": [
+        42,
+        43
+      ],
+      "automatic_extension": false
+    }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "每根收盘交付单一状态，按真实历史的价格、形态、转折验收。",
-      "remaining": "通用描述、相似检索等用途须另验。"
+      "evidence": "完成开分前指定的单态 512 根历史还原验证，价位与转折主问题未达线，配方结案。",
+      "remaining": "通用描述及检索等用途须另验。"
     },
     "architecture": {
-      "status": "pass_for_scope",
-      "evidence": "16/16层，1024/768宽，历史仅通过一个768维末状态；全宽合成前向实测。",
-      "remaining": "真实 CUDA 显存、吞吐及可读距离等待运行。"
+      "status": "open",
+      "evidence": "16+16 层、一个 768 维端口可在四段已见行情上拟合转折。DCT 同容量能保留更多价位信息。",
+      "remaining": "汇总前、末状态与原解码器之间尚缺可分辨的冻结读出比较。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "相同损失、面板与前8192步采样摘要，可延至32768步；两种子同档，独立四窗拟合检查。",
-      "remaining": "双种子的优化与真实报价表现待运行。"
+      "evidence": "双种子各 32768 步，曝光摘要逐一复算。同批八个训练期一分钟窗口到 24576 步转折召回均为零，末段频繁裁剪。",
+      "remaining": "现有监测不能把梯度峰值定为失败原因，也无法从四个被抽查参数定位全网最大梯度。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "沿用固定物理判据，事前指定一分钟65–256档的价位与转折，独立确认只打开共同达线范围。",
-      "remaining": "15 分钟确认仅两块；60 分钟无满窗；最终集未打开。"
+      "evidence": "逐根复算 30 格与 999 次市场块重采样。所有可评分周期、距离与能力均未获单个种子通过。",
+      "remaining": "最终留出保持封存。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "真实缓存/来源身份已核，1/5/15分钟的配对开发窗可由实际价格输入与窗首开盘反算。",
-      "remaining": "原价依赖保存实际窗首开盘。"
+      "evidence": "334 个真实月份文件核对哈希，三周期 393216 根窗口内记录重新聚合与包内价格完全一致。",
+      "remaining": "这些是窗口内出现数，包含跨周期和窗口重用。60 分钟无满窗。"
     },
     "engineering": {
-      "status": "pass_for_scope",
-      "evidence": "标准库限时启动、同一截止时间、实测吞吐择档、独立子进程恢复、超时打断进程组与未完成状态。",
-      "remaining": "等待真实96G卡的预检、实际档位、双种子结果及离机哈希。"
+      "status": "open",
+      "evidence": "24 小时内走完训练、开发、导出和远端干净恢复。两个回执绑定各自的开发权重 SHA。",
+      "remaining": "本次只有复核包和权重回执，完整权重离机 SHA 待核。"
     }
   },
   "design_rationale": {
@@ -609,12 +672,13 @@
     }
   ],
   "revision_record": {
-    "date": "2026-12-08",
-    "topic": "96g_24h_bounded_scale_trial",
-    "previous_event": "20261208_price_autoencoder_prescore_release",
-    "previous_active_commit": "5797bfde5542323f4bc21880742a543cf2de3c1a",
-    "new_experiment": "experiments/20261208_price_autoencoder_96g_v1",
-    "trained_neural_models": 0
+    "date": "2026-12-10",
+    "topic": "96g_24h_development_closed",
+    "parent_event": "20261208_price_autoencoder_96g_24h_release",
+    "release_commit": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
+    "trained_neural_models": 2,
+    "additional_training_queued": false,
+    "review_path": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
