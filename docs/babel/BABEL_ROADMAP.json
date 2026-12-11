@@ -4,14 +4,14 @@
   "current_iteration": "local_price_reconstruction",
   "current_iteration_scope": "同一步局部比例、路径和转折监督；同种子初值配对比较累计解码与直接价位，四路共同稳定化。",
   "current_work_mode": {
-    "mode": "code_ready_cuda_pending",
+    "mode": "cuda_preflight_completed_first_launch_stopped_at_disk_gate",
     "training_code": true,
     "remote_operation": false,
     "new_training_queued": true,
     "assistant_started_real_training": false,
     "frozen_diagnostic": "delivered_without_received_result_not_prerequisite_or_automatic_queue"
   },
-  "active_phase": "awaiting_user_autodl_local_price_matrix",
+  "active_phase": "awaiting_disk_space_and_run_status_on_original_clock",
   "active_order": [
     "F01",
     "F02",
@@ -60,7 +60,10 @@
     "pairs_per_update": 16,
     "encoded_windows_per_update": 32,
     "fit_control_steps_each_arm": 512,
-    "automatic_extensions": false
+    "automatic_extensions": false,
+    "locked_steps_each_run": 32768,
+    "locked_micro_pairs": 16,
+    "reported_guarded_matrix_hours": 16.35
   },
   "next_after_active": {
     "action": "review_all_four_runs_on_same_development_windows",
@@ -178,7 +181,7 @@
     {
       "stage": 4,
       "deliverable": "局部累计与直接价位四路匹配代码",
-      "status": "code_ready_cuda_pending"
+      "status": "cuda_preflight_completed_first_launch_stopped_at_disk_gate"
     },
     {
       "stage": 5,
@@ -203,7 +206,7 @@
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "code_ready_cuda_pending",
+    "status": "cuda_preflight_completed_first_launch_stopped_at_disk_gate",
     "roadmap_anchor": "current-next",
     "experiment": "experiments/20261211_local_price_reconstruction_v1",
     "implementation_authorized": true,
@@ -257,7 +260,12 @@
       "calibration": "once training-only, bounded inverse median state-gradient scale, common weights frozen for all runs",
       "period_specific_normalization": "training only, no model period feature",
       "full_parameter_audit_every": 256,
-      "actual_adamw_delta_audited": true
+      "actual_adamw_delta_audited": true,
+      "reported_locked_weights": [
+        0.3313521153000107,
+        0.23189292733176828,
+        0.436754957368221
+      ]
     },
     "evaluation": {
       "primary_period": 1,
@@ -280,7 +288,7 @@
       "governance_tests": 12,
       "independent_clean_source_tests": 43,
       "cache_and_address_arithmetic": true,
-      "cuda_execution": "pending user launch",
+      "cuda_execution": "user log shows both arms benchmarked and common plan locked",
       "pretraining_manual_audit": {
         "date": "2026-12-11",
         "report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_pretraining_line_audit/review.md",
@@ -293,7 +301,8 @@
         "local_cumulative_max_roundtrip_error_bp": 0.00029648103749835286,
         "loss_max_absolute_difference": 6.4563641724579846e-09,
         "meaning": "manual code and arithmetic consistency; not learned reconstruction accuracy or CUDA acceptance"
-      }
+      },
+      "autodl_preflight_log_review": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_autodl_disk_gate_67006053/review.md"
     },
     "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa"
   },
@@ -309,9 +318,9 @@
       "remaining": "真实CUDA数值、编码可读性与收益待测"
     },
     "training": {
-      "status": "code_and_synthetic_checked",
-      "evidence": "同种子指纹、共同损失/曝光/预算；全批分项梯度与实际AdamW变化合成核对",
-      "remaining": "真实校准权重、稳定性和收敛待测"
+      "status": "calibration_and_plan_reported",
+      "evidence": "AutoDL 日志记录三项共同校准权重、微批16对和四路各32768步的共同预算",
+      "remaining": "四窗拟合、正式步数、梯度与收敛待回执"
     },
     "validation": {
       "status": "protocol_locked",
@@ -319,14 +328,14 @@
       "remaining": "开发/独立确认未执行"
     },
     "data": {
-      "status": "arithmetic_reproduced",
-      "evidence": "五个固定配置复算一致，新尺度仅训练期、周期不入网络",
-      "remaining": "AutoDL核对上传数据与缓存身份"
+      "status": "cache_identity_verified_in_autodl_log",
+      "evidence": "复用旧96G行情缓存，AutoDL日志显示市场切分及1/5/15分钟满窗核验通过",
+      "remaining": "完整来源与指纹回执待核"
     },
     "engineering": {
-      "status": "local_pass_cuda_pending",
-      "evidence": "43项合成、12项治理、独立目录与双解码完整包合成恢复",
-      "remaining": "GPU速度/容量、完整CUDA恢复及离机资产未验"
+      "status": "cuda_benchmarked_first_launch_stopped_at_disk_gate",
+      "evidence": "两臂共同微批测速完成，首次空间门槛40.6 GiB，数据盘可用31.9 GiB",
+      "remaining": "再次启动仅见数据核验，当前空间、训练进度和完整正式包待确认"
     }
   },
   "design_rationale": {
