@@ -4,14 +4,14 @@
   "current_iteration": "local_price_reconstruction",
   "current_iteration_scope": "同一步局部比例、路径和转折监督；同种子初值配对比较累计解码与直接价位，四路共同稳定化。",
   "current_work_mode": {
-    "mode": "cuda_preflight_completed_first_launch_stopped_at_disk_gate",
+    "mode": "cuda_preflight_completed_disk_recovered_awaiting_resume",
     "training_code": true,
     "remote_operation": false,
     "new_training_queued": true,
     "assistant_started_real_training": false,
     "frozen_diagnostic": "delivered_without_received_result_not_prerequisite_or_automatic_queue"
   },
-  "active_phase": "awaiting_disk_space_and_run_status_on_original_clock",
+  "active_phase": "awaiting_user_resume_on_original_clock",
   "active_order": [
     "F01",
     "F02",
@@ -181,7 +181,7 @@
     {
       "stage": 4,
       "deliverable": "局部累计与直接价位四路匹配代码",
-      "status": "cuda_preflight_completed_first_launch_stopped_at_disk_gate"
+      "status": "cuda_preflight_completed_disk_recovered_awaiting_resume"
     },
     {
       "stage": 5,
@@ -206,7 +206,7 @@
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "cuda_preflight_completed_first_launch_stopped_at_disk_gate",
+    "status": "cuda_preflight_completed_disk_recovered_awaiting_resume",
     "roadmap_anchor": "current-next",
     "experiment": "experiments/20261211_local_price_reconstruction_v1",
     "implementation_authorized": true,
@@ -307,9 +307,12 @@
         "implementation": "tools/reclaim_babel_disk.py",
         "review": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_disk_reclaim/review.md",
         "synthetic_filesystem_checks": 8,
-        "execution": "pending_user_autodl",
+        "execution": "user_stdout_reports_completed",
         "raw_data_and_trained_model_paths_protected": true,
-        "archive_receipts_and_full_contents_verified_before_extract_removal": true
+        "archive_receipts_and_full_contents_verified_before_extract_removal": true,
+        "execution_report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_disk_reclaim/execution.json",
+        "available_gib_reported": 42.2,
+        "observed_increase_gib_reported": 8.65
       }
     },
     "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa"
@@ -341,9 +344,9 @@
       "remaining": "完整来源与指纹回执待核"
     },
     "engineering": {
-      "status": "cuda_benchmarked_first_launch_stopped_at_disk_gate",
-      "evidence": "两臂共同微批测速完成，首次空间门槛40.6 GiB，数据盘可用31.9 GiB",
-      "remaining": "再次启动仅见数据核验，当前空间、训练进度和完整正式包待确认"
+      "status": "disk_recovered_after_cuda_preflight",
+      "evidence": "AutoDL用户回报整理后可用42.20 GiB，高于实测开训门槛40.6 GiB",
+      "remaining": "原时钟剩余时间、拟合与正式训练、完整包待执行回报"
     }
   },
   "design_rationale": {
