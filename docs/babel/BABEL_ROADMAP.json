@@ -4,14 +4,14 @@
   "current_iteration": "local_price_reconstruction",
   "current_iteration_scope": "同一步局部比例、路径和转折监督；同种子初值配对比较累计解码与直接价位，四路共同稳定化。",
   "current_work_mode": {
-    "mode": "cuda_preflight_completed_disk_recovered_awaiting_resume",
+    "mode": "formal_training_in_progress",
     "training_code": true,
     "remote_operation": false,
     "new_training_queued": true,
     "assistant_started_real_training": false,
     "frozen_diagnostic": "delivered_without_received_result_not_prerequisite_or_automatic_queue"
   },
-  "active_phase": "awaiting_user_resume_on_original_clock",
+  "active_phase": "local42_formal_training_reported_step256",
   "active_order": [
     "F01",
     "F02",
@@ -181,7 +181,7 @@
     {
       "stage": 4,
       "deliverable": "局部累计与直接价位四路匹配代码",
-      "status": "cuda_preflight_completed_disk_recovered_awaiting_resume"
+      "status": "formal_training_in_progress"
     },
     {
       "stage": 5,
@@ -206,7 +206,7 @@
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "cuda_preflight_completed_disk_recovered_awaiting_resume",
+    "status": "formal_training_in_progress",
     "roadmap_anchor": "current-next",
     "experiment": "experiments/20261211_local_price_reconstruction_v1",
     "implementation_authorized": true,
@@ -288,7 +288,7 @@
       "governance_tests": 12,
       "independent_clean_source_tests": 43,
       "cache_and_address_arithmetic": true,
-      "cuda_execution": "user log shows both arms benchmarked and common plan locked",
+      "cuda_execution": "User log shows both fit gates passed and local seed 42 formally trained from zero through step 256 of 32768.",
       "pretraining_manual_audit": {
         "date": "2026-12-11",
         "report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_pretraining_line_audit/review.md",
@@ -313,6 +313,14 @@
         "execution_report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_disk_reclaim/execution.json",
         "available_gib_reported": 42.2,
         "observed_increase_gib_reported": 8.65
+      },
+      "formal_start_report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_formal_start/execution.json",
+      "latest_reported_run": {
+        "arm": "local",
+        "seed": 42,
+        "step": 256,
+        "target_steps": 32768,
+        "micro_pairs": 16
       }
     },
     "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa"
@@ -329,9 +337,9 @@
       "remaining": "真实CUDA数值、编码可读性与收益待测"
     },
     "training": {
-      "status": "calibration_and_plan_reported",
-      "evidence": "AutoDL 日志记录三项共同校准权重、微批16对和四路各32768步的共同预算",
-      "remaining": "四窗拟合、正式步数、梯度与收敛待回执"
+      "status": "formal_training_started",
+      "evidence": "两个训练期四窗拟合门槛通过；日志记录local-42从零运行至256/32768步，微批16对。",
+      "remaining": "其余正式更新、另外三路、完整梯度记录与开发还原表现待回执。"
     },
     "validation": {
       "status": "protocol_locked",
@@ -344,9 +352,9 @@
       "remaining": "完整来源与指纹回执待核"
     },
     "engineering": {
-      "status": "disk_recovered_after_cuda_preflight",
-      "evidence": "AutoDL用户回报整理后可用42.20 GiB，高于实测开训门槛40.6 GiB",
-      "remaining": "原时钟剩余时间、拟合与正式训练、完整包待执行回报"
+      "status": "disk_gate_cleared_formal_updates_observed",
+      "evidence": "整理磁盘后进入正式更新；重复启动被supervisor.lock拒绝，已有任务继续输出训练进度。",
+      "remaining": "第256步checkpoint写盘回执、最终耗时、完整包和干净恢复待核。"
     }
   },
   "design_rationale": {
