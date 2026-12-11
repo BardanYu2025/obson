@@ -6,6 +6,8 @@
 
 旧 96G 配方两种子各 32,768 步，分钟主档的 16,416 个真实峰谷均未命中，已结案。输入可算术还原原价，说明输入不是天然缺少这些价格事实；输出端多数修正方向正确，又不能证明网络已经学会。新实现针对局部监督、累计漂移和训练稳定性，同时补上全参数梯度方向证据。本地核对完成不等于 CUDA 或能力通过。[旧结案](../../experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md) · [新发布检查](../../experiments/20261211_local_price_reconstruction_v1/reports/prescore/review.md)
 
+开训前再次沿生产调用链逐行复审，并独立复算三周期 768 窗的累计公式与三项损失、完整 32,768 步采样及四路预算，未发现本次重点范围内的开训阻断错误。源代码、配置、发布 SHA 与启动命令保持不变；真实 CUDA 预检与能力验收仍待执行。[本次逐行审查及边界](../../experiments/20261211_local_price_reconstruction_v1/reports/20261211_pretraining_line_audit/review.md)
+
 <a name="current-stages"></a>
 
 ## 已完成什么，下一步交付什么
