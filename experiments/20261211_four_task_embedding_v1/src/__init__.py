@@ -1,0 +1,1 @@
+"""Single-period price autoencoder."""
