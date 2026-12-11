@@ -5860,6 +5860,54 @@
             }
           },
           "interpretation": "将各窗的输出收盘作为可分别调节的变量。98.6% 的真实峰谷在两腿上都有同向局部修正。实际网络参数能否实现这些修正尚待定位。"
+        },
+        "loss_balance_audit": {
+          "report": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.md",
+          "metrics": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.json",
+          "script": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss_balance.py",
+          "date": "2026-12-11",
+          "source_archive_sha256": "8232febd66d3cf22b3ca9a3c1025d82fb0322a5aafab34d13ef9fbd89ff3e5a5",
+          "scope": "saved_output_derivatives_and_existing_logs_no_neural_execution",
+          "primary_windows": 238,
+          "primary_blocks": 27,
+          "ordinary_vs_turn_regression_output_cosines": {
+            "42": -0.1538971053281364,
+            "43": -0.15332212101292705
+          },
+          "all_task_output_correct_turn_direction_counts": {
+            "42": {
+              "peak": {
+                "observed": 8218,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8100
+              },
+              "valley": {
+                "observed": 8198,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8088
+              }
+            },
+            "43": {
+              "peak": {
+                "observed": 8218,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8100
+              },
+              "valley": {
+                "observed": 8198,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8087
+              }
+            }
+          },
+          "logged_gradient_audits_per_seed": 128,
+          "parameter_task_gradient_angles_available": false,
+          "last_preclip_parameter_gradient_norms": {
+            "42": 70.85,
+            "43": 2286904.25
+          },
+          "interpretation": "普通边与转折边在输出层有局部抵消，全部目标合并后多数真实峰谷仍收到正确方向。总损失允许字段间补偿，后段优化有显著梯度放大；参数层任务冲突仍无方向证据。",
+          "decision_impact": "保持原配方结案和现行冻结逐层读出，不改权重或追加整网训练；读出诊断不冒称梯度冲突诊断。"
         }
       }
     },
