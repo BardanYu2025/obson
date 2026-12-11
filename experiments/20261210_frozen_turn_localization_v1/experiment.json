@@ -1,0 +1,59 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261210_frozen_turn_localization_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261208_price_autoencoder_96g_v1",
+    "commit": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
+    "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903",
+    "impact": "Frozen-parent localization on original minute centers. Only new bounded readouts are fitted."
+  },
+  "initialization": "Frozen step-32768 parents 42 and 43. Fixed training cohort and closed-form readouts.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/scoring.py",
+    "export": "src/delivery.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/common.py",
+    "src/delivery.py",
+    "src/diagnose.py",
+    "src/market.py",
+    "src/model.py",
+    "src/parents.py",
+    "src/prepare.py",
+    "src/prices.py",
+    "src/readout.py",
+    "src/run.py",
+    "src/scoring.py",
+    "src/taps.py"
+  ],
+  "data_manifests": [
+    "configs/diagnostic.json",
+    "configs/cohort.json",
+    "configs/sources.json.gz",
+    "configs/provenance.json"
+  ],
+  "review": {
+    "local": "synthetic execution and real price arithmetic",
+    "cuda": "user launches original-weight extraction and complete clean replay"
+  }
+}

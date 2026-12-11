@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-96G 单卡纯价格模型的两个种子均已完成末步开发评测。[复核、行情叠图和结案决定](20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md) · [封存的训练配置](20261208_price_autoencoder_96g_v1/README.md)。
+当前入口为[固定两个 96G 模型、定位同位转折](20261210_frozen_turn_localization_v1/README.md)。96G 单卡纯价格模型的两个种子均已完成末步开发评测。[原试训结案](20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md)。
 
 一个目录对应一个明确问题及其匹配对照。例如早期 P2/P3 的两种状态分配和成对种子使用同一实验版本，每次运行写独立的 run 目录，共用已冻结的比较协议。
 

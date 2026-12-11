@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-11",
+  "question": "同一分钟、同一峰谷，哪一环节首先读不准",
+  "local_only": true,
+  "checks": {
+    "synthetic_tests": 15,
+    "governance_tests": 12,
+    "clean_directory_tests": 15,
+    "fit_windows": 4096,
+    "fit_contract_overlap": false,
+    "development_paired_windows": 238,
+    "market_blocks": 27,
+    "true_peaks": 8218,
+    "true_valleys": 8198,
+    "fit_input_inverse_max_bp": 0.00024155307448836538,
+    "development_input_inverse_max_bp": 0.0001804235330382653
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "F02/F05，四处连续涨跌、同位转折和错配对照",
+      "remaining": "真实读出结果待AutoDL"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "复制原模型与价格实现的SHA核验，合成hook输出与原forward逐点相等",
+      "remaining": "父权重逐窗数值仅在CUDA预检"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "只有闭式回归系数变化，训练期统计量，原模型requires_grad=False、无优化器",
+      "remaining": "有限特征基的负结果解释边界已写入"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "共享193条边、192中心，方向幅度误报与27市场块配对重采样",
+      "remaining": "同一开发集事后机制定位"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "原缓存SHA、训练窗无合约内重叠、原开发与donor地址、真实峰谷分母一致",
+      "remaining": "现场数据路径由启动检查定位"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "独立目录通过合成测试，资产指定提取、原文件冻结、逐种子恢复与打包幂等",
+      "remaining": "完整父模型CUDA重放及新读出包尚未实际产生"
+    }
+  }
+}

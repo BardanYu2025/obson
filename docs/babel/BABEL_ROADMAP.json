@@ -1,92 +1,52 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-10",
-  "current_iteration": "single_period_price_autoencoder_wide_96g_24h",
-  "current_iteration_scope": "单卡24小时，在一个768维状态、相同的512根和三组价格损失上验证加宽等深架构；主问题为1分钟回看65–256根的价位与同位转折。",
+  "updated": "2026-12-11",
+  "current_iteration": "frozen_turn_localization",
+  "current_iteration_scope": "固定两种子32768步权重，配对比较局部1024、末行1024、768和原解码的分钟转折可读性。",
   "current_work_mode": {
-    "mode": "96g_price_reconstruction_development_closed",
+    "mode": "frozen_parent_diagnostic_ready",
     "training_code": true,
     "remote_operation": false,
-    "new_training_queued": false
+    "new_training_queued": true,
+    "parent_updates": 0
   },
-  "active_phase": "development_closed_no_qualified_scope",
-  "active_order": [],
+  "active_phase": "awaiting_user_autodl_frozen_diagnostic",
+  "active_order": [
+    "F02",
+    "F05"
+  ],
   "active_training_budget": {
     "seeds": [
       42,
       43
     ],
-    "step_tiers_per_seed": [
-      32768,
-      24576,
-      16384,
-      12288,
-      8192
+    "parent_steps": 32768,
+    "parent_updates": 0,
+    "probe_fit_windows": 4096,
+    "periods": [
+      1
     ],
-    "steps_per_seed": 32768,
-    "total_planned_updates_range": [
-      16384,
-      65536
+    "fit_method": "fixed nonlinear features plus ridge regression, one closed-form fit per stage",
+    "readout_stages": [
+      "local",
+      "last",
+      "z"
     ],
-    "formal_steps_completed": 65536,
-    "wall_hours": 24,
-    "wall_includes": [
-      "dependency setup",
-      "cache verification/preparation",
-      "throughput preflight",
-      "training-only fit control",
-      "both training seeds",
-      "development",
-      "exports and clean restores",
-      "requested conditional confirmation"
-    ],
-    "scope": "first script launch through termination, same deadline on resume",
-    "pairs_per_update": 16,
-    "windows_per_update": 32,
-    "windows_per_seed_range": [
-      262144,
-      1048576
-    ],
-    "reserve_seconds": 10800,
-    "rate_margin": 1.2,
-    "checkpoint_every": 256,
-    "fit_diagnostics_steps": [
-      0,
-      256,
-      1024,
-      4096,
-      8192,
-      12288,
-      16384,
-      24576,
-      32768
-    ],
-    "automatic_extensions": false,
-    "formal_steps_by_seed": {
-      "42": 32768,
-      "43": 32768
-    },
-    "windows_per_seed": 1048576,
-    "selected_micro_pairs": 16,
-    "remaining_authorized_updates": 0,
-    "expected_hours_after_lock": 9.14098335271279,
-    "observed_hours_launch_to_development_receipt": 6.089124362137582
+    "fit_blocks_per_seed": 4,
+    "control": "known-content 768 number code",
+    "repeats": 1,
+    "automatic_extensions": false
   },
   "next_after_active": {
-    "action": "retain_and_verify_off_instance_archives",
+    "action": "ingest_same_center_diagnostic_package",
     "new_training_queued": false,
-    "remote_packages": [
-      "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-42.tar.gz",
-      "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-43.tar.gz"
-    ],
-    "evidence": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
-    "conditional_mechanism_question": "固定原权重，在同一批分钟转折上比较汇总前局部编码和 768 维末状态。新的读出能从末状态找回转折才支持原读法受限，两路都失败不充分定位。"
+    "review_package": "/root/autodl-tmp/babel-frozen-turn-localization/download/turn-localization-review.tar.gz",
+    "question": "两种子是否共同支持同一环节的首个可读性下降。",
+    "off_instance_parent_weight_receipts": "pending"
   },
   "current_task_ids": [
-    "F01",
     "F02",
-    "F05",
-    "F11"
+    "F05"
   ],
   "current_reference": {
     "historical_experiment": "20261207_single_period_memory_v3",
@@ -189,308 +149,79 @@
     },
     {
       "stage": 4,
+      "deliverable": "固定权重的同位转折逐层诊断",
+      "status": "code_ready_cuda_pending"
+    },
+    {
+      "stage": 5,
       "deliverable": "入围范围独立确认和可重放权重",
       "status": "final_unopened_remote_restores_passed_off_instance_receipts_pending"
     },
     {
-      "stage": 5,
+      "stage": 6,
       "deliverable": "行情描述和形态检索单独验证",
       "status": "conditional"
     }
   ],
   "execution_gates": [
-    "persist one 24h clock from launcher before environment setup",
-    "verify source/cache and replay two actual optimizer updates",
-    "select common target by guarded timing only, freeze plan before 4-window fit control",
-    "two fresh seeds, same precommitted examples and horizon",
-    "development, optionally confirm qualified 1/5min cells, clean-restore packages; no verdict from incomplete jobs"
+    "verify pinned parent checkpoint identities, old predictions and raw cache for both seeds",
+    "unchanged original forward via hooks, original microbatch and BF16 path",
+    "same fixed training windows, fixed readout basis and regularization",
+    "same original paired development centers, wrong-history and known-content controls",
+    "two seeds must support the same first loss of readability, finite probes limit negative inference",
+    "full-panel clean-process readout replay and hashed standalone diagnostic package"
   ],
   "current_plan": {
-    "status": "completed_development_recipe_closed",
-    "roadmap_anchor": "current-encoder",
-    "experiment": "experiments/20261208_price_autoencoder_96g_v1",
+    "status": "code_ready_cuda_pending",
+    "roadmap_anchor": "current-next",
+    "experiment": "experiments/20261210_frozen_turn_localization_v1",
     "implementation_authorized": true,
     "data": {
-      "family": "month_contracts",
-      "periods_fit": [
-        1,
-        5,
-        15
-      ],
-      "period_60": "no full window",
-      "single_contract_and_period": true,
-      "bars": 512,
-      "neural_inputs": [
-        "asinh(1000 body/open)",
-        "asinh(1000 upper/open)",
-        "asinh(1000 lower/open)",
-        "asinh(1000 opening_gap/prev_close)",
-        "within_window_previous_valid",
-        "log1p(idle_minutes)/8"
-      ],
-      "no_period_identifier": true,
-      "quantity_inputs_or_targets": false,
-      "sources": "experiments/20261208_price_autoencoder_96g_v1/configs/sources.json.gz",
-      "frozen_cache": "experiments/20261208_price_autoencoder_96g_v1/configs/qualified.json"
+      "fit_windows": 4096,
+      "fit_period": 1,
+      "development_windows": 238,
+      "market_blocks": 27,
+      "native_lags": [
+        65,
+        256
+      ]
     },
-    "encoder": {
-      "depth": 16,
-      "width": 1024,
-      "heads": 16,
-      "ff": 2816,
-      "state_shape": [
-        "B",
-        768
+    "parent": {
+      "experiment": "experiments/20261208_price_autoencoder_96g_v1",
+      "checkpoint_steps": 32768,
+      "seeds": [
+        42,
+        43
       ],
-      "information_port": "last causal position, FP32 projection"
+      "frozen": true
     },
-    "decoder": {
-      "depth": 16,
-      "width": 768,
-      "heads": 12,
-      "ff": 2048,
-      "addresses": 512,
-      "read_per_address": 16,
-      "flow": "z -> [B,512,16] distinct full-state projections -> 768+address -> 16 bidirectional blocks conditioned by z -> 4 continuous fields",
-      "output_log_bp": [
-        "log(close/first_open)",
-        "log(close/open)",
-        "log(high/max(open,close))",
-        "log(min(open,close)/low)"
+    "readout": {
+      "sources": [
+        "local per-bar 1024 coordinates",
+        "terminal LayerNorm 1024",
+        "published 768",
+        "original decoder"
       ],
-      "output_scale": 10000,
-      "anchor": "first-open used after decoder; level[0]=body[0]",
-      "learnable_parameters": 345616900,
-      "public_state_bytes": 3072
-    },
-    "training": {
-      "objectives": [
-        "direct close level",
-        "body/upper/lower",
-        "signed adjacent close moves and reversals"
-      ],
-      "budget": [
-        0.3333333333333333,
-        0.3333333333333333,
-        0.3333333333333333
-      ],
-      "turn_edge_share": 0.5,
-      "turn_margin_share_within_edge": 0.25,
-      "margin_formula": "relu((abs(r)+0.5)/2 - sign(r)*pred_r)/s_move",
-      "union_shared_legs": true,
-      "scales_log_bp": [
-        312.01217364973587,
-        15.710922320412122,
-        8.645284536042398,
-        8.978004493525882,
-        15.856838751228167
-      ],
-      "source": "experiments/20261208_price_autoencoder_96g_v1/src/loss.py",
-      "selection": "last only; no reader calibration or auxiliary classification",
-      "formal_step_tiers": [
-        32768,
-        24576,
-        16384,
-        12288,
-        8192
-      ],
-      "fit_control": {
-        "seed": 6301,
-        "steps": 128,
-        "training_source_pairs": 4,
-        "selects_model_or_budget": false
-      },
-      "budget_file": "plan.json",
-      "device_gib": 96,
-      "allocator_max_gib": 84
+      "random_features": 96,
+      "ridge": 0.02,
+      "once": true,
+      "dtype": "float64"
     },
     "evaluation": {
-      "groups": [
-        "1m",
-        "5m",
-        "15m"
-      ],
-      "age_bands": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          16
-        ],
-        [
-          17,
-          64
-        ],
-        [
-          65,
-          256
-        ],
-        [
-          257,
-          511
-        ]
-      ],
-      "development_matched_windows": [
-        238,
-        95,
-        45
-      ],
-      "development_blocks": [
-        27,
-        25,
-        8
-      ],
-      "final_blocks": [
-        25,
-        20,
-        2
-      ],
-      "minimum_blocks": 8,
-      "confirmable_periods": [
-        1,
-        5
-      ],
-      "comparators": [
-        "flat",
-        "768-float32 DCT",
-        "same-contract wrong state",
-        "zero and train-typical wicks"
-      ],
-      "turn_deadband_log_bp": 0.5,
-      "turn_precision": 0.55,
-      "turn_recall": 0.5,
-      "maximum_false_rate": 0.15,
-      "protocol": "experiments/20261208_price_autoencoder_96g_v1/DECISION.md",
-      "two_seeds_required": true,
-      "primary": "1-minute, ages 65–256: both seeds independently pass price and exact-center turning-point gates",
-      "full_range": "Pass every eligible age band for that capability; turn has no center at age zero",
-      "confirm": "only the development-nominated intersection; explicit run switch, same deadline"
+      "same_center": true,
+      "correct_and_wrong_history": true,
+      "positive_control": true,
+      "acceptance": "experiments/20261210_frozen_turn_localization_v1/DECISION.md",
+      "final_opened": false
     },
-    "prescore_review": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/review.md",
-    "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903",
-    "result": {
-      "review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
-      "recount": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/audit.json",
-      "code": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
-      "outer_sha256": "8232febd66d3cf22b3ca9a3c1025d82fb0322a5aafab34d13ef9fbd89ff3e5a5",
-      "primary_one_minute_65_to_256": {
-        "status": "joint_gate_not_met",
-        "price": false,
-        "wicks": false,
-        "turn": false,
-        "by_seed": {
-          "42": {
-            "price": false,
-            "wicks": false,
-            "turn": false
-          },
-          "43": {
-            "price": false,
-            "wicks": false,
-            "turn": false
-          }
-        }
-      },
-      "qualified_scope": {},
-      "final_scored": false,
-      "eligible_primary_windows": 238,
-      "primary_market_blocks": 27,
-      "primary_true_peaks": 8218,
-      "primary_true_valleys": 8198,
-      "primary_peak_hits": [
-        0,
-        0
-      ],
-      "primary_valley_hits": [
-        0,
-        0
-      ],
-      "age_200_four_within_5bp": {
-        "seed_42": 7,
-        "seed_43": 1,
-        "dct_768": 178,
-        "flat": 3,
-        "of": 238
-      },
-      "four_seen_training_windows_fit_check": true,
-      "independent_raw_recount": {
-        "contracts": 334,
-        "verified_raw_parquets": 334,
-        "checked_windows": 768,
-        "bar_occurrences": 393216,
-        "maximum_raw_ohlc_difference": 0.0
-      },
-      "clean_cuda_restores": [
-        42,
-        43
-      ],
-      "off_instance_full_weight_checksums_pending": [
-        42,
-        43
-      ],
-      "automatic_extension": false,
-      "state_response_diagnostic": {
-        "review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/state-response.md",
-        "metrics": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/state-response.json",
-        "period_min": 1,
-        "lag_centers": [
-          65,
-          256
-        ],
-        "paired_windows": 238,
-        "input_change_rms_log_bp": 11.227939308778325,
-        "output_change_rms_log_bp_by_seed": {
-          "42": 0.11409379982087697,
-          "43": 0.02806962279556991
-        },
-        "dct_change_rms_log_bp": 6.945022255982495,
-        "time_blocks_with_lower_aligned_and_higher_reversed_edge_loss_by_seed": {
-          "42": 27,
-          "43": 27
-        },
-        "attribution": "分钟输出对换窗反应极弱。原涨跌损失能区分所检验的局部起伏方向。编码汇总与解码读取的贡献尚未分离。"
-      },
-      "output_level_loss_gradient": {
-        "report": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.md",
-        "data": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.json",
-        "period_min": 1,
-        "lag_centers": [
-          65,
-          256
-        ],
-        "matched_windows": 238,
-        "paired_market_blocks": 27,
-        "turns_by_seed": {
-          "42": {
-            "peak": {
-              "observed": 8218,
-              "hits_before_any_change": 0,
-              "both_legs_pushed_in_true_directions": 8100
-            },
-            "valley": {
-              "observed": 8198,
-              "hits_before_any_change": 0,
-              "both_legs_pushed_in_true_directions": 8088
-            }
-          },
-          "43": {
-            "peak": {
-              "observed": 8218,
-              "hits_before_any_change": 0,
-              "both_legs_pushed_in_true_directions": 8100
-            },
-            "valley": {
-              "observed": 8198,
-              "hits_before_any_change": 0,
-              "both_legs_pushed_in_true_directions": 8087
-            }
-          }
-        },
-        "interpretation": "将各窗的输出收盘作为可分别调节的变量。98.6% 的真实峰谷在两腿上都有同向局部修正。实际网络参数能否实现这些修正尚待定位。"
-      }
-    }
+    "verification": {
+      "local_synthetic_tests": 15,
+      "governance_tests": 12,
+      "independent_clean_source_tests": 15,
+      "cache_and_address_arithmetic": true,
+      "cuda_parent_execution": "pending user launch"
+    },
+    "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
   },
   "review": {
     "purpose": {
@@ -731,13 +462,14 @@
     }
   ],
   "revision_record": {
-    "date": "2026-12-10",
-    "topic": "96g_24h_development_closed",
-    "parent_event": "20261208_price_autoencoder_96g_24h_release",
-    "release_commit": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
-    "trained_neural_models": 2,
-    "additional_training_queued": false,
-    "review_path": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
+    "date": "2026-12-11",
+    "topic": "frozen_two_seed_turn_localization",
+    "parent_event": "20261210_price_autoencoder_96g_price_trace_8232febd",
+    "release_commit": "to_be_assigned_by_git",
+    "parent_updates": 0,
+    "real_cuda_result": "pending",
+    "implementation": "experiments/20261210_frozen_turn_localization_v1",
+    "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
@@ -5761,5 +5493,423 @@
     "parameters": 158369028,
     "steps_per_seed": 8192,
     "cuda_result_received": false
+  },
+  "previous_price_autoencoder_96g": {
+    "current_iteration": "single_period_price_autoencoder_wide_96g_24h",
+    "current_iteration_scope": "单卡24小时，在一个768维状态、相同的512根和三组价格损失上验证加宽等深架构；主问题为1分钟回看65–256根的价位与同位转折。",
+    "current_work_mode": {
+      "mode": "96g_price_reconstruction_development_closed",
+      "training_code": true,
+      "remote_operation": false,
+      "new_training_queued": false
+    },
+    "active_phase": "development_closed_no_qualified_scope",
+    "active_order": [],
+    "active_training_budget": {
+      "seeds": [
+        42,
+        43
+      ],
+      "step_tiers_per_seed": [
+        32768,
+        24576,
+        16384,
+        12288,
+        8192
+      ],
+      "steps_per_seed": 32768,
+      "total_planned_updates_range": [
+        16384,
+        65536
+      ],
+      "formal_steps_completed": 65536,
+      "wall_hours": 24,
+      "wall_includes": [
+        "dependency setup",
+        "cache verification/preparation",
+        "throughput preflight",
+        "training-only fit control",
+        "both training seeds",
+        "development",
+        "exports and clean restores",
+        "requested conditional confirmation"
+      ],
+      "scope": "first script launch through termination, same deadline on resume",
+      "pairs_per_update": 16,
+      "windows_per_update": 32,
+      "windows_per_seed_range": [
+        262144,
+        1048576
+      ],
+      "reserve_seconds": 10800,
+      "rate_margin": 1.2,
+      "checkpoint_every": 256,
+      "fit_diagnostics_steps": [
+        0,
+        256,
+        1024,
+        4096,
+        8192,
+        12288,
+        16384,
+        24576,
+        32768
+      ],
+      "automatic_extensions": false,
+      "formal_steps_by_seed": {
+        "42": 32768,
+        "43": 32768
+      },
+      "windows_per_seed": 1048576,
+      "selected_micro_pairs": 16,
+      "remaining_authorized_updates": 0,
+      "expected_hours_after_lock": 9.14098335271279,
+      "observed_hours_launch_to_development_receipt": 6.089124362137582
+    },
+    "next_after_active": {
+      "action": "retain_and_verify_off_instance_archives",
+      "new_training_queued": false,
+      "remote_packages": [
+        "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-42.tar.gz",
+        "/root/autodl-tmp/babel-price-autoencoder-96g/download/seed-43.tar.gz"
+      ],
+      "evidence": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+      "conditional_mechanism_question": "固定原权重，在同一批分钟转折上比较汇总前局部编码和 768 维末状态。新的读出能从末状态找回转折才支持原读法受限，两路都失败不充分定位。"
+    },
+    "current_plan": {
+      "status": "completed_development_recipe_closed",
+      "roadmap_anchor": "current-encoder",
+      "experiment": "experiments/20261208_price_autoencoder_96g_v1",
+      "implementation_authorized": true,
+      "data": {
+        "family": "month_contracts",
+        "periods_fit": [
+          1,
+          5,
+          15
+        ],
+        "period_60": "no full window",
+        "single_contract_and_period": true,
+        "bars": 512,
+        "neural_inputs": [
+          "asinh(1000 body/open)",
+          "asinh(1000 upper/open)",
+          "asinh(1000 lower/open)",
+          "asinh(1000 opening_gap/prev_close)",
+          "within_window_previous_valid",
+          "log1p(idle_minutes)/8"
+        ],
+        "no_period_identifier": true,
+        "quantity_inputs_or_targets": false,
+        "sources": "experiments/20261208_price_autoencoder_96g_v1/configs/sources.json.gz",
+        "frozen_cache": "experiments/20261208_price_autoencoder_96g_v1/configs/qualified.json"
+      },
+      "encoder": {
+        "depth": 16,
+        "width": 1024,
+        "heads": 16,
+        "ff": 2816,
+        "state_shape": [
+          "B",
+          768
+        ],
+        "information_port": "last causal position, FP32 projection"
+      },
+      "decoder": {
+        "depth": 16,
+        "width": 768,
+        "heads": 12,
+        "ff": 2048,
+        "addresses": 512,
+        "read_per_address": 16,
+        "flow": "z -> [B,512,16] distinct full-state projections -> 768+address -> 16 bidirectional blocks conditioned by z -> 4 continuous fields",
+        "output_log_bp": [
+          "log(close/first_open)",
+          "log(close/open)",
+          "log(high/max(open,close))",
+          "log(min(open,close)/low)"
+        ],
+        "output_scale": 10000,
+        "anchor": "first-open used after decoder; level[0]=body[0]",
+        "learnable_parameters": 345616900,
+        "public_state_bytes": 3072
+      },
+      "training": {
+        "objectives": [
+          "direct close level",
+          "body/upper/lower",
+          "signed adjacent close moves and reversals"
+        ],
+        "budget": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "turn_edge_share": 0.5,
+        "turn_margin_share_within_edge": 0.25,
+        "margin_formula": "relu((abs(r)+0.5)/2 - sign(r)*pred_r)/s_move",
+        "union_shared_legs": true,
+        "scales_log_bp": [
+          312.01217364973587,
+          15.710922320412122,
+          8.645284536042398,
+          8.978004493525882,
+          15.856838751228167
+        ],
+        "source": "experiments/20261208_price_autoencoder_96g_v1/src/loss.py",
+        "selection": "last only; no reader calibration or auxiliary classification",
+        "formal_step_tiers": [
+          32768,
+          24576,
+          16384,
+          12288,
+          8192
+        ],
+        "fit_control": {
+          "seed": 6301,
+          "steps": 128,
+          "training_source_pairs": 4,
+          "selects_model_or_budget": false
+        },
+        "budget_file": "plan.json",
+        "device_gib": 96,
+        "allocator_max_gib": 84
+      },
+      "evaluation": {
+        "groups": [
+          "1m",
+          "5m",
+          "15m"
+        ],
+        "age_bands": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            16
+          ],
+          [
+            17,
+            64
+          ],
+          [
+            65,
+            256
+          ],
+          [
+            257,
+            511
+          ]
+        ],
+        "development_matched_windows": [
+          238,
+          95,
+          45
+        ],
+        "development_blocks": [
+          27,
+          25,
+          8
+        ],
+        "final_blocks": [
+          25,
+          20,
+          2
+        ],
+        "minimum_blocks": 8,
+        "confirmable_periods": [
+          1,
+          5
+        ],
+        "comparators": [
+          "flat",
+          "768-float32 DCT",
+          "same-contract wrong state",
+          "zero and train-typical wicks"
+        ],
+        "turn_deadband_log_bp": 0.5,
+        "turn_precision": 0.55,
+        "turn_recall": 0.5,
+        "maximum_false_rate": 0.15,
+        "protocol": "experiments/20261208_price_autoencoder_96g_v1/DECISION.md",
+        "two_seeds_required": true,
+        "primary": "1-minute, ages 65–256: both seeds independently pass price and exact-center turning-point gates",
+        "full_range": "Pass every eligible age band for that capability; turn has no center at age zero",
+        "confirm": "only the development-nominated intersection; explicit run switch, same deadline"
+      },
+      "prescore_review": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/review.md",
+      "release_sha256": "4f0e7d583bd64825ceda6d53b7d547454e83e07522e0823609c340c389e37903",
+      "result": {
+        "review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+        "recount": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/audit.json",
+        "code": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
+        "outer_sha256": "8232febd66d3cf22b3ca9a3c1025d82fb0322a5aafab34d13ef9fbd89ff3e5a5",
+        "primary_one_minute_65_to_256": {
+          "status": "joint_gate_not_met",
+          "price": false,
+          "wicks": false,
+          "turn": false,
+          "by_seed": {
+            "42": {
+              "price": false,
+              "wicks": false,
+              "turn": false
+            },
+            "43": {
+              "price": false,
+              "wicks": false,
+              "turn": false
+            }
+          }
+        },
+        "qualified_scope": {},
+        "final_scored": false,
+        "eligible_primary_windows": 238,
+        "primary_market_blocks": 27,
+        "primary_true_peaks": 8218,
+        "primary_true_valleys": 8198,
+        "primary_peak_hits": [
+          0,
+          0
+        ],
+        "primary_valley_hits": [
+          0,
+          0
+        ],
+        "age_200_four_within_5bp": {
+          "seed_42": 7,
+          "seed_43": 1,
+          "dct_768": 178,
+          "flat": 3,
+          "of": 238
+        },
+        "four_seen_training_windows_fit_check": true,
+        "independent_raw_recount": {
+          "contracts": 334,
+          "verified_raw_parquets": 334,
+          "checked_windows": 768,
+          "bar_occurrences": 393216,
+          "maximum_raw_ohlc_difference": 0.0
+        },
+        "clean_cuda_restores": [
+          42,
+          43
+        ],
+        "off_instance_full_weight_checksums_pending": [
+          42,
+          43
+        ],
+        "automatic_extension": false,
+        "state_response_diagnostic": {
+          "review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/state-response.md",
+          "metrics": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/state-response.json",
+          "period_min": 1,
+          "lag_centers": [
+            65,
+            256
+          ],
+          "paired_windows": 238,
+          "input_change_rms_log_bp": 11.227939308778325,
+          "output_change_rms_log_bp_by_seed": {
+            "42": 0.11409379982087697,
+            "43": 0.02806962279556991
+          },
+          "dct_change_rms_log_bp": 6.945022255982495,
+          "time_blocks_with_lower_aligned_and_higher_reversed_edge_loss_by_seed": {
+            "42": 27,
+            "43": 27
+          },
+          "attribution": "分钟输出对换窗反应极弱。原涨跌损失能区分所检验的局部起伏方向。编码汇总与解码读取的贡献尚未分离。"
+        },
+        "output_level_loss_gradient": {
+          "report": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.md",
+          "data": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/price-trace.json",
+          "period_min": 1,
+          "lag_centers": [
+            65,
+            256
+          ],
+          "matched_windows": 238,
+          "paired_market_blocks": 27,
+          "turns_by_seed": {
+            "42": {
+              "peak": {
+                "observed": 8218,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8100
+              },
+              "valley": {
+                "observed": 8198,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8088
+              }
+            },
+            "43": {
+              "peak": {
+                "observed": 8218,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8100
+              },
+              "valley": {
+                "observed": 8198,
+                "hits_before_any_change": 0,
+                "both_legs_pushed_in_true_directions": 8087
+              }
+            }
+          },
+          "interpretation": "将各窗的输出收盘作为可分别调节的变量。98.6% 的真实峰谷在两腿上都有同向局部修正。实际网络参数能否实现这些修正尚待定位。"
+        }
+      }
+    },
+    "stage_sequence": [
+      {
+        "stage": 1,
+        "deliverable": "同合约同周期与原始数据资格",
+        "status": "checked"
+      },
+      {
+        "stage": 2,
+        "deliverable": "96G 加宽等深模型、双种子限时训练和预设判据",
+        "status": "trained_two_fresh_seeds"
+      },
+      {
+        "stage": 3,
+        "deliverable": "双种子CUDA训练与分距离开发输出",
+        "status": "development_recounted_no_gates_met"
+      },
+      {
+        "stage": 4,
+        "deliverable": "固定权重的同位转折逐层诊断",
+        "status": "code_ready_cuda_pending"
+      },
+      {
+        "stage": 5,
+        "deliverable": "入围范围独立确认和可重放权重",
+        "status": "final_unopened_remote_restores_passed_off_instance_receipts_pending"
+      },
+      {
+        "stage": 6,
+        "deliverable": "行情描述和形态检索单独验证",
+        "status": "conditional"
+      }
+    ],
+    "execution_gates": [
+      "persist one 24h clock from launcher before environment setup",
+      "verify source/cache and replay two actual optimizer updates",
+      "select common target by guarded timing only, freeze plan before 4-window fit control",
+      "two fresh seeds, same precommitted examples and horizon",
+      "development, optionally confirm qualified 1/5min cells, clean-restore packages; no verdict from incomplete jobs"
+    ],
+    "revision_record": {
+      "date": "2026-12-10",
+      "topic": "96g_24h_development_closed",
+      "parent_event": "20261208_price_autoencoder_96g_24h_release",
+      "release_commit": "bfb7e5e4872b52b43d8a1028d1833229b6491901",
+      "trained_neural_models": 2,
+      "additional_training_queued": false,
+      "review_path": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
+    }
   }
 }
