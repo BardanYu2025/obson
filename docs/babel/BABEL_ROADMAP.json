@@ -1,63 +1,91 @@
 {
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-11",
-  "current_iteration": "frozen_turn_localization",
-  "current_iteration_scope": "固定两种子32768步权重，配对比较局部1024、末行1024、768和原解码的分钟转折可读性。",
+  "current_iteration": "local_price_reconstruction",
+  "current_iteration_scope": "同一步局部比例、路径和转折监督；同种子初值配对比较累计解码与直接价位，四路共同稳定化。",
   "current_work_mode": {
-    "mode": "frozen_parent_diagnostic_ready",
+    "mode": "code_ready_cuda_pending",
     "training_code": true,
     "remote_operation": false,
     "new_training_queued": true,
-    "parent_updates": 0
+    "assistant_started_real_training": false,
+    "frozen_diagnostic": "delivered_without_received_result_not_prerequisite_or_automatic_queue"
   },
-  "active_phase": "awaiting_user_autodl_frozen_diagnostic",
+  "active_phase": "awaiting_user_autodl_local_price_matrix",
   "active_order": [
+    "F01",
     "F02",
-    "F05"
+    "F05",
+    "F11"
   ],
   "active_training_budget": {
     "seeds": [
       42,
       43
     ],
-    "parent_steps": 32768,
-    "parent_updates": 0,
-    "probe_fit_windows": 4096,
-    "periods": [
-      1
-    ],
-    "fit_method": "fixed nonlinear features plus ridge regression, one closed-form fit per stage",
-    "readout_stages": [
+    "arms": [
       "local",
-      "last",
-      "z"
+      "direct"
     ],
-    "fit_blocks_per_seed": 4,
-    "control": "known-content 768 number code",
-    "repeats": 1,
+    "run_order": [
+      [
+        "local",
+        42
+      ],
+      [
+        "direct",
+        42
+      ],
+      [
+        "direct",
+        43
+      ],
+      [
+        "local",
+        43
+      ]
+    ],
+    "fresh_initialization": true,
+    "same_seed_learned_tensor_hashes_must_match": true,
+    "device": "96G single CUDA GPU",
+    "wall_seconds_entire_matrix": 86400,
+    "step_tiers_each_run": [
+      32768,
+      24576,
+      16384,
+      12288,
+      8192
+    ],
+    "selection": "common maximum tier from slower measured speed including audit, checkpoints, 20pct margin and 3h reserve; score blind",
+    "pairs_per_update": 16,
+    "encoded_windows_per_update": 32,
+    "fit_control_steps_each_arm": 512,
     "automatic_extensions": false
   },
   "next_after_active": {
-    "action": "ingest_same_center_diagnostic_package",
+    "action": "review_all_four_runs_on_same_development_windows",
+    "review_package": "/root/autodl-tmp/babel-local-price/download/development-review.tar.gz",
     "new_training_queued": false,
-    "review_package": "/root/autodl-tmp/babel-frozen-turn-localization/download/turn-localization-review.tar.gz",
-    "question": "两种子是否共同支持同一环节的首个可读性下降。",
-    "off_instance_parent_weight_receipts": "pending"
+    "question": "累计解码是否双种子改善同位分钟峰谷，是否满足绝对价位与转折门槛，有无漂移或稳定性代价。",
+    "off_instance_complete_assets": "four full model packages and SHA receipts required"
   },
   "current_task_ids": [
+    "F01",
     "F02",
-    "F05"
+    "F05",
+    "F11"
   ],
   "current_reference": {
-    "historical_experiment": "20261207_single_period_memory_v3",
-    "development_1m_true_turns": 43916,
-    "previous_blind_reader_turn_hits": [
+    "previous_experiment": "experiments/20261208_price_autoencoder_96g_v1",
+    "latest_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+    "loss_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.md",
+    "primary_true_turns": 16416,
+    "primary_hits_each_seed": [
       0,
       0
     ],
-    "input_and_dct_arithmetic": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/input-inverse.json",
-    "previous_recipe_status": "预算结束；旧价位和影线的细分范围有待旧父报告。",
-    "latest_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
+    "recipe_closed": true,
+    "no_current_scientific_result": true
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -134,132 +162,165 @@
   "stage_sequence": [
     {
       "stage": 1,
-      "deliverable": "同合约同周期与原始数据资格",
+      "deliverable": "同合约同周期与数据资格",
       "status": "checked"
     },
     {
       "stage": 2,
-      "deliverable": "96G 加宽等深模型、双种子限时训练和预设判据",
-      "status": "trained_two_fresh_seeds"
+      "deliverable": "旧96G配方结案和损失审计",
+      "status": "no_absolute_gates_met_recipe_closed"
     },
     {
       "stage": 3,
-      "deliverable": "双种子CUDA训练与分距离开发输出",
-      "status": "development_recounted_no_gates_met"
+      "deliverable": "冻结逐层定位代码",
+      "status": "delivered_no_received_cuda_results_not_prerequisite"
     },
     {
       "stage": 4,
-      "deliverable": "固定权重的同位转折逐层诊断",
+      "deliverable": "局部累计与直接价位四路匹配代码",
       "status": "code_ready_cuda_pending"
     },
     {
       "stage": 5,
-      "deliverable": "入围范围独立确认和可重放权重",
-      "status": "final_unopened_remote_restores_passed_off_instance_receipts_pending"
+      "deliverable": "同位开发比较、条件独立确认与完整资产",
+      "status": "pending"
     },
     {
       "stage": 6,
-      "deliverable": "行情描述和形态检索单独验证",
-      "status": "conditional"
+      "deliverable": "当前描述、相似形态等独立用途",
+      "status": "conditional_not_queued"
     }
   ],
   "execution_gates": [
-    "verify pinned parent checkpoint identities, old predictions and raw cache for both seeds",
-    "unchanged original forward via hooks, original microbatch and BF16 path",
-    "same fixed training windows, fixed readout basis and regularization",
-    "same original paired development centers, wrong-history and known-content controls",
-    "two seeds must support the same first loss of readability, finite probes limit negative inference",
-    "full-panel clean-process readout replay and hashed standalone diagnostic package"
+    "sealed source, exact cached catalog and raw-source manifests",
+    "training-only calibration frozen once and shared across four runs",
+    "formal 42/43 initial learned hashes paired before training and rechecked at run creation",
+    "common feasible microbatch including full gradient audit, score-blind common time budget",
+    "both 512-step four-window fit checks pass before any formal updates",
+    "nonfinite/large/persistently rising gradients stop with prior checkpoint preserved",
+    "same final step, paired market-block evaluation, original absolute thresholds",
+    "only jointly qualified local capability cells may open final within original clock",
+    "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
     "status": "code_ready_cuda_pending",
     "roadmap_anchor": "current-next",
-    "experiment": "experiments/20261210_frozen_turn_localization_v1",
+    "experiment": "experiments/20261211_local_price_reconstruction_v1",
     "implementation_authorized": true,
     "data": {
-      "fit_windows": 4096,
-      "fit_period": 1,
-      "development_windows": 238,
-      "market_blocks": 27,
-      "native_lags": [
-        65,
-        256
+      "window": 512,
+      "training_periods": [
+        1,
+        5,
+        15
+      ],
+      "one_period_per_window": true,
+      "network_period_feature": false,
+      "features": "four asinh local price ratios plus first-prev-valid and observed idle time",
+      "catalog_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539"
+    },
+    "architecture": {
+      "layers": [
+        16,
+        16
+      ],
+      "widths": [
+        1024,
+        768
+      ],
+      "state": 768,
+      "parameters": 345674244,
+      "market_decoder_input": "z only",
+      "external_anchor": "first open only",
+      "local": "log opening gap/body/nonnegative wicks, FP32 cumulative close",
+      "direct": "direct global close level/body/nonnegative wicks",
+      "common_stabilization": [
+        "LayerScale 0.1",
+        "FP32 residual stream",
+        "non-affine state normalization",
+        "bounded FiLM gain and bias",
+        "small physical output initialization",
+        "lr 1e-4 warmup 1024"
       ]
     },
-    "parent": {
-      "experiment": "experiments/20261208_price_autoencoder_96g_v1",
-      "checkpoint_steps": 32768,
-      "seeds": [
-        42,
-        43
+    "loss": {
+      "same_step": [
+        "local_input_features",
+        "cumulative_path",
+        "signed_edges_and_turns"
       ],
-      "frozen": true
-    },
-    "readout": {
-      "sources": [
-        "local per-bar 1024 coordinates",
-        "terminal LayerNorm 1024",
-        "published 768",
-        "original decoder"
+      "base_weights": [
+        0.5,
+        0.25,
+        0.25
       ],
-      "random_features": 96,
-      "ridge": 0.02,
-      "once": true,
-      "dtype": "float64"
+      "calibration": "once training-only, bounded inverse median state-gradient scale, common weights frozen for all runs",
+      "period_specific_normalization": "training only, no model period feature",
+      "full_parameter_audit_every": 256,
+      "actual_adamw_delta_audited": true
     },
     "evaluation": {
-      "same_center": true,
-      "correct_and_wrong_history": true,
-      "positive_control": true,
-      "acceptance": "experiments/20261210_frozen_turn_localization_v1/DECISION.md",
-      "final_opened": false
+      "primary_period": 1,
+      "primary_native_lags": [
+        65,
+        256
+      ],
+      "same_absolute_gates": true,
+      "relative_turn_recall_gain_each_class": 0.1,
+      "price_noninferiority": 0.05,
+      "precision_noninferiority": 0.02,
+      "paired_bootstrap_draws": 999,
+      "candidate": "local",
+      "automatic_fallback_to_direct": false,
+      "final_opened": false,
+      "acceptance": "experiments/20261211_local_price_reconstruction_v1/DECISION.md"
     },
     "verification": {
-      "local_synthetic_tests": 15,
+      "local_synthetic_tests": 43,
       "governance_tests": 12,
-      "independent_clean_source_tests": 15,
+      "independent_clean_source_tests": 43,
       "cache_and_address_arithmetic": true,
-      "cuda_parent_execution": "pending user launch"
+      "cuda_execution": "pending user launch"
     },
-    "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
+    "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa"
   },
   "review": {
     "purpose": {
-      "status": "pass_for_scope",
-      "evidence": "完成开分前指定的单态 512 根历史还原验证，价位与转折主问题未达线，配方结案。",
-      "remaining": "通用描述及检索等用途须另验。"
+      "status": "implementation_ready",
+      "evidence": "单状态历史重建；局部累计与直接价位的有界同批比较",
+      "remaining": "没有新模型能力结果"
     },
     "architecture": {
-      "status": "open",
-      "evidence": "16+16 层、一个 768 维端口可在四段已见行情上拟合转折。DCT 同容量能保留更多价位信息。",
-      "remaining": "汇总前、末状态与原解码器之间尚缺可分辨的冻结读出比较。"
+      "status": "code_and_synthetic_checked",
+      "evidence": "生产张量/参数数、无行情跳接、精确比例逆变换、累计雅可比",
+      "remaining": "真实CUDA数值、编码可读性与收益待测"
     },
     "training": {
-      "status": "pass_for_scope",
-      "evidence": "双种子各 32768 步，曝光摘要逐一复算。同批八个训练期一分钟窗口到 24576 步转折召回均为零，末段频繁裁剪。",
-      "remaining": "现有监测不能把梯度峰值定为失败原因，也无法从四个被抽查参数定位全网最大梯度。"
+      "status": "code_and_synthetic_checked",
+      "evidence": "同种子指纹、共同损失/曝光/预算；全批分项梯度与实际AdamW变化合成核对",
+      "remaining": "真实校准权重、稳定性和收敛待测"
     },
     "validation": {
-      "status": "pass_for_scope",
-      "evidence": "逐根复算 30 格与 999 次市场块重采样。所有可评分周期、距离与能力均未获单个种子通过。",
-      "remaining": "最终留出保持封存。"
+      "status": "protocol_locked",
+      "evidence": "原绝对门槛、主比较和失败规则；无预测峰谷也完成失败报告",
+      "remaining": "开发/独立确认未执行"
     },
     "data": {
-      "status": "pass_for_scope",
-      "evidence": "334 个真实月份文件核对哈希，三周期 393216 根窗口内记录重新聚合与包内价格完全一致。",
-      "remaining": "这些是窗口内出现数，包含跨周期和窗口重用。60 分钟无满窗。"
+      "status": "arithmetic_reproduced",
+      "evidence": "五个固定配置复算一致，新尺度仅训练期、周期不入网络",
+      "remaining": "AutoDL核对上传数据与缓存身份"
     },
     "engineering": {
-      "status": "open",
-      "evidence": "24 小时内走完训练、开发、导出和远端干净恢复。两个回执绑定各自的开发权重 SHA。",
-      "remaining": "本次只有复核包和权重回执，完整权重离机 SHA 待核。"
+      "status": "local_pass_cuda_pending",
+      "evidence": "43项合成、12项治理、独立目录与双解码完整包合成恢复",
+      "remaining": "GPU速度/容量、完整CUDA恢复及离机资产未验"
     }
   },
   "design_rationale": {
-    "data": "同一周期在原生分辨率训练和评分。",
-    "architecture": "等深结构加宽以检验该方法的规模上限，固定一个768维输出、地址读法和三项物理损失。",
-    "training": "相同物理输出同时接受价位、形态、有符号转折监督。",
-    "evaluation": "同容量数学压缩、错配状态与固定真实面板区分贴价与记住分钟峰谷。"
+    "data": "同周期窗口和原切分固定，周期仅用于尺度与评价。",
+    "architecture": "保留单态容量与等深主干，比较局部累计坐标和直接价位。",
+    "training": "直接监督输入同义比例，同时限制累计漂移和错失转折；测参数实际变化，不仅看损失下降。",
+    "evaluation": "相对改善与绝对可用分开，原门槛不放宽；本批之后不自动加训。"
   },
   "requirements": [
     {
@@ -463,13 +524,12 @@
   ],
   "revision_record": {
     "date": "2026-12-11",
-    "topic": "frozen_two_seed_turn_localization",
-    "parent_event": "20261210_price_autoencoder_96g_price_trace_8232febd",
-    "release_commit": "to_be_assigned_by_git",
-    "parent_updates": 0,
+    "topic": "local_ratio_cumulative_vs_direct_with_common_stability",
+    "implementation": "experiments/20261211_local_price_reconstruction_v1",
+    "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa",
     "real_cuda_result": "pending",
-    "implementation": "experiments/20261210_frozen_turn_localization_v1",
-    "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
+    "historical_frozen_diagnostic_preserved": true,
+    "old_experiments_modified": false
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
@@ -5958,6 +6018,206 @@
       "trained_neural_models": 2,
       "additional_training_queued": false,
       "review_path": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
+    }
+  },
+  "previous_frozen_turn_localization": {
+    "current_iteration": "frozen_turn_localization",
+    "current_iteration_scope": "固定两种子32768步权重，配对比较局部1024、末行1024、768和原解码的分钟转折可读性。",
+    "current_work_mode": {
+      "mode": "frozen_parent_diagnostic_ready",
+      "training_code": true,
+      "remote_operation": false,
+      "new_training_queued": true,
+      "parent_updates": 0
+    },
+    "active_phase": "awaiting_user_autodl_frozen_diagnostic",
+    "active_order": [
+      "F02",
+      "F05"
+    ],
+    "active_training_budget": {
+      "seeds": [
+        42,
+        43
+      ],
+      "parent_steps": 32768,
+      "parent_updates": 0,
+      "probe_fit_windows": 4096,
+      "periods": [
+        1
+      ],
+      "fit_method": "fixed nonlinear features plus ridge regression, one closed-form fit per stage",
+      "readout_stages": [
+        "local",
+        "last",
+        "z"
+      ],
+      "fit_blocks_per_seed": 4,
+      "control": "known-content 768 number code",
+      "repeats": 1,
+      "automatic_extensions": false
+    },
+    "next_after_active": {
+      "action": "ingest_same_center_diagnostic_package",
+      "new_training_queued": false,
+      "review_package": "/root/autodl-tmp/babel-frozen-turn-localization/download/turn-localization-review.tar.gz",
+      "question": "两种子是否共同支持同一环节的首个可读性下降。",
+      "off_instance_parent_weight_receipts": "pending"
+    },
+    "current_task_ids": [
+      "F02",
+      "F05"
+    ],
+    "current_reference": {
+      "historical_experiment": "20261207_single_period_memory_v3",
+      "development_1m_true_turns": 43916,
+      "previous_blind_reader_turn_hits": [
+        0,
+        0
+      ],
+      "input_and_dct_arithmetic": "experiments/20261208_price_autoencoder_96g_v1/reports/prescore/input-inverse.json",
+      "previous_recipe_status": "预算结束；旧价位和影线的细分范围有待旧父报告。",
+      "latest_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md"
+    },
+    "stage_sequence": [
+      {
+        "stage": 1,
+        "deliverable": "同合约同周期与原始数据资格",
+        "status": "checked"
+      },
+      {
+        "stage": 2,
+        "deliverable": "96G 加宽等深模型、双种子限时训练和预设判据",
+        "status": "trained_two_fresh_seeds"
+      },
+      {
+        "stage": 3,
+        "deliverable": "双种子CUDA训练与分距离开发输出",
+        "status": "development_recounted_no_gates_met"
+      },
+      {
+        "stage": 4,
+        "deliverable": "固定权重的同位转折逐层诊断",
+        "status": "code_ready_cuda_pending"
+      },
+      {
+        "stage": 5,
+        "deliverable": "入围范围独立确认和可重放权重",
+        "status": "final_unopened_remote_restores_passed_off_instance_receipts_pending"
+      },
+      {
+        "stage": 6,
+        "deliverable": "行情描述和形态检索单独验证",
+        "status": "conditional"
+      }
+    ],
+    "execution_gates": [
+      "verify pinned parent checkpoint identities, old predictions and raw cache for both seeds",
+      "unchanged original forward via hooks, original microbatch and BF16 path",
+      "same fixed training windows, fixed readout basis and regularization",
+      "same original paired development centers, wrong-history and known-content controls",
+      "two seeds must support the same first loss of readability, finite probes limit negative inference",
+      "full-panel clean-process readout replay and hashed standalone diagnostic package"
+    ],
+    "current_plan": {
+      "status": "code_ready_cuda_pending",
+      "roadmap_anchor": "current-next",
+      "experiment": "experiments/20261210_frozen_turn_localization_v1",
+      "implementation_authorized": true,
+      "data": {
+        "fit_windows": 4096,
+        "fit_period": 1,
+        "development_windows": 238,
+        "market_blocks": 27,
+        "native_lags": [
+          65,
+          256
+        ]
+      },
+      "parent": {
+        "experiment": "experiments/20261208_price_autoencoder_96g_v1",
+        "checkpoint_steps": 32768,
+        "seeds": [
+          42,
+          43
+        ],
+        "frozen": true
+      },
+      "readout": {
+        "sources": [
+          "local per-bar 1024 coordinates",
+          "terminal LayerNorm 1024",
+          "published 768",
+          "original decoder"
+        ],
+        "random_features": 96,
+        "ridge": 0.02,
+        "once": true,
+        "dtype": "float64"
+      },
+      "evaluation": {
+        "same_center": true,
+        "correct_and_wrong_history": true,
+        "positive_control": true,
+        "acceptance": "experiments/20261210_frozen_turn_localization_v1/DECISION.md",
+        "final_opened": false
+      },
+      "verification": {
+        "local_synthetic_tests": 15,
+        "governance_tests": 12,
+        "independent_clean_source_tests": 15,
+        "cache_and_address_arithmetic": true,
+        "cuda_parent_execution": "pending user launch"
+      },
+      "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "完成开分前指定的单态 512 根历史还原验证，价位与转折主问题未达线，配方结案。",
+        "remaining": "通用描述及检索等用途须另验。"
+      },
+      "architecture": {
+        "status": "open",
+        "evidence": "16+16 层、一个 768 维端口可在四段已见行情上拟合转折。DCT 同容量能保留更多价位信息。",
+        "remaining": "汇总前、末状态与原解码器之间尚缺可分辨的冻结读出比较。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "双种子各 32768 步，曝光摘要逐一复算。同批八个训练期一分钟窗口到 24576 步转折召回均为零，末段频繁裁剪。",
+        "remaining": "现有监测不能把梯度峰值定为失败原因，也无法从四个被抽查参数定位全网最大梯度。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "逐根复算 30 格与 999 次市场块重采样。所有可评分周期、距离与能力均未获单个种子通过。",
+        "remaining": "最终留出保持封存。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "334 个真实月份文件核对哈希，三周期 393216 根窗口内记录重新聚合与包内价格完全一致。",
+        "remaining": "这些是窗口内出现数，包含跨周期和窗口重用。60 分钟无满窗。"
+      },
+      "engineering": {
+        "status": "open",
+        "evidence": "24 小时内走完训练、开发、导出和远端干净恢复。两个回执绑定各自的开发权重 SHA。",
+        "remaining": "本次只有复核包和权重回执，完整权重离机 SHA 待核。"
+      }
+    },
+    "design_rationale": {
+      "data": "同一周期在原生分辨率训练和评分。",
+      "architecture": "等深结构加宽以检验该方法的规模上限，固定一个768维输出、地址读法和三项物理损失。",
+      "training": "相同物理输出同时接受价位、形态、有符号转折监督。",
+      "evaluation": "同容量数学压缩、错配状态与固定真实面板区分贴价与记住分钟峰谷。"
+    },
+    "revision_record": {
+      "date": "2026-12-11",
+      "topic": "frozen_two_seed_turn_localization",
+      "parent_event": "20261210_price_autoencoder_96g_price_trace_8232febd",
+      "release_commit": "to_be_assigned_by_git",
+      "parent_updates": 0,
+      "real_cuda_result": "pending",
+      "implementation": "experiments/20261210_frozen_turn_localization_v1",
+      "release_sha256": "dad752601a186b2f6b44389b4414c3fc0dfec89a96ce2d8c93fd5b21c2a2fb5e"
     }
   }
 }

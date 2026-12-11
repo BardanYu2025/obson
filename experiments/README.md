@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前入口为[固定两个 96G 模型、定位同位转折](20261210_frozen_turn_localization_v1/README.md)。96G 单卡纯价格模型的两个种子均已完成末步开发评测。[原试训结案](20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md)。
+当前入口为[局部比例累计解码与直接价位对照](20261211_local_price_reconstruction_v1/README.md)，同种子初值配对，四路共用 96G 单卡的 24 小时预算。旧 96G 试训已结案；[冻结逐层诊断](20261210_frozen_turn_localization_v1/README.md)已交付但未收到结果，不作为本批前置。[原试训结案](20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md)。
 
 一个目录对应一个明确问题及其匹配对照。例如早期 P2/P3 的两种状态分配和成对种子使用同一实验版本，每次运行写独立的 run 目录，共用已冻结的比较协议。
 
