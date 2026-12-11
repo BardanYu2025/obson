@@ -108,6 +108,8 @@ local 的输出与输入的百分比特征数学等价，损失精确转回原 a
 
 <a name="current-next"></a>
 
+用户已清理核验过的上传 ZIP，数据盘回报约 34G 可用。已交付旧缓存合并与预检展开副本整理工具，用户执行后核对可用空间及原时钟剩余时间。[整理范围与验证](../../experiments/20261211_local_price_reconstruction_v1/reports/20261211_disk_reclaim/review.md)
+
 **当前下一动作是核对 AutoDL 数据盘余量与已有进程，空间足够后由原工作目录继续。** 首次启动已锁定共同微批 16 对，四路矩阵估时 16.35 小时。原 24 小时时钟已开始计时。[首次启动记录](../../experiments/20261211_local_price_reconstruction_v1/reports/20261211_autodl_disk_gate_67006053/review.md) 助手没有启动真实神经训练。成果只按本批规则分为可确认能力、有限改善、无收益或工程未完成，不自动加训或扩模型。[一条启动命令与下载位置](../../experiments/20261211_local_price_reconstruction_v1/README.md#在-autodl-启动)
 
 <a name="current-technical"></a>
