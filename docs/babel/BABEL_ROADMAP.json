@@ -1,16 +1,16 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "current_iteration": "four_task_embedding",
-  "current_iteration_scope": "每次更新同时包含完整重建、完整embedding差值、同窗视图相似度和遮挡；两个从零种子，最终只用完整K线还原验收。",
+  "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
   "current_work_mode": {
-    "mode": "implementation_ready_cuda_pending",
+    "mode": "resume_ready_user_cuda_pending",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "four_task_user_cuda_preflight_pending",
+  "active_phase": "four_task_continuation_ready",
   "active_order": [
     "F01",
     "F02",
@@ -19,7 +19,7 @@
   ],
   "active_training_budget": {
     "device": "96G single CUDA GPU",
-    "wall_seconds": 86400,
+    "wall_seconds": null,
     "seeds": [
       42,
       43
@@ -34,22 +34,27 @@
       "similarity",
       "masked_reconstruction"
     ],
-    "steps": "common score-blind tier selected by real CUDA full-update preflight",
-    "step_tiers": [
-      32768,
-      24576,
-      16384,
-      12288,
-      8192
-    ],
+    "steps": 24576,
     "pairs_per_update": 16,
     "clean_states": 32,
     "masked_states": 32,
-    "assistant_started_training": false
+    "assistant_started_training": false,
+    "micro_pairs": 16,
+    "parent_checkpoints": {
+      "42": 24576,
+      "43": 12800
+    },
+    "remaining_updates": 11776,
+    "weights": [
+      0.5,
+      0.225,
+      0.05,
+      0.225
+    ]
   },
   "next_after_active": {
     "action": "review_two_seeds_full_reconstruction_and_four_task_diagnostics",
-    "review_package": "/root/autodl-tmp/babel-four-task-embedding/download/development-review.tar.gz",
+    "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
     "new_training_queued": false,
     "question": "四任务联合方案是否在共同窗口恢复价位、影线与同位峰谷；不作单任务因果归因。",
     "off_instance_complete_assets": "two full model packages and SHA receipts required"
@@ -162,8 +167,8 @@
     },
     {
       "stage": 4,
-      "deliverable": "用户启动CUDA预检与双种子训练",
-      "status": "not_started"
+      "deliverable": "核验种子 42，恢复种子 43 至共同末步",
+      "status": "user_reported_interruption_resume_ready"
     },
     {
       "stage": 5,
@@ -180,17 +185,17 @@
     "sealed source, exact cached catalog and raw-source manifests",
     "training-only calibration frozen once and shared across two seeds",
     "formal 42/43 initial learned hashes recorded before training and rechecked at run creation",
-    "common feasible microbatch including full gradient audit, score-blind common time budget",
+    "original device, calibration, microbatch 16 and target 24576 verified on resume",
     "the joint four-task 512-step four-window fit check pass before any formal updates",
     "nonfinite/large/persistently rising gradients stop with prior checkpoint preserved",
     "same final step, paired market-block evaluation, original absolute thresholds",
-    "only jointly qualified local capability cells may open final within original clock",
+    "only jointly qualified capability cells may open final",
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "implementation_ready_cuda_pending",
+    "status": "continuation_ready",
     "roadmap_anchor": "current-next",
-    "experiment": "experiments/20261211_four_task_embedding_v1",
+    "experiment": "experiments/20261212_four_task_embedding_v2",
     "implementation_authorized": true,
     "data": {
       "window": 512,
@@ -266,10 +271,19 @@
       "same_absolute_gates": true,
       "final_opened": false,
       "auxiliary_metrics_select_model": false,
-      "acceptance": "experiments/20261211_four_task_embedding_v1/DECISION.md"
+      "acceptance": "experiments/20261212_four_task_embedding_v2/DECISION.md"
     },
     "verification": {
-      "cuda_execution": "not_started",
+      "audit": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md",
+      "interruption": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/execution.json",
+      "synthetic_tests": 34,
+      "isolated_source_tests": 34,
+      "cuda_execution": "pending_user_resume",
+      "scientific_acceptance": "not_evaluated",
+      "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18"
+    },
+    "parent_verification": {
+      "cuda_execution": "user_reported_seed42_completed_seed43_interrupted",
       "scientific_acceptance": "not_evaluated",
       "synthetic_tests": 39,
       "isolated_source_tests": 39,
@@ -281,33 +295,33 @@
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "恢复用户要求的四任务同时训练，最终仍用完整价格还原验收",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "补齐同一次四任务训练，按原门槛验收完整行情",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "单状态768维，完整与遮挡共享编码解码，差值只见完整差",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "模型、联合损失和输入坐标与原代码逐字节一致",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "四项每步联合，完整批相似度和状态梯度重算；不复用旧权重",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "超期模拟断点第12801步模型与AdamW和直接更新逐值一致",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "保持分周期、距离、价位、影线与峰谷门槛",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "复用种子42以及双种子评分和确认条件，重复打包检查通过",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "只读继承固定数据资格和分区；遮挡检查派生跳幅泄漏",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "原采样、尺度、分区和面板一致，校验已训练步的曝光摘要",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "新独立目录，旧11008步用户确认保留与退出",
-      "remaining": "真实CUDA预检、训练结果、能力验收与真实权重离机回执待用户执行"
+      "evidence": "独立续跑目录，取消所有运行截止检查，34项合成及独立目录复核通过",
+      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
     }
   },
   "design_rationale": {

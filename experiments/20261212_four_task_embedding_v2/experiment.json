@@ -1,0 +1,75 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261212_four_task_embedding_v2",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261211_four_task_embedding_v1",
+    "commit": "436b0751bc3b989e93f740911f5ba2916b47172e",
+    "release_sha256": "1233a784a76a7c1dbea277d0e0ce524199b984ed17182cf2047390e59559b639",
+    "impact": "Resume the same joint objective and locked schedule without a wall deadline. Seed 42 is complete, seed 43 resumes at 12800."
+  },
+  "initialization": "Continue verified parent states only. No new trial or fresh seed.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/package.py",
+    "inference": "src/inference.py",
+    "verify_restore": "src/cli.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/balance.py",
+    "src/baseline.py",
+    "src/budget.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/continuation.py",
+    "src/data.py",
+    "src/diagnostics.py",
+    "src/evaluate.py",
+    "src/gallery.py",
+    "src/gradients.py",
+    "src/inference.py",
+    "src/joint.py",
+    "src/loss.py",
+    "src/matrix.py",
+    "src/model.py",
+    "src/package.py",
+    "src/prepare.py",
+    "src/prices.py",
+    "src/runtime.py",
+    "src/score.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/exposure.json",
+    "configs/local-scales.json",
+    "configs/market-source.json",
+    "configs/panels.json",
+    "configs/probe.json",
+    "configs/provenance.json",
+    "configs/qualified.json",
+    "configs/scales.json",
+    "configs/sources.json.gz"
+  ]
+}
