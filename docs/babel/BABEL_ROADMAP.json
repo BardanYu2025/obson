@@ -13,7 +13,7 @@
           "N04"
         ],
         "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
-        "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。当前只验价格记忆。"
+        "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
       },
       {
         "ids": [
@@ -42,7 +42,7 @@
       "intervals": "inclusive",
       "readback": "解码只读单个满窗向量，实际报价另用窗首开盘价换算。内部短前缀不能代替对应时刻的满窗。"
     },
-    "current_commitment": "同合约同周期，按原周期重建。完整重建、完整状态差值、同窗相似度、遮挡补全每步共同训练。完整输入的K线还原单独验收。",
+    "current_commitment": "已完成实验的原约定为每步重建、差值、相似度、遮挡，按完整输入的 K 线还原验收。新设计按实际用途确定目标，详见 structure_first_design，未实施。",
     "choices_and_limits": "窗口、维数、深度和权重见 current_plan 与 active_training_budget，属于本轮固定选择。逐前缀重建是候选思路，量仓用途待验证。调整任务、输入和验收前须说明依据和影响，确认后另记版本。",
     "research_and_delivery": {
       "ids": [
@@ -111,7 +111,7 @@
     "action": "verify_existing_confirmation_and_off_instance_receipts_no_retraining",
     "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
     "new_training_queued": false,
-    "question": "确认两周期末根影线与完整包离机证据。研究建议并行考察结构复用和历史记忆，不自动排队。",
+    "question": "原实验核对确认与离机回执。新设计先检验训练区难例配对和未教学事件的支持，独立验证描述复用与历史记忆，未排队。",
     "off_instance_complete_assets": "two full model packages and SHA receipts required",
     "confirmation_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/final-review.tar.gz"
   },
@@ -411,8 +411,131 @@
     "training": "四任务每步必需，完整批相似度统计，训练期一次校准且保留权重下界，检查实际梯度及参数变化。",
     "evaluation": "整套方案双种子绝对能力验收；没有去任务对照，不声称单任务因果贡献。"
   },
+  "structure_first_design": {
+    "status": "design_only_not_queued",
+    "as_of": "2026-12-12",
+    "roadmap_anchor": "structure-proposal",
+    "task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ],
+    "authoritative_for_execution": false,
+    "training_started": false,
+    "reports": [
+      {
+        "path": "docs/babel/K线结构表征学习技术报告.pdf",
+        "sha256": "37c2b98f966beeeadfd00211e63871c4bce4185dd269ba2985a1083feee9e586"
+      },
+      {
+        "path": "docs/babel/K线结构表征学习技术报告.docx",
+        "sha256": "5cbec53ae058d5061c7aba94fb9913d3f236f8a260df417d3803ebd7228e48fb"
+      }
+    ],
+    "purpose": "同一份独立状态支持历史细节、结构描述与跨行情检索。按用途推导目标，不固定任务数。",
+    "source": "tqdata_2015/month_contracts plus official mapping and calendar",
+    "single_contract_and_period": true,
+    "periods_minutes": [
+      1,
+      5,
+      15
+    ],
+    "window": 512,
+    "inputs": [
+      "body",
+      "upper",
+      "lower",
+      "gap",
+      "valid_previous_close",
+      "excess_interval"
+    ],
+    "model": {
+      "conv_dilations": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "causal_attention": [
+        4,
+        384,
+        6
+      ],
+      "F": [
+        512,
+        2
+      ],
+      "M": [
+        64,
+        4
+      ],
+      "G": [
+        4,
+        64
+      ],
+      "shape_strength": [
+        48,
+        16
+      ],
+      "suffixes": [
+        16,
+        64,
+        256,
+        512
+      ],
+      "state_fp16": 1536,
+      "payload_bytes": 3072,
+      "price_anchor": "external first open",
+      "readout": "level and increment reconciliation, single-state OHLC, G-only coarse means"
+    },
+    "joint_proposal": {
+      "structure": 0.4,
+      "inter_window_ranking": 0.35,
+      "price_fidelity": 0.25,
+      "normalization": "fixed training-only initial means",
+      "segments": [
+        1,
+        2,
+        4
+      ],
+      "pairing": [
+        "opposite order",
+        "strength matched",
+        "shape matched"
+      ],
+      "diagnostics_only": [
+        "full embedding difference",
+        "mask"
+      ],
+      "future_gradient": false
+    },
+    "proposed_comparison": {
+      "question": "增加分段有序量直接监督与合并约束的增益。两组共用同一批关系题。",
+      "arms": 2,
+      "seeds_per_arm": 2,
+      "updates_per_run": 24576,
+      "parent_windows_per_step": 16
+    },
+    "assessment": {
+      "transfer": "frozen G, 1 min, breakout retest, 1024 nonoverlapping training labels, matched arm and strong simple feature baseline, paired block uncertainty",
+      "min_gain_pp": 5,
+      "history": "separate native-period OHLC, wick and exact turns by distance",
+      "retrieval": "strictly earlier cross-product histories, blind preference, control for intensity and shape",
+      "min_supported_market_blocks": 8
+    },
+    "limitations": [
+      "事件与匹配题覆盖未核实",
+      "无新训练或迁移成绩",
+      "独立样本资格须复核"
+    ],
+    "next_action": "训练区内审核支持量与捷径，尚未授权实施。"
+  },
   "representation_design": {
-    "status": "design_proposal_only_not_queued",
+    "status": "prior_candidate_superseded_not_queued",
     "as_of": "2026-12-12",
     "roadmap_anchor": "representation-design",
     "authoritative_for_execution": false,
@@ -1105,7 +1228,7 @@
       "clip": 1,
       "hardware": "AutoDL single CUDA GPU, user-operated, no launch or schedule. Must verify qualifying support, time, disk and fresh assets first."
     },
-    "next_action": "Review design of cross-window relationships and independent transfer alongside memory. No training queued."
+    "next_action": "参考 structure_first_design。保留原提案和复算依据，不再作为首选训练配方。"
   },
   "requirements": [
     {
