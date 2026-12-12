@@ -1,6 +1,60 @@
 {
   "schema": "babel-roadmap-v2-current-only",
   "updated": "2026-12-12",
+  "requirements_overview": {
+    "roadmap_anchor": "project-requirements",
+    "goal": "每当一根K线收盘，用截至该时刻已发生的行情生成一个可保存、比较和复用的状态。每个坐标的含义由模型学习。",
+    "core_goals": [
+      {
+        "ids": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+        "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。当前只验价格记忆。"
+      },
+      {
+        "ids": [
+          "N05"
+        ],
+        "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+        "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前未验证。"
+      }
+    ],
+    "conditional_goal": {
+      "ids": [
+        "N06"
+      ],
+      "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+      "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+    },
+    "rolling_example": {
+      "state_512": [
+        1,
+        512
+      ],
+      "state_513": [
+        2,
+        513
+      ],
+      "intervals": "inclusive",
+      "readback": "解码只读单个满窗向量，实际报价另用窗首开盘价换算。内部短前缀不能代替对应时刻的满窗。"
+    },
+    "current_commitment": "同合约同周期，按原周期重建。完整重建、完整状态差值、同窗相似度、遮挡补全每步共同训练。完整输入的K线还原单独验收。",
+    "choices_and_limits": "窗口、维数、深度和权重见 current_plan 与 active_training_budget，属于本轮固定选择。逐前缀重建是候选思路，量仓用途待验证。调整任务、输入和验收前须说明依据和影响，确认后另记版本。",
+    "research_and_delivery": {
+      "ids": [
+        "N07",
+        "N08",
+        "N09"
+      ],
+      "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+      "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+    },
+    "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+  },
   "current_iteration": "four_task_embedding",
   "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
   "current_work_mode": {
@@ -178,7 +232,12 @@
     },
     {
       "stage": 6,
-      "deliverable": "描述、检索与未来预测等用途",
+      "deliverable": "固定编码器，分别验证当前描述、相似行情检索与技术形态解释",
+      "status": "core_goal_separate_validation_pending_not_queued"
+    },
+    {
+      "stage": 7,
+      "deliverable": "结合当时可用的外部信息估计未来的可能路径",
       "status": "conditional_not_queued"
     }
   ],
@@ -342,7 +401,7 @@
     },
     {
       "id": "N02",
-      "title": "行情信息压缩，而非拟合几条规则",
+      "title": "压缩有顺序的行情内容，保留走势和逐根细节",
       "requirement": "优先保留价格路径、局部形态和有用成交/持仓内容，支持当前描述与后续复用；允许有损，不要求100%影线还原，不按纯K线未来能力删信息。",
       "acceptance": "分开当前字段、近中远历史、活动、困难样本和冻结用途；图形像不像不作唯一验收。",
       "status": "ongoing_contract_not_blanket_accepted",
@@ -365,7 +424,7 @@
     {
       "id": "N05",
       "title": "状态可复用，可支持分类/趋势/波动等用途",
-      "requirement": "长期目标为冻结状态描述当前行情及后续复用。本阶段只用K线还原验收；趋势、波动、技术形态等各自另设用途验证。",
+      "requirement": "当前行情描述与历史记忆同为首要目标。固定同一编码器，分别验证趋势、波动、回撤、相似行情检索与技术形态解释。本轮只验价格记忆。",
       "acceptance": "同权重、同等读取预算且事前封定用途门槛。通过还原后仍要独立验证描述与检索。",
       "status": "ongoing_contract_not_blanket_accepted"
     },
@@ -388,7 +447,8 @@
       "title": "高效、可恢复的AutoDL交付",
       "requirement": "本地只做合成测试/CPU数据与报告核验；真实模型在AutoDL；codex/babel-next准备推送；成功失败均导出到/root/autodl-tmp/download。",
       "acceptance": "可运行时一次给完整启动/恢复/导出命令；同批必要对照，资源预算明确，不删除来源来过预检。",
-      "status": "ongoing_contract_not_blanket_accepted"
+      "status": "ongoing_contract_not_blanket_accepted",
+      "scope_this_release": "本轮由用户在AutoDL运行。续跑工作目录为/root/autodl-tmp/babel-four-task-embedding-resume，开发复核包在其download目录，完整权重包及回执在其local/download目录，离机核验待完成。"
     },
     {
       "id": "N09",
@@ -401,12 +461,12 @@
   "future_branches": [
     {
       "id": "F01",
-      "reader_question": "每一步怎样混训逐根读写和历史辅助任务",
+      "reader_question": "怎样让重建、差值、相似度和遮挡每步共同学习",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "ready_for_cuda",
-      "current_role": "同一步回传路径、实体影线、带转折的相邻涨跌三组连续损失。",
-      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
-      "execution": "awaiting_user_gpu",
+      "current_status": "cuda_resume_reported_results_pending",
+      "current_role": "每步同时训练完整重建、相邻满窗向量差值、同窗完整与遮挡视图的相似度、遮挡补全。仅重建项内部再分局部比例、路径、涨跌与转折。",
+      "implementation": "experiments/20261212_four_task_embedding_v2",
+      "execution": "four_task_seed43_resumed",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0"
     },
@@ -414,10 +474,10 @@
       "id": "F02",
       "reader_question": "一个状态看多远、看多细",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "ready_for_cuda",
-      "current_role": "按五个历史距离核对同一末状态的行情。",
-      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
-      "execution": "awaiting_user_gpu",
+      "current_status": "cuda_resume_reported_results_pending",
+      "current_role": "按原生周期与五个距今区间核对同一满窗末状态，区分近端、中段和远端记忆。",
+      "implementation": "experiments/20261212_four_task_embedding_v2",
+      "execution": "four_task_seed43_resumed",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1"
     },
@@ -425,19 +485,19 @@
       "id": "F03",
       "reader_question": "相邻满窗的整体差能辨认新栏吗，移出的行情怎样影响窗口关系",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "historical_or_conditional",
-      "current_role": "保留旧相邻状态差分结果。新轮的相邻差分取于预测收盘路径。",
-      "implementation": "prior_evidence_only",
-      "execution": "not_queued",
-      "conclusion": "preserve_previous_evidence",
+      "current_status": "auxiliary_within_F01_no_independent_comparison",
+      "current_role": "用完整的 zB−zA 回归新进入和移出的K线字段。收盘价的相邻差分属于重建项，不能替代向量差值。保留早期差分实验结论，本轮不单独归因。",
+      "implementation": "experiments/20261212_four_task_embedding_v2",
+      "execution": "within_F01_only",
+      "conclusion": "no_separate_effect_estimate",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2"
     },
     {
       "id": "F04",
       "reader_question": "同段行情在不同周期能否对齐",
-      "title": "15/30/60跨分辨率共同内容",
+      "title": "同源行情的周期合成与跨周期表示对齐",
       "current_status": "data_aggregation_in_scope_representation_alignment_conditional",
-      "current_role": "同源分钟各合成为单周期样本，在不同样本间混合。跨周期表示等价另待可核验的用途。",
+      "current_role": "当前从同源分钟行情制备1、5、15分钟单周期窗口，同批混训。跨周期表示是否等价未检验。",
       "implementation": "not_started_for_new_design",
       "execution": "not_started_for_new_design",
       "conclusion": "new_design_unverified; historical_results_preserved_in_archive",
@@ -447,10 +507,10 @@
       "id": "F05",
       "reader_question": "模型怎样分配有限的记忆容量",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "ready_for_cuda",
-      "current_role": "从单个768维状态定址512根，等深解码共同训练。",
-      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
-      "execution": "awaiting_user_gpu",
+      "current_status": "cuda_resume_reported_results_pending",
+      "current_role": "一个768维向量经等深解码器恢复512根局部比例并累计成行情，禁止原历史旁路。未做容量优劣的独立归因。",
+      "implementation": "experiments/20261212_four_task_embedding_v2",
+      "execution": "four_task_seed43_resumed",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4"
     },
@@ -513,10 +573,10 @@
       "id": "F11",
       "reader_question": "冻结后的状态能做什么、何时交付",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "ready_for_cuda",
-      "current_role": "真实价位、影线、同位峰谷分别确认与交付。",
-      "implementation": "experiments/20261208_price_autoencoder_96g_v1",
-      "execution": "awaiting_user_gpu",
+      "current_status": "cuda_resume_reported_results_pending",
+      "current_role": "按双种子真实价位、影线与同位峰谷的证据界定交付范围。当前描述与检索另验，仍须核验完整资产。",
+      "implementation": "experiments/20261212_four_task_embedding_v2",
+      "execution": "four_task_seed43_resumed",
       "conclusion": "open_for_this_recipe",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10"
     },
@@ -821,7 +881,7 @@
     "operator": "user_on_autodl"
   },
   "operating_principles": {
-    "goal": "每根已收盘 bar 产生可复用的因果价量状态。现阶段只以 K 线还原验证历史保留。当前行情描述、概率未来及外部因子融合分别作后续用途验证。",
+    "goal": "每根已收盘K线产生可复用的因果状态，历史记忆和当前描述同为首要目标。本轮只以K线还原核验价格记忆。未来概率预测及外部因子融合是条件用途。",
     "goal_boundaries": [
       "不要求无损重建",
       "规则一致/重建/概率预测/交易价值分开",
