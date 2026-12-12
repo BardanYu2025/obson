@@ -405,6 +405,52 @@
       "F11"
     ],
     "scope": "单一可复用滚动状态。当前按完整输入的K线验收价格记忆，冻结后的描述和检索分别验证。保留四任务每步共同训练，不开启未来预测。",
+    "structure_and_transfer_review": {
+      "status": "recommendation_only_no_changes_to_active_protocol",
+      "scope": "旧开发报价的确定性算术。建议并行核对历史内容与冻结复用。价格选优只针对记忆，不替代用途选择。",
+      "roadmap_anchor": "rep-semantics",
+      "source": "representation_design.empirical_checks.sha256_outer",
+      "support": "Both seeds identical truth, whole_block, one row per window. End questions on 37, 128, 96 closes. No trained predictions, no final holdout.",
+      "fields": "Only int16 relative log close of fixed five-byte quote, 1/8 log bp steps. Argmax vs argmin by first occurrence. Max ordered log drawdown; (max C - end C)/(max C - min C). No overflows, flat questions or zero-norm queries.",
+      "retrieval": "Cosine on integer log close vector versus its first differences from zero, exactly invertible by cumulative sum. Same period, different product, strictly earlier block and end before query start, at least 10 candidates. Ties by original panel index. Neighborhood agreement only.",
+      "by_period": [
+        {
+          "minutes": 1,
+          "windows": 238,
+          "order_correct": 238,
+          "mdd_mae_log_bp": 0.04084076806,
+          "mdd_max_error_log_bp": 0.12173422771,
+          "end_retreat_mae_pp": 0.05499077304,
+          "queries": 225,
+          "top1_same": 4,
+          "top10_intersection_total": 403
+        },
+        {
+          "minutes": 5,
+          "windows": 95,
+          "order_correct": 95,
+          "mdd_mae_log_bp": 0.03867115402,
+          "mdd_max_error_log_bp": 0.11160317625,
+          "end_retreat_mae_pp": 0.02666261798,
+          "queries": 84,
+          "top1_same": 5,
+          "top10_intersection_total": 249
+        },
+        {
+          "minutes": 15,
+          "windows": 45,
+          "order_correct": 45,
+          "mdd_mae_log_bp": 0.04767088743,
+          "mdd_max_error_log_bp": 0.09870147587,
+          "end_retreat_mae_pp": 0.01323299084,
+          "queries": 27,
+          "top1_same": 1,
+          "top10_intersection_total": 123
+        }
+      ],
+      "training_proposal": "Keep R, full-state difference, similarity and masking in every update. Train cross-window relations with matched distractors, distinguish morphology from intensity, preserve hard price detail. No new weights selected.",
+      "evidence_required": "Independent task families, frozen embedding without price decoding, blind retrieval and matched-budget simple readers on unseen products and later data. Keep real prices and cheap transformations as baselines. Current development review is exploratory only."
+    },
     "empirical_checks": {
       "basis": "事后核验旧96G开发包中原始报价。不加载权重、不访问最终留出、不代表正在运行的四任务实验。复算规则见 rep-evidence。",
       "sha256_outer": "8232febd66d3cf22b3ca9a3c1025d82fb0322a5aafab34d13ef9fbd89ff3e5a5",
