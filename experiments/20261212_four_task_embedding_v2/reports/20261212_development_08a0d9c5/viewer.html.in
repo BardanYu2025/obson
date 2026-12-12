@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情记忆与检索 · 逐窗复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f8;color:#152a3c;margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1170px,96%);margin:26px auto 60px}h1{font-size:27px;letter-spacing:.2px;margin:3px 0 4px}h2{font-size:18px;margin:0 0 3px}h3{margin:5px 0 2px;font-size:15px}
+.eyebrow{letter-spacing:2px;font-weight:650;color:#31605f;font-size:12px}section,.box{background:white;border:1px solid #dae1e9;border-radius:12px;padding:17px 20px;margin:12px 0}
+.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}.controls{margin:16px 0}select,button{border:1px solid #c8d5dc;background:white;color:#21394d;border-radius:7px;font:inherit;max-width:100%;padding:6px 11px}button{cursor:pointer}button:hover{background:#e2ecfa}
+b{font-weight:650}.dim,small{font-size:13px;color:#506276}.blue{color:#1858b9}.rose{color:#bc5238}.teal{color:#00796d}svg{display:block;width:100%;overflow:visible}input{accent-color:#245ba6;width:min(500px,60%)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.box{margin:12px 0 4px;padding:12px;background:#f9fafc}.key{font-size:13px;font-weight:560}.data{font-weight:550;color:#25465e}p{margin:4px 0}.mono{font-size:13px;font-weight:600}footer{line-height:1.7} @media(max-width:780px){.grid{grid-template-columns:1fr}.box{margin:4px 0}section{padding:12px}.controls{gap:5px}h1{font-size:23px}}
+</style><main>
+<div class="eyebrow">BABEL　 /　开发集复核　·　2026.12.12</div>
+<h1>一个向量记住了哪段走势，又找回了谁？</h1>
+<div class="dim">按市场时间向前检索，只保留至少有 10 段异品种历史可比较的窗口。初始选择接近两次训练平均重建相关系数中位数的样本。</div>
+<div class="controls"><select id="period" aria-label="周期"><option value="1">1 分钟</option><option value="5">5 分钟</option><option value="15">15 分钟</option></select><select id="seed" aria-label="训练种子"><option>42</option><option>43</option></select><button id="prev">← 上一段</button><select id="sample" aria-label="查询窗口"></select><button id="next">下一段 →</button><button id="mid">回到中位样本</button></div>
+<section><div class="row"><h2>01　完整窗口 · 512 根收盘价</h2><div class="key"><span class="blue">● 真实行情</span>　<span class="rose">● 单状态还原</span></div></div>
+<div class="dim" id="summary"></div><div id="whole"></div>
+<div class="row"><h2>放大选中区间 · 48 根 K 线</h2><div class="dim" id="rangeText"></div></div>
+<div class="row"><input id="slider" type="range" min="0" max="464" value="326" aria-label="放大区间"><button id="center">主评测区间中段</button><button id="end">最近 48 根</button></div>
+<div id="detail"></div><div class="dim">上下两行采用相同报价范围。短横标记开、收，竖线表示高低区间。拖动滑块查看其他位置。</div></section>
+<section><div class="row"><h2>02　同一窗口 · 三种找法</h2><div><select id="length" aria-label="相似范围"><option value="512">全程 512 根</option><option value="64">最近 64 根</option></select> <select id="rank" aria-label="检索名次"></select></div></div>
+<div class="row"><div class="key"><span class="blue">● 查询段真实走势</span>　<span class="teal">● 找回段真实走势</span></div><span id="count" class="dim"></span></div><div class="grid" id="neighbors"></div>
+<div class="dim">形状对照先对每条对数收盘曲线各自去均值、除以标准差。图中 r 仅指本对真实走势的相关系数。直接比较向量始终使用完整 768 维，切换 64 根只改变其展示范围。后两列会按新范围重新检索。</div></section>
+<footer class="dim">本地离线查看。所有时间为北京时间 K 线开始时刻。候选必须位于更早的市场时间块，同周期、异品种且不与查询重叠。排名来自已保存的开发样本，选中单例不代表总体表现。独立留出不在本页。</footer>
+</main>
+<script>
+const data=REVIEW_DATA;
+const $=k=>document.getElementById(k),blue='#1858b9',red='#c74b2c',green='#008677';
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length, norm=a=>{const m=avg(a),s=Math.sqrt(avg(a.map(x=>(x-m)**2)))||1;return a.map(x=>(x-m)/s)};
+const cor=(a,b)=>{const c=norm(b);return avg(norm(a).map((x,i)=>x*c[i]))};
+const txt=(x,y,t,color='#546779',align='start')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'" font-size="12">'+t+'</text>';
+const line=(x,y,x1,y1,c,w=1)=>'<line x1="'+x+'" x2="'+x1+'" y1="'+y+'" y2="'+y1+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const svg=(w,h,body)=>'<svg viewBox="0 0 '+w+' '+h+'">'+body+'</svg>';
+const limits=arr=>{let hi=Math.max(...arr),lo=Math.min(...arr),p=(hi-lo)*.07||1;return [lo-p,hi+p]};
+function chart(a,b,small=false){
+ const w=small?320:1090,h=small?166:236,pad=small?5:86, t=small?10:20,W=w-pad-12,H=h-t-21,[lo,hi]=limits([...a,...b]);
+ const X=i=>pad+i*W/(a.length-1),Y=v=>t+(hi-v)*H/(hi-lo);
+ const path=(z,c)=>'<polyline stroke-linejoin="round" stroke-width="'+(small?1.7:1.85)+'" fill="none" stroke="'+c+'" points="'+z.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')+'"/>';
+ let out='';if(!small)out+='<rect x="'+X(+$('slider').value)+'" y="'+t+'" width="'+(X(47)-X(0))+'" height="'+H+'" fill="#e9eefa"/>';
+ for(let i=0;i<5;i++){let y=t+i*H/4;out+=line(pad,y,w-10,y,'#dfe6ee');if(!small)out+=txt(pad-8,y+4,(hi-i*(hi-lo)/4).toFixed(2),'#506276','end')}
+ out+=path(a,blue)+path(b,small?green:red)+txt(pad,h-3,'较早')+txt(w-10,h-3,'末根','#506276','end');return svg(w,h,out)
+}
+function candles(a,b){
+ const [lo,hi]=limits([...a.flat(),...b.flat()]);let s='';
+ for(let row=0;row<2;row++){
+  const dy=24+row*148, Y=v=>dy+(hi-v)*101/(hi-lo),color=row?red:blue;
+  s+=txt(8,dy-6,row?'还原':'真实',color);
+  for(let i=0;i<=2;i++)s+=line(86,dy+i*50.5,1080,dy+i*50.5,'#e2e8ef')+txt(77,dy+i*50.5+4,(hi-i*(hi-lo)/2).toFixed(2),'#506276','end')
+  ;(row?b:a).forEach(([o,h,l,c],i)=>{let x=96+i*20.68;
+  s+=line(x,Y(h),x,Y(l),color,1.3)+line(x-4,Y(o),x,Y(o),color,1.7)+line(x,Y(c),x+4,Y(c),color,1.7)+line(x,Y(o),x,Y(c),color,2.5)})
+ }return svg(1090,291,s)
+}
+const group=()=>data[$('period').value],idx=()=>+$('sample').value;
+function reset(){let g=group();$('sample').innerHTML=g.rows.map((v,i)=>'<option value="'+i+'">'+(i+1)+' / '+g.rows.length+'　'+g.windows[v.i].label+'</option>').join('');$('sample').value=g.mid;render()}
+function render(){
+ let g=group(),r=g.rows[idx()],w=g.windows[r.i],q=$('seed').value;
+ const money=x=>w.anchor*Math.exp(x/1e6),raw=w.ohlc.map(x=>x.map(money)),z=w[q].map(x=>x.map(money)),a=raw.map(x=>x[3]),b=z.map(x=>x[3]),k=+$('slider').value;
+ const moves=x=>x.slice(1).reduce((s,v,i)=>s+Math.abs(Math.log(v/x[i])),0);
+ $('summary').textContent='种子 '+q+'　｜　'+w.label+'　｜　对数收盘相关 '+cor(a.map(Math.log),b.map(Math.log)).toFixed(3)+'　｜　逐根绝对对数涨跌之和保留 '+(100*moves(b)/moves(a)).toFixed(1)+'%';
+ $('whole').innerHTML=chart(a,b);$('detail').innerHTML=candles(raw.slice(k,k+48),z.slice(k,k+48));$('rangeText').textContent='窗口第 '+(k+1)+'–'+(k+48)+' 根　·　距末端 '+(511-k)+' 至 '+(464-k)+' 根';
+ $('count').textContent=r.n+' 段候选历史';const n=+$('length').value,rank=+$('rank').value-1,cl=x=>norm(x.ohlc.slice(-n).map(a=>a[3]));
+ $('neighbors').innerHTML=[['向量余弦','z'+q],['还原走势相似度',q+'_decoded'+n],['原始走势相似度',n===512?'full_path':'recent_64']].map(([title,key])=>{
+ const ref=g.windows[r.neighbors[key][rank]],t=cl(w),x=cl(ref);
+ return '<div class="box"><div class="row"><h3>'+title+'</h3><span class="mono">r = '+cor(t,x).toFixed(2)+'</span></div><div class="dim">'+ref.label+'</div>'+chart(t,x,true)+'</div>'}).join('')
+}
+$('rank').innerHTML=Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 名</option>').join('');
+$('period').onchange=reset;$('mid').onclick=reset;
+for(let name of ['seed','sample','rank','length'])$(name).onchange=render;
+function go(i){let n=group().rows.length;$('sample').value=(idx()+n+i)%n;render()}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('slider').oninput=render;
+$('end').onclick=()=>{$('slider').value=464;render()};$('center').onclick=()=>{$('slider').value=326;render()};reset();
+</script></html>

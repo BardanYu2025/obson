@@ -20,7 +20,7 @@
           "N05"
         ],
         "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
-        "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前未验证。"
+        "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
       }
     ],
     "conditional_goal": {
@@ -58,13 +58,13 @@
   "current_iteration": "four_task_embedding",
   "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
   "current_work_mode": {
-    "mode": "user_cuda_resume_observed",
+    "mode": "two_seed_development_reviewed",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "four_task_seed43_resumed",
+  "active_phase": "primary_failed_recipe_closed_confirmation_receipts_pending",
   "active_order": [
     "F01",
     "F02",
@@ -98,21 +98,22 @@
       "42": 24576,
       "43": 12800
     },
-    "remaining_updates": 11616,
+    "remaining_updates": 0,
     "weights": [
       0.5,
       0.225,
       0.05,
       0.225
     ],
-    "latest_reported_step_seed43": 12960
+    "latest_reported_step_seed43": 24576
   },
   "next_after_active": {
-    "action": "review_two_seeds_full_reconstruction_and_four_task_diagnostics",
+    "action": "verify_existing_confirmation_and_off_instance_receipts_no_retraining",
     "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
     "new_training_queued": false,
-    "question": "四任务联合方案是否在共同窗口恢复价位、影线与同位峰谷；不作单任务因果归因。",
-    "off_instance_complete_assets": "two full model packages and SHA receipts required"
+    "question": "确认两周期末根影线与完整包离机证据。研究建议并行考察结构复用和历史记忆，不自动排队。",
+    "off_instance_complete_assets": "two full model packages and SHA receipts required",
+    "confirmation_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/final-review.tar.gz"
   },
   "current_task_ids": [
     "F01",
@@ -122,7 +123,7 @@
   ],
   "current_reference": {
     "previous_experiment": "experiments/20261208_price_autoencoder_96g_v1",
-    "latest_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+    "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
     "loss_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.md",
     "primary_true_turns": 16416,
     "primary_hits_each_seed": [
@@ -130,7 +131,9 @@
       0
     ],
     "recipe_closed": true,
-    "no_current_scientific_result": true
+    "no_current_scientific_result": false,
+    "previous_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+    "current_recipe_closed": true
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -223,17 +226,17 @@
     {
       "stage": 4,
       "deliverable": "核验种子 42，恢复种子 43 至共同末步",
-      "status": "user_reported_cuda_resume_seed43_12960"
+      "status": "completed_both_24576"
     },
     {
       "stage": 5,
       "deliverable": "完整K线开发验收、条件确认与离机资产",
-      "status": "pending"
+      "status": "development_primary_failed_last_wicks_only_confirmation_and_archive_pending"
     },
     {
       "stage": 6,
       "deliverable": "固定编码器，分别验证当前描述、相似行情检索与技术形态解释",
-      "status": "core_goal_separate_validation_pending_not_queued"
+      "status": "retrieval_exploratory_only_independent_validation_pending"
     },
     {
       "stage": 7,
@@ -253,7 +256,7 @@
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "cuda_resume_observed",
+    "status": "development_reviewed_recipe_closed",
     "roadmap_anchor": "current-next",
     "experiment": "experiments/20261212_four_task_embedding_v2",
     "implementation_authorized": true,
@@ -329,19 +332,36 @@
         256
       ],
       "same_absolute_gates": true,
-      "final_opened": false,
+      "final_opened": null,
       "auxiliary_metrics_select_model": false,
-      "acceptance": "experiments/20261212_four_task_embedding_v2/DECISION.md"
+      "acceptance": "experiments/20261212_four_task_embedding_v2/DECISION.md",
+      "final_access": "unknown_development_package_precedes_confirmation",
+      "confirmable_scope": {
+        "1": {
+          "0-0": [
+            "wicks"
+          ]
+        },
+        "5": {
+          "0-0": [
+            "wicks"
+          ]
+        }
+      }
     },
     "verification": {
       "audit": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md",
       "interruption": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/execution.json",
       "synthetic_tests": 34,
       "isolated_source_tests": 34,
-      "cuda_execution": "user_reported_seed43_resumed_12960",
-      "scientific_acceptance": "not_evaluated",
+      "cuda_execution": "verified_24576_both_seeds_from_receipts",
+      "scientific_acceptance": "primary_joint_gate_not_met",
       "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18",
-      "resume_evidence": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json"
+      "resume_evidence": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json",
+      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
+      "findings": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/findings.json",
+      "off_instance_receipts": false,
+      "development_sha256": "08a0d9c50e4aec0b4f9a7bdda5ca00ea390c1c590882f2f472a02930463d0f09"
     },
     "parent_verification": {
       "cuda_execution": "user_reported_seed42_completed_seed43_interrupted",
@@ -356,33 +376,33 @@
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "补齐同一次四任务训练，按原门槛验收完整行情",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "按原规则核对单状态历史，另在同一批向量上探索结构检索。",
+      "remaining": "语义迁移与未来预测均未验证。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "模型、联合损失和输入坐标与原代码逐字节一致",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "同一向量直接比较和经原解码器读出后检索表现不同，整窗走势可读但逐分钟变化弱。",
+      "remaining": "没有同位内部层对照，不能把缺失单独归因于压缩或解码。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "超期模拟断点第12801步模型与AdamW和直接更新逐值一致",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "两种子各24576步，原计划与初始摘要一致，每种子96份审计均有四项编码器梯度。",
+      "remaining": "轻量包不含每步采样和优化器，未做独立消融。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "复用种子42以及双种子评分和确认条件，重复打包检查通过",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "三周期各五档和基线复算一致。主档两种子各0/16416，双种子只共同入围末根影线。",
+      "remaining": "1和5分钟末根影线的独立确认结果未回传。检索是事后开发诊断。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "原采样、尺度、分区和面板一致，校验已训练步的曝光摘要",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "合约、时间、真值、入选地址与错配地址在两种子间一致，固定面板共同窗238/95/45。",
+      "remaining": "开发集重复使用，检索候选库有限。需核对最终留出访问情况。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "用户日志确认两个断点核验通过。种子 43 从 12,801 步更新，连续四个同口径区间的四项损失与梯度中位数均在打印精度内复现。",
-      "remaining": "待双种子完结、开发复核及离机回执"
+      "evidence": "双层包及回执SHA、代码清单与输出成员均已核对，服务器回执记录两次干净恢复。",
+      "remaining": "未收到完整权重离机回执。"
     }
   },
   "design_rationale": {
@@ -1085,7 +1105,7 @@
       "clip": 1,
       "hardware": "AutoDL single CUDA GPU, user-operated, no launch or schedule. Must verify qualifying support, time, disk and fresh assets first."
     },
-    "next_action": "Only review the current completed package when supplied. New design requires explicit implementation decision and separate frozen directory."
+    "next_action": "Review design of cross-window relationships and independent transfer alongside memory. No training queued."
   },
   "requirements": [
     {
@@ -1159,23 +1179,25 @@
       "id": "F01",
       "reader_question": "怎样让重建、差值、相似度和遮挡每步共同学习",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "cuda_resume_reported_results_pending",
+      "current_status": "development_reviewed",
       "current_role": "每步同时训练完整重建、相邻满窗向量差值、同窗完整与遮挡视图的相似度、遮挡补全。仅重建项内部再分局部比例、路径、涨跌与转折。",
       "implementation": "experiments/20261212_four_task_embedding_v2",
-      "execution": "four_task_seed43_resumed",
-      "conclusion": "open_for_this_recipe",
-      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0"
+      "execution": "both_seeds_24576",
+      "conclusion": "joint_recipe_completed_no_isolated_effect",
+      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
+      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md"
     },
     {
       "id": "F02",
       "reader_question": "一个状态看多远、看多细",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "cuda_resume_reported_results_pending",
+      "current_status": "development_reviewed",
       "current_role": "按原生周期与五个距今区间核对同一满窗末状态，区分近端、中段和远端记忆。",
       "implementation": "experiments/20261212_four_task_embedding_v2",
-      "execution": "four_task_seed43_resumed",
-      "conclusion": "open_for_this_recipe",
-      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1"
+      "execution": "both_seeds_24576",
+      "conclusion": "failed_primary_no_mid_window_turns",
+      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
+      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md"
     },
     {
       "id": "F03",
@@ -1203,12 +1225,13 @@
       "id": "F05",
       "reader_question": "模型怎样分配有限的记忆容量",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "cuda_resume_reported_results_pending",
+      "current_status": "development_reviewed",
       "current_role": "一个768维向量经等深解码器恢复512根局部比例并累计成行情，禁止原历史旁路。未做容量优劣的独立归因。",
       "implementation": "experiments/20261212_four_task_embedding_v2",
-      "execution": "four_task_seed43_resumed",
-      "conclusion": "open_for_this_recipe",
-      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4"
+      "execution": "both_seeds_24576",
+      "conclusion": "coarse_path_readable_compression_vs_decoder_unresolved",
+      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
+      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md"
     },
     {
       "id": "F06",
@@ -1269,12 +1292,13 @@
       "id": "F11",
       "reader_question": "冻结后的状态能做什么、何时交付",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "cuda_resume_reported_results_pending",
+      "current_status": "development_reviewed",
       "current_role": "按双种子真实价位、影线与同位峰谷的证据界定交付范围。当前描述与检索另验，仍须核验完整资产。",
       "implementation": "experiments/20261212_four_task_embedding_v2",
-      "execution": "four_task_seed43_resumed",
-      "conclusion": "open_for_this_recipe",
-      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10"
+      "execution": "both_seeds_24576",
+      "conclusion": "only_last_wicks_nominated_retrieval_exploratory_no_independent_claim",
+      "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
+      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md"
     },
     {
       "id": "F12",
