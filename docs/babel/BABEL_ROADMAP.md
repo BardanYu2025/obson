@@ -13,7 +13,7 @@
 | 1. 数据资格与状态定义 | 固定数据资格可复用 | 同合约同周期512根，正常休市保留，换月/无效/缺失切断 |
 | 2. 上一轮局部/直接解码矩阵 | 用户已安全停止 | local-42第11008步SHA已由用户命令核验并保留，GPU已退出；矩阵未完成，不做胜负结论 |
 | 3. 四任务同一步实现 | 代码及本地范围审计完成 | 新目录、两个从零种子、四项每步必需；不加载旧断点 |
-| 4. CUDA执行 | 断机，待用户续跑 | 已锁定各 24,576 步。42 已到末步，43 从 12,800 步恢复，仍需 11,776 步 |
+| 4. CUDA执行 | 已恢复训练 | 42 已到 24,576 步，43 从 12,800 步恢复。最近回报 12,960 步，距目标 11,616 步 |
 | 5. 能力与资产交付 | 待结果 | 完整K线还原按原门槛验收，条件独立确认，完整包离机核验 |
 | 6. 下游用途 | 条件后续 | 描述、检索、技术形态解释和预测分别验证，不自动入队 |
 
@@ -81,7 +81,7 @@ flowchart TD
 
 <a name="current-next"></a>
 
-用户在 AutoDL 运行[断点续跑命令](../../experiments/20261212_four_task_embedding_v2/README.md)，核验种子 42，种子 43 从第 12,801 步更新。结果写入 `/root/autodl-tmp/babel-four-task-embedding-resume`。完成后复核双种子开发包、完整权重回执及有资格时的最终确认。当前恢复验证覆盖本地合成断点，实际 CUDA 续跑和能力验收待回报。[原代码审计](../../experiments/20261211_four_task_embedding_v1/reports/20261211_release_audit/review.md) · [续跑审计](../../experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md)
+用户在 AutoDL 运行[断点续跑命令](../../experiments/20261212_four_task_embedding_v2/README.md)，核验种子 42，种子 43 从第 12,801 步更新。结果写入 `/root/autodl-tmp/babel-four-task-embedding-resume`。完成后复核双种子开发包、完整权重回执及有资格时的最终确认。[用户续跑日志](../../experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json)显示，从 12,864 到 12,960 的四个同口径区间，四项损失和梯度中位数均在打印精度内复现。双种子完整还原待验收。[原代码审计](../../experiments/20261211_four_task_embedding_v1/reports/20261211_release_audit/review.md) · [续跑审计](../../experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md)
 
 <a name="current-technical"></a>
 

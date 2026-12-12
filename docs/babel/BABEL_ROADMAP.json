@@ -4,13 +4,13 @@
   "current_iteration": "four_task_embedding",
   "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
   "current_work_mode": {
-    "mode": "resume_ready_user_cuda_pending",
+    "mode": "user_cuda_resume_observed",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "four_task_continuation_ready",
+  "active_phase": "four_task_seed43_resumed",
   "active_order": [
     "F01",
     "F02",
@@ -44,13 +44,14 @@
       "42": 24576,
       "43": 12800
     },
-    "remaining_updates": 11776,
+    "remaining_updates": 11616,
     "weights": [
       0.5,
       0.225,
       0.05,
       0.225
-    ]
+    ],
+    "latest_reported_step_seed43": 12960
   },
   "next_after_active": {
     "action": "review_two_seeds_full_reconstruction_and_four_task_diagnostics",
@@ -168,7 +169,7 @@
     {
       "stage": 4,
       "deliverable": "核验种子 42，恢复种子 43 至共同末步",
-      "status": "user_reported_interruption_resume_ready"
+      "status": "user_reported_cuda_resume_seed43_12960"
     },
     {
       "stage": 5,
@@ -193,7 +194,7 @@
     "standalone CUDA restoration, then separate off-instance complete-model receipts"
   ],
   "current_plan": {
-    "status": "continuation_ready",
+    "status": "cuda_resume_observed",
     "roadmap_anchor": "current-next",
     "experiment": "experiments/20261212_four_task_embedding_v2",
     "implementation_authorized": true,
@@ -278,9 +279,10 @@
       "interruption": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/execution.json",
       "synthetic_tests": 34,
       "isolated_source_tests": 34,
-      "cuda_execution": "pending_user_resume",
+      "cuda_execution": "user_reported_seed43_resumed_12960",
       "scientific_acceptance": "not_evaluated",
-      "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18"
+      "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18",
+      "resume_evidence": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json"
     },
     "parent_verification": {
       "cuda_execution": "user_reported_seed42_completed_seed43_interrupted",
@@ -296,32 +298,32 @@
     "purpose": {
       "status": "pass_for_scope",
       "evidence": "补齐同一次四任务训练，按原门槛验收完整行情",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "remaining": "待双种子完结、开发复核及离机回执"
     },
     "architecture": {
       "status": "pass_for_scope",
       "evidence": "模型、联合损失和输入坐标与原代码逐字节一致",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "remaining": "待双种子完结、开发复核及离机回执"
     },
     "training": {
       "status": "pass_for_scope",
       "evidence": "超期模拟断点第12801步模型与AdamW和直接更新逐值一致",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "remaining": "待双种子完结、开发复核及离机回执"
     },
     "validation": {
       "status": "pass_for_scope",
       "evidence": "复用种子42以及双种子评分和确认条件，重复打包检查通过",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "remaining": "待双种子完结、开发复核及离机回执"
     },
     "data": {
       "status": "pass_for_scope",
       "evidence": "原采样、尺度、分区和面板一致，校验已训练步的曝光摘要",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "remaining": "待双种子完结、开发复核及离机回执"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "独立续跑目录，取消所有运行截止检查，34项合成及独立目录复核通过",
-      "remaining": "实际CUDA恢复、训练完结、科学验收与离机回执待用户回报"
+      "evidence": "用户日志确认两个断点核验通过。种子 43 从 12,801 步更新，连续四个同口径区间的四项损失与梯度中位数均在打印精度内复现。",
+      "remaining": "待双种子完结、开发复核及离机回执"
     }
   },
   "design_rationale": {
