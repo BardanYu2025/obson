@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每当一根K线收盘，用截至该时刻已发生的行情生成一个可保存、比较和复用的状态。每个坐标的含义由模型学习。",
@@ -42,7 +42,7 @@
       "intervals": "inclusive",
       "readback": "解码只读单个满窗向量，实际报价另用窗首开盘价换算。内部短前缀不能代替对应时刻的满窗。"
     },
-    "current_commitment": "已完成实验的原约定为每步重建、差值、相似度、遮挡，按完整输入的 K 线还原验收。新设计按实际用途确定目标，详见 structure_first_design，未实施。",
+    "current_commitment": "已完成实验的原约定为每步重建、差值、相似度、遮挡，按完整输入的 K 线还原验收。新设计按实际用途确定目标，详见 queryable_memory_design，未实施。",
     "choices_and_limits": "窗口、维数、深度和权重见 current_plan 与 active_training_budget，属于本轮固定选择。逐前缀重建是候选思路，量仓用途待验证。调整任务、输入和验收前须说明依据和影响，确认后另记版本。",
     "research_and_delivery": {
       "ids": [
@@ -111,7 +111,7 @@
     "action": "verify_existing_confirmation_and_off_instance_receipts_no_retraining",
     "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
     "new_training_queued": false,
-    "question": "原实验核对确认与离机回执。新设计先检验训练区难例配对和未教学事件的支持，独立验证描述复用与历史记忆，未排队。",
+    "question": "原实验仍待核对确认与离机回执。新提案须先核对配对和未教回试事件的样本支持，控制首尾净变化等捷径，未排队。",
     "off_instance_complete_assets": "two full model packages and SHA receipts required",
     "confirmation_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/final-review.tar.gz"
   },
@@ -411,8 +411,205 @@
     "training": "四任务每步必需，完整批相似度统计，训练期一次校准且保留权重下界，检查实际梯度及参数变化。",
     "evaluation": "整套方案双种子绝对能力验收；没有去任务对照，不声称单任务因果贡献。"
   },
-  "structure_first_design": {
+  "queryable_memory_design": {
+    "as_of": "2026-12-14",
+    "roadmap_anchor": "queryable-memory",
     "status": "design_only_not_queued",
+    "authoritative_for_execution": false,
+    "training_started": false,
+    "task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ],
+    "reports": [
+      {
+        "path": "docs/babel/K线行情记忆与语义向量技术报告.pdf",
+        "sha256": "6573e4d5640a196a06af2ae2d40c27bb20255366b1600101e671db7e0a42bf24"
+      },
+      {
+        "path": "docs/babel/K线行情记忆与语义向量技术报告.docx",
+        "sha256": "ce9719e7037fbecdcdc7086c77623b6de1746947bcbe6f7e1c96c87f54cfc16c"
+      }
+    ],
+    "purpose": "脱离问答网络直接检索、冻结后迁移、独立检查完整历史读出。",
+    "data": {
+      "source": "tqdata_2015/month_contracts with official mapping",
+      "same_contract_same_period": true,
+      "period_minutes": [
+        1,
+        5,
+        15
+      ],
+      "window": 512,
+      "inputs": [
+        "body",
+        "upper",
+        "lower",
+        "gap",
+        "valid_previous_close",
+        "excess_interval"
+      ],
+      "future_gradient": false
+    },
+    "encoder": {
+      "local_dilations": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "causal_transformer": {
+        "layers": 12,
+        "width": 512,
+        "heads": 8,
+        "ff": 1536
+      },
+      "writer_rounds": 4,
+      "queries": 32,
+      "width": 256,
+      "detail_rows": 28,
+      "scope_rows_one_based": {
+        "29": 16,
+        "30": 64,
+        "31": 256,
+        "32": 512
+      },
+      "independent_suffixes": true,
+      "share_encoder_weights": true,
+      "branch_first_gap_reset": true,
+      "inter_scale_mixing": false,
+      "positions_per_view": 848
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        32,
+        256
+      ],
+      "bytes_full": 16384,
+      "bytes_per_scope": 512,
+      "bytes_four_scopes": 2048,
+      "shape_cosine_coords": 192,
+      "intensity_bounded_coords": 64,
+      "history": "full state, price decoder, external first open anchor and time index",
+      "scope_only": "no query head, same version, period and scale"
+    },
+    "training": {
+      "outer_initial_coefficients": {
+        "structure": 0.4,
+        "geometry": 0.35,
+        "price": 0.25
+      },
+      "structure_split": [
+        0.4,
+        0.25,
+        0.2,
+        0.15
+      ],
+      "geometry_split": [
+        0.6,
+        0.4
+      ],
+      "price_split": [
+        0.3,
+        0.2,
+        0.2,
+        0.1,
+        0.15,
+        0.05
+      ],
+      "direct_targets": 92,
+      "base_intervals_per_view": 12,
+      "diagnostics_only": [
+        "full embedding difference",
+        "mask"
+      ],
+      "overlap_consistency": true,
+      "one_update": true
+    },
+    "proposed_controls": {
+      "arms": [
+        "joint",
+        "price_only_same_architecture"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "updates_each": 24576,
+      "parent_windows_per_update": 16,
+      "steps_locked": false,
+      "execution_authorized": false
+    },
+    "proposed_validation": {
+      "transfer_event": "breakout retest, withheld from encoder supervision and matching",
+      "period": 1,
+      "recent_bars": 256,
+      "top_k": 10,
+      "label_counts": [
+        64,
+        256,
+        1024
+      ],
+      "primary_labels": 1024,
+      "min_gain_pp": 5,
+      "min_blocks": 8,
+      "history": "independent price wick and turn tests by age",
+      "unresolved": [
+        "matching and event support",
+        "untouched confirmation scope",
+        "hardware cost and availability"
+      ]
+    },
+    "development_diagnostic": {
+      "status": "post_hoc_arithmetic_only",
+      "source_event": "20261212_four_task_development_08a0d9c5",
+      "outer_sha256": "08a0d9c50e4aec0b4f9a7bdda5ca00ea390c1c590882f2f472a02930463d0f09",
+      "period_minutes": 1,
+      "query_count": 225,
+      "query_blocks": 25,
+      "label": "first maximum vs first minimum of trailing 37 closes",
+      "rows": [
+        "high_first",
+        "low_first"
+      ],
+      "columns": [
+        "negative_return",
+        "flat",
+        "positive_return"
+      ],
+      "counts": [
+        [
+          115,
+          7,
+          8
+        ],
+        [
+          13,
+          2,
+          80
+        ]
+      ],
+      "top10_bank": "earlier block with end before query start, other products, stable sort, ties in vote count half",
+      "endpoints_direct_ba": 0.882085,
+      "endpoints37_neighbor_ba": 0.854352,
+      "endpoints64_neighbor_ba": 0.643623,
+      "raw_path64_neighbor_ba": 0.853947,
+      "paired_difference_ci_pp": [
+        -3.88,
+        3.68
+      ],
+      "resampling": "3000 draws of query blocks, fixed bank, seed 675",
+      "max_disjoint_opposite_order_same_direction_pairs": 23
+    }
+  },
+  "structure_first_design": {
+    "status": "prior_candidate_superseded_not_queued",
     "as_of": "2026-12-12",
     "roadmap_anchor": "structure-proposal",
     "task_ids": [
@@ -532,7 +729,7 @@
       "无新训练或迁移成绩",
       "独立样本资格须复核"
     ],
-    "next_action": "训练区内审核支持量与捷径，尚未授权实施。"
+    "next_action": "保留 3 KiB 设计及原报告。新提案见 queryable_memory_design。"
   },
   "representation_design": {
     "status": "prior_candidate_superseded_not_queued",
