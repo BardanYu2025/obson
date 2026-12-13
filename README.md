@@ -1,12 +1,12 @@
 # Babel 期货行情状态研究
 
-每根 K 线收盘后，把同一合约、同一周期最近 512 根行情存成一个 768 维状态。96G 原配方已结案。当前比较局部价格变化累计重建与直接价位重建，四路共用局部比例、路径和转折监督，加入稳定性处理和全参数梯度核对。代码已准备，真实训练由用户启动。[当前架构与 AutoDL 命令](experiments/20261211_local_price_reconstruction_v1/README.md)
+每根 K 线收盘后，使用同合约同周期最近 512 根已发生的行情，输出 28 行细节与 4 行独立尺度向量。当前研究移除问答网络以后能否检索和复用，并独立验证价格与转折。普通组与两层混合专家组各两个种子，代码已发布，真实训练由用户在 AutoDL 启动。[运行与恢复](experiments/20261214_queryable_memory_v1/README.md) · [技术报告](docs/babel/K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf)
 
 | 想了解什么 | 从这里开始 |
 |---|---|
-| 当前走到哪一步，下一个交付物是什么 | [现行路线图](docs/babel/BABEL_ROADMAP.md) · [阶段与交付](docs/babel/BABEL_ROADMAP.md#current-stages) |
-| 数据、编码器和同一步训练怎样配合 | [数据与时间](docs/babel/BABEL_ROADMAP.md#current-data) · [架构图与张量](docs/babel/BABEL_ROADMAP.md#current-encoder) · [训练任务与权重](docs/babel/BABEL_ROADMAP.md#current-training) |
-| 怎样判断从一个向量读回了真实行情 | [独立验收](docs/babel/BABEL_ROADMAP.md#current-acceptance) · [研究问题与既有证据](docs/babel/BABEL_ROADMAP.md#current-evidence) |
+| 当前目标和进度 | [路线图](docs/babel/BABEL_ROADMAP.md#queryable-memory) · [实验说明](experiments/20261214_queryable_memory_v1/README.md) |
+| 数据、架构与同一步训练 | [技术报告](docs/babel/K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [配置](experiments/20261214_queryable_memory_v1/configs/design.json) |
+| 怎样验证检索、迁移与历史还原 | [判据和停止条件](experiments/20261214_queryable_memory_v1/DECISION.md) · [已完成四任务的证据](docs/babel/BABEL_ROADMAP.md#current-evidence) |
 | 查看 96G 纯价格试训结果 | [原价与还原图、梯度及开发结论](experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md) · [事前判断条件](experiments/20261208_price_autoencoder_96g_v1/DECISION.md) |
 | 查阅前期材料 | [早期项目简报（Word）](docs/babel/期货行情还原与识别项目简报.docx) · [早期项目路线（Word）](docs/babel/期货行情模型项目路线图.docx) · [各轮实验实测与原方案](docs/babel/BABEL_ROADMAP.md#current-review) |
 

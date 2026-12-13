@@ -42,7 +42,7 @@
       "intervals": "inclusive",
       "readback": "解码只读单个满窗向量，实际报价另用窗首开盘价换算。内部短前缀不能代替对应时刻的满窗。"
     },
-    "current_commitment": "已完成实验的原约定为每步重建、差值、相似度、遮挡，按完整输入的 K 线还原验收。新设计按实际用途确定目标，详见 queryable_memory_design，未实施。",
+    "current_commitment": "当前同一步学习结构、跨行情排序和价格。完整状态差值与遮挡作诊断。旧四任务按原约定已执行并单独结案。",
     "choices_and_limits": "窗口、维数、深度和权重见 current_plan 与 active_training_budget，属于本轮固定选择。逐前缀重建是候选思路，量仓用途待验证。调整任务、输入和验收前须说明依据和影响，确认后另记版本。",
     "research_and_delivery": {
       "ids": [
@@ -55,19 +55,20 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "four_task_embedding",
-  "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
+  "current_iteration": "20261214_queryable_memory_v1",
+  "current_iteration_scope": "同周期 512 根，独立后缀，时间读写对齐。普通网络与两层专家各两个种子。仅用户在 AutoDL 启动。",
   "current_work_mode": {
-    "mode": "two_seed_development_reviewed",
+    "mode": "released_pending_cuda",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "primary_failed_recipe_closed_confirmation_receipts_pending",
+  "active_phase": "awaiting_user_autodl_preflight_and_matrix",
   "active_order": [
     "F01",
     "F02",
+    "F03",
     "F05",
     "F11"
   ],
@@ -79,61 +80,47 @@
       43
     ],
     "arms": [
-      "local"
+      "dense",
+      "moe"
+    ],
+    "updates_per_run": 24576,
+    "task_labels": [
+      "structure",
+      "geometry",
+      "price"
     ],
     "all_tasks_each_update": true,
-    "task_labels": [
-      "reconstruction",
-      "difference",
-      "similarity",
-      "masked_reconstruction"
+    "parent_windows": 16,
+    "micro_candidates": [
+      16,
+      8,
+      4
     ],
-    "steps": 24576,
-    "pairs_per_update": 16,
-    "clean_states": 32,
-    "masked_states": 32,
-    "assistant_started_training": false,
-    "micro_pairs": 16,
-    "parent_checkpoints": {
-      "42": 24576,
-      "43": 12800
-    },
-    "remaining_updates": 0,
-    "weights": [
-      0.5,
-      0.225,
-      0.05,
-      0.225
-    ],
-    "latest_reported_step_seed43": 24576
+    "checkpoint_every": 256,
+    "selected_step": "last_only"
   },
   "next_after_active": {
-    "action": "verify_existing_confirmation_and_off_instance_receipts_no_retraining",
-    "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
-    "new_training_queued": false,
-    "question": "原实验仍待核对确认与离机回执。新提案须先核对配对和未教回试事件的样本支持，控制首尾净变化等捷径，未排队。",
-    "off_instance_complete_assets": "two full model packages and SHA receipts required",
-    "confirmation_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/final-review.tar.gz"
+    "action": "review_four_run_development_packages_no_automatic_holdout",
+    "review_package": "/root/autodl-tmp/babel-queryable-memory/download/development-review.tar.gz",
+    "verify_off_instance": true
   },
   "current_task_ids": [
     "F01",
     "F02",
+    "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261208_price_autoencoder_96g_v1",
+    "previous_experiment": "experiments/20261212_four_task_embedding_v2",
     "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
-    "loss_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.md",
-    "primary_true_turns": 16416,
-    "primary_hits_each_seed": [
-      0,
-      0
-    ],
-    "recipe_closed": true,
-    "no_current_scientific_result": false,
-    "previous_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
-    "current_recipe_closed": true
+    "current_experiment": "experiments/20261214_queryable_memory_v1",
+    "no_current_scientific_result": true,
+    "release": {
+      "path": "experiments/20261214_queryable_memory_v1/release.json",
+      "sha256": "53f6044d34312397594ba4bb3ad6f22be8d76457f246a0e6819c85342d275c97"
+    },
+    "audit": "experiments/20261214_queryable_memory_v1/reports/20261214_release_audit/review.md"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -176,24 +163,22 @@
         }
       ]
     },
-    "current_body": "正文为纯价格单状态、四任务同一步联合训练与完整行情验收，后附历史方案。",
+    "current_body": "首段为 32 行行情记忆与两层专家对照，后附四任务结案与历史方案。",
     "architecture_figure": {
-      "type": "inline_mermaid",
-      "roadmap_anchor": "current-encoder"
+      "type": "report_page_5",
+      "path": "docs/babel/K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf"
     },
     "architecture_decisions": {
-      "head": "four_task_price_embedding",
-      "roadmap_anchor": "current-training"
+      "head": "20261214_queryable_memory_v1",
+      "roadmap_anchor": "queryable-memory"
     },
-    "current_review_anchor": "current-evidence",
+    "current_review_anchor": "queryable-memory",
     "reader_guide": {
-      "stages": "current-stages",
-      "input": "current-data",
-      "architecture": "current-encoder",
-      "loss": "current-training",
-      "acceptance": "current-acceptance",
-      "evidence": "current-evidence",
-      "next": "current-next"
+      "stages": "queryable-memory",
+      "architecture": "queryable-memory",
+      "execution": "experiments/20261214_queryable_memory_v1/README.md",
+      "acceptance": "experiments/20261214_queryable_memory_v1/DECISION.md",
+      "previous_evidence": "current-evidence"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -210,212 +195,269 @@
   "stage_sequence": [
     {
       "stage": 1,
-      "deliverable": "同合约同周期数据与完整窗口资格",
-      "status": "inherited_verified_frozen_data"
+      "deliverable": "数据与匹配题",
+      "status": "verified"
     },
     {
       "stage": 2,
-      "deliverable": "旧重建矩阵与资产",
-      "status": "user_stopped_local42_at11008_no_scientific_selection"
+      "deliverable": "发布、合成检查与封存",
+      "status": "implemented"
     },
     {
       "stage": 3,
-      "deliverable": "四任务同一步独立实现与全面审计",
-      "status": "code_and_local_scope_audit_complete"
+      "deliverable": "CUDA 预检和四路训练",
+      "status": "pending_user_launch"
     },
     {
       "stage": 4,
-      "deliverable": "核验种子 42，恢复种子 43 至共同末步",
-      "status": "completed_both_24576"
+      "deliverable": "末步开发与独立回读",
+      "status": "pending"
     },
     {
       "stage": 5,
-      "deliverable": "完整K线开发验收、条件确认与离机资产",
-      "status": "development_primary_failed_last_wicks_only_confirmation_and_archive_pending"
-    },
-    {
-      "stage": 6,
-      "deliverable": "固定编码器，分别验证当前描述、相似行情检索与技术形态解释",
-      "status": "retrieval_exploratory_only_independent_validation_pending"
-    },
-    {
-      "stage": 7,
-      "deliverable": "结合当时可用的外部信息估计未来的可能路径",
-      "status": "conditional_not_queued"
+      "deliverable": "离机备份及确认范围",
+      "status": "pending"
     }
   ],
   "execution_gates": [
-    "sealed source, exact cached catalog and raw-source manifests",
-    "training-only calibration frozen once and shared across two seeds",
-    "formal 42/43 initial learned hashes recorded before training and rechecked at run creation",
-    "original device, calibration, microbatch 16 and target 24576 verified on resume",
-    "the joint four-task 512-step four-window fit check pass before any formal updates",
-    "nonfinite/large/persistently rising gradients stop with prior checkpoint preserved",
-    "same final step, paired market-block evaluation, original absolute thresholds",
-    "only jointly qualified capability cells may open final",
-    "standalone CUDA restoration, then separate off-instance complete-model receipts"
+    "verified release on origin/codex/babel-next and matching data catalog",
+    "frozen questions, common address trace and loss calibration",
+    "CUDA preflight, initialization, gradient and restore checks",
+    "same matched four runs, fixed last step only",
+    "paired development decisions, no automatic final evaluation"
   ],
   "current_plan": {
-    "status": "development_reviewed_recipe_closed",
-    "roadmap_anchor": "current-next",
-    "experiment": "experiments/20261212_four_task_embedding_v2",
+    "status": "implemented_pending_user_cuda",
+    "roadmap_anchor": "queryable-memory",
+    "experiment": "experiments/20261214_queryable_memory_v1",
     "implementation_authorized": true,
     "data": {
-      "window": 512,
-      "training_periods": [
+      "source": "tqdata_2015/month_contracts with official mapping",
+      "same_contract_same_period": true,
+      "period_minutes": [
         1,
         5,
         15
       ],
-      "one_period_per_window": true,
-      "network_period_feature": false,
-      "features": "four asinh price ratios, first-prev-valid, idle time, hidden-bar indicator; no volume/product/period code",
-      "catalog_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539"
+      "window": 512,
+      "inputs": [
+        "body",
+        "upper",
+        "lower",
+        "gap",
+        "valid_previous_close",
+        "excess_interval"
+      ],
+      "future_gradient": false
     },
     "architecture": {
-      "layers": [
+      "local_dilations": [
+        1,
+        2,
+        4,
+        8,
         16,
-        16
+        32
       ],
-      "widths": [
-        1024,
-        768
+      "causal_transformer": {
+        "layers": 12,
+        "width": 512,
+        "heads": 8,
+        "ff": 1536
+      },
+      "writer_rounds": 4,
+      "queries": 32,
+      "width": 256,
+      "detail_rows": 28,
+      "scope_rows_one_based": {
+        "29": 16,
+        "30": 64,
+        "31": 256,
+        "32": 512
+      },
+      "independent_suffixes": true,
+      "share_encoder_weights": true,
+      "branch_first_gap_reset": true,
+      "inter_scale_mixing": false,
+      "positions_per_view": 848,
+      "rope": "bar ordinal, common detail write/read coordinates",
+      "gap_bias_heads_one_based": [
+        5,
+        6,
+        7,
+        8
       ],
-      "state": 768,
-      "parameters": 346532492,
-      "input_channels": 7,
-      "market_decoder_input": "single z only",
-      "output": "local log increments cumulative to OHLC",
-      "difference": "full zB-zA only, entering four features and exiting three shape features",
-      "similarity_projection": [
-        768,
-        512,
-        128
+      "moe_layers_one_based": [
+        6,
+        10
       ],
-      "masked_decoder": "same decoder; no visible-bar or truth bypass"
-    },
-    "loss": {
-      "same_step": [
-        "reconstruction",
-        "difference",
-        "similarity",
-        "masked_reconstruction"
-      ],
-      "base_weights": [
-        0.6,
-        0.15,
-        0.1,
-        0.15
-      ],
-      "weight_floors": [
-        0.5,
-        0.05,
-        0.05,
-        0.05
-      ],
-      "reconstruction_internal_weights": [
-        0.5,
-        0.25,
-        0.25
-      ],
-      "calibration": "once train-only on entire logical batch states; multipliers 0.5 to 2; common fixed weights both seeds",
-      "similarity": "VICReg type; statistics on full16 mother windows separately A/B; gradient replay preserves objective across microbatch sizes",
-      "mask_fraction": 0.125,
-      "masked_bars": 64,
-      "max_mask_span": 8,
-      "no_disabled_tasks": true
-    },
-    "evaluation": {
-      "primary_period": 1,
-      "primary_native_lags": [
-        65,
-        256
-      ],
-      "same_absolute_gates": true,
-      "final_opened": null,
-      "auxiliary_metrics_select_model": false,
-      "acceptance": "experiments/20261212_four_task_embedding_v2/DECISION.md",
-      "final_access": "unknown_development_package_precedes_confirmation",
-      "confirmable_scope": {
-        "1": {
-          "0-0": [
-            "wicks"
-          ]
-        },
-        "5": {
-          "0-0": [
-            "wicks"
-          ]
-        }
+      "moe": {
+        "shared": 1024,
+        "experts": 4,
+        "top_k": 2,
+        "width": 256,
+        "feedback": "post-step full logical batch, frozen inference"
+      },
+      "parameters": {
+        "dense": 58671387,
+        "moe": 60248347
       }
     },
-    "verification": {
-      "audit": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md",
-      "interruption": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/execution.json",
-      "synthetic_tests": 34,
-      "isolated_source_tests": 34,
-      "cuda_execution": "verified_24576_both_seeds_from_receipts",
-      "scientific_acceptance": "primary_joint_gate_not_met",
-      "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18",
-      "resume_evidence": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json",
-      "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
-      "findings": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/findings.json",
-      "off_instance_receipts": false,
-      "development_sha256": "08a0d9c50e4aec0b4f9a7bdda5ca00ea390c1c590882f2f472a02930463d0f09"
+    "loss": {
+      "outer_initial_coefficients": {
+        "structure": 0.4,
+        "geometry": 0.35,
+        "price": 0.25
+      },
+      "structure_split": [
+        0.4,
+        0.25,
+        0.2,
+        0.15
+      ],
+      "geometry_split": [
+        0.6,
+        0.4
+      ],
+      "price_split": [
+        0.3,
+        0.2,
+        0.2,
+        0.1,
+        0.15,
+        0.05
+      ],
+      "direct_targets": 92,
+      "base_intervals_per_view": 12,
+      "diagnostics_only": [
+        "full embedding difference",
+        "mask"
+      ],
+      "overlap_consistency": true,
+      "one_update": true,
+      "calibration": "dense seed 6301 train only, 64 batches, no updates",
+      "address_sha256": "e3ea6286b3c4a945af2ecce128b61f4ca3cfb934a0f10cb01b9af11ab3d83e0b"
     },
-    "parent_verification": {
-      "cuda_execution": "user_reported_seed42_completed_seed43_interrupted",
-      "scientific_acceptance": "not_evaluated",
-      "synthetic_tests": 39,
-      "isolated_source_tests": 39,
-      "real_data_arithmetic_windows": 768,
-      "audit": "experiments/20261211_four_task_embedding_v1/reports/20261211_release_audit/review.md",
-      "release_sha256": "1233a784a76a7c1dbea277d0e0ce524199b984ed17182cf2047390e59559b639"
-    }
+    "evaluation": {
+      "transfer_event": "breakout retest, withheld from encoder supervision and matching",
+      "period": 1,
+      "recent_bars": 256,
+      "top_k": 10,
+      "label_counts": [
+        64,
+        256,
+        1024
+      ],
+      "primary_labels": 1024,
+      "min_gain_pp": 5,
+      "min_blocks": 8,
+      "history": "independent price wick and turn tests by age",
+      "unresolved": [
+        "CUDA cost and gradients",
+        "real development scores",
+        "independent confirmation scope",
+        "blind review"
+      ],
+      "matching_families": 36,
+      "events": {
+        "1-train": {
+          "windows": 35603,
+          "counts": [
+            3838,
+            2616
+          ]
+        },
+        "1-development": {
+          "windows": 12173,
+          "counts": [
+            1397,
+            1004
+          ]
+        },
+        "5-train": {
+          "windows": 6079,
+          "counts": [
+            691,
+            471
+          ]
+        },
+        "5-development": {
+          "windows": 2154,
+          "counts": [
+            248,
+            168
+          ]
+        },
+        "15-train": {
+          "windows": 1498,
+          "counts": [
+            163,
+            122
+          ]
+        },
+        "15-development": {
+          "windows": 541,
+          "counts": [
+            66,
+            56
+          ]
+        }
+      },
+      "moe_vs_dense_min_gain_pp": 2,
+      "guards": {
+        "probe_drop_pp": 2,
+        "price_error_relative_increase": 0.05,
+        "peak_valley_recall_drop_pp": 2
+      },
+      "decision_card": "experiments/20261214_queryable_memory_v1/DECISION.md"
+    },
+    "verification": "experiments/20261214_queryable_memory_v1/reports/20261214_release_audit/review.md",
+    "release_sha256": "53f6044d34312397594ba4bb3ad6f22be8d76457f246a0e6819c85342d275c97",
+    "output": "/root/autodl-tmp/babel-queryable-memory"
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "按原规则核对单状态历史，另在同一批向量上探索结构检索。",
-      "remaining": "语义迁移与未来预测均未验证。"
+      "evidence": "检索、冻结迁移与价格分开验收。四路仅比较两层专家的整体收益。",
+      "remaining": "没有价格单任务对照，不能归因共同模块。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "同一向量直接比较和经原解码器读出后检索表现不同，整窗走势可读但逐分钟变化弱。",
-      "remaining": "没有同位内部层对照，不能把缺失单独归因于压缩或解码。"
+      "evidence": "两组全尺寸合成前后向、同种子初值、后缀范围和单独加载复核。",
+      "remaining": "动态路由的负载与真实分工待测。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "两种子各24576步，原计划与初始摘要一致，每种子96份审计均有四项编码器梯度。",
-      "remaining": "轻量包不含每步采样和优化器，未做独立消融。"
+      "evidence": "24,576 步地址摘要已锁定。16、8、4 母窗下的逻辑目标与三元组核对通过。",
+      "remaining": "合成例的排序梯度可能偏大，真机复核校准和更新前后损失。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "三周期各五档和基线复算一致。主档两种子各0/16416，双种子只共同入围末根影线。",
-      "remaining": "1和5分钟末根影线的独立确认结果未回传。检索是事后开发诊断。"
+      "evidence": "合成向量在独立进程完成三档标签的迁移与检索评价，另核对价格、同位峰谷、并列位置与反例。",
+      "remaining": "开发没有新分数，最终留出及盲评另核。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "合约、时间、真值、入选地址与错配地址在两种子间一致，固定面板共同窗238/95/45。",
-      "remaining": "开发集重复使用，检索候选库有限。需核对最终留出访问情况。"
+      "evidence": "44 品种资格目录与冻结记录一致，36 个匹配题库，一分钟回试训练 6454、开发 2401。",
+      "remaining": "回试结论仅适用可判事件。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "双层包及回执SHA、代码清单与输出成员均已核对，服务器回执记录两次干净恢复。",
-      "remaining": "未收到完整权重离机回执。"
+      "evidence": "实验 23 项与仓库 20 项通过。全尺寸合成恢复及发布保护检查通过。",
+      "remaining": "真实 CUDA 预检、训练、干净恢复和离机核对待完成。"
     }
   },
   "design_rationale": {
-    "data": "同周期窗口和原切分固定，周期仅用于尺度与评价。",
-    "architecture": "单状态768维、等深主干、共享完整/遮挡解码器，辅助头仅从完整状态或完整差值读取。",
-    "training": "四任务每步必需，完整批相似度统计，训练期一次校准且保留权重下界，检查实际梯度及参数变化。",
-    "evaluation": "整套方案双种子绝对能力验收；没有去任务对照，不声称单任务因果贡献。"
+    "data": "单周期满窗与已验证的时间切分。",
+    "architecture": "28 行细节加 4 个独立尺度，按交易距离和额外时间写入。",
+    "training": "三组目标同时更新，直接监督交付坐标。",
+    "evaluation": "查询器之外验证历史检索与冻结迁移，同位四价与峰谷另验。"
   },
   "queryable_memory_design": {
     "as_of": "2026-12-14",
     "roadmap_anchor": "queryable-memory",
-    "status": "design_only_not_queued",
-    "authoritative_for_execution": false,
+    "status": "implemented_pending_user_cuda",
+    "authoritative_for_execution": true,
     "training_started": false,
     "task_ids": [
       "F01",
@@ -426,12 +468,12 @@
     ],
     "reports": [
       {
-        "path": "docs/babel/K线行情记忆与语义向量技术报告.pdf",
-        "sha256": "6573e4d5640a196a06af2ae2d40c27bb20255366b1600101e671db7e0a42bf24"
+        "path": "docs/babel/K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf",
+        "sha256": "b8cdaefb7aa901c09a572c87df97d6fc3fd7efdf1efe7b474a4b42bac5a9e8fb"
       },
       {
-        "path": "docs/babel/K线行情记忆与语义向量技术报告.docx",
-        "sha256": "ce9719e7037fbecdcdc7086c77623b6de1746947bcbe6f7e1c96c87f54cfc16c"
+        "path": "docs/babel/K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx",
+        "sha256": "a500b2543c3a49f0de1f30507dc337fe3afd2770ab423b8c10aa129b9422cf70"
       }
     ],
     "purpose": "脱离问答网络直接检索、冻结后迁移、独立检查完整历史读出。",
@@ -483,7 +525,29 @@
       "share_encoder_weights": true,
       "branch_first_gap_reset": true,
       "inter_scale_mixing": false,
-      "positions_per_view": 848
+      "positions_per_view": 848,
+      "rope": "bar ordinal, common detail write/read coordinates",
+      "gap_bias_heads_one_based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "moe_layers_one_based": [
+        6,
+        10
+      ],
+      "moe": {
+        "shared": 1024,
+        "experts": 4,
+        "top_k": 2,
+        "width": 256,
+        "feedback": "post-step full logical batch, frozen inference"
+      },
+      "parameters": {
+        "dense": 58671387,
+        "moe": 60248347
+      }
     },
     "output": {
       "dtype": "float16",
@@ -530,41 +594,9 @@
         "mask"
       ],
       "overlap_consistency": true,
-      "one_update": true
-    },
-    "proposed_controls": {
-      "arms": [
-        "joint",
-        "price_only_same_architecture"
-      ],
-      "seeds": [
-        42,
-        43
-      ],
-      "updates_each": 24576,
-      "parent_windows_per_update": 16,
-      "steps_locked": false,
-      "execution_authorized": false
-    },
-    "proposed_validation": {
-      "transfer_event": "breakout retest, withheld from encoder supervision and matching",
-      "period": 1,
-      "recent_bars": 256,
-      "top_k": 10,
-      "label_counts": [
-        64,
-        256,
-        1024
-      ],
-      "primary_labels": 1024,
-      "min_gain_pp": 5,
-      "min_blocks": 8,
-      "history": "independent price wick and turn tests by age",
-      "unresolved": [
-        "matching and event support",
-        "untouched confirmation scope",
-        "hardware cost and availability"
-      ]
+      "one_update": true,
+      "calibration": "dense seed 6301 train only, 64 batches, no updates",
+      "address_sha256": "e3ea6286b3c4a945af2ecce128b61f4ca3cfb934a0f10cb01b9af11ab3d83e0b"
     },
     "development_diagnostic": {
       "status": "post_hoc_arithmetic_only",
@@ -606,6 +638,96 @@
       ],
       "resampling": "3000 draws of query blocks, fixed bank, seed 675",
       "max_disjoint_opposite_order_same_direction_pairs": 23
+    },
+    "experiment": "experiments/20261214_queryable_memory_v1",
+    "release_sha256": "53f6044d34312397594ba4bb3ad6f22be8d76457f246a0e6819c85342d275c97",
+    "controls": {
+      "arms": [
+        "dense",
+        "moe"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "updates_each": 24576,
+      "parent_windows_per_update": 16,
+      "steps_locked": true,
+      "execution_authorized": "user_launch_only",
+      "price_only_control": false
+    },
+    "validation": {
+      "transfer_event": "breakout retest, withheld from encoder supervision and matching",
+      "period": 1,
+      "recent_bars": 256,
+      "top_k": 10,
+      "label_counts": [
+        64,
+        256,
+        1024
+      ],
+      "primary_labels": 1024,
+      "min_gain_pp": 5,
+      "min_blocks": 8,
+      "history": "independent price wick and turn tests by age",
+      "unresolved": [
+        "CUDA cost and gradients",
+        "real development scores",
+        "independent confirmation scope",
+        "blind review"
+      ],
+      "matching_families": 36,
+      "events": {
+        "1-train": {
+          "windows": 35603,
+          "counts": [
+            3838,
+            2616
+          ]
+        },
+        "1-development": {
+          "windows": 12173,
+          "counts": [
+            1397,
+            1004
+          ]
+        },
+        "5-train": {
+          "windows": 6079,
+          "counts": [
+            691,
+            471
+          ]
+        },
+        "5-development": {
+          "windows": 2154,
+          "counts": [
+            248,
+            168
+          ]
+        },
+        "15-train": {
+          "windows": 1498,
+          "counts": [
+            163,
+            122
+          ]
+        },
+        "15-development": {
+          "windows": 541,
+          "counts": [
+            66,
+            56
+          ]
+        }
+      },
+      "moe_vs_dense_min_gain_pp": 2,
+      "guards": {
+        "probe_drop_pp": 2,
+        "price_error_relative_increase": 0.05,
+        "peak_valley_recall_drop_pp": 2
+      },
+      "decision_card": "experiments/20261214_queryable_memory_v1/DECISION.md"
     }
   },
   "structure_first_design": {
@@ -1633,12 +1755,11 @@
     }
   ],
   "revision_record": {
-    "date": "2026-12-11",
-    "topic": "local_ratio_cumulative_vs_direct_with_common_stability",
-    "implementation": "experiments/20261211_local_price_reconstruction_v1",
-    "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa",
+    "date": "2026-12-14",
+    "topic": "queryable_memory_rope_time_and_moe",
+    "implementation": "experiments/20261214_queryable_memory_v1",
+    "release_sha256": "53f6044d34312397594ba4bb3ad6f22be8d76457f246a0e6819c85342d275c97",
     "real_cuda_result": "pending",
-    "historical_frozen_diagnostic_preserved": true,
     "old_experiments_modified": false
   },
   "previous_work_mode_20261206": {
@@ -7546,6 +7667,498 @@
       "run": "local/seed-42",
       "report": "experiments/20261211_local_price_reconstruction_v1/reports/20261211_user_stop_11008/execution.json",
       "reason": "Reconstruction-only scope did not implement the requested difference, similarity and masking tasks. No architecture selection conclusion."
+    }
+  },
+  "previous_four_task_embedding_20261212": {
+    "current_iteration": "four_task_embedding",
+    "current_iteration_scope": "按原四任务联合方案完成两个种子各 24,576 步。用户解除运行时限，种子 43 从 12,800 步恢复。",
+    "current_work_mode": {
+      "mode": "two_seed_development_reviewed",
+      "training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false
+    },
+    "active_phase": "primary_failed_recipe_closed_confirmation_receipts_pending",
+    "active_order": [
+      "F01",
+      "F02",
+      "F05",
+      "F11"
+    ],
+    "active_training_budget": {
+      "device": "96G single CUDA GPU",
+      "wall_seconds": null,
+      "seeds": [
+        42,
+        43
+      ],
+      "arms": [
+        "local"
+      ],
+      "all_tasks_each_update": true,
+      "task_labels": [
+        "reconstruction",
+        "difference",
+        "similarity",
+        "masked_reconstruction"
+      ],
+      "steps": 24576,
+      "pairs_per_update": 16,
+      "clean_states": 32,
+      "masked_states": 32,
+      "assistant_started_training": false,
+      "micro_pairs": 16,
+      "parent_checkpoints": {
+        "42": 24576,
+        "43": 12800
+      },
+      "remaining_updates": 0,
+      "weights": [
+        0.5,
+        0.225,
+        0.05,
+        0.225
+      ],
+      "latest_reported_step_seed43": 24576
+    },
+    "next_after_active": {
+      "action": "verify_existing_confirmation_and_off_instance_receipts_no_retraining",
+      "review_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/development-review.tar.gz",
+      "new_training_queued": false,
+      "question": "原实验仍待核对确认与离机回执。新提案须先核对配对和未教回试事件的样本支持，控制首尾净变化等捷径，未排队。",
+      "off_instance_complete_assets": "two full model packages and SHA receipts required",
+      "confirmation_package": "/root/autodl-tmp/babel-four-task-embedding-resume/download/final-review.tar.gz"
+    },
+    "current_task_ids": [
+      "F01",
+      "F02",
+      "F05",
+      "F11"
+    ],
+    "current_reference": {
+      "previous_experiment": "experiments/20261208_price_autoencoder_96g_v1",
+      "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
+      "loss_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/loss-balance.md",
+      "primary_true_turns": 16416,
+      "primary_hits_each_seed": [
+        0,
+        0
+      ],
+      "recipe_closed": true,
+      "no_current_scientific_result": false,
+      "previous_development_review": "experiments/20261208_price_autoencoder_96g_v1/reports/20261210_development_8232febd/review.md",
+      "current_recipe_closed": true
+    },
+    "stage_sequence": [
+      {
+        "stage": 1,
+        "deliverable": "同合约同周期数据与完整窗口资格",
+        "status": "inherited_verified_frozen_data"
+      },
+      {
+        "stage": 2,
+        "deliverable": "旧重建矩阵与资产",
+        "status": "user_stopped_local42_at11008_no_scientific_selection"
+      },
+      {
+        "stage": 3,
+        "deliverable": "四任务同一步独立实现与全面审计",
+        "status": "code_and_local_scope_audit_complete"
+      },
+      {
+        "stage": 4,
+        "deliverable": "核验种子 42，恢复种子 43 至共同末步",
+        "status": "completed_both_24576"
+      },
+      {
+        "stage": 5,
+        "deliverable": "完整K线开发验收、条件确认与离机资产",
+        "status": "development_primary_failed_last_wicks_only_confirmation_and_archive_pending"
+      },
+      {
+        "stage": 6,
+        "deliverable": "固定编码器，分别验证当前描述、相似行情检索与技术形态解释",
+        "status": "retrieval_exploratory_only_independent_validation_pending"
+      },
+      {
+        "stage": 7,
+        "deliverable": "结合当时可用的外部信息估计未来的可能路径",
+        "status": "conditional_not_queued"
+      }
+    ],
+    "execution_gates": [
+      "sealed source, exact cached catalog and raw-source manifests",
+      "training-only calibration frozen once and shared across two seeds",
+      "formal 42/43 initial learned hashes recorded before training and rechecked at run creation",
+      "original device, calibration, microbatch 16 and target 24576 verified on resume",
+      "the joint four-task 512-step four-window fit check pass before any formal updates",
+      "nonfinite/large/persistently rising gradients stop with prior checkpoint preserved",
+      "same final step, paired market-block evaluation, original absolute thresholds",
+      "only jointly qualified capability cells may open final",
+      "standalone CUDA restoration, then separate off-instance complete-model receipts"
+    ],
+    "current_plan": {
+      "status": "development_reviewed_recipe_closed",
+      "roadmap_anchor": "current-next",
+      "experiment": "experiments/20261212_four_task_embedding_v2",
+      "implementation_authorized": true,
+      "data": {
+        "window": 512,
+        "training_periods": [
+          1,
+          5,
+          15
+        ],
+        "one_period_per_window": true,
+        "network_period_feature": false,
+        "features": "four asinh price ratios, first-prev-valid, idle time, hidden-bar indicator; no volume/product/period code",
+        "catalog_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539"
+      },
+      "architecture": {
+        "layers": [
+          16,
+          16
+        ],
+        "widths": [
+          1024,
+          768
+        ],
+        "state": 768,
+        "parameters": 346532492,
+        "input_channels": 7,
+        "market_decoder_input": "single z only",
+        "output": "local log increments cumulative to OHLC",
+        "difference": "full zB-zA only, entering four features and exiting three shape features",
+        "similarity_projection": [
+          768,
+          512,
+          128
+        ],
+        "masked_decoder": "same decoder; no visible-bar or truth bypass"
+      },
+      "loss": {
+        "same_step": [
+          "reconstruction",
+          "difference",
+          "similarity",
+          "masked_reconstruction"
+        ],
+        "base_weights": [
+          0.6,
+          0.15,
+          0.1,
+          0.15
+        ],
+        "weight_floors": [
+          0.5,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "reconstruction_internal_weights": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "calibration": "once train-only on entire logical batch states; multipliers 0.5 to 2; common fixed weights both seeds",
+        "similarity": "VICReg type; statistics on full16 mother windows separately A/B; gradient replay preserves objective across microbatch sizes",
+        "mask_fraction": 0.125,
+        "masked_bars": 64,
+        "max_mask_span": 8,
+        "no_disabled_tasks": true
+      },
+      "evaluation": {
+        "primary_period": 1,
+        "primary_native_lags": [
+          65,
+          256
+        ],
+        "same_absolute_gates": true,
+        "final_opened": null,
+        "auxiliary_metrics_select_model": false,
+        "acceptance": "experiments/20261212_four_task_embedding_v2/DECISION.md",
+        "final_access": "unknown_development_package_precedes_confirmation",
+        "confirmable_scope": {
+          "1": {
+            "0-0": [
+              "wicks"
+            ]
+          },
+          "5": {
+            "0-0": [
+              "wicks"
+            ]
+          }
+        }
+      },
+      "verification": {
+        "audit": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/review.md",
+        "interruption": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume/execution.json",
+        "synthetic_tests": 34,
+        "isolated_source_tests": 34,
+        "cuda_execution": "verified_24576_both_seeds_from_receipts",
+        "scientific_acceptance": "primary_joint_gate_not_met",
+        "release_sha256": "b0bfe9af5c8e70b40ccbac66f9c4e69f7373d425ce0d175806643dac697bec18",
+        "resume_evidence": "experiments/20261212_four_task_embedding_v2/reports/20261212_resume_seed43_12960/execution.json",
+        "review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
+        "findings": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/findings.json",
+        "off_instance_receipts": false,
+        "development_sha256": "08a0d9c50e4aec0b4f9a7bdda5ca00ea390c1c590882f2f472a02930463d0f09"
+      },
+      "parent_verification": {
+        "cuda_execution": "user_reported_seed42_completed_seed43_interrupted",
+        "scientific_acceptance": "not_evaluated",
+        "synthetic_tests": 39,
+        "isolated_source_tests": 39,
+        "real_data_arithmetic_windows": 768,
+        "audit": "experiments/20261211_four_task_embedding_v1/reports/20261211_release_audit/review.md",
+        "release_sha256": "1233a784a76a7c1dbea277d0e0ce524199b984ed17182cf2047390e59559b639"
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "按原规则核对单状态历史，另在同一批向量上探索结构检索。",
+        "remaining": "语义迁移与未来预测均未验证。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "同一向量直接比较和经原解码器读出后检索表现不同，整窗走势可读但逐分钟变化弱。",
+        "remaining": "没有同位内部层对照，不能把缺失单独归因于压缩或解码。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "两种子各24576步，原计划与初始摘要一致，每种子96份审计均有四项编码器梯度。",
+        "remaining": "轻量包不含每步采样和优化器，未做独立消融。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "三周期各五档和基线复算一致。主档两种子各0/16416，双种子只共同入围末根影线。",
+        "remaining": "1和5分钟末根影线的独立确认结果未回传。检索是事后开发诊断。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "合约、时间、真值、入选地址与错配地址在两种子间一致，固定面板共同窗238/95/45。",
+        "remaining": "开发集重复使用，检索候选库有限。需核对最终留出访问情况。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "双层包及回执SHA、代码清单与输出成员均已核对，服务器回执记录两次干净恢复。",
+        "remaining": "未收到完整权重离机回执。"
+      }
+    },
+    "design_rationale": {
+      "data": "同周期窗口和原切分固定，周期仅用于尺度与评价。",
+      "architecture": "单状态768维、等深主干、共享完整/遮挡解码器，辅助头仅从完整状态或完整差值读取。",
+      "training": "四任务每步必需，完整批相似度统计，训练期一次校准且保留权重下界，检查实际梯度及参数变化。",
+      "evaluation": "整套方案双种子绝对能力验收；没有去任务对照，不声称单任务因果贡献。"
+    },
+    "revision_record": {
+      "date": "2026-12-11",
+      "topic": "local_ratio_cumulative_vs_direct_with_common_stability",
+      "implementation": "experiments/20261211_local_price_reconstruction_v1",
+      "release_sha256": "691bf7a8eacb0ad869d3fd1ae9152a38583eed9df89a7a67c09f40cdd14bf8aa",
+      "real_cuda_result": "pending",
+      "historical_frozen_diagnostic_preserved": true,
+      "old_experiments_modified": false
+    }
+  },
+  "previous_queryable_memory_design_20261214": {
+    "as_of": "2026-12-14",
+    "roadmap_anchor": "queryable-memory",
+    "status": "design_only_not_queued",
+    "authoritative_for_execution": false,
+    "training_started": false,
+    "task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ],
+    "reports": [
+      {
+        "path": "docs/babel/K线行情记忆与语义向量技术报告.pdf",
+        "sha256": "6573e4d5640a196a06af2ae2d40c27bb20255366b1600101e671db7e0a42bf24"
+      },
+      {
+        "path": "docs/babel/K线行情记忆与语义向量技术报告.docx",
+        "sha256": "ce9719e7037fbecdcdc7086c77623b6de1746947bcbe6f7e1c96c87f54cfc16c"
+      }
+    ],
+    "purpose": "脱离问答网络直接检索、冻结后迁移、独立检查完整历史读出。",
+    "data": {
+      "source": "tqdata_2015/month_contracts with official mapping",
+      "same_contract_same_period": true,
+      "period_minutes": [
+        1,
+        5,
+        15
+      ],
+      "window": 512,
+      "inputs": [
+        "body",
+        "upper",
+        "lower",
+        "gap",
+        "valid_previous_close",
+        "excess_interval"
+      ],
+      "future_gradient": false
+    },
+    "encoder": {
+      "local_dilations": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "causal_transformer": {
+        "layers": 12,
+        "width": 512,
+        "heads": 8,
+        "ff": 1536
+      },
+      "writer_rounds": 4,
+      "queries": 32,
+      "width": 256,
+      "detail_rows": 28,
+      "scope_rows_one_based": {
+        "29": 16,
+        "30": 64,
+        "31": 256,
+        "32": 512
+      },
+      "independent_suffixes": true,
+      "share_encoder_weights": true,
+      "branch_first_gap_reset": true,
+      "inter_scale_mixing": false,
+      "positions_per_view": 848
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        32,
+        256
+      ],
+      "bytes_full": 16384,
+      "bytes_per_scope": 512,
+      "bytes_four_scopes": 2048,
+      "shape_cosine_coords": 192,
+      "intensity_bounded_coords": 64,
+      "history": "full state, price decoder, external first open anchor and time index",
+      "scope_only": "no query head, same version, period and scale"
+    },
+    "training": {
+      "outer_initial_coefficients": {
+        "structure": 0.4,
+        "geometry": 0.35,
+        "price": 0.25
+      },
+      "structure_split": [
+        0.4,
+        0.25,
+        0.2,
+        0.15
+      ],
+      "geometry_split": [
+        0.6,
+        0.4
+      ],
+      "price_split": [
+        0.3,
+        0.2,
+        0.2,
+        0.1,
+        0.15,
+        0.05
+      ],
+      "direct_targets": 92,
+      "base_intervals_per_view": 12,
+      "diagnostics_only": [
+        "full embedding difference",
+        "mask"
+      ],
+      "overlap_consistency": true,
+      "one_update": true
+    },
+    "proposed_controls": {
+      "arms": [
+        "joint",
+        "price_only_same_architecture"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "updates_each": 24576,
+      "parent_windows_per_update": 16,
+      "steps_locked": false,
+      "execution_authorized": false
+    },
+    "proposed_validation": {
+      "transfer_event": "breakout retest, withheld from encoder supervision and matching",
+      "period": 1,
+      "recent_bars": 256,
+      "top_k": 10,
+      "label_counts": [
+        64,
+        256,
+        1024
+      ],
+      "primary_labels": 1024,
+      "min_gain_pp": 5,
+      "min_blocks": 8,
+      "history": "independent price wick and turn tests by age",
+      "unresolved": [
+        "matching and event support",
+        "untouched confirmation scope",
+        "hardware cost and availability"
+      ]
+    },
+    "development_diagnostic": {
+      "status": "post_hoc_arithmetic_only",
+      "source_event": "20261212_four_task_development_08a0d9c5",
+      "outer_sha256": "08a0d9c50e4aec0b4f9a7bdda5ca00ea390c1c590882f2f472a02930463d0f09",
+      "period_minutes": 1,
+      "query_count": 225,
+      "query_blocks": 25,
+      "label": "first maximum vs first minimum of trailing 37 closes",
+      "rows": [
+        "high_first",
+        "low_first"
+      ],
+      "columns": [
+        "negative_return",
+        "flat",
+        "positive_return"
+      ],
+      "counts": [
+        [
+          115,
+          7,
+          8
+        ],
+        [
+          13,
+          2,
+          80
+        ]
+      ],
+      "top10_bank": "earlier block with end before query start, other products, stable sort, ties in vote count half",
+      "endpoints_direct_ba": 0.882085,
+      "endpoints37_neighbor_ba": 0.854352,
+      "endpoints64_neighbor_ba": 0.643623,
+      "raw_path64_neighbor_ba": 0.853947,
+      "paired_difference_ci_pp": [
+        -3.88,
+        3.68
+      ],
+      "resampling": "3000 draws of query blocks, fixed bank, seed 675",
+      "max_disjoint_opposite_order_same_direction_pairs": 23
     }
   }
 }

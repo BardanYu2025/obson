@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-最近完成的[四任务同一步学习 K 线 embedding](20261212_four_task_embedding_v2/README.md)已核对两个种子各 24,576 步。[开发复核与历史检索](20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md)显示主档未通过，仅末根影线入围。1、5 分钟末根影线的确认结果和两份完整包的离机回执待核。本配方不加训，新方案未排队。
+当前为[查询式行情记忆与两层专家对照](20261214_queryable_memory_v1/README.md)。同一份 32 行记忆按需做直接检索、冻结迁移和价格回放，四路从零，等待用户在 AutoDL 启动。[事前判据](20261214_queryable_memory_v1/DECISION.md)
+
+最近完成的[四任务同一步学习 K 线 embedding](20261212_four_task_embedding_v2/README.md)已核对两个种子各 24,576 步。[开发复核与历史检索](20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md)显示主档未通过，仅末根影线入围。1、5 分钟末根影线的确认结果和两份完整包的离机回执待核。本配方不加训。
 
 一个目录对应一个明确问题及其匹配对照。例如早期 P2/P3 的两种状态分配和成对种子使用同一实验版本，每次运行写独立的 run 目录，共用已冻结的比较协议。
 
