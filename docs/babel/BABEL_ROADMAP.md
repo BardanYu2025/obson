@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="frozen-address-result"></a>
+
+## 最新合成验证｜逐根细节主要在哪里变得难读
+
+**2026 年 12 月 14 日 · 历史精度 F02、记忆写入 F05、冻结复用 F11。** [图示](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/readout.svg) · [报告](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/review.md) · [事前判据](../../experiments/20261214_frozen_address_readout_v1/DECISION.md) · [分项数据](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/review.json)。本机冻结上一轮 16 份合成模型，七处分别校准同容量线性读头，已全部独立恢复。下列分数取预先指定的四个主模型平均。没有改动真实训练。
+
+1. **修正此前对查询平均的怀疑。** 对同一批 512 根合成路径分八段读取，峰谷按同一根、同方向核对，F1 兼顾漏报和误报。压缩前的局部特征为 89.90%，整窗投影后的 192 个系数已降到 27.12%。最终向量直接按地址读为 27.18%，走原查询为 26.16%。直接读少漏了一部分，也增加了更多误报。主要差距在局部信息写入单行时就已出现。证据范围为这套线性读取，不能判定剩余信息全部丢失。
+2. **大波段好读并不等于学到了可复用的行情语义。** 用前后各 16 根的涨跌判断峰谷，直接读取达到 87.71%。事后用 191 个不经训练的低频系数做相同题得到 88.77%。按单根判断，两者也很接近。简单压缩仍须作为参照。
+3. **处置。** 本次有界定位结束。保留逐根局部编码，停止对这条查询尾部和原基底的微调。若继续，优先研究在单行总容量内分别写入整体走势与局部残差，比较同容量算术参照，守住走势和顺序，同时减少峰谷漏报与误报。未自动安排新训练。
+
 <a name="basis-result"></a>
 
-## 最新合成验证｜收盘点位更接近，逐根涨跌却更不准
+## 前次合成验证｜收盘点位更接近，逐根涨跌却更不准
 
 **2026 年 12 月 14 日 · 记忆写入 F05、滑窗一致性 F03、多任务 F01、冻结复用 F11。** [同一段行情的三种读法](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/same-window.svg) · [完整报告](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.md) · [事前判据](../../experiments/20261214_learned_basis_v1/DECISION.md) · [复算结果](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.json)。本机完成 16 路合成对照，全部从独立目录恢复。四路固定组逐值复现上轮结果。本配方收束，未开启真实行情训练。
 
@@ -32,7 +42,7 @@
 
 <a name="sliding-result"></a>
 
-## 前次合成验证｜逐根写入让同一段历史更稳定
+## 滑窗合成验证｜逐根写入让同一段历史更稳定
 
 **2026 年 12 月 14 日 · 滑动一致性 F03、有序记忆 F05、多任务 F01、冻结复用 F11。** [结果与取舍](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.md) · [事前判据](../../experiments/20261214_sliding_memory_v1/DECISION.md) · [复算数据](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.json)。12 路合成对照完成，全部独立恢复。保留逐根写入方向，本轮没有满足所有放大条件的配方。未启动或改动真实行情训练。
 
