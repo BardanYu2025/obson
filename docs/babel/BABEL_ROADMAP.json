@@ -56,6 +56,82 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "event_memory_pre_gpu_review_20261214": {
+    "date": "2026-12-14",
+    "roadmap_anchor": "pre-gpu-review",
+    "status": "conditional_go_after_user_preflight",
+    "conclusion": "值得进行一次配对开发比较。先由用户预检成本、梯度和恢复，合格后按既定四路执行。单行可读性、训练增益、算术对手、检索与完整记忆分开下结论。",
+    "facts": {
+      "release": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188",
+      "commit": "40e9a2da4e1e3e817a402a35ae3a6f4dce663d54",
+      "sample_stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff",
+      "native_bar_reuse": {
+        "1": 2.157349191554759,
+        "5": 10.072363499421632,
+        "15": 36.898389946770564
+      },
+      "eligible_products": {
+        "1": 39,
+        "5": 39,
+        "15": 35
+      },
+      "recurrence_64_train": {
+        "nonoverlap_train_windows": 35603,
+        "eligible": [
+          28090,
+          10379,
+          28852
+        ],
+        "all_eligible": 10294,
+        "eligible_switch_count_histogram": [
+          0,
+          11845,
+          8106,
+          4633,
+          2327,
+          1127,
+          463,
+          219,
+          84,
+          29,
+          13,
+          2,
+          3,
+          1
+        ],
+        "ge3": 8901,
+        "ge4": 4268,
+        "ge5": 1941
+      },
+      "local_tests": 26,
+      "cuda_run": false,
+      "neural_market_run": false
+    },
+    "report": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/review.md",
+      "sha256": "6bf60dd2635ddea0f5e27e25ab0cf0b2e5a69a8725fe6c33e6f1ac94dc43146e"
+    },
+    "exposure": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/train-exposure.json",
+      "sha256": "0b830983c64c3330b5ba2809c5ee9e2bbbf74be9fd566ef7673502d36d0b51cd"
+    },
+    "coverage": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/question-coverage.json",
+      "sha256": "abf87fbcbf22583ae761b2c6d608fa6304064e8210f92efcb6fcdd651480124a"
+    },
+    "supplementary_analysis": {
+      "state": "proposed_not_implemented",
+      "labels": "same final 64 native one-minute bars",
+      "sources": [
+        "64 suffix",
+        "512 root"
+      ],
+      "extra_metric": "switch count MAE with training-median reference",
+      "requires_retraining": false,
+      "changes_selection": false
+    },
+    "new_training_queued": false
+  },
   "route_review_20261214": {
     "date": "2026-12-14",
     "roadmap_anchor": "route-review",

@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前决定](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -19,6 +19,15 @@
 | 条件用途 · 概率预测（N06） | 将状态与当时已可得的舆情、市场等信息结合，估计未来的可能路径 | 单独验证未来分布与增益。当前编码器不接收未来标签，基础状态的交付不取决于预测或交易收益 |
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
+
+<a name="pre-gpu-review"></a>
+
+## 开训判断｜值得比较两种训练方法，先看 CUDA 预检
+
+**12 月 14 日 · [模型、训练与评测复核](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/review.md)**。现行[真实训练方案](#event-memory)不改架构、任务、预算或门槛。四路由用户启动，目前尚无真实成绩。模型每行表示一个独立区间，近期 64 根的成绩无法证明整窗行保留了这些内容。完整 32 行的回放能力另判。
+
+- [训练地址复算](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/train-exposure.json)与发布版全长摘要一致。三周期各抽 65,536 个父窗，1、5、15 分钟每根已用栏平均出现 2.16、10.07、36.90 次。保持四路配对，分周期解释，不能将重复窗口视作独立历史。
+- [换边真值复算](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/question-coverage.json)显示，最近 64 根训练样本的反复题有 8,901 个正例，其中 4,268 个超过三次。保留原二分类判决。建议在末步用已导出的 64 根行和 512 根行回答同一批近期问题，加报实际换边次数误差。补表未自动实现，不要求重训，不改变正式判断。
 
 <a name="route-review"></a>
 
