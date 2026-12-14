@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[查询式行情记忆与两层专家对照](20261214_queryable_memory_v1/README.md)。同一份 32 行记忆按需做直接检索、冻结迁移和价格回放，四路从零，等待用户在 AutoDL 启动。[事前判据](20261214_queryable_memory_v1/DECISION.md)
+当前为[一行向量能否记住行情发生的顺序](20261214_ordered_geometry_v1/README.md)。普通组与有序汇总组在相同数据和训练任务下各两个种子，等用户在 AutoDL 运行。[事前判据](20261214_ordered_geometry_v1/DECISION.md)
+
+[先前的查询式记忆与专家对照](20261214_queryable_memory_v1/README.md)保留版本及其[研究复核](20261214_queryable_memory_v1/reports/20261214_geometry_and_order/review.md)，无需先运行。
 
 最近完成的[四任务同一步学习 K 线 embedding](20261212_four_task_embedding_v2/README.md)已核对两个种子各 24,576 步。[开发复核与历史检索](20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md)显示主档未通过，仅末根影线入围。1、5 分钟末根影线的确认结果和两份完整包的离机回执待核。本配方不加训。
 
