@@ -1,0 +1,205 @@
+"""Paired synthetic training and shared-encoder gradient audit."""
+
+import copy
+import hashlib
+import math
+import statistics
+import time
+import torch
+from .signals import make, pack
+from .net import IntervalNet, objective, update_teacher
+
+
+def init(seed, device, cfg):
+    torch.manual_seed(seed)
+    net = IntervalNet().to(device)
+    teacher = copy.deepcopy(net.enc).requires_grad_(False)
+    opt = torch.optim.AdamW(
+        net.parameters(), lr=cfg["lr"], weight_decay=0.01, foreach=False
+    )
+    return net, teacher, opt
+
+
+def fingerprint(net):
+    h = hashlib.sha256()
+    for name, v in net.state_dict().items():
+        h.update(name.encode())
+        h.update(v.detach().cpu().numpy().tobytes())
+    return h.hexdigest()
+
+
+def flat(xs):
+    return torch.cat([p.reshape(-1) for p in xs])
+
+
+def total(parts, cfg):
+    return sum(v * cfg["weights"][k] for k, v in parts.items())
+
+
+def train_one(net, teacher, opt, data, flags, cfg, audit):
+    opt.zero_grad(set_to_none=True)
+    terms = objective(net, teacher, data, *flags)
+    loss = total(terms, cfg)
+    if audit:
+        params = list(net.enc.parameters())
+        old = flat(params).detach().clone()
+        grads = []
+        absent = {}
+        for k, v in terms.items():
+            gs = torch.autograd.grad(
+                v * cfg["weights"][k], params, retain_graph=True, allow_unused=True
+            )
+            # EMA teacher is detached. Alignment and placement never use the online short projection.
+            absent[k] = [
+                name
+                for (name, _), g in zip(net.enc.named_parameters(), gs, strict=True)
+                if g is None
+            ]
+            expected = (
+                ["squeeze.64.weight", "squeeze.64.bias"]
+                if k in ("align", "position")
+                else []
+            )
+            if absent[k] != expected:
+                raise ArithmeticError((k, absent[k]))
+            grads.append(
+                flat(
+                    [
+                        torch.zeros_like(p) if g is None else g
+                        for p, g in zip(params, gs, strict=True)
+                    ]
+                )
+            )
+        G = torch.stack(grads)
+    loss.backward()
+    if audit:
+        residual = (flat([p.grad for p in params]) - G.sum(0)).norm() / G.sum(
+            0
+        ).norm().clamp_min(1e-8)
+        if not torch.isfinite(G).all().item() or residual.item() > 2e-4:
+            raise ArithmeticError("Gradient sum failure")
+    unclipped = torch.nn.utils.clip_grad_norm_(
+        net.parameters(), cfg["clip"], error_if_nonfinite=True, foreach=False
+    )
+    opt.step()
+    row = None
+    if audit:
+        with torch.no_grad():
+            # Same input, same teacher, actual shared-encoder step. Report whole-network loss too.
+            delta = flat(params) - old
+            new = objective(net, teacher, data, *flags)
+            gram = G @ G.T
+            norms = G.norm(dim=1)
+            cos = gram / (norms[:, None] * norms[None, :]).clamp_min(1e-16)
+            row = dict(
+                absent=absent,
+                before={k: v.item() for k, v in terms.items()},
+                after={k: v.item() for k, v in new.items()},
+                norm=norms.tolist(),
+                cos=cos.tolist(),
+                dot_update=(G @ delta).tolist(),
+                aggregate_ratio=(G.sum(0).norm() / norms.sum().clamp_min(1e-8)).item(),
+                gradient_residual=residual.item(),
+                raw_clip_norm=unclipped.item(),
+                total=loss.item(),
+                total_after=total(new, cfg).item(),
+            )
+    update_teacher(teacher, net.enc, cfg["ema"])
+    return loss.detach(), row
+
+
+def check_speed(cfg):
+    """Separate inputs, fresh objects, joint objective only. Never choose on evaluation accuracy."""
+    torch.set_num_threads(2)
+    data = make(8039, 1, cfg["batch"])
+    result = {}
+    for device in ["cpu", "mps"] if torch.backends.mps.is_available() else ["cpu"]:
+        try:
+            net, teacher, opt = init(913, device, cfg)
+            first = None
+            times = []
+            for j in range(15):
+                if device == "mps":
+                    torch.mps.synchronize()
+                now = time.perf_counter()
+                b = pack(*(v.to(device) for v in data))
+                loss, row = train_one(net, teacher, opt, b, (1, 1), cfg, j == 0)
+                if device == "mps":
+                    torch.mps.synchronize()
+                if j == 0:
+                    first = (
+                        flat([p.grad for p in net.parameters()]).detach().cpu().clone()
+                    )
+                    losses = torch.tensor(list(row["before"].values()))
+                    if device == "cpu":
+                        ref = first
+                        vals = losses
+                    gap = float((first - ref).norm() / ref.norm())
+                    diff = float((losses - vals).abs().max())
+                if j >= 5:
+                    times.append(1000 * (time.perf_counter() - now))
+            result[device] = dict(
+                ms=statistics.median(times),
+                max_loss_diff=diff,
+                relative_gradient_diff=gap,
+            )
+        except Exception as err:
+            if device == "cpu":
+                raise
+            result["mps"] = {"error": str(err)}
+    a = result.get("mps", {})
+    result["chosen"] = (
+        "mps"
+        if a.get("ms", math.inf) < result["cpu"]["ms"]
+        and a["max_loss_diff"] < 1e-4
+        and a["relative_gradient_diff"] < 1e-3
+        else "cpu"
+    )
+    return result
+
+
+def train(seed, arm, cfg, device):
+    net, teacher, opt = init(seed, device, cfg)
+    initial = fingerprint(net)
+    exposure = hashlib.sha256()
+    audits = []
+    losses = []
+    for step in range(1, cfg["steps"] + 1):
+        x, addr = make(cfg["train_stream"], step, cfg["batch"])
+        exposure.update(x.numpy().tobytes())
+        exposure.update(addr.numpy().tobytes())
+        batch = pack(x.to(device), addr.to(device))
+        loss, row = train_one(
+            net,
+            teacher,
+            opt,
+            batch,
+            cfg["arms"][arm],
+            cfg,
+            step % cfg["audit_every"] == 0,
+        )
+        losses.append(float(loss.item()))
+        if not math.isfinite(losses[-1]):
+            raise ArithmeticError("Invalid loss")
+        if row is not None:
+            audits.append(dict(step=step, **row))
+        if step % 256 == 0:
+            print(seed, arm, step, flush=True)
+    record = dict(
+        seed=seed,
+        arm=arm,
+        initial=initial,
+        final=fingerprint(net),
+        exposure=exposure.hexdigest(),
+        audit=audits,
+        trace=losses,
+    )
+    state = dict(
+        seed=seed,
+        arm=arm,
+        step=cfg["steps"],
+        model=net.state_dict(),
+        teacher=teacher.state_dict(),
+        optimizer=opt.state_dict(),
+    )
+    return net, record, state

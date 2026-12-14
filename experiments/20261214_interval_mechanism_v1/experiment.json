@@ -1,0 +1,47 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_interval_mechanism_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "scope": "Local synthetic mechanism verification only. No real data or real weights.",
+  "predecessor": {
+    "experiment": "20261214_event_memory_v1",
+    "commit": "40e9a2da4e1e3e817a402a35ae3a6f4dce663d54",
+    "release_sha256": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188",
+    "counterexample_sha256": "c0140b6d2224ea1c958dbceb71cd7eb4e3529dc0a060a18979a2c13ac5656fee",
+    "reuse": "Three synthetic tail pairs transcribed from twins.sequence. Fresh local implementation. No code imports or weights."
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/run.py",
+    "export": "src/run.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/fit.py",
+    "src/judge.py",
+    "src/net.py",
+    "src/run.py",
+    "src/signals.py"
+  ],
+  "data_manifests": [
+    "configs/design.json"
+  ]
+}
