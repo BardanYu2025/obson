@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新合成验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新滑窗验证](#sliding-result) · [前次合成验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="sliding-result"></a>
+
+## 最新合成验证｜逐根写入让同一段历史更稳定
+
+**2026 年 12 月 14 日 · 滑动一致性 F03、有序记忆 F05、多任务 F01、冻结复用 F11。** [结果与取舍](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.md) · [事前判据](../../experiments/20261214_sliding_memory_v1/DECISION.md) · [复算数据](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.json)。12 路合成对照完成，全部独立恢复。保留逐根写入方向，本轮没有满足所有放大条件的配方。未启动或改动真实行情训练。
+
+1. 每次用一行 192 维状态从 512 根中问同一段 64 根。基础对齐加四价回放时，逐根滑动写入与重叠展开让两个种子的平均改判率由 19.09%、22.50% 降至 1.83%、1.78%。三题平均二选一正确率为 85.32%、85.09%。种子 43 的先后判断比对应分组下降 2.86 点，超过预先允许的 2 点，不能宣布全面通过。
+2. 按编码器梯度动态调整累计变动的权重，相对固定等权有益，未稳定超过不加两项价格关系的基础训练。控制任务保留，不能把调平梯度直接解释为学到更多结构。
+3. 同一段前后读得稳定与逐根还原准确还要分开。冻结权重后换成无标记背景也看到稳定性改善，但仍是合成题。优先追查时间先后在哪一步受损，不自动加训或放宽标准。
+
 <a name="cpu-interval-result"></a>
 
-## 最新合成验证｜能找回子段，滑动一根后仍会读错内部走势
+## 前次合成验证｜能找回子段，滑动一根后仍会读错内部走势
 
 **2026 年 12 月 14 日 · F01、F05、F11。小型网络的四组双种子均已完成，联合配置未通过，按事前判据结案。** [验证结果](../../experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/review.md) · [预先判据](../../experiments/20261214_interval_mechanism_v1/DECISION.md) · [结果分项](../../experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/metrics.json)。本轮在 Mac 上只训练合成路径，不替代下方真实行情的已发布版本，不启动新 GPU 任务。
 
