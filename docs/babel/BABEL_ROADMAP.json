@@ -56,6 +56,39 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "route_review_20261214": {
+    "date": "2026-12-14",
+    "roadmap_anchor": "route-review",
+    "status": "synthetic_branch_closed",
+    "facts": {
+      "reference_release": {
+        "path": "experiments/20261214_event_memory_v1/release.json",
+        "sha256": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188"
+      },
+      "since_event": "20261214_event_memory_release_a5be8e24",
+      "synthetic_reviews": [
+        "20261214_interval_mechanism_06e0e71a",
+        "20261214_sliding_memory_fa37162d",
+        "20261214_learned_basis_1269f0f0",
+        "20261214_frozen_address_0b796746",
+        "20261214_residual_allocation_5f0e8b04",
+        "20261214_anchored_memory_d6827b77",
+        "20261214_disjoint_retrieval_20162ad3",
+        "20261214_conditioned_events_3bc29b65"
+      ],
+      "shared_synthetic_sources": {
+        "42-split": "1cafb24d78398b1ff6f8369dbd363c3c1a7f1918713659c7f6a04611cd523c00",
+        "43-split": "058f8ea0eacd65373b1e88d9293788e632bf15e32630726b3b93597c3ef7dc70"
+      },
+      "active_code_changes": 0,
+      "real_development_result_received": false
+    },
+    "conclusion": "合成压缩分支已过度延伸。局部反例的适用范围止于该编解码器。保留相位稳定性和排名与事实分开验证的经验，撤回逐位置移动反例的建议。",
+    "active_question": "真实同周期行情上，过程监督相对人工排序能否提高冻结后单行的先后、持续、反复可读性？",
+    "supersedes_next_question_only": "conditioned_events_20261214",
+    "reopen_when": "新证据能区分影响真实方案取舍的解释，并先明确预算和结果分叉。",
+    "new_training_queued": false
+  },
   "conditioned_events_20261214": {
     "date": "2026-12-14",
     "tasks": [
@@ -107,7 +140,9 @@
     },
     "finding": "同一行配合明确问题可以换排序。新读出能区分持续和早晚，但漏短段、合并反复，精确起点未过线，六题均值低于原解码、未训练编码器配同款读头和等容量低频投影。关闭本读法的晋升，不认定已学得通用语义。",
     "diagnosis": "在同一边缘分组相位下构造进入两次与一次的两段合成收盘，两个编码器各自输出按字节完全一致。完整组和真实行情发生率未验。",
-    "next_question": "先用已知边界的局部反例区分记忆和读法。在同一八步内保持净变化、改一次短暂回穿，检查存储行的变化以及冻结读法能否正确定位。保留同容量投影和原解码对照。",
+    "next_question": null,
+    "withdrawn_proposal": "先用已知边界的局部反例区分记忆和读法。在同一八步内保持净变化、改一次短暂回穿，检查存储行的变化以及冻结读法能否正确定位。保留同容量投影和原解码对照。",
+    "withdrawal_record": "route_review_20261214",
     "real_market": false,
     "new_training_queued": false
   },
