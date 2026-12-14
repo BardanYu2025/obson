@@ -1,0 +1,1033 @@
+{
+  "experiment": "20261214_disjoint_retrieval_v1",
+  "date": "2026-12-14",
+  "run_id": "primary",
+  "release": "20162ad34f7a8d47eee767dbae3a5076ab482298b9927dfd910861d99280d2d6",
+  "commit": "c9aa3699618a5add8acc5d0636a5f4a59f1de171",
+  "task_ids": [
+    "F11",
+    "F02",
+    "F03",
+    "F05"
+  ],
+  "implementation": "released",
+  "execution": "frozen_complete_clean_replay",
+  "conclusion": "冻结行解码后能找相似轮廓，简单均值和低频压缩也能达到相近水平。原始余弦不能可靠检索三项过程，完整解码的路径余弦仍忽略持续和反复。明示规则可从同一行取回部分信息，未证明训练带来通用相似性。",
+  "advance": false,
+  "facts": {
+    "synthetic_only": true,
+    "device": "cpu",
+    "tests": 9,
+    "frozen_sources": 4,
+    "encoder_updates": 0,
+    "primary_seeds": [
+      42,
+      43
+    ],
+    "budget": 192,
+    "queries": 3072,
+    "candidates_per_query": 8,
+    "history": 512,
+    "archive": {
+      "name": "retrieval.tar.gz",
+      "bytes": 23906104,
+      "sha256": "7fd40524185c72e37da38c07a58cb4ea358190b9a76f52ed3deadd1047227629",
+      "restore": {
+        "sources": 4,
+        "exact_scores": true,
+        "release": "20162ad34f7a8d47eee767dbae3a5076ab482298b9927dfd910861d99280d2d6"
+      }
+    },
+    "off_instance_backup": false,
+    "new_training_queued": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "将轮廓、三项过程、明示规则及训练净增益分开判断。",
+      "remaining": "合成题不能代替真实历史检索、技术形态或预测。"
+    },
+    "architecture": {
+      "status": "open",
+      "evidence": "原行、地址解开、分组均值和完整解码使用相同的 192 维保存行。",
+      "remaining": "地址解开和配套解码仍未带来通用过程排序能力。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "无新增神经更新或标签拟合。核对原初值与末步和上轮状态摘要。",
+      "remaining": "已有训练在此检索上未证明稳定净增益。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "三个面板各 1,024 组，首位、七项配对、单标签反事实、编号扰动和未训练对照按原始分数独立复算。",
+      "remaining": "只覆盖三种预先定义的过程事实，次数排序是事后诊断。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "各面板内序号区间互不重叠。两个受控面板候选的涨跌多重集相同，第三个面板独立生成。",
+      "remaining": "候选按标签条件构造，非自然类频率。虚拟时间不是实际交易时间。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "九项测试，四个模型，25 个归档文件逐一校验，空目录新进程复现全部排序。",
+      "remaining": "完整包在本机，无离机回执。"
+    }
+  },
+  "means": {
+    "legs": {
+      "raw": {
+        "hit": 0.35498046875,
+        "pair": 0.7401646205357143,
+        "origin_plus_one": 0.3232421875,
+        "winner_changed": 0.640625
+      },
+      "slot": {
+        "hit": 0.3671875,
+        "pair": 0.7536969866071428,
+        "origin_plus_one": 0.33203125,
+        "winner_changed": 0.60107421875
+      },
+      "address": {
+        "hit": 0.7666015625,
+        "pair": 0.9421037946428572,
+        "origin_plus_one": 0.765625,
+        "winner_changed": 0.0146484375
+      },
+      "simple": {
+        "hit": 0.7666015625,
+        "pair": 0.9421037946428572,
+        "origin_plus_one": 0.765625,
+        "winner_changed": 0.0146484375
+      },
+      "decoded": {
+        "hit": 0.76953125,
+        "pair": 0.9418247767857144,
+        "origin_plus_one": 0.76806640625,
+        "winner_changed": 0.0078125
+      },
+      "initial": {
+        "hit": 0.7685546875,
+        "pair": 0.9415457589285714,
+        "origin_plus_one": 0.76953125,
+        "winner_changed": 0.0029296875
+      },
+      "initial_raw": {
+        "hit": 0.60595703125,
+        "pair": 0.8922293526785714
+      },
+      "initial_slot": {
+        "hit": 0.607421875,
+        "pair": 0.8962751116071428
+      },
+      "initial_address": {
+        "hit": 0.7666015625,
+        "pair": 0.9421037946428572
+      },
+      "low": {
+        "hit": 0.76953125,
+        "pair": 0.9418247767857142
+      },
+      "price": {
+        "hit": 0.7685546875,
+        "pair": 0.94140625
+      },
+      "phase": {
+        "hit": 0.1259765625,
+        "pair": 0.5005580357142857
+      },
+      "summary": {
+        "hit": 0.125,
+        "pair": 0.5
+      }
+    },
+    "bag": {
+      "raw": {
+        "hit": 0.13037109375,
+        "pair": 0.5059988839285714,
+        "order": 0.50927734375,
+        "duration": 0.4951171875,
+        "crossing": 0.49267578125,
+        "origin_plus_one": 0.12451171875,
+        "winner_changed": 0.720703125
+      },
+      "slot": {
+        "hit": 0.13037109375,
+        "pair": 0.5021623883928572,
+        "order": 0.51220703125,
+        "duration": 0.498046875,
+        "crossing": 0.5107421875,
+        "origin_plus_one": 0.130859375,
+        "winner_changed": 0.69873046875
+      },
+      "address": {
+        "hit": 0.2041015625,
+        "pair": 0.5738002232142857,
+        "order": 0.6318359375,
+        "duration": 0.521484375,
+        "crossing": 0.50390625,
+        "origin_plus_one": 0.2060546875,
+        "winner_changed": 0.0224609375
+      },
+      "simple": {
+        "hit": 0.2041015625,
+        "pair": 0.5738002232142857,
+        "order": 0.6318359375,
+        "duration": 0.521484375,
+        "crossing": 0.50390625,
+        "origin_plus_one": 0.2060546875,
+        "winner_changed": 0.0224609375
+      },
+      "decoded": {
+        "hit": 0.20361328125,
+        "pair": 0.57177734375,
+        "order": 0.62939453125,
+        "duration": 0.513671875,
+        "crossing": 0.50537109375,
+        "origin_plus_one": 0.2080078125,
+        "winner_changed": 0.0185546875
+      },
+      "initial": {
+        "hit": 0.20166015625,
+        "pair": 0.5719866071428572,
+        "order": 0.630859375,
+        "duration": 0.515625,
+        "crossing": 0.505859375,
+        "origin_plus_one": 0.20458984375,
+        "winner_changed": 0.0048828125
+      },
+      "initial_raw": {
+        "hit": 0.14306640625,
+        "pair": 0.52587890625,
+        "order": 0.5322265625,
+        "duration": 0.52294921875,
+        "crossing": 0.5126953125
+      },
+      "initial_slot": {
+        "hit": 0.14794921875,
+        "pair": 0.5212053571428572,
+        "order": 0.5283203125,
+        "duration": 0.52392578125,
+        "crossing": 0.5068359375
+      },
+      "initial_address": {
+        "hit": 0.2041015625,
+        "pair": 0.5738002232142857,
+        "order": 0.6318359375,
+        "duration": 0.521484375,
+        "crossing": 0.50390625
+      },
+      "low": {
+        "hit": 0.2041015625,
+        "pair": 0.5729631696428572,
+        "order": 0.6318359375,
+        "duration": 0.517578125,
+        "crossing": 0.5078125
+      },
+      "price": {
+        "hit": 0.2041015625,
+        "pair": 0.5729631696428571,
+        "order": 0.6318359375,
+        "duration": 0.517578125,
+        "crossing": 0.5078125
+      },
+      "rule_decoded": {
+        "hit": 0.537040783110119,
+        "pair": 0.8605259486607143,
+        "order": 0.86279296875,
+        "duration": 0.85107421875,
+        "crossing": 0.636962890625
+      },
+      "rule_low": {
+        "hit": 0.46814081101190474,
+        "pair": 0.8636300223214286,
+        "order": 0.90771484375,
+        "duration": 0.87841796875,
+        "crossing": 0.53125
+      },
+      "rule_initial": {
+        "hit": 0.4546816871279762,
+        "pair": 0.857177734375,
+        "order": 0.902099609375,
+        "duration": 0.872314453125,
+        "crossing": 0.526611328125
+      },
+      "rule_address": {
+        "hit": 0.36465773809523805,
+        "pair": 0.7999441964285715,
+        "order": 0.84619140625,
+        "duration": 0.79150390625,
+        "crossing": 0.50634765625
+      },
+      "rule_simple": {
+        "hit": 0.36465773809523805,
+        "pair": 0.7999441964285715,
+        "order": 0.84619140625,
+        "duration": 0.79150390625,
+        "crossing": 0.50634765625
+      },
+      "rule_price": {
+        "hit": 1.0,
+        "pair": 1.0,
+        "order": 1.0,
+        "duration": 1.0,
+        "crossing": 1.0
+      },
+      "phase": {
+        "hit": 0.1201171875,
+        "pair": 0.4972098214285714,
+        "order": 0.4970703125,
+        "duration": 0.4951171875,
+        "crossing": 0.5029296875
+      },
+      "summary": {
+        "hit": 0.125,
+        "pair": 0.5,
+        "order": 0.5,
+        "duration": 0.5,
+        "crossing": 0.5
+      }
+    },
+    "independent": {
+      "raw": {
+        "hit": 0.14892578125,
+        "pair": 0.5140904017857142,
+        "order": 0.51806640625,
+        "duration": 0.515625,
+        "crossing": 0.5185546875,
+        "origin_plus_one": 0.14501953125,
+        "winner_changed": 0.72509765625
+      },
+      "slot": {
+        "hit": 0.14453125,
+        "pair": 0.5067661830357142,
+        "order": 0.51611328125,
+        "duration": 0.49267578125,
+        "crossing": 0.501953125,
+        "origin_plus_one": 0.14697265625,
+        "winner_changed": 0.6982421875
+      },
+      "address": {
+        "hit": 0.22265625,
+        "pair": 0.5884486607142857,
+        "order": 0.650390625,
+        "duration": 0.5107421875,
+        "crossing": 0.5048828125,
+        "origin_plus_one": 0.2265625,
+        "winner_changed": 0.0205078125
+      },
+      "simple": {
+        "hit": 0.22265625,
+        "pair": 0.5884486607142857,
+        "order": 0.650390625,
+        "duration": 0.5107421875,
+        "crossing": 0.5048828125,
+        "origin_plus_one": 0.2265625,
+        "winner_changed": 0.0205078125
+      },
+      "decoded": {
+        "hit": 0.22998046875,
+        "pair": 0.5885881696428571,
+        "order": 0.65625,
+        "duration": 0.515625,
+        "crossing": 0.501953125,
+        "origin_plus_one": 0.2255859375,
+        "winner_changed": 0.025390625
+      },
+      "initial": {
+        "hit": 0.22607421875,
+        "pair": 0.5866350446428572,
+        "order": 0.65185546875,
+        "duration": 0.5087890625,
+        "crossing": 0.501953125,
+        "origin_plus_one": 0.224609375,
+        "winner_changed": 0.0068359375
+      },
+      "initial_raw": {
+        "hit": 0.13916015625,
+        "pair": 0.5316685267857142,
+        "order": 0.55322265625,
+        "duration": 0.509765625,
+        "crossing": 0.5224609375
+      },
+      "initial_slot": {
+        "hit": 0.13134765625,
+        "pair": 0.5237165178571429,
+        "order": 0.541015625,
+        "duration": 0.5126953125,
+        "crossing": 0.5078125
+      },
+      "initial_address": {
+        "hit": 0.22265625,
+        "pair": 0.5884486607142857,
+        "order": 0.650390625,
+        "duration": 0.5107421875,
+        "crossing": 0.5048828125
+      },
+      "low": {
+        "hit": 0.2255859375,
+        "pair": 0.5866350446428571,
+        "order": 0.65234375,
+        "duration": 0.5087890625,
+        "crossing": 0.501953125
+      },
+      "price": {
+        "hit": 0.2255859375,
+        "pair": 0.5864955357142856,
+        "order": 0.65234375,
+        "duration": 0.509765625,
+        "crossing": 0.5009765625
+      },
+      "rule_decoded": {
+        "hit": 0.5181605747767857,
+        "pair": 0.8594098772321429,
+        "order": 0.851806640625,
+        "duration": 0.85546875,
+        "crossing": 0.635009765625
+      },
+      "rule_low": {
+        "hit": 0.452783203125,
+        "pair": 0.8531668526785715,
+        "order": 0.88623046875,
+        "duration": 0.875,
+        "crossing": 0.5205078125
+      },
+      "rule_initial": {
+        "hit": 0.4472028459821428,
+        "pair": 0.8526785714285716,
+        "order": 0.885498046875,
+        "duration": 0.8818359375,
+        "crossing": 0.520751953125
+      },
+      "rule_address": {
+        "hit": 0.36263950892857144,
+        "pair": 0.8039202008928573,
+        "order": 0.8525390625,
+        "duration": 0.80712890625,
+        "crossing": 0.50048828125
+      },
+      "rule_simple": {
+        "hit": 0.36263950892857144,
+        "pair": 0.8039202008928573,
+        "order": 0.8525390625,
+        "duration": 0.80712890625,
+        "crossing": 0.50048828125
+      },
+      "rule_price": {
+        "hit": 1.0,
+        "pair": 1.0,
+        "order": 1.0,
+        "duration": 1.0,
+        "crossing": 1.0
+      },
+      "phase": {
+        "hit": 0.1259765625,
+        "pair": 0.5005580357142858,
+        "order": 0.49365234375,
+        "duration": 0.51123046875,
+        "crossing": 0.50390625
+      },
+      "summary": {
+        "hit": 0.1181640625,
+        "pair": 0.4927455357142857,
+        "order": 0.4931640625,
+        "duration": 0.4814453125,
+        "crossing": 0.4892578125
+      }
+    }
+  },
+  "decision": {
+    "legs": {
+      "raw": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": false
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "slot": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": false
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "address": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          }
+        },
+        "accessible": true,
+        "superior": false
+      },
+      "decoded": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": true,
+              "phase": true
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": true,
+            "learned": false
+          }
+        },
+        "accessible": true,
+        "superior": false
+      }
+    },
+    "bag": {
+      "raw": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "slot": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "address": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "decoded": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      }
+    },
+    "independent": {
+      "raw": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_raw": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "slot": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": false,
+              "pair": false,
+              "phase": true,
+              "order": false,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_slot": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "address": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial_address": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      },
+      "decoded": {
+        "seeds": {
+          "42": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          },
+          "43": {
+            "checks": {
+              "top": true,
+              "pair": false,
+              "phase": true,
+              "order": true,
+              "duration": false,
+              "crossing": false
+            },
+            "advantages": {
+              "initial": false,
+              "simple": false,
+              "low": false,
+              "price": false
+            },
+            "readable": false,
+            "learned": false
+          }
+        },
+        "accessible": false,
+        "superior": false
+      }
+    }
+  },
+  "diagnostic_matched_counts": {
+    "bag": {
+      "decoded": {
+        "accuracy": 0.7693142361111112,
+        "high_recall": 0.5824652777777778,
+        "low_recall": 0.9561631944444444,
+        "mean_count": 17.22092013888889,
+        "mae": 4.8994140625,
+        "matched": 0.92156982421875,
+        "ties": 0.0194091796875
+      },
+      "low": {
+        "accuracy": 0.6124131944444444,
+        "high_recall": 0.2248263888888889,
+        "low_recall": 1.0,
+        "mean_count": 12.773980034722221,
+        "mae": 8.531792534722221,
+        "matched": 0.936767578125,
+        "ties": 0.025390625
+      },
+      "address": {
+        "accuracy": 0.5029296875,
+        "high_recall": 0.005859375,
+        "low_recall": 1.0,
+        "mean_count": 7.843858506944445,
+        "mae": 13.455620659722221,
+        "matched": 0.8702392578125,
+        "ties": 0.055419921875
+      },
+      "initial": {
+        "accuracy": 0.6134982638888888,
+        "high_recall": 0.2269965277777778,
+        "low_recall": 1.0,
+        "mean_count": 13.0029296875,
+        "mae": 8.297960069444445,
+        "matched": 0.9373779296875,
+        "ties": 0.026123046875
+      },
+      "price": {
+        "accuracy": 1.0,
+        "high_recall": 1.0,
+        "low_recall": 1.0,
+        "mean_count": 21.297526041666668,
+        "mae": 0.0,
+        "matched": 1.0,
+        "ties": 0.0
+      }
+    },
+    "independent": {
+      "decoded": {
+        "accuracy": 0.7672526041666667,
+        "high_recall": 0.5772569444444444,
+        "low_recall": 0.9572482638888888,
+        "mean_count": 17.183702256944443,
+        "mae": 4.930013020833333,
+        "matched": 0.928466796875,
+        "ties": 0.018798828125
+      },
+      "low": {
+        "accuracy": 0.6117621527777778,
+        "high_recall": 0.22352430555555555,
+        "low_recall": 1.0,
+        "mean_count": 12.815538194444445,
+        "mae": 8.486328125,
+        "matched": 0.9365234375,
+        "ties": 0.0244140625
+      },
+      "address": {
+        "accuracy": 0.5024956597222222,
+        "high_recall": 0.004991319444444444,
+        "low_recall": 1.0,
+        "mean_count": 7.834743923611111,
+        "mae": 13.4541015625,
+        "matched": 0.86572265625,
+        "ties": 0.05810546875
+      },
+      "initial": {
+        "accuracy": 0.6128472222222222,
+        "high_recall": 0.22569444444444445,
+        "low_recall": 1.0,
+        "mean_count": 13.010796440972221,
+        "mae": 8.284342447916666,
+        "matched": 0.94287109375,
+        "ties": 0.024169921875
+      },
+      "price": {
+        "accuracy": 1.0,
+        "high_recall": 1.0,
+        "low_recall": 1.0,
+        "mean_count": 21.288194444444443,
+        "mae": 0.0,
+        "matched": 1.0,
+        "ties": 0.0
+      }
+    }
+  },
+  "post_hoc": "continuous-counts.json.gz",
+  "sha256": {
+    "42-plain.json.gz": "fe630d9726ba2d2b53db305a3f367e697a6094dd5eff183da47a6005d4fd7223",
+    "42-split.json.gz": "f97ab79e98ae4729180f0b7ad8bad31adc48352ba63b1f2256f07761fc96574e",
+    "43-plain.json.gz": "b8f6355fa3863a9f62718be5e1bf75b145c1d62a88e29af961198eb593c19820",
+    "43-split.json.gz": "677af58b176ca21c9916c7f4b7ec9014684ff483ca78f0c2faf6cb1382d71021",
+    "comparison.svg": "40be1116d31f7bc7c843c1ba69dc08df0c38ebaa4185056a17f825bc980c1fa5",
+    "continuous-counts.json.gz": "5c71554d79af3b3cb1725cddb65330142eb26d0f4d513f5078c47ae7205888fd",
+    "receipt.json": "32b852bf8db7154fe849d32db966f4f3d4d31ee5389ee0f69c9e4ee2b11e733a",
+    "summary.json.gz": "5b6ae3d6e1aff855fd8fea54012aa6721bea5ce4ec1bec2b255d12c183cb12ab"
+  }
+}

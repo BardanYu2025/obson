@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="disjoint-result"></a>
+
+## 最新合成验证｜轮廓相近，行情过程未必相同
+
+**2026 年 12 月 14 日 · 冻结复用 F11、历史内容 F02、时间地址 F03、记忆写入 F05。** [查询与候选示例](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/comparison.svg) · [检索报告](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/review.md) · [判据](../../experiments/20261214_disjoint_retrieval_v1/DECISION.md) · [分项结果](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/review.json)。四份权重冻结，3,072 组不重叠合成行情八选一，没有更新模型或启动真实训练。
+
+1. 以两种子平均首位命中率计，找八段方向相同的粗轮廓，解码后比较达到 76.95%，同容量低频投影也是 76.95%。原行直接求余弦为 35.50%，未训练原行为 60.60%。本次研究不能把轮廓能力归功于训练。
+2. 给八个候选同一套涨跌数值但改变排列，要求高低点先后、最长同侧时间和穿越次数的类别全部相同。原行余弦命中 13.04%，解码后比较轮廓 20.36%，原始价格比较轮廓 20.41%，随机为 12.50%。明确给出三条规则后，从同一行解码再核对可达 53.70%。独立生成各候选的另一组题也未通过无提示检索门槛。
+3. 保留可定位的历史记忆。单独看历史内容是否可读、距离是否适合当前问题、训练是否超过简单方法。停止把原行余弦当成通用检索标准。下一项值得检验的是同一份冻结状态能否根据问题改变排序并返回具体时间证据。未改变真实训练方案。
+
 <a name="anchored-result"></a>
 
-## 最新合成验证｜固定历史分组后，移一根时改判明显减少
+## 前次合成验证｜固定历史分组后，移一根时改判明显减少
 
 **2026 年 12 月 14 日 · 滑动一致性 F03、记忆写入 F05、历史精度 F02、冻结复用 F11。** [图示](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/anchored.svg) · [诊断报告](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/review.md) · [预定判据](../../experiments/20261214_anchored_memory_v2/DECISION.md) · [分项结论](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/review.json) · [近期统计更正](../../experiments/20261214_anchored_memory_v1/reports/primary_b736d701/review.md)。四个模型冻结，合成收盘路径，未启动或改动真实训练。
 
