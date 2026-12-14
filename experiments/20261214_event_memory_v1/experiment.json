@@ -1,0 +1,75 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_event_memory_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261214_ordered_geometry_v1",
+    "commit": "b00a2399e2734eab669f4f269b5562fd104f83d0",
+    "release_sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d",
+    "impact": "Re-run ordered geometry as a paired control. Replace the middle loss with per-row event supervision in the new arm. Separate, zero-start runs."
+  },
+  "initialization": "Within seed identical encoder, decoder and structure head. Event arm adds a training-only linear readout after the shared initialization. Shared training addresses.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/cli.py",
+    "export": "src/package.py",
+    "inference": "src/inference.py",
+    "verify_restore": "src/cli.py",
+    "transfer": "src/transfer.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/baseline.py",
+    "src/calendar.py",
+    "src/challenges.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/diagnostics.py",
+    "src/evaluate.py",
+    "src/events.py",
+    "src/gallery.py",
+    "src/geometry.py",
+    "src/inference.py",
+    "src/loss.py",
+    "src/model.py",
+    "src/package.py",
+    "src/panel.py",
+    "src/prepare.py",
+    "src/prices.py",
+    "src/score.py",
+    "src/topics.py",
+    "src/train.py",
+    "src/transfer.py"
+  ],
+  "data_manifests": [
+    "configs/challenges.json",
+    "configs/design.json",
+    "configs/evaluation.json",
+    "configs/market-source.json",
+    "configs/origin.json",
+    "configs/panels.json",
+    "configs/qualified.json",
+    "configs/sources.json.gz",
+    "configs/support.json"
+  ]
+}

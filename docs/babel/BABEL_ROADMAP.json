@@ -42,7 +42,7 @@
       "intervals": "inclusive",
       "readback": "解码只读单个满窗向量，实际报价另用窗首开盘价换算。内部短前缀不能代替对应时刻的满窗。"
     },
-    "current_commitment": "结构、跨行情排序和历史还原在同一步训练。相邻满窗共同历史受监督。滑动一栏的变化与局部遮盖敏感性作诊断。旧查询与两层专家方案保留，不需先运行。",
+    "current_commitment": "同一有序编码器，rank 旧排序与 event 单行过程监督对照。共同训练结构与历史。event 另从相邻形态行差值读分次停留比例变化。遮盖只诊断。",
     "choices_and_limits": "窗口、维数、深度和权重见 current_plan 与 active_training_budget，属于本轮固定选择。逐前缀重建是候选思路，量仓用途待验证。调整任务、输入和验收前须说明依据和影响，确认后另记版本。",
     "research_and_delivery": {
       "ids": [
@@ -55,8 +55,8 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261214_ordered_geometry_v1",
-  "current_iteration_scope": "单合约单周期 512 根，比较普通注意力汇总与增加有序证据汇总。用户在 AutoDL 启动。",
+  "current_iteration": "20261214_event_memory_v1",
+  "current_iteration_scope": "已发生行情的先后、持续与反复。四路用户在 AutoDL 运行。",
   "current_work_mode": {
     "mode": "released_pending_cuda",
     "training_code": true,
@@ -80,13 +80,13 @@
       43
     ],
     "arms": [
-      "attention",
-      "order"
+      "rank",
+      "event"
     ],
     "updates_per_run": 12288,
     "task_labels": [
       "structure",
-      "geometry",
+      "rank_or_event",
       "price"
     ],
     "all_tasks_each_update": true,
@@ -107,7 +107,7 @@
   },
   "next_after_active": {
     "action": "review_four_run_development_packages_no_automatic_holdout",
-    "review_package": "/root/autodl-tmp/babel-ordered-geometry/download/development-review.tar.gz",
+    "review_package": "/root/autodl-tmp/babel-event-memory/download/development-review.tar.gz",
     "verify_off_instance": true
   },
   "current_task_ids": [
@@ -118,15 +118,15 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261214_queryable_memory_v1",
+    "previous_experiment": "experiments/20261214_ordered_geometry_v1",
     "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
-    "current_experiment": "experiments/20261214_ordered_geometry_v1",
+    "current_experiment": "experiments/20261214_event_memory_v1",
     "no_current_scientific_result": true,
     "release": {
-      "path": "experiments/20261214_ordered_geometry_v1/release.json",
-      "sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d"
+      "path": "experiments/20261214_event_memory_v1/release.json",
+      "sha256": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188"
     },
-    "audit": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+    "audit": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -169,21 +169,21 @@
         }
       ]
     },
-    "current_body": "首段为有序汇总与独立复用。下附前次推演、专家对照及历史研究。",
+    "current_body": "首段为单行过程监督。此前方案保留。",
     "architecture_figure": {
       "type": "tensor_diagram",
-      "path": "experiments/20261214_ordered_geometry_v1/README.md"
+      "path": "experiments/20261214_event_memory_v1/README.md"
     },
     "architecture_decisions": {
-      "head": "20261214_ordered_geometry_v1",
-      "roadmap_anchor": "ordered-geometry"
+      "head": "20261214_event_memory_v1",
+      "roadmap_anchor": "event-memory"
     },
-    "current_review_anchor": "ordered-geometry",
+    "current_review_anchor": "event-memory",
     "reader_guide": {
-      "stages": "ordered-geometry",
-      "architecture": "ordered-geometry",
-      "execution": "experiments/20261214_ordered_geometry_v1/README.md",
-      "acceptance": "experiments/20261214_ordered_geometry_v1/DECISION.md",
+      "stages": "event-memory",
+      "architecture": "event-memory",
+      "execution": "experiments/20261214_event_memory_v1/README.md",
+      "acceptance": "experiments/20261214_event_memory_v1/DECISION.md",
       "previous_evidence": "current-evidence"
     },
     "historical_release_fields": [
@@ -226,17 +226,17 @@
     }
   ],
   "execution_gates": [
-    "verified pushed release and exact data inventory, training stream and fixed labels",
-    "10 GiB free after cache for a fresh matrix",
-    "common unweighted trunk calibration, gradient and suffix checks, matching starts and restore",
-    "same locked effective batch and last update across four runs",
-    "development only, separate rank, transfer and price gates",
-    "four clean CUDA archive replays then independent off-instance SHA receipts"
+    "verified pushed release and frozen data, labels, addresses",
+    "12 GiB free after fresh cache",
+    "common model hash per seed, gradient calibration and micro",
+    "4 fresh runs last step only",
+    "compare initial and trained, rank and event, arithmetic, search and price separately",
+    "clean CUDA restore and off-instance receipts"
   ],
   "current_plan": {
     "status": "implemented_pending_user_cuda",
-    "roadmap_anchor": "ordered-geometry",
-    "experiment": "experiments/20261214_ordered_geometry_v1",
+    "roadmap_anchor": "event-memory",
+    "experiment": "experiments/20261214_event_memory_v1",
     "implementation_authorized": true,
     "data": {
       "window": 512,
@@ -289,107 +289,124 @@
       "row_bytes": 512,
       "decoder": "9 binary splits, first-open anchor at quote conversion",
       "arms": [
-        "attention",
-        "order"
+        "rank",
+        "event"
       ],
-      "parameters": 10657138,
-      "encoder_parameters": 7402528
+      "parameters": {
+        "rank": 10657138,
+        "event": 11178238
+      },
+      "encoder_parameters": 7402528,
+      "pooling": "ordered in both",
+      "event_readout_training_only": [
+        192,
+        2700
+      ]
     },
     "loss": {
-      "names": [
+      "common": [
         "structure",
-        "geometry",
         "price"
       ],
-      "raw_coefficients": [
+      "middle": {
+        "rank": "human geometry ranking",
+        "event": "linear process observations"
+      },
+      "coefficients": [
         0.35,
         0.35,
         0.3
       ],
-      "divide_by": "common clipped relative shared-trunk median gradient norms",
       "calibration": {
         "seed": 6301,
-        "steps_per_arm": 8
+        "steps_per_arm": 8,
+        "middle_separate": true
       },
-      "every_update": true,
-      "price": [
-        0.32,
-        0.18,
-        0.15,
-        0.1,
-        0.12,
-        0.08,
-        0.05
+      "event_families": [
+        "sequence",
+        "first passage",
+        "time and dwell",
+        "visits",
+        "sustained envelope",
+        "ordered visit shares"
       ],
-      "diagnostic_only": [
-        "one_bar_slide",
-        "eight_bar_flattening",
-        "reverse_order_evidence"
-      ]
+      "variation": "equal squared error and regularized correlation",
+      "delta": "30% of ordered visit share loss only",
+      "previous_overlap": true,
+      "mask_diagnostic_only": true
     },
     "evaluation": {
+      "acceptance": "experiments/20261214_event_memory_v1/DECISION.md",
       "scope": "development only",
-      "acceptance": "experiments/20261214_ordered_geometry_v1/DECISION.md",
-      "search": "single 64-bar shape row, 1-minute wick touch and within-window dwell",
-      "reference": {
-        "search": "full",
-        "probe": "facts"
-      },
-      "eligible": [
-        800,
-        612
+      "timeframe": 1,
+      "primary": 64,
+      "other_scale": 512,
+      "questions": [
+        "order",
+        "duration",
+        "recurrence"
       ],
-      "support_blocks": [
-        27,
-        27
+      "eligible_64": [
+        9607,
+        3632,
+        9801
       ],
-      "reference_gain": 0.05,
-      "ordered_gain": 0.02,
-      "history": "1 min, 65-256 bars ago",
-      "separate_capabilities": true,
+      "eligible_512": [
+        10411,
+        3752,
+        10467
+      ],
+      "blocks": 27,
+      "per_seed": "all readable, two beat own initial and rank by at least 2pp with lower bounds positive in both seeds, no question down over 2pp, protect search, prior probes and history",
+      "separate": [
+        "beats_simple",
+        "search_gain",
+        "search_beats_initial",
+        "history"
+      ],
       "automatic_holdout": false
     },
-    "verification": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md",
-    "release_sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d",
-    "output": "/root/autodl-tmp/babel-ordered-geometry"
+    "verification": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md",
+    "release_sha256": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188",
+    "output": "/root/autodl-tmp/babel-event-memory"
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "旧回试题可被少数价位解出。本轮以单行区分首次试探后连续停留，历史回放另判。",
-      "remaining": "只能解释指定开发条件下的结构。"
+      "evidence": "单行过程事实替换人工距离模仿。",
+      "remaining": "市场语义、检索、价格分开验证。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "同一八层主干与六维输入。两组各 10,657,138 参数，种子内哈希相同。穷举核对有序强度、区间隔离、合法二分。",
-      "remaining": "待 CUDA 确认及反转汇总顺序的干预结果。"
+      "evidence": "共用8层有序网络，两个种子共用部分初值相同。event 多 521100 个训练参数。",
+      "remaining": "滑窗同时改变内容与定标。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "结构、排序、还原同一步更新。合成四对满窗联合拟合 48 步三项均下降。固定 12,288 步父窗轨迹与共同校准算法。",
-      "remaining": "待实测共享梯度尺度、显存、工时、末步结果。"
+      "evidence": "三项同一步，六组过程、批内相关和分次停留比例差值。",
+      "remaining": "合成检查中 event 的历史损失高于 rank。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "冻结单行检索、线性迁移、同位价格与峰谷单列。事先在训练区固定两种参考。",
-      "remaining": "仅开发，尚无真实模型成绩或独立验收。"
+      "evidence": "分别问64和512根，未训练和同宽算术对照。",
+      "remaining": "训练区研究过题目，开发分数未知。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "价格来自合约月分钟，测试题一分钟训练 4285 例、开发 1412 例。真实比例代入 393216 根检验二分公式。",
-      "remaining": "原比例往返不属于预测结果。60 分钟没有合格满窗。"
+      "evidence": "核对训练地址哈希，64根三题开发样本数9607、3632、9801。",
+      "remaining": "15分钟训练区算术检查标签不足。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "独立封存，16 项合成与工程测试、来源清单、缓存资格和实验守卫通过。",
-      "remaining": "云端四路干净恢复和离机完整包回执待核。"
+      "evidence": "26项本地测试、合成恢复及目录封存通过。",
+      "remaining": "等待用户 CUDA 训练和离机回执。"
     }
   },
   "design_rationale": {
-    "data": "以栏序表达已完成 K 线，时间与换月只管边界，价格跳空仍可见。",
-    "architecture": "最大最小统计充当存在证据，保留注意力、均值与持续监督以覆盖重复。",
-    "training": "用实际共享梯度校准三个目标，扩大重叠上下文不作为负样本。",
-    "evaluation": "控制候选集的简单价位线索，单独判断可读、可检索和可还原。"
+    "data": "真实与去趋势路径仅用于生成过程目标。",
+    "architecture": "两组用同一架构从零训练。",
+    "training": "只有分次停留比例监督差值，减少时间位移的错误影响。",
+    "evaluation": "区分可读性、训练增益、超过同宽算术。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -1640,39 +1657,39 @@
   "future_branches": [
     {
       "id": "F01",
-      "reader_question": "三项损失在同一步如何平衡",
+      "reader_question": "用发生事实替代人工排序后，能否学到过程",
       "title": "从头混合训练与完整历史覆盖",
       "current_status": "implemented_pending_user_cuda",
-      "current_role": "三项损失在同一步如何平衡",
-      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "current_role": "用发生事实替代人工排序后，能否学到过程",
+      "implementation": "experiments/20261214_event_memory_v1",
       "execution": "pending",
       "conclusion": "no_model_result",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+      "review": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
     },
     {
       "id": "F02",
-      "reader_question": "每个尺度到底能读到哪段行情",
+      "reader_question": "单行在64和512根上能分别保留什么",
       "title": "可变历史、长短状态与在线记忆",
       "current_status": "implemented_pending_user_cuda",
-      "current_role": "每个尺度到底能读到哪段行情",
-      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "current_role": "单行在64和512根上能分别保留什么",
+      "implementation": "experiments/20261214_event_memory_v1",
       "execution": "pending",
       "conclusion": "no_model_result",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+      "review": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
     },
     {
       "id": "F03",
-      "reader_question": "向前滑动一根后共同历史是否一致",
+      "reader_question": "相邻形态行差值能否读出停留比例变化",
       "title": "重叠窗口共同历史与逐bar状态增量",
       "current_status": "implemented_pending_user_cuda",
-      "current_role": "向前滑动一根后共同历史是否一致",
-      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "current_role": "相邻形态行差值能否读出停留比例变化",
+      "implementation": "experiments/20261214_event_memory_v1",
       "execution": "pending",
       "conclusion": "no_model_result",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+      "review": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
     },
     {
       "id": "F04",
@@ -1687,15 +1704,15 @@
     },
     {
       "id": "F05",
-      "reader_question": "增加有序统计能否保留先后与反复",
+      "reader_question": "相同有序架构两套训练信号会学到什么",
       "title": "宽度、层数、头数与信息组织",
       "current_status": "implemented_pending_user_cuda",
-      "current_role": "增加有序统计能否保留先后与反复",
-      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "current_role": "相同有序架构两套训练信号会学到什么",
+      "implementation": "experiments/20261214_event_memory_v1",
       "execution": "pending",
       "conclusion": "no_model_result",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+      "review": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
     },
     {
       "id": "F06",
@@ -1754,15 +1771,15 @@
     },
     {
       "id": "F11",
-      "reader_question": "冻结后单行能否检索迁移，整份记忆能否还原",
+      "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
       "title": "冻结用途、重建阶段退出与可用模型交付",
       "current_status": "implemented_pending_user_cuda",
-      "current_role": "冻结后单行能否检索迁移，整份记忆能否还原",
-      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "current_role": "怎样排除初值、手工统计和复杂读头的贡献",
+      "implementation": "experiments/20261214_event_memory_v1",
       "execution": "pending",
       "conclusion": "no_model_result",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+      "review": "experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md"
     },
     {
       "id": "F12",
@@ -1778,9 +1795,9 @@
   ],
   "revision_record": {
     "date": "2026-12-14",
-    "topic": "ordered_geometry_and_joint_supervision",
-    "implementation": "experiments/20261214_ordered_geometry_v1",
-    "release_sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d",
+    "topic": "direct_event_memory_training",
+    "implementation": "experiments/20261214_event_memory_v1",
+    "release_sha256": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188",
     "real_cuda_result": "pending",
     "old_experiments_modified": false
   },
@@ -8656,5 +8673,268 @@
     "equal_structure_targets_different_events": true,
     "model_score": null,
     "protocol_changed": false
+  },
+  "previous_ordered_geometry_release_20261214": {
+    "current_iteration": "20261214_ordered_geometry_v1",
+    "current_iteration_scope": "单合约单周期 512 根，比较普通注意力汇总与增加有序证据汇总。用户在 AutoDL 启动。",
+    "current_work_mode": {
+      "mode": "released_pending_cuda",
+      "training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false
+    },
+    "active_phase": "awaiting_user_autodl_preflight_and_matrix",
+    "active_training_budget": {
+      "device": "96G single CUDA GPU",
+      "wall_seconds": null,
+      "seeds": [
+        42,
+        43
+      ],
+      "arms": [
+        "attention",
+        "order"
+      ],
+      "updates_per_run": 12288,
+      "task_labels": [
+        "structure",
+        "geometry",
+        "price"
+      ],
+      "all_tasks_each_update": true,
+      "parent_windows": 16,
+      "micro_candidates": [
+        16,
+        8,
+        4
+      ],
+      "checkpoint_every": 256,
+      "selected_step": "last_only",
+      "total_updates": 49152,
+      "warmup": 512,
+      "lr_peak": 0.00025,
+      "gradient_audit_every": 256,
+      "fixed_train_monitor_every": 1024,
+      "exposure_sha256": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
+    },
+    "next_after_active": {
+      "action": "review_four_run_development_packages_no_automatic_holdout",
+      "review_package": "/root/autodl-tmp/babel-ordered-geometry/download/development-review.tar.gz",
+      "verify_off_instance": true
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261214_queryable_memory_v1",
+      "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
+      "current_experiment": "experiments/20261214_ordered_geometry_v1",
+      "no_current_scientific_result": true,
+      "release": {
+        "path": "experiments/20261214_ordered_geometry_v1/release.json",
+        "sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d"
+      },
+      "audit": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md"
+    },
+    "stage_sequence": [
+      {
+        "stage": 1,
+        "deliverable": "数据与匹配题",
+        "status": "verified"
+      },
+      {
+        "stage": 2,
+        "deliverable": "发布、合成检查与封存",
+        "status": "implemented"
+      },
+      {
+        "stage": 3,
+        "deliverable": "CUDA 预检和四路训练",
+        "status": "pending_user_launch"
+      },
+      {
+        "stage": 4,
+        "deliverable": "末步开发与独立回读",
+        "status": "pending"
+      },
+      {
+        "stage": 5,
+        "deliverable": "离机备份及确认范围",
+        "status": "pending"
+      }
+    ],
+    "execution_gates": [
+      "verified pushed release and exact data inventory, training stream and fixed labels",
+      "10 GiB free after cache for a fresh matrix",
+      "common unweighted trunk calibration, gradient and suffix checks, matching starts and restore",
+      "same locked effective batch and last update across four runs",
+      "development only, separate rank, transfer and price gates",
+      "four clean CUDA archive replays then independent off-instance SHA receipts"
+    ],
+    "current_plan": {
+      "status": "implemented_pending_user_cuda",
+      "roadmap_anchor": "ordered-geometry",
+      "experiment": "experiments/20261214_ordered_geometry_v1",
+      "implementation_authorized": true,
+      "data": {
+        "window": 512,
+        "periods": [
+          1,
+          5,
+          15
+        ],
+        "contract": "single real month",
+        "period_token": false,
+        "extra_time_bias": false,
+        "split_definition": "experiments/20261214_ordered_geometry_v1/configs/market-source.json",
+        "training_stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
+      },
+      "architecture": {
+        "layers": 8,
+        "width": 256,
+        "heads": 4,
+        "stem": "6 channels, projection and dilated convolutions 1,2,4",
+        "position": "ordinal RoPE",
+        "intervals": [
+          512,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "interval_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          1
+        ],
+        "stored": [
+          32,
+          256
+        ],
+        "shape": 192,
+        "strength": 64,
+        "suffixes": [
+          16,
+          64,
+          256,
+          512
+        ],
+        "state_bytes": 16384,
+        "row_bytes": 512,
+        "decoder": "9 binary splits, first-open anchor at quote conversion",
+        "arms": [
+          "attention",
+          "order"
+        ],
+        "parameters": 10657138,
+        "encoder_parameters": 7402528
+      },
+      "loss": {
+        "names": [
+          "structure",
+          "geometry",
+          "price"
+        ],
+        "raw_coefficients": [
+          0.35,
+          0.35,
+          0.3
+        ],
+        "divide_by": "common clipped relative shared-trunk median gradient norms",
+        "calibration": {
+          "seed": 6301,
+          "steps_per_arm": 8
+        },
+        "every_update": true,
+        "price": [
+          0.32,
+          0.18,
+          0.15,
+          0.1,
+          0.12,
+          0.08,
+          0.05
+        ],
+        "diagnostic_only": [
+          "one_bar_slide",
+          "eight_bar_flattening",
+          "reverse_order_evidence"
+        ]
+      },
+      "evaluation": {
+        "scope": "development only",
+        "acceptance": "experiments/20261214_ordered_geometry_v1/DECISION.md",
+        "search": "single 64-bar shape row, 1-minute wick touch and within-window dwell",
+        "reference": {
+          "search": "full",
+          "probe": "facts"
+        },
+        "eligible": [
+          800,
+          612
+        ],
+        "support_blocks": [
+          27,
+          27
+        ],
+        "reference_gain": 0.05,
+        "ordered_gain": 0.02,
+        "history": "1 min, 65-256 bars ago",
+        "separate_capabilities": true,
+        "automatic_holdout": false
+      },
+      "verification": "experiments/20261214_ordered_geometry_v1/reports/20261214_release_audit/review.md",
+      "release_sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d",
+      "output": "/root/autodl-tmp/babel-ordered-geometry"
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "旧回试题可被少数价位解出。本轮以单行区分首次试探后连续停留，历史回放另判。",
+        "remaining": "只能解释指定开发条件下的结构。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "同一八层主干与六维输入。两组各 10,657,138 参数，种子内哈希相同。穷举核对有序强度、区间隔离、合法二分。",
+        "remaining": "待 CUDA 确认及反转汇总顺序的干预结果。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "结构、排序、还原同一步更新。合成四对满窗联合拟合 48 步三项均下降。固定 12,288 步父窗轨迹与共同校准算法。",
+        "remaining": "待实测共享梯度尺度、显存、工时、末步结果。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "冻结单行检索、线性迁移、同位价格与峰谷单列。事先在训练区固定两种参考。",
+        "remaining": "仅开发，尚无真实模型成绩或独立验收。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "价格来自合约月分钟，测试题一分钟训练 4285 例、开发 1412 例。真实比例代入 393216 根检验二分公式。",
+        "remaining": "原比例往返不属于预测结果。60 分钟没有合格满窗。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "独立封存，16 项合成与工程测试、来源清单、缓存资格和实验守卫通过。",
+        "remaining": "云端四路干净恢复和离机完整包回执待核。"
+      }
+    },
+    "design_rationale": {
+      "data": "以栏序表达已完成 K 线，时间与换月只管边界，价格跳空仍可见。",
+      "architecture": "最大最小统计充当存在证据，保留注意力、均值与持续监督以覆盖重复。",
+      "training": "用实际共享梯度校准三个目标，扩大重叠上下文不作为负样本。",
+      "evaluation": "控制候选集的简单价位线索，单独判断可读、可检索和可还原。"
+    },
+    "revision_record": {
+      "date": "2026-12-14",
+      "topic": "ordered_geometry_and_joint_supervision",
+      "implementation": "experiments/20261214_ordered_geometry_v1",
+      "release_sha256": "93072d232f4737336804545c8ea91671f12b2aa03a43b93c1f0d6a771504864d",
+      "real_cuda_result": "pending",
+      "old_experiments_modified": false
+    },
+    "historical_only": true
   }
 }

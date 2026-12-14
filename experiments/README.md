@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[一行向量能否记住行情发生的顺序](20261214_ordered_geometry_v1/README.md)。普通组与有序汇总组在相同数据和训练任务下各两个种子，等用户在 AutoDL 运行。[事前判据](20261214_ordered_geometry_v1/DECISION.md)
+当前为[单行记忆的先后、持续和反复](20261214_event_memory_v1/README.md)。固定有序网络，比较人工排序与过程监督。四路同数据从零，用户在 AutoDL 启动。[事前判据](20261214_event_memory_v1/DECISION.md)
+
+此前的[一行向量能否记住行情发生的顺序](20261214_ordered_geometry_v1/README.md)。普通组与有序汇总组的对照留档，先看[目标复核](20261214_ordered_geometry_v1/reports/20261214_training_target_check/review.md)。[事前判据](20261214_ordered_geometry_v1/DECISION.md)
 
 [先前的查询式记忆与专家对照](20261214_queryable_memory_v1/README.md)保留版本及其[研究复核](20261214_queryable_memory_v1/reports/20261214_geometry_and_order/review.md)，无需先运行。
 
