@@ -1,0 +1,59 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_disjoint_retrieval_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F11",
+    "F02",
+    "F03",
+    "F05"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "scope": "Frozen synthetic-only disjoint retrieval. No optimizer updates. CPU.",
+  "predecessor": {
+    "source": "20261214_anchored_memory_v2",
+    "commit": "fabf1c51baa62f8d695e37476f712c50a8670cbf",
+    "release_sha256": "d6827b77f1d97081340bd8ed64a2719c3253a09611d2234a524e152c43ca0246",
+    "hashes": {
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/data.py": "e944313e4191169f6ba88524e0df1fd9e97014d08dda4623df77bffa0b8c596e",
+      "src/model.py": "b9287d228f8d0909aa600ebdfbfc0626ac7a5d20ff700ec7b75c76a93c4b0b5c",
+      "src/layout.py": "1e1cfabdd2e87f682794567373a035d3875b11e6727435c681497ce787e74e39",
+      "src/run.py": "9d28eabada1c8c6b6601e30b4c4f607f1be56500e0ecfc3826d61731e2a34897",
+      "requirements.lock": "565f574beaf813ee151c7579ce97d4fda811fd4c98277ab2c97bdad845c3e0b9",
+      "configs/parents.json": "7c7b85af402e76ccfc74d57485da92a20ca8c6701aebaaf57fca0feaa6699855"
+    },
+    "parent_model_source": "20261214_residual_allocation_v1",
+    "adaptation": "Verified frozen checkpoints, anchored layout, generator for exact bridge replay and isolated package release. New non-overlapping synthetic retrieval suite. No imported experiment code."
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/run.py",
+    "export": "src/run.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/data.py",
+    "src/model.py",
+    "src/layout.py",
+    "src/run.py",
+    "src/cases.py",
+    "src/retrieve.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/origin.json",
+    "configs/parents.json"
+  ]
+}
