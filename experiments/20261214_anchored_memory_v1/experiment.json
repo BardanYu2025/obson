@@ -1,0 +1,57 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_anchored_memory_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "scope": "Frozen synthetic cell diagnostics only. CPU, no market data or real weights.",
+  "predecessor": {
+    "source": "20261214_residual_allocation_v1",
+    "commit": "6414e861f7f260474cf9ab33d09dfecb9933fdb2",
+    "release": "5f0e8b04696d6edfc7b4069f2e30a78114b8f5619c3a0904ed719ba93cb96520",
+    "copied_or_consulted": {
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/data.py": "e944313e4191169f6ba88524e0df1fd9e97014d08dda4623df77bffa0b8c596e",
+      "src/run.py": "984f839c33af6de45d99a60e5b24bebab19be0edfca0954ed3480b66df643411",
+      "src/model.py": "42d34708b9e2e96a977f6c106f609ae8675fc59215c908e885c39a6f79a0a02d",
+      "src/metrics.py": "42978532b8a0491ded1ceca550a7f8dcc7e3542f567bc2700af9fdd7b6091b20",
+      "requirements.lock": "565f574beaf813ee151c7579ce97d4fda811fd4c98277ab2c97bdad845c3e0b9",
+      "configs/design.json": "95a60fe538886b60e00294e43efbf2cf5a1b38ef061fbc981d6dc16f058bb8ca"
+    },
+    "adaptation": "Retain original frozen synthetic cells, data generator, score definitions and release checks. New time-anchored allocation and readout diagnostics. No cross-experiment code import."
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/run.py",
+    "export": "src/run.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/data.py",
+    "src/model.py",
+    "src/layout.py",
+    "src/metrics.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/origin.json",
+    "configs/parents.json"
+  ]
+}
