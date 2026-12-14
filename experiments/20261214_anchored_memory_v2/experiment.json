@@ -1,0 +1,79 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_anchored_memory_v2",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "scope": "Frozen synthetic cell diagnostics only. CPU, no market data or real weights.",
+  "predecessor": {
+    "source": "20261214_anchored_memory_v1",
+    "commit": "1ea0c7e62772e0219dcc6bffe03d69f39c294da7",
+    "release": "b736d7018c1bcdf49abe4fdfda0da393f2242a1cead2a0ab45d27e9c0b1dd8ca",
+    "copied_or_consulted": {
+      "DECISION.md": "5ff1e93fdc097382eb7a29e8ff5a3a10bd1bd889beb5fab0403e53994bce018f",
+      "README.md": "60e8bcd0530fd4ceb1f29880dfd81bb85f53cafeb98bdad9111bde41ce3a944a",
+      "configs/design.json": "6ce831973ca3f185b4c3c97f7bceee7db018bb2ec1ae56b2a28adcdb773c74d7",
+      "configs/origin.json": "775631f164bed373a7cb4520e2b3e70f0845878f503dbcbbb845b45b4408daa4",
+      "configs/parents.json": "7c7b85af402e76ccfc74d57485da92a20ca8c6701aebaaf57fca0feaa6699855",
+      "experiment.json": "3c3bf112af376a0a07c456bae5e4839a8a6fb8e967e44a06186b8643d8b8ceea",
+      "requirements.lock": "565f574beaf813ee151c7579ce97d4fda811fd4c98277ab2c97bdad845c3e0b9",
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/data.py": "e944313e4191169f6ba88524e0df1fd9e97014d08dda4623df77bffa0b8c596e",
+      "src/layout.py": "1e1cfabdd2e87f682794567373a035d3875b11e6727435c681497ce787e74e39",
+      "src/metrics.py": "f34affc295aef3f2b587fe28fc31a4c07e7eff35361b35988d7e055882c17405",
+      "src/model.py": "b9287d228f8d0909aa600ebdfbfc0626ac7a5d20ff700ec7b75c76a93c4b0b5c",
+      "src/run.py": "676f6b99126d77c07730ace0bff3b4934894877c3b1cffdda7bea1ca26d3077d",
+      "tests/test_layout.py": "4f66aed404353d5fee7b81ea55953a2157476401defea647d53659d138fd3bc5"
+    },
+    "adaptation": "Correct recent eight-center turnover slice, add independent boundary regression checks. All parents, samples, modeling and gates identical.",
+    "original_synthetic_source": {
+      "source": "20261214_residual_allocation_v1",
+      "commit": "6414e861f7f260474cf9ab33d09dfecb9933fdb2",
+      "release": "5f0e8b04696d6edfc7b4069f2e30a78114b8f5619c3a0904ed719ba93cb96520",
+      "copied_or_consulted": {
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/data.py": "e944313e4191169f6ba88524e0df1fd9e97014d08dda4623df77bffa0b8c596e",
+        "src/run.py": "984f839c33af6de45d99a60e5b24bebab19be0edfca0954ed3480b66df643411",
+        "src/model.py": "42d34708b9e2e96a977f6c106f609ae8675fc59215c908e885c39a6f79a0a02d",
+        "src/metrics.py": "42978532b8a0491ded1ceca550a7f8dcc7e3542f567bc2700af9fdd7b6091b20",
+        "requirements.lock": "565f574beaf813ee151c7579ce97d4fda811fd4c98277ab2c97bdad845c3e0b9",
+        "configs/design.json": "95a60fe538886b60e00294e43efbf2cf5a1b38ef061fbc981d6dc16f058bb8ca"
+      },
+      "adaptation": "Retain original frozen synthetic cells, data generator, score definitions and release checks. New time-anchored allocation and readout diagnostics. No cross-experiment code import."
+    }
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/run.py",
+    "export": "src/run.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/data.py",
+    "src/model.py",
+    "src/layout.py",
+    "src/metrics.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/origin.json",
+    "configs/parents.json"
+  ]
+}
