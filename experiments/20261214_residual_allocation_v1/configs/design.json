@@ -1,0 +1,59 @@
+{
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "scope": "synthetic_only",
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": [
+    "plain",
+    "split"
+  ],
+  "steps": 2048,
+  "batch": 32,
+  "lr": 0.002,
+  "clip": 2.0,
+  "width": 64,
+  "stream": 68019,
+  "panels": {
+    "variable": 68021,
+    "iid": 68022,
+    "held": 68023
+  },
+  "previous": 851811,
+  "n": 1024,
+  "slide": 256,
+  "offsets": 8,
+  "boot": 2000,
+  "boot_seed": 68030,
+  "thresholds": {
+    "main_gain": 0.02,
+    "adaptive_mae": 0.02,
+    "adaptive_f1": 0.01,
+    "guard": 0.02,
+    "flip": 0.01
+  },
+  "loss_weights": {
+    "edge": 1.0,
+    "direction": 0.25,
+    "net": 0.5,
+    "travel": 0.25,
+    "gain": 0.25
+  },
+  "addresses": 64,
+  "budget": 192,
+  "calibration": [
+    68020,
+    4096
+  ],
+  "ridge": 0.001,
+  "restore": "empty_directory",
+  "budget_type": "192 fp32 incl routing, one history state",
+  "train_device": "cpu"
+}
