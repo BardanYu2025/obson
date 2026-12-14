@@ -1,0 +1,88 @@
+{
+  "task_ids": [
+    "F01",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "arms": {
+    "block_replay": [
+      0,
+      1
+    ],
+    "block_fixed": [
+      1,
+      1
+    ],
+    "block_balanced": [
+      1,
+      1
+    ],
+    "rolling_replay": [
+      0,
+      1
+    ],
+    "rolling_fixed": [
+      1,
+      1
+    ],
+    "rolling_balanced": [
+      1,
+      1
+    ]
+  },
+  "steps": 1024,
+  "batch": 32,
+  "lr": 0.002,
+  "clip": 2,
+  "ema": 0.99,
+  "audit_every": 32,
+  "train_stream": 22041,
+  "calibration_stream": 22042,
+  "evaluation_stream": 22043,
+  "probe_n": 2048,
+  "questions": [
+    "order",
+    "duration",
+    "recurrence"
+  ],
+  "pairs": 384,
+  "query_length": 64,
+  "parent_length": 512,
+  "weights": {
+    "align": 1,
+    "position": 1,
+    "spread": 0.1,
+    "net": 0.5,
+    "travel": 0.5,
+    "price": 1
+  },
+  "gates": {
+    "direct": 0.8,
+    "query": 0.7,
+    "control_gap": 0.1,
+    "wick_drop": 0.05,
+    "rank": 8,
+    "scatter": 0.2,
+    "location": 0.5,
+    "initial_gain": 0.05,
+    "baseline_gain": 0.05,
+    "clip_ratio": 0.25,
+    "frequent_harm": 0.25,
+    "phase_drop": 0.3,
+    "retention": 0.02,
+    "stability": 0.1,
+    "mean_gain": 0.02,
+    "ratio_floor": 0.5,
+    "ratio_ceil": 2.0
+  },
+  "phase_stream": 32073,
+  "walk_stream": 32074,
+  "phase_pairs": 384,
+  "phase_max": 16,
+  "interval": 8
+}
