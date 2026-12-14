@@ -453,6 +453,87 @@
     "training": "三组目标同时更新，直接监督交付坐标。",
     "evaluation": "查询器之外验证历史检索与冻结迁移，同位四价与峰谷另验。"
   },
+  "geometry_and_order_review": {
+    "date": "2026-12-14",
+    "roadmap_anchor": "geometry-and-order",
+    "stage": "train_only_exploratory_arithmetic",
+    "report": {
+      "path": "experiments/20261214_queryable_memory_v1/reports/20261214_geometry_and_order/review.md",
+      "sha256": "320207ffbe8d0fcccdf0218e7e90377622a7ca050338423ccc4962e9375847b0"
+    },
+    "evidence": {
+      "path": "experiments/20261214_queryable_memory_v1/reports/20261214_geometry_and_order/arithmetic.json",
+      "sha256": "6114b028dcb1366b6a3ab6a5e5471721e62fbfe890f8ef661198d6f9ce63f63f"
+    },
+    "frozen_protocol_unchanged": true,
+    "correction": "旧检索题只测预筛事件内的末收位置，不能证明记住事件顺序。",
+    "main_question": "脱离查询网络后能否从区间向量识别粗图中消失的有序变化。",
+    "natural_pairs_by_n_1min": {
+      "16": 1155,
+      "64": 19,
+      "256": 0,
+      "512": 0
+    },
+    "ordered_stress": {
+      "n": 675,
+      "label_counts": [
+        494,
+        181
+      ],
+      "blocks": 25,
+      "bank": 4419,
+      "queries": 1884,
+      "cut": "2020-12-01T22:13",
+      "performance": {
+        "coarse8": 0.49873251210753555,
+        "path256": 0.4976381022613906,
+        "detail256": 0.5011435879977317,
+        "openclose": 0.50240588552075,
+        "local32": 0.5048643680099567,
+        "detail32": 0.4995412903162776,
+        "tv32": 0.5138896894439433,
+        "variation32": 0.5203482166012401,
+        "bounce32": 0.5699477417733482,
+        "body32": 0.5318280326337583,
+        "bounceC": 0.5304048869542209,
+        "unordered32": 0.4982616642821396,
+        "fixed_order": 0.503601466070186,
+        "fixed_order_scramble": 0.49563381181293775
+      },
+      "intervals": {
+        "bounce32-variation32": [
+          0.0350300476734883,
+          0.063977129191458
+        ],
+        "bounce32-unordered32": [
+          0.05759132493316432,
+          0.08641684592967767
+        ],
+        "bounce32-bounceC": [
+          0.026120527378104753,
+          0.052657940976394924
+        ],
+        "bounce32-body32": [
+          0.026627748995454385,
+          0.04947985313401895
+        ],
+        "fixed_order-fixed_order_scramble": [
+          0.0038221715167987107,
+          0.011955769215931498
+        ]
+      }
+    },
+    "research_candidate": {
+      "input": "interval normalised log OHLC, opening gap and previous-close validity, ordinal only",
+      "ordered": "32 three-stage event families, max-min composition conditional on fixed scores",
+      "deployment": "one 256D row, four suffixes or 32 interval rows",
+      "trained": false,
+      "implemented": false,
+      "pre_registered": false,
+      "queued": false
+    },
+    "implementation_impact": "No edit to v1. No claim about remote process status. Further comparison subject to a separate protocol."
+  },
   "queryable_memory_design": {
     "as_of": "2026-12-14",
     "roadmap_anchor": "queryable-memory",
@@ -728,7 +809,8 @@
         "peak_valley_recall_drop_pp": 2
       },
       "decision_card": "experiments/20261214_queryable_memory_v1/DECISION.md"
-    }
+    },
+    "interpretation_review": "geometry_and_order_review"
   },
   "structure_first_design": {
     "status": "prior_candidate_superseded_not_queued",
