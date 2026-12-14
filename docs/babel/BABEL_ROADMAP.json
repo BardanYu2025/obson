@@ -56,6 +56,49 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "learned_basis_synthetic_review_20261214": {
+    "date": "2026-12-14",
+    "tasks": [
+      "F01",
+      "F03",
+      "F05",
+      "F11"
+    ],
+    "experiment": "20261214_learned_basis_v1",
+    "status": "synthetic_complete_no_candidate_advanced",
+    "roadmap_anchor": "basis-result",
+    "report": {
+      "path": "experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.md",
+      "sha256": "52c7b22297e95908f1baffdc3fe4ad7b18876c782364ce124264bdc9d0992f7f"
+    },
+    "results": {
+      "path": "experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.json",
+      "sha256": "9b7a508dabea3f908c589f639b923c49f17df27207081bf34cbf4d4947b880ef"
+    },
+    "receipt": {
+      "path": "experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/receipt.json",
+      "sha256": "9f8bd7e04c4eb7351a0ae5cfe4a43962d1250a94043afe957ba46b65d9700491"
+    },
+    "figure": {
+      "path": "experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/same-window.svg",
+      "sha256": "d0f08f22c145ec9325298b07eb2ea1cbed5a8f393a0e0295fb5d82942b11ab14"
+    },
+    "release": "1269f0f09011754dc629f71a2752bfcc83390c7d7fd7bbacf3c42a0e9ad8f06c",
+    "commit": "9ce5bae0d30c8aaa41a40625a5ac50deb3b34bec",
+    "implementation": "released",
+    "execution": "16_synthetic_runs_recovered",
+    "decision": {
+      "both_recipes": false,
+      "passed": [],
+      "order_gain_test": "ceiling_limited",
+      "primary_delta_error_increased": 4,
+      "close_error_decreased": 4
+    },
+    "finding": "可学习的频率与通道组合降低了收盘点位误差，四次主对照逐根变化误差均增加。新先后题存在天花板，旧题未稳定改善。长窗查询仍损失大量峰谷。",
+    "next_question": "同一份冻结长窗向量绕过局部平均能否找回同位峰谷，区分查询受限与写入损失。",
+    "real_market": false,
+    "new_training_queued": false
+  },
   "sliding_synthetic_review_20261214": {
     "date": "2026-12-14",
     "tasks": [

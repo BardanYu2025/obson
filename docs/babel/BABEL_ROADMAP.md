@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新滑窗验证](#sliding-result) · [前次合成验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="basis-result"></a>
+
+## 最新合成验证｜收盘点位更接近，逐根涨跌却更不准
+
+**2026 年 12 月 14 日 · 记忆写入 F05、滑窗一致性 F03、多任务 F01、冻结复用 F11。** [同一段行情的三种读法](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/same-window.svg) · [完整报告](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.md) · [事前判据](../../experiments/20261214_learned_basis_v1/DECISION.md) · [复算结果](../../experiments/20261214_learned_basis_v1/reports/primary_1269f0f0/review.json)。本机完成 16 路合成对照，全部从独立目录恢复。四路固定组逐值复现上轮结果。本配方收束，未开启真实行情训练。
+
+1. **稳定、点位与转折分别验收。** 同时学习压缩的频率组合与通道方向，保持低改判率。与同种子同训练的固定组比，四次的收盘点位误差下降 5.81%–12.43%，逐根涨跌误差却增加 9.40%–49.93%。只学频率在基础训练中改善了逐根变化，换训练方式后没有稳定复现。
+2. **从整窗查短段仍然是薄弱环节。** 同样的 64 根随机游走单独编码时，实际峰谷找回 81.8%–88.4%。从 512 根的单行状态查回来，沿用短段读头只找回 32.6%–41.8%。冻结同一查询结果，换专门校准的读头降低了涨跌误差，但只找回 22.1%–23.8%。事后谱核对显示查询响应集中，仍不能断言长窗向量已经丢失这些信息。
+3. **新先后题偏易。** 固定组已超过 98%，无法再提高事前设定的 2 个百分点。这项缺乏判断改进的空间，旧难题也未见稳定提升。保留原门槛，独立的逐根误差已经足以决定本配方不放大。后续优先区分同一个状态里的信息能否绕过局部平均直接读出，题目须先在独立样本上核查难度。未追加训练。
+
 <a name="sliding-result"></a>
 
-## 最新合成验证｜逐根写入让同一段历史更稳定
+## 前次合成验证｜逐根写入让同一段历史更稳定
 
 **2026 年 12 月 14 日 · 滑动一致性 F03、有序记忆 F05、多任务 F01、冻结复用 F11。** [结果与取舍](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.md) · [事前判据](../../experiments/20261214_sliding_memory_v1/DECISION.md) · [复算数据](../../experiments/20261214_sliding_memory_v1/reports/primary_fa37162d/review.json)。12 路合成对照完成，全部独立恢复。保留逐根写入方向，本轮没有满足所有放大条件的配方。未启动或改动真实行情训练。
 
@@ -32,7 +42,7 @@
 
 <a name="cpu-interval-result"></a>
 
-## 前次合成验证｜能找回子段，滑动一根后仍会读错内部走势
+## 早期合成验证｜能找回子段，滑动一根后仍会读错内部走势
 
 **2026 年 12 月 14 日 · F01、F05、F11。小型网络的四组双种子均已完成，联合配置未通过，按事前判据结案。** [验证结果](../../experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/review.md) · [预先判据](../../experiments/20261214_interval_mechanism_v1/DECISION.md) · [结果分项](../../experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/metrics.json)。本轮在 Mac 上只训练合成路径，不替代下方真实行情的已发布版本，不启动新 GPU 任务。
 
