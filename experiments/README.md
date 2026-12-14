@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前为[单行记忆的先后、持续和反复](20261214_event_memory_v1/README.md)。固定有序网络，比较人工排序与过程监督。四路同数据从零，用户在 AutoDL 启动。[事前判据](20261214_event_memory_v1/DECISION.md)
+当前为[单行记忆的先后、持续和反复](20261214_event_memory_v2/README.md)。固定有序网络，比较人工排序与过程监督。四路同数据从零，用户在 AutoDL 启动。[事前判据](20261214_event_memory_v2/DECISION.md)
 
 此前的[一行向量能否记住行情发生的顺序](20261214_ordered_geometry_v1/README.md)。普通组与有序汇总组的对照留档，先看[目标复核](20261214_ordered_geometry_v1/reports/20261214_training_target_check/review.md)。[事前判据](20261214_ordered_geometry_v1/DECISION.md)
 

@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-14",
+  "status": "cpu_ready_pending_cuda",
+  "facts": {
+    "version": "20261214_event_memory_v2",
+    "commit": "96367ae0b9d7ee9ac940accaae8ace11af61e564",
+    "release": "441f6cb541791e076e9d355a1f2f57e31e86f972ab3503fef965d5025f2293f8",
+    "previous": "a5be8e243c943fb25f25cb49bf30d614ad92d10ddf6d3d65bc59127be60bf188",
+    "unchanged_from_previous": 41,
+    "modified_files": [
+      "DECISION.md",
+      "README.md",
+      "configs/origin.json",
+      "experiment.json",
+      "scripts/autodl.sh",
+      "src/cli.py",
+      "src/common.py",
+      "src/package.py"
+    ],
+    "added_files": [
+      "src/same_window.py",
+      "tests/pre_gpu.py",
+      "tests/test_same_window.py"
+    ],
+    "tests": 33,
+    "cache_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539",
+    "training_stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff",
+    "real_products_qualified": 44,
+    "development_support": [
+      {
+        "question": "order",
+        "train": 1024,
+        "dev": 9607,
+        "blocks": 27
+      },
+      {
+        "question": "duration",
+        "train": 1024,
+        "dev": 3632,
+        "blocks": 27
+      },
+      {
+        "question": "recurrence",
+        "train": 1024,
+        "dev": 9801,
+        "blocks": 27
+      }
+    ],
+    "supplemental_keys": [
+      "same-window.md",
+      "same-window.json",
+      "same-window.npz"
+    ],
+    "mock_replay_fields": 154,
+    "official_selection_changed": false,
+    "uses_new_training": false,
+    "real_model_execution": false,
+    "holdout_scored": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "将近期分类、计数、定位、整窗读取和全树回放分开说明。",
+      "remaining": "能否迁移到其他市场任务没有验收。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "编码、解码与推理源码逐字节一致。单行补评仅读 192 个形态数，未读强度与其他区间。",
+      "remaining": "整窗行对近期题的结果不能代表所有位置。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "训练、损失、采样和正式评价文件与前版一致。196608 个父窗地址的摘要完全复现。",
+      "remaining": "GPU 预检、实际速度及成效还未知。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "双种子同题同地址、未训练对照与四类算术参照，独立扫描换边位置并核对次数和原分类标签。补评不写主判。",
+      "remaining": "只猜一处换边，不能推断全部转折。训练内试算不纳入正式评估。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "唯一行情源的 44 品种重建缓存指纹匹配。两尺度六项标签及同题样本支持匹配。",
+      "remaining": "十五分钟重复暴露风险按前审计保留。未用最终留出算分。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "发布哈希、33 项本机测试、合成 CPU 独立恢复和四路补评打包通过。另用训练内切分和随机占位向量核过 154 个明细字段的写入和回读。",
+      "remaining": "未运行真实神经模型，真实 CUDA 恢复和离机备份待核。"
+    }
+  },
+  "arithmetic": {
+    "path": "experiments/20261214_event_memory_v2/reports/20261214_cpu_readiness/evidence.json",
+    "sha256": "1855edcb3fac9a8c4968a94f449eabe7df431b298b26560ad5bf8365579355f7"
+  },
+  "source": {
+    "path": "experiments/20261214_event_memory_v2/reports/20261214_cpu_readiness/source.json",
+    "sha256": "7c4c4943c95c57d7d156981eedd033515ffee481765e5b67d211b2f2e06b33f2"
+  },
+  "conclusion": "开训前的同题复核、计数和单点定位已接入。四路训练按原判据结束后自动补评，保留原正式判决。需用户完成真实 CUDA 预检和正式训练。"
+}

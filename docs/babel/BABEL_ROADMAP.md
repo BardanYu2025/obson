@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[本次执行与核验](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,6 +20,16 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="same-window-review"></a>
+
+## 当前入口｜一次训练，把行情分类、换边次数和时间位置分开看
+
+**2026 年 12 月 14 日 · [启动和恢复](../../experiments/20261214_event_memory_v2/README.md) · [原判据和补评](../../experiments/20261214_event_memory_v2/DECISION.md) · [本机核验报告](../../experiments/20261214_event_memory_v2/reports/20261214_cpu_readiness/review.md)**。本次版本只增加末步复核和打包。训练仍是同一架构、两种方法、两个种子。已重建 44 个品种的缓存，核对四路采样和样本，33 项测试通过。真实 GPU 尚未启动，下一步由用户预检。
+
+- 近期 64 根行与整窗 512 根行都答最近 64 根的同一组问题。看近期、整窗、未训练初值与算术对照之间的差距。整窗自身的三道题与 32 行价格回放另计。
+- 对反复题再问一共换了几次，并让模型只指出一个最可能的换边位置。用训练区内算术试算，简要统计的次数误差小于直接读四价，定位命中却较低。不能用分类正确替代数量和位置。
+- 四路完成后自动在同一份开发复核包里增加同题表、配对区间和逐窗答案。补评不会改变原判决。没有新增训练、改步数或打开最终留出。
+
 <a name="pre-gpu-review"></a>
 
 ## 开训判断｜值得比较两种训练方法，先看 CUDA 预检
@@ -27,7 +37,7 @@
 **12 月 14 日 · [模型、训练与评测复核](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/review.md)**。现行[真实训练方案](#event-memory)不改架构、任务、预算或门槛。四路由用户启动，目前尚无真实成绩。模型每行表示一个独立区间，近期 64 根的成绩无法证明整窗行保留了这些内容。完整 32 行的回放能力另判。
 
 - [训练地址复算](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/train-exposure.json)与发布版全长摘要一致。三周期各抽 65,536 个父窗，1、5、15 分钟每根已用栏平均出现 2.16、10.07、36.90 次。保持四路配对，分周期解释，不能将重复窗口视作独立历史。
-- [换边真值复算](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/question-coverage.json)显示，最近 64 根训练样本的反复题有 8,901 个正例，其中 4,268 个超过三次。保留原二分类判决。建议在末步用已导出的 64 根行和 512 根行回答同一批近期问题，加报实际换边次数误差。补表未自动实现，不要求重训，不改变正式判断。
+- [换边真值复算](../../experiments/20261214_event_memory_v1/reports/20261214_pre_gpu_review/question-coverage.json)显示，最近 64 根训练样本的反复题有 8,901 个正例，其中 4,268 个超过三次。保留原二分类判决。对应补评已在[当前入口](#same-window-review)实现，不改变正式判断。
 
 <a name="route-review"></a>
 
@@ -35,7 +45,7 @@
 
 **12 月 14 日复核。** 真实方案发布后有 8 项合成研究结案，末三项沿用同一对合成编码器做分组、检索与换题检查。核对了权重来源和发布文件。合成研究发现了分组不稳定、检索选对却数错等问题，仍没有当前真实编码器的开发成绩。此前建议继续在八步组内移动反例，现撤回。那套四步边缘压缩只在合成模型里使用，查出或查不出更多碰撞都不会改变当前真实方案的选择。
 
-**只保留一个待判问题。** 在真实月份的同周期行情里，直接学习行情过程，相比学习人工规定的相似排序，能否让冻结后的形态向量更容易读出先后、持续和反复？[真实对照与判据](../../experiments/20261214_event_memory_v1/DECISION.md)已发布，尚无运行回执。主判看一分钟最近 64 根，512 根整窗另报。优于简单方法、直接检索和整段还原各有自己的结论。整段回放用 32 行记忆和开盘锚，不能代替单行复用的证据。
+**只保留一个待判问题。** 在真实月份的同周期行情里，直接学习行情过程，相比学习人工规定的相似排序，能否让冻结后的形态向量更容易读出先后、持续和反复？[真实对照与判据](../../experiments/20261214_event_memory_v2/DECISION.md)已发布，尚无运行回执。主判看一分钟最近 64 根，512 根整窗另报。优于简单方法、直接检索和整段还原各有自己的结论。整段回放用 32 行记忆和开盘锚，不能代替单行复用的证据。
 
 按[防止小步绕圈的约定](BABEL_EXPERIMENT_WORKFLOW.md#analysis-principles)，下方历史记录中的研究建议均不自动排队。只在新证据能改变真实方案取舍时重开合成问题。当前不新增训练，原发布、预算和验收门槛不变。
 
@@ -143,7 +153,7 @@
 
 ## 当前训练方案｜让一行向量记住先后、持续和反复
 
-**2026 年 12 月 14 日 · 建议在 AutoDL 做一次两种训练方法的开发对照。** [启动、恢复和模型细节](../../experiments/20261214_event_memory_v1/README.md) · [判据与停止条件](../../experiments/20261214_event_memory_v1/DECISION.md) · [反例与训练前审计](../../experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md)。前一版发现的[训练盲点](../../experiments/20261214_ordered_geometry_v1/reports/20261214_training_target_check/review.md)已经保留。两个版本独立，不需要先运行旧版。
+**2026 年 12 月 14 日 · 建议在 AutoDL 做一次两种训练方法的开发对照。** [启动、恢复和模型细节](../../experiments/20261214_event_memory_v2/README.md) · [判据与停止条件](../../experiments/20261214_event_memory_v2/DECISION.md) · [反例与训练前审计](../../experiments/20261214_event_memory_v1/reports/20261214_release_audit/review.md)。前一版发现的[训练盲点](../../experiments/20261214_ordered_geometry_v1/reports/20261214_training_target_check/review.md)已经保留。两个版本独立，不需要先运行旧版。
 
 **原先遗漏了什么。** 第一次站住三根、第二次两根，和第一次两根、第二次三根，可以拥有相同的汇总四价、总时间和最长时间。上次的结构和远近目标可能完全相同。整份记忆的价格网络即使能画回区别，直接拿出来检索的那一行也未必还留着这条信息。
 
