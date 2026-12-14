@@ -56,6 +56,61 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "conditioned_events_20261214": {
+    "date": "2026-12-14",
+    "tasks": [
+      "F11",
+      "F02",
+      "F03",
+      "F01"
+    ],
+    "experiment": "20261214_conditioned_events_v2",
+    "status": "synthetic_closed_not_promoted",
+    "roadmap_anchor": "conditional-result",
+    "report": {
+      "path": "experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/review.md",
+      "sha256": "bc1a15e7b3b5f595744cf48b65f00c1b92e1afa8f00b6dcb68ccd14ab49b7fb0"
+    },
+    "results": {
+      "path": "experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/review.json",
+      "sha256": "959e85c5cec742c34a028fc2fd2a2fd04de4179d805ae477c6e5b0b086c20ee6"
+    },
+    "receipt": {
+      "path": "experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/receipt.json",
+      "sha256": "8d619dcaae8a1a20ad8e98398180b836037128b1b16b1b0830d22f48e65a769e"
+    },
+    "figure": {
+      "path": "experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/comparison.svg",
+      "sha256": "2d4f7af20bb6a6c344a2e2019e8a02a67fdf1a05d4d2f4019b9c543e3a31a564"
+    },
+    "counterexample": {
+      "path": "experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/counterexample-replay.json",
+      "sha256": "546e608465a45b25ca6fd5c3122c94d1771b7de128128a9340486a88e9c14809"
+    },
+    "previous": {
+      "path": "experiments/20261214_conditioned_events_v1/reports/primary_a45fc4fe/execution.json",
+      "sha256": "640bb6405a4f462626c408a4558ec77afff59f09d3623cb8756f1290f372fb04"
+    },
+    "release": "3bc29b659e9fed70667f8fe18b8d444b7548f8e8b2b61d37ea2c7f91c72d2558",
+    "commit": "05d0b5ef341d98f6ddc111d3703fc3c264f2a6a3",
+    "implementation": "sealed",
+    "execution": "completed_restored_cpu_synthetic",
+    "decision": {
+      "reusable": false,
+      "superior": false,
+      "training_increment": {
+        "initial": false,
+        "decoded": false,
+        "coarse": true,
+        "low": false
+      }
+    },
+    "finding": "同一行配合明确问题可以换排序。新读出能区分持续和早晚，但漏短段、合并反复，精确起点未过线，六题均值低于原解码、未训练编码器配同款读头和等容量低频投影。关闭本读法的晋升，不认定已学得通用语义。",
+    "diagnosis": "在同一边缘分组相位下构造进入两次与一次的两段合成收盘，两个编码器各自输出按字节完全一致。完整组和真实行情发生率未验。",
+    "next_question": "先用已知边界的局部反例区分记忆和读法。在同一八步内保持净变化、改一次短暂回穿，检查存储行的变化以及冻结读法能否正确定位。保留同容量投影和原解码对照。",
+    "real_market": false,
+    "new_training_queued": false
+  },
   "disjoint_retrieval_20261214": {
     "date": "2026-12-14",
     "tasks": [

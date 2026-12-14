@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="conditional-result"></a>
+
+## 最新合成验证｜两题都能找对，进出次数却可能少一半
+
+**2026 年 12 月 14 日 · 冻结复用 F11、历史内容 F02、分组稳定 F03、读出训练 F01。** [一段行情换两道题](../../experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/comparison.svg) · [结案与根因分析](../../experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/review.md) · [事前判据](../../experiments/20261214_conditioned_events_v2/DECISION.md) · [同向量反例](../../experiments/20261214_conditioned_events_v2/reports/primary_3bc29b65/counterexample-replay.json)。本机合成收盘验证，2,048 组查询，两个编码器种子和各自初值冻结，只训练四个小读出网络。
+
+1. **同一行可以按问题换排序。** 读出时只学习每根是否越过给定的线。持续、次数、前后分布由明确的时间运算得到。六题平均首位命中 64.18%，同一行直接解码 69.94%，初始编码器配同款读头 70.25%，同容量低频投影 70.36%。新读法未获晋升。
+2. **排名正确也可能记错。** 逐根判断正确 96.96%，精确进入起点 F1 只有 0.33，门槛为 0.55。问最长时间和进入次数时，两题均命中的得分中，查询次数也正确的份额仅 12.12%。今后同时看排名、被问到的数值、发生位置。
+3. **两处都有损失。** 同一行改用原解码，能重新碰到新读法完全漏掉的短段中的 30.15%。另构造两段仅边缘短暂来回不同的序列，进入两次和一次却写成完全相同的 192 个数。该例只定位到四步边缘片段。下一项先检验完整八步组内部及不同位置，不把边缘反例推广到整窗。保持真实训练入口不变。
+
 <a name="disjoint-result"></a>
 
-## 最新合成验证｜轮廓相近，行情过程未必相同
+## 前次合成验证｜轮廓相近，行情过程未必相同
 
 **2026 年 12 月 14 日 · 冻结复用 F11、历史内容 F02、时间地址 F03、记忆写入 F05。** [查询与候选示例](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/comparison.svg) · [检索报告](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/review.md) · [判据](../../experiments/20261214_disjoint_retrieval_v1/DECISION.md) · [分项结果](../../experiments/20261214_disjoint_retrieval_v1/reports/primary_20162ad3/review.json)。四份权重冻结，3,072 组不重叠合成行情八选一，没有更新模型或启动真实训练。
 
