@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="residual-result"></a>
+
+## 最新合成验证｜小转折找回更多，换一个窗口却容易改判
+
+**2026 年 12 月 14 日 · 写入 F05、历史精度 F02、滑动一致性 F03、同一步训练 F01、冻结复用 F11。** [同一段历史的平移图](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/shift.svg) · [报告](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.md) · [判据](../../experiments/20261214_residual_allocation_v1/DECISION.md) · [分项结果](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.json)。本机四路合成训练完成，已独立恢复。沿用 192 维总容量，专门研究 512 根合成收盘的涨跌。未改变真实训练入口。
+
+1. **找回了更多逐根细节。** 波动强弱分段变化时，配套解码下的逐根峰谷 F1，整窗低频参照 26.30%，普通联合编码均分 49.11%，分开写入走势与残差再动态分配 48.72%。新方案漏报减少、误报增多。主要优势出现在学习式局部编码解码上，尚不能归给动态分配。分开写入保护了部分大波段。
+2. **当前写法不能满足滚动使用。** 动态分配组平均相邻改判率 51.26%。原九窗补充复核发现，相对首窗移动一至七根，约一半的共同位置改判，移动八根、分组对齐后降到 1.52%。同一行换独立线性读头，逐根 F1 仅 24.66%。专用解码和直接复用仍有明显差距。
+3. **停止随窗首重分组的方案。** 分开写入、动态分配与超过同容量简单参照三项均未满足完整双种子判据。保留局部非线性读写参照。后续优先核查相邻窗口能否沿用同一时间分组，首尾不完整组与所有地址仍计入总预算。没有自动排入新训练。
+
 <a name="frozen-address-result"></a>
 
-## 最新合成验证｜逐根细节主要在哪里变得难读
+## 冻结诊断｜逐根细节主要在哪里变得难读
 
 **2026 年 12 月 14 日 · 历史精度 F02、记忆写入 F05、冻结复用 F11。** [图示](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/readout.svg) · [报告](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/review.md) · [事前判据](../../experiments/20261214_frozen_address_readout_v1/DECISION.md) · [分项数据](../../experiments/20261214_frozen_address_readout_v1/reports/primary_0b796746/review.json)。本机冻结上一轮 16 份合成模型，七处分别校准同容量线性读头，已全部独立恢复。下列分数取预先指定的四个主模型平均。没有改动真实训练。
 

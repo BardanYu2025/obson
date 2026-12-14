@@ -56,6 +56,67 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "residual_allocation_20261214": {
+    "date": "2026-12-14",
+    "tasks": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ],
+    "experiment": "20261214_residual_allocation_v1",
+    "status": "synthetic_closed_not_advanced",
+    "roadmap_anchor": "residual-result",
+    "report": {
+      "path": "experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.md",
+      "sha256": "ba9733a609aee67de2eeea24b8de52795517487607b6dfd70628f9f6efc8df31"
+    },
+    "results": {
+      "path": "experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.json",
+      "sha256": "0c789c5802fe1c4ad7d7e1463644d99b230f0aaf1a9eebddd8e19a88c5a4ebf4"
+    },
+    "receipt": {
+      "path": "experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/receipt.json",
+      "sha256": "1a25918dc77faeb6fa3bba325a0e530b052bb522ae8fb9d06ffab091746ce7ab"
+    },
+    "figure": {
+      "path": "experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/shift.svg",
+      "sha256": "2e0de15eac413d8022f0a8c865c019674be21bd0292030a7c6b2f76ef74a4e4f"
+    },
+    "phase_check": {
+      "path": "experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/phase.json",
+      "sha256": "d46b61ea841256d4dbf76b15b706bc6c05211ad6ac1e681eeb1daecaa8d7ad34"
+    },
+    "release": "5f0e8b04696d6edfc7b4069f2e30a78114b8f5619c3a0904ed719ba93cb96520",
+    "commit": "6414e861f7f260474cf9ab33d09dfecb9933fdb2",
+    "implementation": "released",
+    "execution": "4_networks_2_controls_recovered",
+    "decision": {
+      "variable": {
+        "split": false,
+        "allocation": false,
+        "low": false,
+        "cell": false
+      },
+      "iid": {
+        "split": false,
+        "allocation": false,
+        "low": false,
+        "cell": false
+      },
+      "held": {
+        "split": false,
+        "allocation": false,
+        "low": false,
+        "cell": false
+      }
+    },
+    "finding": "同容量的学习式局部编码搭配原解码器，提高了逐根转折 F1，但未同时减少误报、保住波段和滑动稳定性。分开写入和动态分配未获双种子支持，停用随窗首重分组的实现。",
+    "next_question": "在总容量固定时保持相同历史的局部写入位置，核查边界、改判及独立复用。",
+    "real_market": false,
+    "new_training_queued": false
+  },
   "frozen_address_readout_20261214": {
     "date": "2026-12-14",
     "tasks": [
