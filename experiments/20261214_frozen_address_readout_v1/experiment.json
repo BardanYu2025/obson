@@ -1,0 +1,57 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261214_frozen_address_readout_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "scope": "Local synthetic mechanism only. No market data, no encoder updates.",
+  "predecessor": {
+    "source": "20261214_learned_basis_v1",
+    "commit": "9ce5bae0d30c8aaa41a40625a5ac50deb3b34bec",
+    "release_sha256": "1269f0f09011754dc629f71a2752bfcc83390c7d7fd7bbacf3c42a0e9ad8f06c",
+    "copied_or_adapted": {
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/net.py": "62cba7b5d122ec242f69403b23cf19aab0abadf5c8c772fe861fcdd360cab92c",
+      "src/signals.py": "5fc4be7f2b48bf89b0e78536edf596bfefd4c046a59db5f3b9329af512405129",
+      "src/fit.py": "8b97e0376cf94ee3b8b52d09a35dd2b96f7cc136e634c4ca3febc8c2c4595db7",
+      "src/run.py": "85be378a236e42a88e8afab071b7a98c44ce1d64663ec3354dd1ad8bd2ea2f51",
+      "requirements.lock": "565f574beaf813ee151c7579ce97d4fda811fd4c98277ab2c97bdad845c3e0b9"
+    },
+    "review_sha256": "9b7a508dabea3f908c589f639b923c49f17df27207081bf34cbf4d4947b880ef",
+    "archive_sha256": "e40da068cb547afc065d0d7a15893f5765bab631e78a0ef8493ba6ce12d66664",
+    "note": "Frozen synthetic weights only. Copied model definition, normalization, identity checks and release verification. No runtime imports from other experiments."
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/run.py",
+    "export": "src/run.py",
+    "verify_restore": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/net.py",
+    "src/data.py",
+    "src/readout.py",
+    "src/metrics.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/origin.json",
+    "configs/design.json",
+    "configs/parents.json"
+  ]
+}

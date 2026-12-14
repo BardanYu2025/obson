@@ -1,0 +1,68 @@
+{
+  "task_ids": [
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "scope": "frozen_synthetic_only",
+  "width": 192,
+  "length": 512,
+  "segment": 64,
+  "starts": [
+    0,
+    64,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448
+  ],
+  "sources": [
+    "local",
+    "coeff",
+    "state",
+    "projected",
+    "routed",
+    "average",
+    "query"
+  ],
+  "steps": 1024,
+  "streams": {
+    "calibrate": [
+      851809,
+      8192
+    ],
+    "design": [
+      851810,
+      1024
+    ],
+    "verify": [
+      851811,
+      1024
+    ]
+  },
+  "batch": 64,
+  "lambda_grid": [
+    1e-07,
+    1e-05,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "boot": 2000,
+  "boot_seed": 851812,
+  "primary": [
+    "both_replay",
+    "both_balanced"
+  ],
+  "gates": {
+    "f1": 0.02,
+    "mae_cost": 0.02,
+    "mae_gain": 0.02,
+    "gap": 0.1,
+    "ceiling": 0.98,
+    "old_address_gap": 0.05
+  }
+}
