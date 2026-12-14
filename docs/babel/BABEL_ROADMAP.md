@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[最新时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [当前训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,19 @@
 
 **两项核心目标同等重要。已完成实验的正式验收只涉及第一项中的价格记忆。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="anchored-result"></a>
+
+## 最新合成验证｜固定历史分组后，移一根时改判明显减少
+
+**2026 年 12 月 14 日 · 滑动一致性 F03、记忆写入 F05、历史精度 F02、冻结复用 F11。** [图示](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/anchored.svg) · [诊断报告](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/review.md) · [预定判据](../../experiments/20261214_anchored_memory_v2/DECISION.md) · [分项结论](../../experiments/20261214_anchored_memory_v2/reports/primary_d6827b77/review.json) · [近期统计更正](../../experiments/20261214_anchored_memory_v1/reports/primary_b736d701/review.md)。四个模型冻结，合成收盘路径，未启动或改动真实训练。
+
+1. **保留固定时间边界。** 每个窗口 511 个涨跌，中间为 63 个完整八元组，两端按 4、2、1 分解，含地址共 192 个数。波动分段变化时，主模型相邻窗口同一位置改判率由同预算随窗对照的 52.14% 降至 0.38%。原先 64 组的逐根峰谷 F1 为 48.91%，新法 48.83%。最近 8 个位置的改判率为 6.19%，此值取代首次版本误取单个中心的 0.12%。
+2. **准确性和复用仍有限制。** 主场景与连续变波动场景通过稳定及内容保护。独立随机游走种子 43 的高低点先后判断下降 2.24 个百分点，超过 2 点容许值。三场景解开时间地址后的独立读取均保持，原行直接线性读出的保护均未通过。
+3. **使用时需要稳定序号和明确地址。** 同一批价格错编一根，主场景约 52% 的位置改变判断。跨组时原行余弦会跳变。对齐共同历史后保持接近，仍需在没有时间重叠的历史片段上检验检索和复用。本项结案，未自动安排新训练。
+
 <a name="residual-result"></a>
 
-## 最新合成验证｜小转折找回更多，换一个窗口却容易改判
+## 前次合成验证｜小转折找回更多，换一个窗口却容易改判
 
 **2026 年 12 月 14 日 · 写入 F05、历史精度 F02、滑动一致性 F03、同一步训练 F01、冻结复用 F11。** [同一段历史的平移图](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/shift.svg) · [报告](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.md) · [判据](../../experiments/20261214_residual_allocation_v1/DECISION.md) · [分项结果](../../experiments/20261214_residual_allocation_v1/reports/primary_5f0e8b04/review.json)。本机四路合成训练完成，已独立恢复。沿用 192 维总容量，专门研究 512 根合成收盘的涨跌。未改变真实训练入口。
 

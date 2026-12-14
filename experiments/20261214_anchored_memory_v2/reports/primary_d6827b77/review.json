@@ -1,0 +1,927 @@
+{
+  "experiment": "20261214_anchored_memory_v2",
+  "date": "2026-12-14",
+  "run_id": "primary",
+  "release": "d6827b77f1d97081340bd8ed64a2719c3253a09611d2234a524e152c43ca0246",
+  "commit": "fabf1c51baa62f8d695e37476f712c50a8670cbf",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "implementation": "released_correction",
+  "execution": "complete_frozen_empty_directory_restore",
+  "conclusion": "固定历史分组显著减少相邻改判，主场景逐根峰谷 F1 基本持平。独立随机游走有一个种子的先后判断越线。原始向量的同位置含义随滚动改变，复用应先还原地址。",
+  "advance": false,
+  "facts": {
+    "synthetic_only": true,
+    "device": "cpu",
+    "tests": 18,
+    "frozen_sources": 4,
+    "encoder_updates": 0,
+    "primary_seeds": [
+      42,
+      43
+    ],
+    "budget": 192,
+    "parents_per_scenario": 1008,
+    "sliding_parents": 504,
+    "consecutive_windows": 17,
+    "far_shift": 64,
+    "original_release": "b736d7018c1bcdf49abe4fdfda0da393f2242a1cead2a0ab45d27e9c0b1dd8ca",
+    "archive": {
+      "name": "anchored.tar.gz",
+      "bytes": 20296542,
+      "sha256": "29b222c33a47f53c41f3b3f9c8471ed17a846ea7351cfc9dda584d77f1fb081f",
+      "restore": {
+        "sources": 4,
+        "exact_scores": true,
+        "release": "d6827b77f1d97081340bd8ed64a2719c3253a09611d2234a524e152c43ca0246"
+      }
+    },
+    "off_instance_backup": false,
+    "new_training_queued": false,
+    "corrected_recent_values": 72,
+    "decision_changed": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "同一历史改判、绝对准确性、首尾、独立复用各自验收。",
+      "remaining": "不等价于真实市场语义或预测价值。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "固定物理编号后分解成 63 个完整组和长度 4、2、1 三个端组。地址与所有端组在 192 个数内。",
+      "remaining": "编号原点变化及原行坐标漂移依然影响使用。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "父权重、旧读取和旧样本复现。零神经更新，4,032 条另校准岭读取。",
+      "remaining": "没有训练独立检索或描述模型。"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "主场景与变化机制不同的场景通过稳定及保护。独立游走种子 43 的先后降幅越线。",
+      "remaining": "不支持全部场景通过，原行线性保护未过。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "全部 504 个起点均衡覆盖，窗口相同物理位置逐值核对，独立分流校准。",
+      "remaining": "只有合成收盘，实际合约及交易日历未验。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "修正近期切片，18 项测试通过；两版分别独立恢复，四份读取哈希、其他分数及最终判定一致。",
+      "remaining": "完整权重在本机，无离机回执。"
+    }
+  },
+  "means": {
+    "variable": {
+      "slide.legacy.adjacent": 0.5140845241993326,
+      "slide.drift.adjacent": 0.5213994088548976,
+      "slide.anchor.adjacent": 0.0037996616459288366,
+      "slide.anchor.first": 0.05715215773809523,
+      "slide.anchor.last": 0.06185670882936508,
+      "slide.anchor.interior": 0.0019917988747223028,
+      "slide.anchor.far": 0.05950379030535981,
+      "legacy.f1": 0.48908768342403663,
+      "anchor.f1": 0.488285257061417,
+      "anchor.mae": 0.4671446771271208,
+      "legacy.mae": 0.4653996659134394,
+      "anchor.by_lag.4.f1": 0.6221431542726172,
+      "anchor.by_lag.16.f1": 0.8226841760842506,
+      "legacy.order": 0.8659474206349207,
+      "anchor.order": 0.8598710317460317,
+      "legacy.raw.f1": 0.24875101385811507,
+      "anchor.raw.f1": 0.21881939279867788,
+      "legacy.addressed.f1": 0.29079878242920343,
+      "anchor.addressed.f1": 0.2991154441448369,
+      "anchor.origin_change.1": 0.5203489729225024
+    },
+    "iid": {
+      "slide.legacy.adjacent": 0.4904937805999938,
+      "slide.drift.adjacent": 0.49379265970468084,
+      "slide.anchor.adjacent": 0.0033070407272273675,
+      "slide.anchor.first": 0.05390469990079365,
+      "slide.anchor.last": 0.05773344494047619,
+      "slide.anchor.interior": 0.001602796290930165,
+      "slide.anchor.far": 0.024723734785393976,
+      "legacy.f1": 0.518266898425102,
+      "anchor.f1": 0.5167336164349786,
+      "anchor.mae": 0.5702438870854026,
+      "legacy.mae": 0.5694061288490162,
+      "anchor.by_lag.4.f1": 0.668197286529726,
+      "anchor.by_lag.16.f1": 0.8465462442715551,
+      "legacy.order": 0.8714037698412698,
+      "anchor.order": 0.8514384920634921,
+      "legacy.raw.f1": 0.23072978226435006,
+      "anchor.raw.f1": 0.18834193023786688,
+      "legacy.addressed.f1": 0.29669328931555083,
+      "anchor.addressed.f1": 0.3018157079260701,
+      "anchor.origin_change.1": 0.49387060379707437
+    },
+    "held": {
+      "slide.legacy.adjacent": 0.5032183592166402,
+      "slide.drift.adjacent": 0.508764364455671,
+      "slide.anchor.adjacent": 0.0034931744472510677,
+      "slide.anchor.first": 0.056338355654761904,
+      "slide.anchor.last": 0.059578062996031744,
+      "slide.anchor.interior": 0.0017255465404552627,
+      "slide.anchor.far": 0.05852507295892946,
+      "legacy.f1": 0.5084449239971518,
+      "anchor.f1": 0.5072703501421758,
+      "anchor.mae": 0.4991610014892479,
+      "legacy.mae": 0.49749319785582713,
+      "anchor.by_lag.4.f1": 0.6301346722078525,
+      "anchor.by_lag.16.f1": 0.7975286539353486,
+      "legacy.order": 0.8421999007936508,
+      "anchor.order": 0.8322792658730159,
+      "legacy.raw.f1": 0.2530284934796246,
+      "anchor.raw.f1": 0.22018656639394402,
+      "legacy.addressed.f1": 0.30182610281506006,
+      "anchor.addressed.f1": 0.31252346604246567,
+      "anchor.origin_change.1": 0.5083109632741986
+    }
+  },
+  "decision": {
+    "variable": {
+      "conditions": {
+        "42-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9944054072679404,
+            "paired_ci95": [
+              0.9941946173216633,
+              0.9946008606212281
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9930131732532933,
+            "paired_ci95": [
+              0.9927502247868522,
+              0.9932816079924317
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9943965665200869,
+            "paired_ci95": [
+              0.9941924525142598,
+              0.9946113871341619
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9924066398061213,
+            "paired_ci95": [
+              0.9920817229579247,
+              0.9927631597721327
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9949906403383961,
+            "paired_ci95": [
+              0.9948178715992316,
+              0.9951652946241779
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9939172720709897,
+            "paired_ci95": [
+              0.9936891863434152,
+              0.9941299543443095
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9951024867237561,
+            "paired_ci95": [
+              0.9949354028782307,
+              0.9952740466372212
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9940017276801958,
+            "paired_ci95": [
+              0.9937846142178506,
+              0.9942147215341631
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        }
+      },
+      "both_stable": true,
+      "both_raw": false,
+      "both_addressed": true
+    },
+    "iid": {
+      "conditions": {
+        "42-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9947032869032795,
+            "paired_ci95": [
+              0.9945434847206327,
+              0.9948687814560775
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9931916688055196,
+            "paired_ci95": [
+              0.9929421315143161,
+              0.9934348834478083
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.994731433180263,
+            "paired_ci95": [
+              0.9945503107072603,
+              0.994905292707355
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": false,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": false,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9934269009757539,
+            "paired_ci95": [
+              0.9932002385236327,
+              0.993645402750569
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": false,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": false,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9954168731076994,
+            "paired_ci95": [
+              0.9952834001345331,
+              0.9955469546808288
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": false,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": false,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9945089279282116,
+            "paired_ci95": [
+              0.9943141602379753,
+              0.9946998914811681
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": false,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": false,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9952546982589803,
+            "paired_ci95": [
+              0.9950835118953035,
+              0.9954133210037812
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9943098153113463,
+            "paired_ci95": [
+              0.9940888302773142,
+              0.9945250117521734
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        }
+      },
+      "both_stable": false,
+      "both_raw": false,
+      "both_addressed": true
+    },
+    "held": {
+      "conditions": {
+        "42-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9944226264840443,
+            "paired_ci95": [
+              0.9942021832089524,
+              0.9946368018133606
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9931569504884692,
+            "paired_ci95": [
+              0.9929052458587319,
+              0.9934187036520985
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9945573151938472,
+            "paired_ci95": [
+              0.9943457786565536,
+              0.9947608598794598
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-split_adaptive": {
+          "primary": true,
+          "shift": {
+            "reduction": 0.9931098297271465,
+            "paired_ci95": [
+              0.9928134496429626,
+              0.9934136961965248
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9950585929195038,
+            "paired_ci95": [
+              0.9948669545917352,
+              0.9952530038896926
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": false,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": false,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "42-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.993913644052943,
+            "paired_ci95": [
+              0.9936996849837145,
+              0.9941345601613223
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_fixed": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9952147041188137,
+            "paired_ci95": [
+              0.9950388310258934,
+              0.995387070314663
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        },
+        "43-plain_adaptive": {
+          "primary": false,
+          "shift": {
+            "reduction": 0.9939694159054461,
+            "paired_ci95": [
+              0.9937186580445846,
+              0.9942164037936558
+            ]
+          },
+          "movement": {
+            "low": true,
+            "relative": true,
+            "far": true,
+            "ends": true
+          },
+          "protection": {
+            "turn": true,
+            "mae": true,
+            "sliding_quality": true,
+            "order": true,
+            "lag4": true,
+            "lag16": true,
+            "early": true,
+            "recent": true
+          },
+          "stable": true,
+          "reuse": {
+            "raw": false,
+            "addressed": true
+          }
+        }
+      },
+      "both_stable": true,
+      "both_raw": false,
+      "both_addressed": true
+    }
+  },
+  "supplemental": "overlap.json is a post-hoc comparison of physical overlaps only.",
+  "correction": {
+    "path": "experiments/20261214_anchored_memory_v1/reports/primary_b736d701/correction.json",
+    "sha256": "d57dc9ed8b1e3a956c04dd33bb5b8bf8f407a603faa9b27b37c47cc3e6242b7d"
+  },
+  "sha256": {
+    "anchored.svg": "f5f165719f201d6d5f83d7db07105542d9571b7a83c4db52937b1e720ba00712",
+    "overlap.json": "611de17c1b613079f081986ed9522cdc43e49f06e063c1633f31103b72335308",
+    "receipt.json": "eb9c2aee2d19d0eb751a57c9ef56638fd4ad3c5c12c039f057b1a7fe1fa16dc7",
+    "runs.json.gz": "8d813f89e0518c8c0d15e9646d0dfdfd3085cf5495be7ef9bd3df4447f140f02",
+    "summary.json.gz": "0fb5b90a23c19396eaedea544aa13c8f46b9f9a07e3cfce58c160dae009b3964"
+  }
+}
