@@ -56,6 +56,101 @@
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
   "current_iteration": "20261214_event_memory_v1",
+  "interval_synthetic_review_20261214": {
+    "date": "2026-12-14",
+    "tasks": [
+      "F01",
+      "F05",
+      "F11"
+    ],
+    "status": "completed_synthetic_only_failed_predeclared_gates",
+    "roadmap_anchor": "cpu-interval-result",
+    "commit": "986ad089f201aa4ed9e87ec53ddc3847b77504ac",
+    "experiment": "20261214_interval_mechanism_v1",
+    "release_sha256": "06e0e71adb2fc1006919e75bdb88447c29f69d9832e8e989540e8bdff3f0f51c",
+    "report": {
+      "path": "experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/review.md",
+      "sha256": "bcbe79e78d4ffb55b37e2394411e1fdb7ba8b02561d89ea5c5f2a7b339d34a18"
+    },
+    "metrics": {
+      "path": "experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/metrics.json",
+      "sha256": "c719d7d34550db5bbd73e074b89c314acc3fabb1d43f6afffb20e08d55ee3a41"
+    },
+    "position_review": {
+      "path": "experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/position_check.json",
+      "sha256": "bebc2825ab1b1539a7bf0631e327ae5b79cfa709af34dc5614b9bebaa3f73e23"
+    },
+    "receipt": {
+      "path": "experiments/20261214_interval_mechanism_v1/reports/primary_06e0e71a/receipt.json",
+      "sha256": "519373eda8de6c3022a49d467980bcebdfccb2d567e934260740a7f2ee2f79e9"
+    },
+    "decision": {
+      "content_both": false,
+      "increment_both": false,
+      "query_cosine_both": true,
+      "whole_cosine_both": false
+    },
+    "limitations": "合成小网络。没有真实行情、未运行原模型。位置敏感性为事后诊断。",
+    "next": "仅提议隔离八根分组的影响。按判据停止本配方。",
+    "new_training_queued": false
+  },
+  "interval_geometry_review_20261214": {
+    "date": "2026-12-14",
+    "roadmap_anchor": "interval-geometry",
+    "status": "synthetic_counterexample_and_train_arithmetic",
+    "tasks": [
+      "F01",
+      "F05",
+      "F11"
+    ],
+    "report": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_interval_geometry_review/review.md",
+      "sha256": "ef8a47b3ff750131b269e67d22b30434e6e40b5cc40ccc056bf34e70f6ffdd76"
+    },
+    "evidence": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_interval_geometry_review/evidence.json",
+      "sha256": "c0140b6d2224ea1c958dbceb71cd7eb4e3529dc0a060a18979a2c13ac5656fee"
+    },
+    "scope": "修正子段对齐的充分性、单行线性容量与检索含义。",
+    "limits": "仅数学对照和合成反例。未改训练实现、任务或准入判据。",
+    "new_training_queued": false,
+    "predecessor": "low_prior_review_20261214"
+  },
+  "low_prior_review_20261214": {
+    "date": "2026-12-14",
+    "status": "training_partition_arithmetic_only",
+    "tasks": [
+      "F01",
+      "F05",
+      "F11"
+    ],
+    "scope": "减少形态规则，区分信息保留、读取方式与冻结复用。",
+    "roadmap_anchor": "low-prior-research",
+    "report": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_low_prior_audit/review.md",
+      "sha256": "7e74679f2c62e3b591e258df5c3efae6a5aee5c4da1b89da86a52aad52237960"
+    },
+    "evidence": {
+      "path": "experiments/20261214_event_memory_v1/reports/20261214_low_prior_audit/evidence.json",
+      "sha256": "8f19a6d9a7ce0111ae0d7d3de7c4628d05a59a76e0ebe4442b11d9b946f3fca2"
+    },
+    "reference": {
+      "period_minutes": 1,
+      "bars": 64,
+      "labels": 1024,
+      "late_n": 8628,
+      "question": "recurrence",
+      "balanced_accuracy": {
+        "hlc": 0.5792561827493085,
+        "hlc_quadratic": 0.7025787211496228,
+        "proxy": 0.746054250935346,
+        "proxy_quadratic": 0.7273572384056436
+      }
+    },
+    "candidate": "从整段一行按位置预测子段独立形态及相对高度与振幅。完整记忆另验历史回放。",
+    "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
+    "new_training_queued": false
+  },
   "current_iteration_scope": "已发生行情的先后、持续与反复。四路用户在 AutoDL 运行。",
   "current_work_mode": {
     "mode": "released_pending_cuda",
