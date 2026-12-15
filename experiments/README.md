@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-最新为[换参照与跨品种检索](20261215_range_reentry_v1/README.md)。[开发数据复核完成](20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md)，无 GPU 训练。固定相似排序无法覆盖相互矛盾的提问。待验证按问题读同一份状态。
+最新为[同容量顺序与幅度的上机判断](20261215_conditional_capacity_v2/README.md)。[共享原型未过](20261215_conditional_capacity_v1/reports/20261215_capacity/review.md)，[有界定位和结构反例](20261215_conditional_capacity_v2/reports/20261215_gate/review.md)支持一次独立 GPU 机制验证。当前两个入口只运行行情算术和合成数据，禁止当作正式训练脚本。
+
+此前为[换参照与跨品种检索](20261215_range_reentry_v1/README.md)。[开发数据复核完成](20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md)，无 GPU 训练。固定相似排序无法覆盖相互矛盾的提问。待验证按问题读同一份状态。
 
 此前为[固定记忆后联合修正价位](20261215_price_consensus_v1/README.md)。原过程模型只读。两个种子各比较三种读法，另做同权重约束检查。[判据](20261215_price_consensus_v1/DECISION.md) · [上机前证据](20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md)。[两种子开发集已结案](20261215_price_consensus_v1/reports/20261215_development_648999be/review.md)。额外读取记忆与放开两处收盘均有收益，逐根平滑损伤真实转折召回，正式候选不晋级，完整模型离机核验待办。
 

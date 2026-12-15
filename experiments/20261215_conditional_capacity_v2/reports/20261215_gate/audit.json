@@ -1,0 +1,90 @@
+{
+  "status": "recommend_one_bounded_gpu_study_after_separate_implementation",
+  "release": {
+    "path": "experiments/20261215_conditional_capacity_v2/release.json",
+    "sha256": "2fecf5dec8d9f651e66d9eabcb3251c89998296c219e6f89e24e5e7df3086f66"
+  },
+  "release_commit": "1822fab6c6a9f75e59748ea15827f41d97cd253e",
+  "predecessor": {
+    "path": "experiments/20261215_conditional_capacity_v1/reports/20261215_capacity/review.md",
+    "sha256": "623419e35f97f3c8527be0d170d4b4d2b1b9082f0c1921e3bd73e17c1056036c"
+  },
+  "predecessor_release": {
+    "path": "experiments/20261215_conditional_capacity_v1/release.json",
+    "sha256": "cf8400b37e542412710bf07d730be70fc9927d6480d98769b86ef6fda07cfaf1"
+  },
+  "predecessor_commit": "d9ea0c71d9cdce4ae18df861a98fc3573b180f15",
+  "inputs": {
+    "path": "experiments/20261215_conditional_capacity_v2/configs/reference.json",
+    "sha256": "56c955aaa80f23ae8c7e6cf589d5d9805a6a2b54a9a3257a61b260fb9fe4c5aa"
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "同一份状态同时查区间顺序及幅度。四个固定对照与一次有界定位区分两种能力。",
+      "remaining": "未证明通用表征、压缩优势或未经定义的市场语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "已证两条合成序列在 16 根聚合前不同，聚合后 3072 项相同。保留四根小段可区分。",
+      "remaining": "不限容量和压缩到 512 字节的结果分列。新学习压缩还需独立实现。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "同一合成集、种子和预算重现第一次全部测量。分支梯度有信号，解析起点与学习增量分别记录。",
+      "remaining": "没有用真实权重或真实训练。合成幅度误差相对解析初值变差。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "同一查询和候选，必须保持与必须反转各半，主表市场块配对。复核例子和全精度算术，所有额外拆分限定为事后诊断。",
+      "remaining": "开发数据反复使用，固定库重抽不能当成未来或全库成绩。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "缓存双指纹与六套输出核对。1 分钟 39 个品种、11247 个同合约整窗、27 块。只使用训练及开发区。",
+      "remaining": "5 和 15 分钟的合格窗口数不足主门槛。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "两版独立发布，5 项、8 项本机测试，公开保留未通过结果，封存原模型。",
+      "remaining": "无用户侧 CUDA 预检和真实训练，既有完整权重离机回执仍待核。"
+    }
+  },
+  "results": [
+    {
+      "path": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/market.json",
+      "sha256": "887a0ccbf99093d3d74ede3df78ba0c2316bc4ba2983f49e25612a1465812b41"
+    },
+    {
+      "path": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/synthetic.json",
+      "sha256": "cf4a25cc558c91499e4c2905028dcd3e2a5bdec79387d97c9b0b525f14efd496"
+    },
+    {
+      "path": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/diagnostics.json",
+      "sha256": "3fda99bf3e08f471c2b6002c7b016684840f0abfa388aa8bd4b8b0dcec528d87"
+    }
+  ],
+  "frozen_order_and_amplitude_room": true,
+  "synthetic_pass": {
+    "shared": {
+      "42": true,
+      "43": false
+    },
+    "split": {
+      "42": true,
+      "43": true
+    },
+    "basis": {
+      "42": true,
+      "43": true
+    }
+  },
+  "gpu_candidate_gates": {
+    "retrieval": 0.807157464212679,
+    "amplitude": 2.4845242584325793
+  },
+  "real_training": false,
+  "real_weight_execution": false,
+  "holdout": "sealed",
+  "next_gpu_code_released": false
+}
