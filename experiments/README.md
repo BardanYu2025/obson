@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-本轮只含 CPU 研究。[互补观察及合成检查](20261215_disjoint_views_v1/reports/20261215_gate/review.md) · [拿掉配对头的复核](20261215_disjoint_readback_v1/reports/20261215_readback/review.md) · [下一项 GPU 建议](../docs/babel/BABEL_ROADMAP.md#disjoint-proposal)。没有真实训练入口，不能用旧命令开训。
+本轮只含 CPU 研究。[互补观察及合成检查](20261215_disjoint_views_v1/reports/20261215_gate/review.md) · [拿掉配对头的复核](20261215_disjoint_readback_v1/reports/20261215_readback/review.md) · [此前互补观察提案](../docs/babel/BABEL_ROADMAP.md#disjoint-proposal) · [当前结构与训练推演](../docs/babel/BABEL_ROADMAP.md#cross-fit-plan)。没有真实训练入口，不能用旧命令开训。
 
 此前为[段内位置的配对训练](20261215_position_memory_v1/README.md)。[判断规则](20261215_position_memory_v1/DECISION.md)与[开训复查](20261215_position_memory_v1/reports/20261215_readiness/review.md)已归档。[开发复核](20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md)已结束此次配方，不追加训练。
 
