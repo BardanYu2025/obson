@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前 GPU 立项判断](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前 GPU 实验](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,11 +20,22 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="position-memory"></a>
+
+## 当前实验｜同样的 512 字节，记住段内位置有没有用
+
+**12 月 15 日已发布独立训练代码，等待在 AutoDL 预检。** [执行命令](../../experiments/20261215_position_memory_v1/README.md) · [训练与判断规则](../../experiments/20261215_position_memory_v1/DECISION.md) · [逐文件复核](../../experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md)。这次只检验一项改动。将 16 根 K 线分成四份，写入时看见各份的差异，能否让同一个向量既分清先后又记准幅度？
+
+- **写入与检索（F02、F05）**　每组都把同周期的 512 根开高低收写成 256 个半精度数。对照把四个子段相对父段的差异置零，候选保留，查询端只接收状态和问题。两组共享计算方法，各自有 48,588 个参数。段内输入列在对照上不传任务梯度。
+- **顺序、幅度与条件排序同一步训练（F01）**　种子 42 和 43 各配一组。从每个种子的一份权重复制两套，共用每一步的行情、问题和候选，分开更新。损失权重 0.35、0.35、0.30。按训练题的统计量检查过排序饱和，两组统一用 tanh(t/4)。各 4,096 步，每步 32 窗，末步一次判断。预检与正式入口分开，执行合计上限两小时，命令间等待不计。配对断点每 256 步一次。
+- **定位收益（F11）**　主评和保护线沿用下方立项判断。另在同一批题上用数学初值、关掉读头修正、关闭候选子段和错换状态、区间、字段做诊断，不新增训练组。只有双种子分别过线、相对同训对照重复同一优势才认定位置带来独立收益。5、15 分钟只观察，最终留出不开启。
+- **完成情况**　原始数据重建与哈希核对、真实训练地址和评测清单复算、全步数合成演练、短流程恢复均已完成。真实 CUDA 耗时、显存和模型成绩待测。用户执行预检通过后，才另行启动正式训练。收到完整开发复核包后，按原门槛决定保留哪组或结束配方。
+
 <a name="conditional-capacity"></a>
 
-## 当前判断｜值得验证同一份 512 字节记忆能否保留段内位置
+## 上机依据｜值得验证同一份 512 字节记忆能否保留段内位置
 
-**2026 年 12 月 15 日 · 只建议一次有限的 GPU 比较。** [完整复算与反例](../../experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md) · [原型失败记录](../../experiments/20261215_conditional_capacity_v1/reports/20261215_capacity/review.md) · [事前判断卡](../../experiments/20261215_conditional_capacity_v2/DECISION.md) · [复核清单](../../experiments/20261215_conditional_capacity_v2/reports/20261215_gate/audit.json)。已执行真实行情算术和合成网络检查。拟议的真实训练需要独立实现与预检，未排队。上次真实 GPU 结果仍见[冻结价格读出](#consensus-review)。
+**2026 年 12 月 15 日 · 只建议一次有限的 GPU 比较。** [完整复算与反例](../../experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md) · [原型失败记录](../../experiments/20261215_conditional_capacity_v1/reports/20261215_capacity/review.md) · [事前判断卡](../../experiments/20261215_conditional_capacity_v2/DECISION.md) · [复核清单](../../experiments/20261215_conditional_capacity_v2/reports/20261215_gate/audit.json)。已执行真实行情算术和合成网络检查。当时提出的配对试验已独立实现，见[当前实验](#position-memory)。上次真实 GPU 结果仍见[冻结价格读出](#consensus-review)。
 
 - **写入前能丢掉什么（F02、F05）。** 同一对上影和阴线在 16 根内平移，可以让新原型的 3,072 项聚合输入逐数相同，切到指定历史后却必须给出相反的先后答案，最大回落分别为 2、8 个对数基点。保留四根子段就能区分这对输入。位置是在区间聚合时被抹掉的，盲目加深后面的注意力或解码器无法补回。
 - **为什么值得验证（F01、F11）。** 11,247 个一分钟开发窗中，暂时保留全部时间差，分组由 16 根细到 4 根，检索由 80.26% 升到 92.23%。直接硬压回 512 字节只剩 63.98%。真实问题是能否通过学习，在相同存储下同时留住局部顺序与幅度。两次固定合成试验已通过最低通路检查，幅度却比数学初值差，必须保留零更新对照。
@@ -43,7 +54,7 @@
 
 **主门槛来自两个最强的同容量对照。** 固定一分钟最近 109 根的同一组查询，分别为 11,247 个窗及 2,048 个更早候选。每个窗两对候选、每对两个问题，保持与反转各半。两次分别要求检索比逐根量化至少多 5 个百分点（约 80.72%），连续误差比四根合成至少低 10%（约 2.48 对数基点以内）。以未四舍五入值计算，按原 27 个时间块配对重抽 3,000 次，两个增益的 95% 下界都须为正。对照同样接受这一标准。候选若要证明子段位置有独立增益，须较同训对照检索多 3 个百分点或幅度误差再降 10%，对应下界为正，另一项不得退步超过 1 个百分点或 5% 相对误差。保持和反转两组、较早 109 根、幅度第 90 百分位分别保护，按各自最强同容量非神经对照，排序最多损失 2 个百分点、误差最多增加 5%。若仅同训对照达线，保留更简单的对照。若都未过，停止该压缩配方。两种子或区间不一致则记证据不足。所有结果只作开发决策，不自动开留出。
 
-**真实开训前仍有工程条件。** 以上为设计和拟议预算。新实验必须独立发布，核对四根子段在同输入反例中的可分性、原始形态旁路、初值、批次、掩码、错位反例、查询是否偷用答案、精度、显存、保存恢复、完整包与运行时长。未完成不得用算术脚本冒充训练入口。只有用户可在 AutoDL 执行真实训练。已有六个完整模型的离机校验仍待回执。
+**立项时的工程要求。** 配对代码须独立发布，核对四根子段在同输入反例中的可分性、原始形态旁路、初值、批次、掩码、错位反例、查询是否偷用答案、精度、显存、保存恢复、完整包与运行时长。未完成不得用算术脚本冒充训练入口。只有用户可在 AutoDL 执行真实训练。已有六个完整模型的离机校验仍待回执。
 
 <a name="conditional-memory-audit"></a>
 

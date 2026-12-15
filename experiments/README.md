@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-最新为[同容量顺序与幅度的上机判断](20261215_conditional_capacity_v2/README.md)。[共享原型未过](20261215_conditional_capacity_v1/reports/20261215_capacity/review.md)，[有界定位和结构反例](20261215_conditional_capacity_v2/reports/20261215_gate/review.md)支持一次独立 GPU 机制验证。当前两个入口只运行行情算术和合成数据，禁止当作正式训练脚本。
+最新为[段内位置的配对训练](20261215_position_memory_v1/README.md)。[判断规则](20261215_position_memory_v1/DECISION.md)与[开训复查](20261215_position_memory_v1/reports/20261215_readiness/review.md)已就绪。真实训练由用户在 AutoDL 预检通过后另行启动。
+
+此前为[同容量顺序与幅度的上机判断](20261215_conditional_capacity_v2/README.md)。[共享原型未过](20261215_conditional_capacity_v1/reports/20261215_capacity/review.md)，[有界定位和结构反例](20261215_conditional_capacity_v2/reports/20261215_gate/review.md)支持一次独立 GPU 机制验证。当时两个入口只运行行情算术和合成数据，禁止当作正式训练脚本。
 
 此前为[换参照与跨品种检索](20261215_range_reentry_v1/README.md)。[开发数据复核完成](20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md)，无 GPU 训练。固定相似排序无法覆盖相互矛盾的提问。待验证按问题读同一份状态。
 
