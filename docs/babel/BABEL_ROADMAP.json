@@ -834,20 +834,16 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+  "current_iteration_scope": "双种子与同训对照未过开发门槛，关闭这套段内位置残差配方。固定初值下的边界修正范围受限，位置是否能以其他方式写入仍开放。无新训练排队，未开启最终留出。",
   "current_work_mode": {
-    "mode": "independent_paired_cuda_release_pending_user_preflight",
+    "mode": "paired_position_development_closed",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "awaiting_user_autodl_preflight",
-  "active_order": [
-    "user_preflight",
-    "user_run_only_after_pass",
-    "verify_packages_and_development"
-  ],
+  "active_phase": "development_closed_stop_recipe",
+  "active_order": [],
   "active_training_budget": {
     "authorized_protocol": {
       "arms": [
@@ -903,13 +899,17 @@
       "eval_batch": 64,
       "rank_temperature": 4.0
     },
-    "real_updates": 0,
+    "real_updates": 16384,
     "active_cuda": false,
     "per_arm_windows": 131072,
-    "wall_charge": "preflight plus active invocations incl. resume, 7200 s"
+    "wall_charge": "preflight plus active invocations incl. resume, 7200 s",
+    "paired_steps": 8192,
+    "per_arm_per_seed_steps": 4096,
+    "real_updates_scope": "four formal runs excluding disposable preflight and possible retries",
+    "actual_runtime_verified": false
   },
   "next_after_active": {
-    "action": "user_preflight_then_separate_formal_command",
+    "action": "verify_off_instance_copies_no_training",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -926,13 +926,31 @@
         "name": "consensus-43.tar.gz",
         "seed": 43,
         "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+      },
+      {
+        "name": "position-pair-42.tar.gz",
+        "seed": 42,
+        "bytes": 1645538,
+        "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+        "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+        "clean_restore": "inferred_from_sealed_export_path",
+        "off_instance_verified": false
+      },
+      {
+        "name": "position-pair-43.tar.gz",
+        "seed": 43,
+        "bytes": 1645120,
+        "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+        "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+        "clean_restore": "inferred_from_sealed_export_path",
+        "off_instance_verified": false
       }
     ],
     "parent_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "相同512字节，保留四根子段信息能否同时改善条件顺序检索和有时限的幅度读取",
+    "research_question_if_reopened": "如何仅凭状态扣除区间外贡献，在关心的切口和跨度上保持顺序与幅度？",
     "automatic_training": false,
     "automatic_holdout": false
   },
@@ -944,16 +962,16 @@
   ],
   "current_reference": {
     "previous_experiment": "experiments/20261215_conditional_capacity_v2",
-    "latest_development_review": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md",
+    "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
     "current_experiment": "experiments/20261215_position_memory_v1",
-    "no_current_scientific_result": true,
+    "no_current_scientific_result": false,
     "release": {
       "path": "experiments/20261215_position_memory_v1/release.json",
       "sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c"
     },
-    "audit": "experiments/20261215_position_memory_v1/reports/20261215_readiness/audit.json",
+    "audit": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/audit.json",
     "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
-    "scope": "CUDA implementation. Real training and validation pending."
+    "scope": "development only, stop-recipe"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -996,7 +1014,7 @@
         }
       ]
     },
-    "current_body": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+    "current_body": "双种子与同训对照未过开发门槛，关闭这套段内位置残差配方。固定初值下的边界修正范围受限，位置是否能以其他方式写入仍开放。无新训练排队，未开启最终留出。",
     "architecture_figure": {
       "type": "tensor_description",
       "path": "docs/babel/BABEL_ROADMAP.md#position-memory"
@@ -1005,9 +1023,9 @@
       "head": "20261215_position_memory_v1",
       "roadmap_anchor": "position-memory"
     },
-    "current_review_anchor": "position-memory",
+    "current_review_anchor": "position-review",
     "reader_guide": {
-      "stages": "position-memory",
+      "stages": "position-review",
       "architecture": "position-memory",
       "execution": "experiments/20261215_position_memory_v1/README.md",
       "acceptance": "experiments/20261215_position_memory_v1/DECISION.md",
@@ -1049,12 +1067,12 @@
     {
       "stage": 5,
       "deliverable": "真实数据 GPU 配对实现、审计、发布和预检",
-      "status": "released_pending_user_preflight"
+      "status": "completed"
     },
     {
       "stage": 6,
       "deliverable": "真实训练与离机核验",
-      "status": "not_started"
+      "status": "training_completed_development_failed_off_instance_pending"
     }
   ],
   "execution_gates": [
@@ -1064,7 +1082,7 @@
     "only user launches training, no automatic holdout or extra updates"
   ],
   "current_plan": {
-    "status": "awaiting_user_autodl_preflight",
+    "status": "development_closed_stop_recipe",
     "roadmap_anchor": "position-memory",
     "experiment": "experiments/20261215_position_memory_v1",
     "release_sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c",
@@ -1097,38 +1115,44 @@
         "15": 43690
       }
     },
-    "review": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md"
+    "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+    "decision_outcome": "stop-recipe",
+    "evidence": {
+      "path": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/recomputed.json",
+      "sha256": "8ee3f77fef25ce3b40356ecd2eead5b11adbe0ee1a8a0210831c752989d39ae9"
+    },
+    "report_sha256": "ee069d44c6eda7675505069968cabd3e25a612773e19d6b9f1b28e3b6152b4ee"
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "F01、F02、F05、F11 聚焦相同 512 字节下，保存子段差异能否同时帮助区间顺序与幅度。",
-      "remaining": "未证明整个 K 线表征、逐价回放、自然检索、交易用途或真实提升。"
+      "evidence": "F01、F02、F05、F11 评估相同 512 字节下的两类先后偏向检索和有时限的最大幅度。四个末步模型均未过既定门槛。",
+      "remaining": "只对本配方作开发决策。无法据此判断通用 embedding、逐根还原或未来预测。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "每组 48,588 参数。合成反例的父段统计相同、子段不同，零更新结果相同，启用非零修正后只有子段组可分。读头只能读取 256 个半精度数及问题。",
-      "remaining": "对照部分输入列为零，有效自由度不同。幅度用段中心近似，部分切口可能漏极值。"
+      "evidence": "单一输入开关。固定候选权重关闭子段后幅度变差，但保留子段仍劣于独立同训对照。固定数学写入时枚举边界读头可达符号得到乐观上界。",
+      "remaining": "复核包无学习后的坐标和权重。上界只对固定算术状态及当前读头限幅成立。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "每个种子一次初始化后深拷贝，单次生成标签、候选和输入。四个合成运行各完成 4096 步。短流程复现断点后的损失和权重。",
-      "remaining": "真实训练三项梯度、设备确定性、显存及预算能否通过需 CUDA 预检。"
+      "evidence": "校验两种子完整训练清单、初值记录、第一批损失、前两步审计、全步学习率和配对步数。候选两种子超过 83% 的步触发裁剪。",
+      "remaining": "分项梯度只有 18 个采样点。没有向量内积或逐任务实际更新，不能断言梯度冲突。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "六个周期区间组合的地址、配对与原四种基线全部复算，1 分钟还核对了解析边界参照。双种子末步、配对时间块、门槛和保护项封存。",
-      "remaining": "5 和 15 分钟仅观察。重复使用的开发集不作独立确认。"
+      "evidence": "独立重算六个开发面板共 186 行方法指标、候选与区间。两种子检索相对对照仅增加 0.057、0.262 个百分点，幅度误差增加 0.0626、0.0506 对数基点。",
+      "remaining": "两种子共用市场，5 和 15 分钟仅观察。使用原始答案拆解误差只做事后解释。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "从 44 品种原始数据重建 12043 条连续记录段，缓存与目录 SHA 一致。复算每组 131072 个地址，核对候选末根已收盘。",
-      "remaining": "未检查远端现有缓存状态，入口先核验哈希。五个保留品种和最终期不进训练评测。"
+      "evidence": "只读核对行情与目录指纹。逐步重建训练样本、问题、真值与候选，重放 1、5、15 分钟两区间的参照、地址和真值。",
+      "remaining": "未用保留期和保留品种打分。题目有条件构造，不能推广到自然检索。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "逐文件核查源码、配置、两条 shell 和测试。10 项本地及保持原目录名的 Git 独立测试均通过。原子配对断点和独立进程核验开发包流程。",
-      "remaining": "测试夹具按目录名生成身份，保留原目录名。真实 CUDA 环境、实际导出及离机校验待证。"
+      "evidence": "包 SHA、19 项回执、发布提交、两份末步快照指纹与两份模型包清单相符。无重复上传。",
+      "remaining": "没有模型包实体、实际总耗时账本或独立离机 SHA。只复算算术，未在本地运行真实网络。"
     }
   },
   "design_rationale": {
@@ -2388,13 +2412,13 @@
       "id": "F01",
       "reader_question": "顺序与幅度能否同一步学习",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "awaiting_user_autodl_preflight",
+      "current_status": "closed_stop_recipe",
       "current_role": "顺序与幅度能否同一步学习",
       "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "user_cuda_only",
-      "conclusion": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+      "execution": "completed_4x4096",
+      "conclusion": "顺序、幅度、条件排序均有梯度，候选对零更新无双种子稳定检索增益。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md",
+      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2413,13 +2437,13 @@
       "id": "F02",
       "reader_question": "区间切口会丢什么信息",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "awaiting_user_autodl_preflight",
+      "current_status": "closed_stop_recipe",
       "current_role": "区间切口会丢什么信息",
       "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "user_cuda_only",
-      "conclusion": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+      "execution": "completed_4x4096",
+      "conclusion": "子段增益仅 0.057 和 0.262 个百分点，幅度误差在两个种子均劣于同训对照。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md",
+      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2475,13 +2499,13 @@
       "id": "F05",
       "reader_question": "同样字节如何分配时间地址与数值精度",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "awaiting_user_autodl_preflight",
+      "current_status": "closed_stop_recipe",
       "current_role": "同样字节如何分配时间地址与数值精度",
       "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "user_cuda_only",
-      "conclusion": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+      "execution": "completed_4x4096",
+      "conclusion": "错换状态接近随机。只支持条件读取，未证明开放检索或通用语义。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md",
+      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -2569,13 +2593,13 @@
       "id": "F11",
       "reader_question": "是否值得一次独立 GPU 验证",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "awaiting_user_autodl_preflight",
+      "current_status": "closed_stop_recipe",
       "current_role": "是否值得一次独立 GPU 验证",
       "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "user_cuda_only",
-      "conclusion": "已发布独立配对训练入口。只比较 16 根内部四个子段的位置信息。真实行情算术与合成训练通过，等待用户在 AutoDL 执行 CUDA 预检和正式训练。",
+      "execution": "completed_4x4096",
+      "conclusion": "固定数学初值下仅改变受限读头的顺序上界约 78.03%。学习后的状态上界未知。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md",
+      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -2618,16 +2642,17 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "paired_subinterval_position_cuda",
+    "topic": "paired_position_development_review",
     "implementation": "experiments/20261215_position_memory_v1",
     "release_sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c",
-    "real_cuda_result": false,
+    "real_cuda_result": true,
     "old_experiments_modified": false,
     "review": {
-      "path": "experiments/20261215_position_memory_v1/reports/20261215_readiness/review.md",
-      "sha256": "d4926b1840112dfd4d6c2bdfeb555bfd8e423258c1ee07fbdbf9aec64cf5ed77"
+      "path": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "sha256": "d8993605e4660f22e3d907dc191e7bbd301c58a0066326d43b9e7c3c1b44227a"
     },
-    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0"
+    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
+    "report_sha256": "ee069d44c6eda7675505069968cabd3e25a612773e19d6b9f1b28e3b6152b4ee"
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
@@ -10063,7 +10088,7 @@
     }
   },
   "proposed_conditional_gpu_20261215": {
-    "status": "implemented_pending_user_preflight",
+    "status": "executed_closed_stop_recipe",
     "storage_bytes": 512,
     "precision": "FP16",
     "state": [
