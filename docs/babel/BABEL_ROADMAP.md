@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前验证与执行](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[本轮结果与误差定位](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,11 +20,23 @@
 
 **两项核心目标同等重要。上轮已同时检查价格记忆和部分过程描述，结论限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="consensus-review"></a>
+
+## 当前结论｜完整记忆里还有价位线索，段内平滑压小了真实转折
+
+**2026 年 12 月 15 日 · 两个种子各 6,144 步，三组读法均已完成。** [结果与决策](../../experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md) · [复算明细](../../experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/recomputed.json) · [运行与备份核验](../../experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/audit.json)。完整修复未过，保留两项机制发现。本配方结案，最终留出继续封存。
+
+- **历史能读多准（F02）。** 两个旧过程模型的编码器和原解码器全程冻结。在相同的 238 个一分钟开发窗口中，距今 65 至 256 根的四价平均误差从 17.72 / 16.65 降到 6.07 / 6.07 基点。峰谷位置、类型和同根四价同时正确的比例从 11.02% / 10.90% 提高到 35.72% / 33.72%。
+- **额外记忆有没有价值（F05）。** 只校正旧报价已能降到 7.62 / 7.13 基点。再读区间状态，误差再降 20.41% / 14.86%。允许局部信息修正第 256 和 512 根收盘也有独立收益。保留多个区间共同定价的思路。结论限于完整 32 行与本次读法。
+- **能否交付（F11）。** 中段平盘误报从约 22% 降到约 4.6%，但真实峰谷召回从约 96% 降到 85.50% / 83.50%，跌幅超过允许的 2 个百分点。价位误差仍高于余弦压缩。事后只保留分段校正，召回仍接近 96%，平段误报却回到约 21% 至 23%。真正的取舍在逐根区分小幅转折与噪声。若后续继续，优先查局部记忆能否在相近波幅下区分二者。未启动新实验。
+
+本机已留开发复核包和回执。本次两个完整模型与上次四个完整模型仍待离机核验，保留服务器原件。
+
 <a name="price-consensus"></a>
 
-## 当前一步｜同一份记忆，能不能把峰谷放回正确价位
+## 已执行方案｜同一份记忆，能不能把峰谷放回正确价位
 
-**12 月 15 日 · 上轮已归档。独立代码已封存，可在 AutoDL 预检，尚无新训练成绩。** [启动与模型](../../experiments/20261215_price_consensus_v1/README.md) · [何时算有效、何时停](../../experiments/20261215_price_consensus_v1/DECISION.md) · [推演与本机复算](../../experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md) · [上轮归档清单](archives/20261215-event-memory.json)。
+**12 月 15 日 · 本次代码与判据已封存，执行结果见[本轮复核](#consensus-review)。** [启动与模型](../../experiments/20261215_price_consensus_v1/README.md) · [何时算有效、何时停](../../experiments/20261215_price_consensus_v1/DECISION.md) · [推演与本机复算](../../experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md) · [上轮归档清单](archives/20261215-event-memory.json)。
 
 上轮用完整记忆回放，在距今 65 到 256 根的一分钟行情里，约 96% 的峰谷能定位。再要求同一根的开高低收都足够准，合格的只剩约 11%。两次训练的收盘误差平方和约 96% 来自每 32 根的平均偏移。把真实分段收盘代入旧报价做算术试算，全窗四价平均绝对对数误差从约 14 降至约 4 基点。只改第 256 和 512 根则仍约 13 基点。试算用到了答案，正式模型推理看不到这些端点。
 
@@ -32,7 +44,7 @@
 2. **局部记忆有没有额外用处（F05）。** 同步训练三组。第一组只用原模型还原的全部四价。第二组加读记忆，同时锁住原第 256、512 根收盘。第三组加读记忆并允许修正全部收盘。再用第三组同一套参数重锁两处评分。两种子各 6,144 步，三组同初值、同样本、独立优化器。每步合算四价、区间价差、两处收盘、变化和转折、平段变化五项误差。
 3. **冻结状态能交付什么（F11）。** 两种子都须在一分钟全窗和中段把四价误差相对旧报价降低至少 10%，同位峰谷和四价共同合格的比例提高至少 5 个百分点，守住价位、峰谷精度、远近端和误报限制。额外记忆的作用与锁定两处的影响分别判。若仅报价校正有用，保留后处理结论。若额外读取没有稳定增益，结束同类读法，不继续加步。5 和 15 分钟另报。整窗单行、描述、检索和预测都不由这次回放验收。
 
-**本轮只由用户在 AutoDL 启动。** 原目录固定在 `38fbac7`，上轮标签为 `codex/babel-event-memory-20261215-0fe1ea31`。代码、实验记录与开发复核包已在本机封存。上轮四个模型完整包有服务器回执，离机备份尚待核对。新工作目录为 `/root/autodl-tmp/babel-price-consensus-v1`。每个新版本独立，禁止回写上轮目录。最终留出继续封存。
+**本轮由用户在 AutoDL 启动，开发评测已完成。** 原目录固定在 `38fbac7`，上轮标签为 `codex/babel-event-memory-20261215-0fe1ea31`。代码、实验记录与开发复核包已在本机封存。上轮四个模型完整包有服务器回执，离机备份尚待核对。新工作目录为 `/root/autodl-tmp/babel-price-consensus-v1`。每个新版本独立，禁止回写上轮目录。最终留出继续封存。
 
 <a name="single-row-review"></a>
 
