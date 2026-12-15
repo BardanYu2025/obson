@@ -834,22 +834,16 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "单行和完整记忆同一步解码价格，保留排序与过程监督的原比较。用户预检后在 AutoDL 启动，四路结束即收束。",
+  "current_iteration_scope": "单行过程与双路价格监督四路开发结束。保留有证据的描述能力，原配方不晋级，离机备份待核。",
   "current_work_mode": {
-    "mode": "released_pending_cuda",
+    "mode": "development_reviewed_no_further_training",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "awaiting_user_autodl_preflight_and_matrix",
-  "active_order": [
-    "F01",
-    "F02",
-    "F03",
-    "F05",
-    "F11"
-  ],
+  "active_phase": "awaiting_off_instance_verification",
+  "active_order": [],
   "active_training_budget": {
     "device": "96G single CUDA GPU",
     "wall_seconds": null,
@@ -884,9 +878,12 @@
     "exposure_sha256": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
   },
   "next_after_active": {
-    "action": "review_four_run_development_packages_no_automatic_holdout",
+    "action": "verify_four_full_archives_and_receipts_only",
     "review_package": "/root/autodl-tmp/babel-event-memory-v3/download/development-review.tar.gz",
-    "verify_off_instance": true
+    "verify_off_instance": true,
+    "automatic_training": false,
+    "automatic_holdout": false,
+    "received_review_sha256": "0fe1ea31ba38e9ea19e46cc2293923f85bd30c1e6ece04d37dc49c41002b3e73"
   },
   "current_task_ids": [
     "F01",
@@ -897,14 +894,36 @@
   ],
   "current_reference": {
     "previous_experiment": "experiments/20261214_event_memory_v2",
-    "latest_development_review": "experiments/20261212_four_task_embedding_v2/reports/20261212_development_08a0d9c5/review.md",
+    "latest_development_review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
     "current_experiment": "experiments/20261215_event_memory_v3",
-    "no_current_scientific_result": true,
+    "no_current_scientific_result": false,
     "release": {
       "path": "experiments/20261215_event_memory_v3/release.json",
       "sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897"
     },
-    "audit": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+    "audit": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md",
+    "development": {
+      "date": "2026-12-15",
+      "status": "development_reviewed",
+      "review": {
+        "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+        "sha256": "78b812754599fa78b5fc0285a021e99ad3daac31a3d90337396d60cb3a75dda1"
+      },
+      "audit": {
+        "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/audit.json",
+        "sha256": "fa3f9046c813df82ceca04a6bd57d69b857ae7288007a90a7bbe181a5cceee15"
+      },
+      "package": "0fe1ea31ba38e9ea19e46cc2293923f85bd30c1e6ece04d37dc49c41002b3e73",
+      "selection": "no_promotion",
+      "history_protected": false,
+      "semantic_task_gains": [
+        "64_order",
+        "64_recurrence",
+        "512_order",
+        "512_recurrence"
+      ],
+      "automatic_holdout": false
+    }
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -947,7 +966,7 @@
         }
       ]
     },
-    "current_body": "单行和全部 32 行共同训练、整窗单行独立检验、过程和复用判据。",
+    "current_body": "四路开发结果、整窗单行与局部记忆的不同用途、停止决定。",
     "architecture_figure": {
       "type": "tensor_diagram",
       "path": "experiments/20261215_event_memory_v3/README.md"
@@ -990,17 +1009,17 @@
     {
       "stage": 3,
       "deliverable": "CUDA 预检和四路训练",
-      "status": "pending_user_launch"
+      "status": "complete"
     },
     {
       "stage": 4,
       "deliverable": "原末步开发判决、整窗单行与完整状态、独立线性读取、计数与定位",
-      "status": "pending"
+      "status": "development_reviewed"
     },
     {
       "stage": 5,
       "deliverable": "离机备份及确认范围",
-      "status": "pending"
+      "status": "off_instance_pending_holdout_sealed"
     }
   ],
   "execution_gates": [
@@ -1012,7 +1031,7 @@
     "clean CUDA restore and off-instance receipts"
   ],
   "current_plan": {
-    "status": "implemented_pending_user_cuda",
+    "status": "closed_development_no_promotion",
     "roadmap_anchor": "event-memory",
     "experiment": "experiments/20261215_event_memory_v3",
     "implementation_authorized": true,
@@ -1216,38 +1235,39 @@
     },
     "verification": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md",
     "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
-    "output": "/root/autodl-tmp/babel-event-memory-v3"
+    "output": "/root/autodl-tmp/babel-event-memory-v3",
+    "development_result": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "独立读取、全树补充价值、冻结后复用分别验收，价格与语义没有交叉替代。",
-      "remaining": "最终仍要验证新行情和新用途。"
+      "evidence": "保留结构描述的开发证据，完整报价和直接检索未验收。",
+      "remaining": "未验证新市场、策略或预测。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "核对 32 行排列和解码注入。2048 对训练区窗口仅用真比例和真父段反算，检验相邻窗对齐和九层二分。",
-      "remaining": "共享参数，不能估计相对前版本的训练因果增益。"
+      "evidence": "同一行单独解码和加局部行解码均有逐窗输出。第256、512根收盘最大差低于0.0004对数基点。",
+      "remaining": "不能证明其他位置的信息在单行中不存在。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "两个种子共用参数初值逐个配对，原始地址独立重算，校准与试更新不计入正式步数。",
-      "remaining": "未实测 CUDA。两组均未证明能复原真实行情。"
+      "evidence": "核对四路共用初值指纹、每路12288步及逐步地址摘要、学习率和审计。",
+      "remaining": "从回执核对，未在本机执行模型，未分离差值、任务覆盖与读头单项贡献。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "核对三个周期的配对地址，标签、区间和停止逻辑。各周期错配窗均有一次同块复用，目标与错配时间不重叠。",
-      "remaining": "线性读取失败无法证明信息不存在。补评只作开发诊断。"
+      "evidence": "复算六道换题、主判、同题补评、三周期四价和同位峰谷，原门槛未变。",
+      "remaining": "开发集不替代独立确认。缺训练向量，不能重新拟合完整读取器。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "从唯一源用正式脚本 prepare 重建缓存，44 品种回执、目录、缓存全字节一致，三个周期各 65536 个训练父窗抽取。",
-      "remaining": "样本不代表完全未见市场。15 分钟重复暴露较多。"
+      "evidence": "地址、价格真值、发布和本机缓存核对一致。时间分块，双种子不重复计行情。",
+      "remaining": "15 分钟仅8个时间块。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "检查 25 个运行模块和 2 个脚本，重跑 39 项测试、静态检查与发布守卫，确认发布版本与远端一致。",
-      "remaining": "真实训练、CUDA 干净恢复和离机备份待核。"
+      "evidence": "核对外包、成员和四份服务器恢复回执，轻量复核包不是权重备份。",
+      "remaining": "四份完整包与对应回执的离机校验仍开放。"
     }
   },
   "design_rationale": {
@@ -2507,37 +2527,37 @@
       "id": "F01",
       "reader_question": "用发生事实替代人工排序后，能否学到过程",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "implemented_pending_user_cuda",
+      "current_status": "development_closed",
       "current_role": "用发生事实替代人工排序后，能否学到过程",
       "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "pending",
-      "conclusion": "no_model_result",
+      "execution": "completed_4x12288",
+      "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
     },
     {
       "id": "F02",
       "reader_question": "单行在64和512根上能分别保留什么",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "implemented_pending_user_cuda",
+      "current_status": "development_closed",
       "current_role": "单行在64和512根上能分别保留什么",
       "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "pending",
-      "conclusion": "no_model_result",
+      "execution": "completed_4x12288",
+      "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
     },
     {
       "id": "F03",
       "reader_question": "相邻形态行差值能否读出停留比例变化",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "implemented_pending_user_cuda",
+      "current_status": "development_closed",
       "current_role": "相邻形态行差值能否读出停留比例变化",
       "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "pending",
-      "conclusion": "no_model_result",
+      "execution": "completed_4x12288",
+      "conclusion": "相邻窗重叠和分次停留差值参与训练，未做独立消融，不能归功于该项。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
     },
     {
       "id": "F04",
@@ -2554,13 +2574,13 @@
       "id": "F05",
       "reader_question": "相同有序架构两套训练信号会学到什么",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "implemented_pending_user_cuda",
+      "current_status": "development_closed",
       "current_role": "相同有序架构两套训练信号会学到什么",
       "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "pending",
-      "conclusion": "no_model_result",
+      "execution": "completed_4x12288",
+      "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
     },
     {
       "id": "F06",
@@ -2621,13 +2641,13 @@
       "id": "F11",
       "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "implemented_pending_user_cuda",
+      "current_status": "development_closed",
       "current_role": "怎样排除初值、手工统计和复杂读头的贡献",
       "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "pending",
-      "conclusion": "no_model_result",
+      "execution": "completed_4x12288",
+      "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md"
+      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
     },
     {
       "id": "F12",
@@ -2643,14 +2663,18 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "single_row_and_full_price_supervision",
+    "topic": "event_memory_development_review",
     "implementation": "experiments/20261215_event_memory_v3",
     "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
-    "real_cuda_result": "pending",
+    "real_cuda_result": "complete_development_only",
     "old_experiments_modified": false,
     "launch_audit": {
       "path": "experiments/20261215_event_memory_v3/reports/20261215_launch_audit/audit.json",
       "sha256": "85992a48955e79df3ef521c8fdf9ff705b109bf4eb0f4b63902230e48c8ba3ab"
+    },
+    "review": {
+      "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+      "sha256": "78b812754599fa78b5fc0285a021e99ad3daac31a3d90337396d60cb3a75dda1"
     }
   },
   "previous_work_mode_20261206": {
