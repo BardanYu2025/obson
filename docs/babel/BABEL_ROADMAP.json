@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261215_event_memory_v3",
+  "current_iteration": "20261215_price_consensus_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,95 +834,84 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "单行过程与双路价格监督四路开发结束。保留有证据的描述能力，原配方不晋级，离机备份待核。",
+  "current_iteration_scope": "已封存上轮代码、开发包与回执。固定过程模型，只比较三种价格读法。待用户在 AutoDL 核对完整模型包、预检和启动，未取得新 CUDA 结果。",
   "current_work_mode": {
-    "mode": "development_reviewed_no_further_training",
+    "mode": "ready_for_user_cuda_preflight",
     "training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "awaiting_off_instance_verification",
-  "active_order": [],
+  "active_phase": "user_cuda_preflight_pending",
+  "active_order": [
+    "F02",
+    "F05",
+    "F11"
+  ],
   "active_training_budget": {
-    "device": "96G single CUDA GPU",
+    "device": "single AutoDL CUDA BF16, same PRO 6000 recommended for exact replay",
     "wall_seconds": null,
     "seeds": [
       42,
       43
     ],
     "arms": [
-      "rank",
-      "event"
+      "price",
+      "locked",
+      "free"
     ],
-    "updates_per_run": 12288,
-    "task_labels": [
-      "structure",
-      "rank_or_event",
-      "price"
-    ],
+    "updates_per_run": 6144,
+    "batch": 32,
+    "parent_windows_per_seed": 196608,
     "all_tasks_each_update": true,
-    "parent_windows": 16,
-    "micro_candidates": [
-      16,
-      8,
-      4
+    "task_labels": [
+      "price",
+      "interval_displacement",
+      "two_closes",
+      "motion_turn",
+      "quiet_motion"
+    ],
+    "weights": [
+      0.35,
+      0.2,
+      0.15,
+      0.15,
+      0.15
     ],
     "checkpoint_every": 256,
-    "selected_step": "last_only",
-    "total_updates": 49152,
-    "warmup": 512,
-    "lr_peak": 0.00025,
-    "gradient_audit_every": 256,
-    "fixed_train_monitor_every": 1024,
+    "selected_step": 6144,
+    "total_reader_updates": 36864,
+    "shared_frozen_forward_batches": 12288,
+    "warmup": 256,
+    "lr_peak": 0.0005,
     "exposure_sha256": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
   },
   "next_after_active": {
-    "action": "verify_four_full_archives_and_receipts_only",
-    "review_package": "/root/autodl-tmp/babel-event-memory-v3/download/development-review.tar.gz",
-    "verify_off_instance": true,
-    "automatic_training": false,
+    "action": "review_once_by_seed_then_stop",
+    "review_package": "/root/autodl-tmp/babel-price-consensus-v1/download/consensus-review.tar.gz",
+    "include_receipt": true,
     "automatic_holdout": false,
-    "received_review_sha256": "0fe1ea31ba38e9ea19e46cc2293923f85bd30c1e6ece04d37dc49c41002b3e73"
+    "off_instance_verification_required": true
   },
   "current_task_ids": [
-    "F01",
     "F02",
-    "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261214_event_memory_v2",
+    "previous_experiment": "experiments/20261215_event_memory_v3",
     "latest_development_review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
-    "current_experiment": "experiments/20261215_event_memory_v3",
-    "no_current_scientific_result": false,
+    "current_experiment": "experiments/20261215_price_consensus_v1",
+    "no_current_scientific_result": true,
     "release": {
-      "path": "experiments/20261215_event_memory_v3/release.json",
-      "sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897"
+      "path": "experiments/20261215_price_consensus_v1/release.json",
+      "sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba"
     },
-    "audit": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md",
-    "development": {
-      "date": "2026-12-15",
-      "status": "development_reviewed",
-      "review": {
-        "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
-        "sha256": "78b812754599fa78b5fc0285a021e99ad3daac31a3d90337396d60cb3a75dda1"
-      },
-      "audit": {
-        "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/audit.json",
-        "sha256": "fa3f9046c813df82ceca04a6bd57d69b857ae7288007a90a7bbe181a5cceee15"
-      },
-      "package": "0fe1ea31ba38e9ea19e46cc2293923f85bd30c1e6ece04d37dc49c41002b3e73",
-      "selection": "no_promotion",
-      "history_protected": false,
-      "semantic_task_gains": [
-        "64_order",
-        "64_recurrence",
-        "512_order",
-        "512_recurrence"
-      ],
-      "automatic_holdout": false
+    "audit": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+    "commit": "15c8db91028f0094e209ab5a47fc2b999f0a967e",
+    "backup": {
+      "path": "docs/babel/archives/20261215-event-memory.json",
+      "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     }
   },
   "document_policy": {
@@ -966,22 +955,22 @@
         }
       ]
     },
-    "current_body": "四路开发结果、整窗单行与局部记忆的不同用途、停止决定。",
+    "current_body": "已封存上轮代码、开发包与回执。固定过程模型，只比较三种价格读法。待用户在 AutoDL 核对完整模型包、预检和启动，未取得新 CUDA 结果。",
     "architecture_figure": {
       "type": "tensor_diagram",
-      "path": "experiments/20261215_event_memory_v3/README.md"
+      "path": "experiments/20261215_price_consensus_v1/README.md"
     },
     "architecture_decisions": {
-      "head": "20261215_event_memory_v3",
-      "roadmap_anchor": "event-memory"
+      "head": "20261215_price_consensus_v1",
+      "roadmap_anchor": "price-consensus"
     },
-    "current_review_anchor": "single-row-review",
+    "current_review_anchor": "price-consensus",
     "reader_guide": {
-      "stages": "event-memory",
-      "architecture": "event-memory",
-      "execution": "experiments/20261215_event_memory_v3/README.md",
-      "acceptance": "experiments/20261215_event_memory_v3/DECISION.md",
-      "previous_evidence": "current-evidence"
+      "stages": "price-consensus",
+      "architecture": "price-consensus",
+      "execution": "experiments/20261215_price_consensus_v1/README.md",
+      "acceptance": "experiments/20261215_price_consensus_v1/DECISION.md",
+      "previous_evidence": "single-row-review"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -998,283 +987,128 @@
   "stage_sequence": [
     {
       "stage": 1,
-      "deliverable": "数据与匹配题",
+      "deliverable": "原代码、记录、开发包和权重回执归档",
       "status": "verified"
     },
     {
       "stage": 2,
-      "deliverable": "发布、合成检查与封存",
-      "status": "implemented"
+      "deliverable": "原四个完整权重包离机核验",
+      "status": "open"
     },
     {
       "stage": 3,
-      "deliverable": "CUDA 预检和四路训练",
-      "status": "complete"
+      "deliverable": "冻结读出对照与判据、本机合成及算术复核",
+      "status": "released"
     },
     {
       "stage": 4,
-      "deliverable": "原末步开发判决、整窗单行与完整状态、独立线性读取、计数与定位",
-      "status": "development_reviewed"
+      "deliverable": "真实权重重放与预算预检",
+      "status": "pending_user_cuda"
     },
     {
       "stage": 5,
-      "deliverable": "离机备份及确认范围",
-      "status": "off_instance_pending_holdout_sealed"
+      "deliverable": "同种子三组配对读出与两个独立种子",
+      "status": "not_started"
+    },
+    {
+      "stage": 6,
+      "deliverable": "开发复核、干净恢复、离机备份",
+      "status": "pending"
     }
   ],
   "execution_gates": [
-    "verified pushed release and frozen data, labels, addresses",
-    "12 GiB free after fresh cache",
-    "common model hash per seed, gradient calibration and micro",
-    "4 fresh runs last step only",
-    "compare initial and trained, rank and event, arithmetic, search and price separately",
-    "clean CUDA restore and off-instance receipts"
+    "published immutable release and original event-42/43 + market cache verified",
+    "6 GiB available after imports",
+    "restore all stored FP16 states and match original quotes within 0.005 log bp",
+    "temporary six-step gradient, speed, VRAM and checkpoint checks per seed",
+    "explicit user run only after plan and receipt",
+    "paired final step only; no automatic holdout or more updates",
+    "clean CUDA restore and verified independent copies"
   ],
   "current_plan": {
-    "status": "closed_development_no_promotion",
-    "roadmap_anchor": "event-memory",
-    "experiment": "experiments/20261215_event_memory_v3",
+    "status": "ready_for_user_cuda_preflight",
+    "roadmap_anchor": "price-consensus",
+    "experiment": "experiments/20261215_price_consensus_v1",
     "implementation_authorized": true,
     "data": {
-      "window": 512,
-      "periods": [
-        1,
-        5,
-        15
-      ],
-      "contract": "single real month",
-      "period_token": false,
-      "extra_time_bias": false,
-      "split_definition": "experiments/20261215_event_memory_v3/configs/market-source.json",
-      "training_stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
+      "path": "experiments/20261215_price_consensus_v1/configs/parents.json",
+      "sha256": "476c748cd9ce169ee21533bd697e01111031ba6b3a5c283928a9159a21978330"
     },
-    "architecture": {
-      "layers": 8,
-      "width": 256,
-      "heads": 4,
-      "stem": "6 channels, projection and dilated convolutions 1,2,4",
-      "position": "ordinal RoPE",
-      "intervals": [
-        512,
-        256,
-        128,
-        64,
-        32,
-        16
-      ],
-      "interval_counts": [
-        1,
-        2,
-        4,
-        8,
-        16,
-        1
-      ],
-      "stored": [
-        32,
-        256
-      ],
-      "shape": 192,
-      "strength": 64,
-      "suffixes": [
-        16,
-        64,
-        256,
-        512
-      ],
-      "state_bytes": 16384,
-      "row_bytes": 512,
-      "decoder": "Shared 9 binary splits on either the isolated 512-bar row or all 32 rows. First open only for quote conversion.",
-      "arms": [
-        "rank",
-        "event"
-      ],
-      "parameters": {
-        "rank": 10657138,
-        "event": 11178238
-      },
-      "encoder_parameters": 7402528,
-      "pooling": "ordered in both",
-      "event_readout_training_only": [
-        192,
-        2700
-      ]
-    },
+    "architecture": "Frozen event-42/43 and old price decoder. Three 673698-parameter heads. 31 votes, 16 corrected closes and a zero-endpoint local adjustment. First open used only for conversion.",
     "loss": {
-      "common": [
-        "structure",
-        "price"
-      ],
-      "middle": {
-        "rank": "human geometry ranking",
-        "event": "linear process observations"
+      "protocol": {
+        "path": "experiments/20261215_price_consensus_v1/configs/protocol.json",
+        "sha256": "2ac0fb4fe4b909469690e0e3773c86657e5325a3c66f5338a4b529b6ea59f907"
       },
-      "coefficients": [
-        0.35,
-        0.35,
-        0.3
-      ],
-      "calibration": {
-        "seed": 6301,
-        "steps_per_arm": 8,
-        "middle_separate": true
-      },
-      "event_families": [
-        "sequence",
-        "first passage",
-        "time and dwell",
-        "visits",
-        "sustained envelope",
-        "ordered visit shares"
-      ],
-      "variation": "equal squared error and regularized correlation",
-      "delta": "30% of ordered visit share loss only",
-      "previous_overlap": true,
-      "mask_diagnostic_only": true,
-      "price_single_full_weights": [
-        0.5,
-        0.5
-      ]
+      "same_step": true
     },
     "evaluation": {
-      "acceptance": "experiments/20261215_event_memory_v3/DECISION.md",
-      "scope": "development only",
-      "timeframe": 1,
-      "primary": 64,
-      "other_scale": 512,
-      "questions": [
-        "order",
-        "duration",
-        "recurrence"
-      ],
-      "eligible_64": [
-        9607,
-        3632,
-        9801
-      ],
-      "eligible_512": [
-        10411,
-        3752,
-        10467
-      ],
-      "blocks": 27,
-      "per_seed": "all readable, two beat own initial and rank by at least 2pp with lower bounds positive in both seeds, no question down over 2pp, protect search, prior probes and history",
-      "separate": [
-        "beats_simple",
-        "search_gain",
-        "search_beats_initial",
-        "history"
-      ],
-      "automatic_holdout": false,
-      "supplementary_analysis": {
-        "state": "implemented_pending_real_scores",
-        "stage": "CPU supplement after original decision",
-        "labels": "same final 64 native one-minute bars",
-        "sources": [
-          "64 suffix",
-          "512 root"
-        ],
-        "extra_metrics": [
-          "switch count MAE",
-          "correct count conditional on correct classification",
-          "one top switch position with shared tie credit"
-        ],
-        "protocol": "experiments/20261215_event_memory_v3/DECISION.md#same-window",
-        "files": [
-          "same-window.md",
-          "same-window.json",
-          "same-window.npz"
-        ],
-        "requires_retraining": false,
-        "changes_selection": false
+      "rules": {
+        "path": "experiments/20261215_price_consensus_v1/DECISION.md",
+        "sha256": "e60448fd12550c9c3bc21347fcfb4958a8c7e3d2570c7be1af5e0c0f4f229524"
       },
-      "single_row": {
-        "protocol": "experiments/20261215_event_memory_v3/DECISION.md#single-row",
-        "files": [
-          "single-row.md",
-          "single-row.json",
-          "single-row.npz"
-        ],
-        "source": "256 float16, all coordinates of the 512-bar row",
-        "paired_windows": [
-          238,
-          95,
-          45
-        ],
-        "market_blocks": [
-          27,
-          25,
-          8
-        ],
-        "scope": "development only, diagnostic, independent of semantic primary",
-        "contrasts": [
-          "line",
-          "reversed deviations",
-          "matched donor",
-          "equal-size cosine codec",
-          "full tree",
-          "frozen linear versus its untrained control on 1 min"
-        ],
-        "settings": {
-          "price_weights_single_full": [
-            0.5,
-            0.5
-          ],
-          "ridge_windows": 8192,
-          "ridge_seed": 15512,
-          "ridge_factor": 0.01,
-          "cosine_counts": [
-            128,
-            64,
-            32,
-            32
-          ],
-          "gain": 0.05
-        }
-      }
+      "development_only": true,
+      "primary": "1 minute, ages 65..256 and full window",
+      "windows_by_period": [
+        238,
+        95,
+        45
+      ],
+      "time_blocks": [
+        27,
+        25,
+        8
+      ],
+      "questions": [
+        "useful_repair",
+        "extra_embedding_value",
+        "endpoint_value",
+        "beats_simple_price"
+      ],
+      "inference_control": "repinned"
     },
-    "verification": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md",
-    "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
-    "output": "/root/autodl-tmp/babel-event-memory-v3",
-    "development_result": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+    "verification": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+    "release_sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba",
+    "output": "/root/autodl-tmp/babel-price-consensus-v1",
+    "development_result": null
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "保留结构描述的开发证据，完整报价和直接检索未验收。",
-      "remaining": "未验证新市场、策略或预测。"
+      "evidence": "同一份完整记忆能否在保留峰谷的同时纠正价位。三种解释分别报告。",
+      "remaining": "不检验单行复用、独立市场或未来收益。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "同一行单独解码和加局部行解码均有逐窗输出。第256、512根收盘最大差低于0.0004对数基点。",
-      "remaining": "不能证明其他位置的信息在单行中不存在。"
+      "evidence": "固定两个过程模型和原价格读头。随机权重跨实现逐数一致。价格对照可逆得到旧解码的全部 512 根。",
+      "remaining": "CUDA 实际参数和原报价仍须逐窗重放。价格组少 49,152 个有效输入权重。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "核对四路共用初值指纹、每路12288步及逐步地址摘要、学习率和审计。",
-      "remaining": "从回执核对，未在本机执行模型，未分离差值、任务覆盖与读头单项贡献。"
+      "evidence": "检查三组初值、相同地址、独立优化器、五项损失、约束和冻结梯度。造例后恢复的下一步与连续运行一致。",
+      "remaining": "预检临时更新不进入正式初值。合成效果不能当作真实学习。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "复算六道换题、主判、同题补评、三周期四价和同位峰谷，原门槛未变。",
-      "remaining": "开发集不替代独立确认。缺训练向量，不能重新拟合完整读取器。"
+      "evidence": "两种子三个周期开发窗口逐一配对，重算原一分钟中段误差、平段误报与联合命中。判据在正式试验前锁定。",
+      "remaining": "开发行情已知，不能当独立确认。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "地址、价格真值、发布和本机缓存核对一致。时间分块，双种子不重复计行情。",
-      "remaining": "15 分钟仅8个时间块。"
+      "evidence": "缓存及 196608 个地址顺序指纹一致。旧包真实四价与缓存逐值相同。跨合约、无效栏、分区沿用原封存边界。",
+      "remaining": "未重新下载原始行情。未打开最终留出。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "核对外包、成员和四份服务器恢复回执，轻量复核包不是权重备份。",
-      "remaining": "四份完整包与对应回执的离机校验仍开放。"
+      "evidence": "封存 22 份文件。10 项 CPU 测试通过，包括中断、断点、完整包干净进程恢复与坏文件拒绝。旧目录与固定提交一致。",
+      "remaining": "尚无本轮 CUDA 预检或实训回执。四个上轮完整权重容器仍待离机核验。"
     }
   },
   "design_rationale": {
-    "data": "真实与去趋势路径仅用于生成过程目标。",
-    "architecture": "两组用同一架构从零训练。",
-    "training": "只有分次停留比例监督差值，减少时间位移的错误影响。",
-    "evaluation": "区分可读性、训练增益、超过同宽算术。"
+    "data": "沿用旧窗口与开发配对，不换题或读取未来。",
+    "architecture": "每 32 根整体偏差占原收盘误差平方和约 96%，只有两处端点不够解释。",
+    "training": "固定两组过程状态，用同批价格对照、锁定读出和自由读出区分原因。",
+    "evaluation": "同一根同时核对四价与转折，保留远近端、平段和趋势误报。双种子分别判断。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -2537,15 +2371,22 @@
     },
     {
       "id": "F02",
-      "reader_question": "单行在64和512根上能分别保留什么",
+      "reader_question": "保持同一份记忆，中远段与整窗价位能否更准",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "development_closed",
-      "current_role": "单行在64和512根上能分别保留什么",
-      "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "completed_4x12288",
-      "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
+      "current_status": "pending_cuda_preflight",
+      "current_role": "保持同一份记忆，中远段与整窗价位能否更准",
+      "implementation": "experiments/20261215_price_consensus_v1",
+      "execution": "not_started",
+      "conclusion": "尚无新读头的真实结果，保留上一轮原判。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+      "review": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+      "closed_event_memory_0fe1ea31": {
+        "reader_question": "单行在64和512根上能分别保留什么",
+        "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
+        "implementation": "experiments/20261215_event_memory_v3",
+        "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+        "execution": "completed_4x12288"
+      }
     },
     {
       "id": "F03",
@@ -2572,15 +2413,22 @@
     },
     {
       "id": "F05",
-      "reader_question": "相同有序架构两套训练信号会学到什么",
+      "reader_question": "局部行参与共同定价能否修正粗层限制",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "development_closed",
-      "current_role": "相同有序架构两套训练信号会学到什么",
-      "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "completed_4x12288",
-      "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
+      "current_status": "pending_cuda_preflight",
+      "current_role": "局部行参与共同定价能否修正粗层限制",
+      "implementation": "experiments/20261215_price_consensus_v1",
+      "execution": "not_started",
+      "conclusion": "尚无新读头的真实结果，保留上一轮原判。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+      "review": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+      "closed_event_memory_0fe1ea31": {
+        "reader_question": "相同有序架构两套训练信号会学到什么",
+        "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
+        "implementation": "experiments/20261215_event_memory_v3",
+        "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+        "execution": "completed_4x12288"
+      }
     },
     {
       "id": "F06",
@@ -2639,15 +2487,22 @@
     },
     {
       "id": "F11",
-      "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
+      "reader_question": "额外读取状态能否超过单用旧报价的后处理",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "development_closed",
-      "current_role": "怎样排除初值、手工统计和复杂读头的贡献",
-      "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "completed_4x12288",
-      "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
+      "current_status": "pending_cuda_preflight",
+      "current_role": "额外读取状态能否超过单用旧报价的后处理",
+      "implementation": "experiments/20261215_price_consensus_v1",
+      "execution": "not_started",
+      "conclusion": "尚无新读头的真实结果，保留上一轮原判。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+      "review": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+      "closed_event_memory_0fe1ea31": {
+        "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
+        "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
+        "implementation": "experiments/20261215_event_memory_v3",
+        "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+        "execution": "completed_4x12288"
+      }
     },
     {
       "id": "F12",
@@ -2663,18 +2518,18 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "event_memory_development_review",
-    "implementation": "experiments/20261215_event_memory_v3",
-    "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
-    "real_cuda_result": "complete_development_only",
+    "topic": "frozen_price_consensus_readiness",
+    "implementation": "experiments/20261215_price_consensus_v1",
+    "release_sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba",
+    "real_cuda_result": false,
     "old_experiments_modified": false,
     "launch_audit": {
-      "path": "experiments/20261215_event_memory_v3/reports/20261215_launch_audit/audit.json",
-      "sha256": "85992a48955e79df3ef521c8fdf9ff705b109bf4eb0f4b63902230e48c8ba3ab"
+      "path": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/audit.json",
+      "sha256": "3f40b2dd4c433387f6e3e52cfd3399e7c6769bb026599ebbe2d4a71d0cc517b5"
     },
     "review": {
-      "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
-      "sha256": "78b812754599fa78b5fc0285a021e99ad3daac31a3d90337396d60cb3a75dda1"
+      "path": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
+      "sha256": "43d536c5faa0f3983786d3780cdbdf1a53bcdde17142b7a8b2494fcd86b7eec7"
     }
   },
   "previous_work_mode_20261206": {
@@ -9812,5 +9667,26 @@
       "old_experiments_modified": false
     },
     "historical_only": true
+  },
+  "archived_event_memory_0fe1ea31": {
+    "manifest": {
+      "path": "docs/babel/archives/20261215-event-memory.json",
+      "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+    },
+    "tag": "codex/babel-event-memory-20261215-0fe1ea31",
+    "commit": "38fbac7a11683452183e485ee58e2c5caf0a8d7a",
+    "experiment_tree": "cb71fbdc06ae4c3c10c9501e3f841566e5ae82d5",
+    "release": {
+      "path": "experiments/20261215_event_memory_v3/release.json",
+      "sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897"
+    },
+    "prior_decision": {
+      "path": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
+      "sha256": "78b812754599fa78b5fc0285a021e99ad3daac31a3d90337396d60cb3a75dda1"
+    },
+    "prior_snapshot": "https://github.com/BardanYu2025/obson/blob/38fbac7a11683452183e485ee58e2c5caf0a8d7a/docs/babel/BABEL_ROADMAP.json",
+    "old_experiment_modified": false,
+    "off_instance_model_receipts_verified": false,
+    "original_files_must_be_kept": true
   }
 }

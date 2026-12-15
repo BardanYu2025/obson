@@ -1,0 +1,80 @@
+{
+  "status": "ready_for_user_cuda_preflight",
+  "date": "2026-12-15",
+  "commit": "15c8db91028f0094e209ab5a47fc2b999f0a967e",
+  "release": {
+    "path": "experiments/20261215_price_consensus_v1/release.json",
+    "sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba"
+  },
+  "archive": {
+    "path": "docs/babel/archives/20261215-event-memory.json",
+    "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+  },
+  "old_tag": "codex/babel-event-memory-20261215-0fe1ea31",
+  "old_commit": "38fbac7a11683452183e485ee58e2c5caf0a8d7a",
+  "old_experiment_tree": "cb71fbdc06ae4c3c10c9501e3f841566e5ae82d5",
+  "full_export_off_instance": false,
+  "synthetic_adapter": {
+    "seed": 277,
+    "windows": 6,
+    "flat": 2,
+    "old_memory_exact": true,
+    "old_quote_exact": true,
+    "trained_weights": false
+  },
+  "checks": {
+    "guard_experiments": 45,
+    "pytest": 10,
+    "ruff": "passed",
+    "bash_syntax": "passed",
+    "zip_compared_to_commit": 73,
+    "files_in_new_release": 22,
+    "remote_ancestor_verified": true
+  },
+  "results": [
+    {
+      "path": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/controls.json",
+      "sha256": "36c28fe360d91f21f56333490c6e99ceb54ed87f5b8156bbf04c5a4b1f2a8139"
+    },
+    {
+      "path": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/toy.json",
+      "sha256": "55dd92dbd49c854b687c1285e08467f2c8e81eabfa398ea6847b8e38492fb19e"
+    }
+  ],
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "同一份完整记忆能否在保留峰谷的同时纠正价位。三种解释分别报告。",
+      "remaining": "不检验单行复用、独立市场或未来收益。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "固定两个过程模型和原价格读头。随机权重跨实现逐数一致。价格对照可逆得到旧解码的全部 512 根。",
+      "remaining": "CUDA 实际参数和原报价仍须逐窗重放。价格组少 49,152 个有效输入权重。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "检查三组初值、相同地址、独立优化器、五项损失、约束和冻结梯度。造例后恢复的下一步与连续运行一致。",
+      "remaining": "预检临时更新不进入正式初值。合成效果不能当作真实学习。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两种子三个周期开发窗口逐一配对，重算原一分钟中段误差、平段误报与联合命中。判据在正式试验前锁定。",
+      "remaining": "开发行情已知，不能当独立确认。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "缓存及 196608 个地址顺序指纹一致。旧包真实四价与缓存逐值相同。跨合约、无效栏、分区沿用原封存边界。",
+      "remaining": "未重新下载原始行情。未打开最终留出。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "封存 22 份文件。10 项 CPU 测试通过，包括中断、断点、完整包干净进程恢复与坏文件拒绝。旧目录与固定提交一致。",
+      "remaining": "尚无本轮 CUDA 预检或实训回执。四个上轮完整权重容器仍待离机核验。"
+    }
+  },
+  "real_training_started": false,
+  "real_weight_execution": false,
+  "final_holdout": "sealed",
+  "decision": "Proceed to user-run CUDA replay and disposable preflight only. Formal launch is separate."
+}

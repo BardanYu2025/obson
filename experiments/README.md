@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[单行价格与先后、持续和反复](20261215_event_memory_v3/README.md)。四路训练已完成。[开发结果与备份范围](20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md)显示过程题和局部峰谷有改善，价格保护未过，停止该配方。完整模型离机回执待核。[事前判据](20261215_event_memory_v3/DECISION.md)
+当前为[固定记忆后联合修正价位](20261215_price_consensus_v1/README.md)。原过程模型只读。两个种子各比较三种读法，另做同权重约束检查。[判据](20261215_price_consensus_v1/DECISION.md) · [上机前证据](20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md)。等待用户在 AutoDL 预检。
+
+已归档的[单行价格与先后、持续和反复](20261215_event_memory_v3/README.md)。四路训练已完成。[开发结果与备份范围](20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md)显示过程题和局部峰谷有改善，价格保护未过，停止该配方。完整模型离机回执待核。[事前判据](20261215_event_memory_v3/DECISION.md)
 
 此前的[一行向量能否记住行情发生的顺序](20261214_ordered_geometry_v1/README.md)。普通组与有序汇总组的对照留档，先看[目标复核](20261214_ordered_geometry_v1/reports/20261214_training_target_check/review.md)。[事前判据](20261214_ordered_geometry_v1/DECISION.md)
 
