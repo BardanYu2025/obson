@@ -1,0 +1,64 @@
+{
+  "experiment": "experiments/20261215_range_reentry_v1",
+  "type": "completed_development_array_audit",
+  "release": {
+    "path": "experiments/20261215_range_reentry_v1/release.json",
+    "sha256": "3a506ee5d81fa694d0b94ca469562ee54ef9306e1f0dc80fd3c293342345eb80"
+  },
+  "commit": "43932792e2b368af0528992ebfec5667998d9537",
+  "inputs": {
+    "path": "experiments/20261215_range_reentry_v1/configs/inputs.json",
+    "sha256": "738f488d54dd25473c006c321ac903eec6f1c58827b575edefffeaa1c4cc2a8b"
+  },
+  "predecessor": {
+    "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+    "sha256": "a990ffe83e77a208ad482e0a81f3b742cf9a701d54abe76d8ae7f76c3cfd8736"
+  },
+  "preregistered_before_arithmetic": {
+    "path": "experiments/20261215_range_reentry_v1/DECISION.md",
+    "sha256": "cb86233b63243180eb1e70a1c5aea488868d66bfd11c7b68ab50e138cba9f175"
+  },
+  "results": {
+    "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/results.json",
+    "sha256": "fb426d4e5dfa104a83a6e1f4bf6d06493ff7c4f6b4f75d36920e38faf527fc70"
+  },
+  "diagnostic": {
+    "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/mechanism.json",
+    "sha256": "ff088bb4cc4ef2a0075237e58be51e8e5ece278b1527e92080dfafbb69d2781a"
+  },
+  "new_weights": false,
+  "trained": false,
+  "holdout_accessed": false,
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "把价格还原、回答具体关系和按关系寻找相似行情拆开。无需再以纠正小转折作为同类读头的人为前置。",
+      "remaining": "新诊断只涉及收盘次序、区间关系和价格离散性。不是通用语义验收。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "直接比较独立 128 根、末 64 根和整窗行。构造需要改变排序的真实三元组。",
+      "remaining": "固定全局排序的局限不能证明单个向量丢失了信息。待验证按问题读取。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "使用发布前已导出的报价与向量。零次学习更新、无新权重、无 GPU。",
+      "remaining": "新思路只作设计判断。尚无任何新模型成绩。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "冻结五类题与早期候选比较。单独实现逐点状态机，核对一分钟主表混淆矩阵和最大最小值形式的穿越事件。",
+      "remaining": "候选方向已知，按查询时间块统计且固定候选库。窗口选择、时间重叠与数据复用限制外推。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "核查 18 个预测及状态数组和最小价位快照。扩大样本盘点仅用原缓存训练和开发区，地址摘要已记录。",
+      "remaining": "静态元数据只用于匹配合约事后诊断。独立确认期未使用。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "独立发布、源码与输入 SHA、4 个合成测试、跨实现计数与复算。两个旧实验只读。",
+      "remaining": "旧完整权重离机核验仍开放。没有新增需要导出的模型。"
+    }
+  }
+}

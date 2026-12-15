@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261215_price_consensus_v1",
+  "current_iteration": "20261215_range_reentry_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,56 +834,24 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "冻结价格读出对照结案。加读区间记忆和放开两处端点均有价值，逐根平滑降低峰谷召回，正式候选不晋级。",
+  "current_iteration_scope": "已完成换参照和直接检索复算。保留同一状态按问题读取的研究方向。规则能解决的任务不单独开卡，尚无下一轮 GPU 训练。",
   "current_work_mode": {
-    "mode": "development_reviewed_no_further_training",
-    "training_code": true,
+    "mode": "completed_development_arithmetic_only",
+    "training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "awaiting_off_instance_verification",
+  "active_phase": "no_gpu_queued_conditional_memory_design",
   "active_order": [],
   "active_training_budget": {
-    "device": "single AutoDL CUDA BF16, same PRO 6000 recommended for exact replay",
-    "wall_seconds": null,
-    "seeds": [
-      42,
-      43
-    ],
-    "arms": [
-      "price",
-      "locked",
-      "free"
-    ],
-    "updates_per_run": 6144,
-    "batch": 32,
-    "parent_windows_per_seed": 196608,
-    "all_tasks_each_update": true,
-    "task_labels": [
-      "price",
-      "interval_displacement",
-      "two_closes",
-      "motion_turn",
-      "quiet_motion"
-    ],
-    "weights": [
-      0.35,
-      0.2,
-      0.15,
-      0.15,
-      0.15
-    ],
-    "checkpoint_every": 256,
-    "selected_step": 6144,
-    "total_reader_updates": 36864,
-    "shared_frozen_forward_batches": 12288,
-    "warmup": 256,
-    "lr_peak": 0.0005,
-    "exposure_sha256": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
+    "real_updates": 0,
+    "real_weight_executions": 0,
+    "device": "CPU arithmetic only",
+    "training_runs": []
   },
   "next_after_active": {
-    "action": "verify_two_full_exports_and_four_parent_exports_off_instance",
+    "action": "keep_old_assets_pending_off_instance_checks_and_define_conditional_reuse_gate",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -906,7 +874,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在旧报价波幅相近时，额外的局部记忆能否分清真实微小转折和重建噪声",
+    "research_question_if_reopened": "同等存储下能否通过同一份状态，按问题读出非对齐区间的幅度、顺序、持续，并直接检索相似历史？",
     "automatic_training": false,
     "automatic_holdout": false
   },
@@ -916,60 +884,16 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261215_event_memory_v3",
-    "latest_development_review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
-    "current_experiment": "experiments/20261215_price_consensus_v1",
+    "previous_experiment": "experiments/20261215_price_consensus_v1",
+    "latest_development_review": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
+    "current_experiment": "experiments/20261215_range_reentry_v1",
     "no_current_scientific_result": false,
     "release": {
-      "path": "experiments/20261215_price_consensus_v1/release.json",
-      "sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba"
+      "path": "experiments/20261215_range_reentry_v1/release.json",
+      "sha256": "3a506ee5d81fa694d0b94ca469562ee54ef9306e1f0dc80fd3c293342345eb80"
     },
-    "audit": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
-    "commit": "15c8db91028f0094e209ab5a47fc2b999f0a967e",
-    "backup": {
-      "path": "docs/babel/archives/20261215-event-memory.json",
-      "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
-    },
-    "development": {
-      "date": "2026-12-15",
-      "status": "development_reviewed",
-      "review": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
-        "sha256": "a990ffe83e77a208ad482e0a81f3b742cf9a701d54abe76d8ae7f76c3cfd8736"
-      },
-      "audit": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/audit.json",
-        "sha256": "9298a828679443895de395178959032de171377df3ea0d30adfc8f864dfcc142"
-      },
-      "scores": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/recomputed.json",
-        "sha256": "7af44b657b37ea7c0f9d424dc1bf844adcf284e906b249f5bf308265538a9887"
-      },
-      "review_package": {
-        "path": "/Users/bardan/Downloads/consensus-review.tar.gz",
-        "sha256": "648999be6053100eab7a5fc7cac86907dc8fd69152e51f2892a8813c6a4e5639"
-      },
-      "receipt": {
-        "path": "/Users/bardan/Downloads/consensus-review.tar.gz.json",
-        "sha256": "ed1857f00eee796cd0e4d3f66512a1fb78e42b25676f19139dbb637267476c7c"
-      },
-      "clean_restore_reported": true,
-      "weights_off_instance": false,
-      "conclusion": "not_passed",
-      "checks": {
-        "beats_simple_price": false,
-        "endpoint_value": true,
-        "extra_embedding_value": true,
-        "improves_price": true,
-        "joint_better": true,
-        "level_guard": true,
-        "supported": true,
-        "tail_guard": true,
-        "turn_guard": false,
-        "useful_repair": false
-      },
-      "holdout": "sealed"
-    }
+    "audit": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/audit.json",
+    "commit": "43932792e2b368af0528992ebfec5667998d9537"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -1012,22 +936,22 @@
         }
       ]
     },
-    "current_body": "冻结价格读出对照结案。加读区间记忆和放开两处端点均有价值，逐根平滑降低峰谷召回，正式候选不晋级。",
+    "current_body": "已完成换参照和直接检索复算。保留同一状态按问题读取的研究方向。规则能解决的任务不单独开卡，尚无下一轮 GPU 训练。",
     "architecture_figure": {
-      "type": "tensor_diagram",
-      "path": "experiments/20261215_price_consensus_v1/README.md"
+      "type": "proposed_interface_only",
+      "path": "docs/babel/BABEL_ROADMAP.md#conditional-memory-audit"
     },
     "architecture_decisions": {
-      "head": "20261215_price_consensus_v1",
-      "roadmap_anchor": "price-consensus"
+      "head": "20261215_range_reentry_v1",
+      "roadmap_anchor": "conditional-memory-audit"
     },
-    "current_review_anchor": "consensus-review",
+    "current_review_anchor": "conditional-memory-audit",
     "reader_guide": {
-      "stages": "consensus-review",
-      "architecture": "price-consensus",
-      "execution": "experiments/20261215_price_consensus_v1/README.md",
-      "acceptance": "experiments/20261215_price_consensus_v1/DECISION.md",
-      "previous_evidence": "single-row-review"
+      "stages": "conditional-memory-audit",
+      "architecture": "conditional-memory-audit",
+      "execution": "experiments/20261215_range_reentry_v1/README.md",
+      "acceptance": "experiments/20261215_range_reentry_v1/DECISION.md",
+      "previous_evidence": "consensus-review"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -1044,168 +968,206 @@
   "stage_sequence": [
     {
       "stage": 1,
-      "deliverable": "原代码、记录、开发包和权重回执归档",
-      "status": "verified"
+      "deliverable": "原模型完整包离机核验",
+      "status": "pending"
     },
     {
       "stage": 2,
-      "deliverable": "原四个完整权重包离机核验",
-      "status": "open"
+      "deliverable": "冻结输出的直接检索、换参照与取整复核",
+      "status": "complete"
     },
     {
       "stage": 3,
-      "deliverable": "冻结读出对照与判据、本机合成及算术复核",
-      "status": "released"
+      "deliverable": "同容量次序码与样本反例",
+      "status": "exploratory_complete"
     },
     {
       "stage": 4,
-      "deliverable": "真实权重重放与预算预检",
-      "status": "passed"
+      "deliverable": "跨字段、非对齐和独立组合任务的事前比较与样本门槛",
+      "status": "proposal_only"
     },
     {
       "stage": 5,
-      "deliverable": "同种子三组配对读出与两个独立种子",
-      "status": "completed"
-    },
-    {
-      "stage": 6,
-      "deliverable": "开发复核、干净恢复、离机备份",
-      "status": "development_reviewed_clean_restore_reported_off_instance_pending"
+      "deliverable": "有代价边界的双种子 GPU 验证",
+      "status": "not_queued"
     }
   ],
   "execution_gates": [
-    "published immutable release and original event-42/43 + market cache verified",
-    "6 GiB available after imports",
-    "restore all stored FP16 states and match original quotes within 0.005 log bp",
-    "temporary six-step gradient, speed, VRAM and checkpoint checks per seed",
-    "explicit user run only after plan and receipt",
-    "paired final step only; no automatic holdout or more updates",
-    "clean CUDA restore and verified independent copies"
+    "no neural training on this release",
+    "no access to final holdout",
+    "new release required for future GPU work",
+    "same bytes strong baseline including fields and a matched reader",
+    "preregister transfer and protection with real support",
+    "only the user launches real CUDA"
   ],
   "current_plan": {
-    "status": "closed_development_no_promotion",
-    "roadmap_anchor": "price-consensus",
-    "experiment": "experiments/20261215_price_consensus_v1",
-    "implementation_authorized": true,
+    "status": "closed_data_audit",
+    "roadmap_anchor": "conditional-memory-audit",
+    "experiment": "experiments/20261215_range_reentry_v1",
     "data": {
-      "path": "experiments/20261215_price_consensus_v1/configs/parents.json",
-      "sha256": "476c748cd9ce169ee21533bd697e01111031ba6b3a5c283928a9159a21978330"
+      "path": "experiments/20261215_range_reentry_v1/configs/inputs.json",
+      "sha256": "738f488d54dd25473c006c321ac903eec6f1c58827b575edefffeaa1c4cc2a8b"
     },
-    "architecture": "Frozen event-42/43 and old price decoder. Three 673698-parameter heads. 31 votes, 16 corrected closes and a zero-endpoint local adjustment. First open used only for conversion.",
-    "loss": {
-      "protocol": {
-        "path": "experiments/20261215_price_consensus_v1/configs/protocol.json",
-        "sha256": "2ac0fb4fe4b909469690e0e3773c86657e5325a3c66f5338a4b529b6ea59f907"
-      },
-      "same_step": true
-    },
+    "release_sha256": "3a506ee5d81fa694d0b94ca469562ee54ef9306e1f0dc80fd3c293342345eb80",
+    "training": false,
+    "architecture": "Arithmetic review of stored states and price arrays only.",
     "evaluation": {
       "rules": {
-        "path": "experiments/20261215_price_consensus_v1/DECISION.md",
-        "sha256": "e60448fd12550c9c3bc21347fcfb4958a8c7e3d2570c7be1af5e0c0f4f229524"
+        "path": "experiments/20261215_range_reentry_v1/DECISION.md",
+        "sha256": "cb86233b63243180eb1e70a1c5aea488868d66bfd11c7b68ab50e138cba9f175"
       },
-      "development_only": true,
-      "primary": "1 minute, ages 65..256 and full window",
-      "windows_by_period": [
-        238,
-        95,
-        45
-      ],
-      "time_blocks": [
-        27,
-        25,
-        8
-      ],
-      "questions": [
-        "useful_repair",
-        "extra_embedding_value",
-        "endpoint_value",
-        "beats_simple_price"
-      ],
-      "inference_control": "repinned",
-      "automatic_holdout": false
+      "development_only": true
     },
-    "verification": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md",
-    "release_sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba",
-    "output": "/root/autodl-tmp/babel-price-consensus-v1",
+    "verification": {
+      "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/audit.json",
+      "sha256": "9c60bd50a9f8900d96b3fc60db732e3eeef3f7b7fc26f2569149e21014e8987c"
+    },
     "development_result": {
-      "date": "2026-12-15",
-      "status": "development_reviewed",
       "review": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
-        "sha256": "a990ffe83e77a208ad482e0a81f3b742cf9a701d54abe76d8ae7f76c3cfd8736"
-      },
-      "audit": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/audit.json",
-        "sha256": "9298a828679443895de395178959032de171377df3ea0d30adfc8f864dfcc142"
+        "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
+        "sha256": "61cbfc23cd10c94b0e94161a6f7429b84e59ac17d0514b3630a1d234f6ff66ec"
       },
       "scores": {
-        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/recomputed.json",
-        "sha256": "7af44b657b37ea7c0f9d424dc1bf844adcf284e906b249f5bf308265538a9887"
+        "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/results.json",
+        "sha256": "fb426d4e5dfa104a83a6e1f4bf6d06493ff7c4f6b4f75d36920e38faf527fc70"
       },
-      "review_package": {
-        "path": "/Users/bardan/Downloads/consensus-review.tar.gz",
-        "sha256": "648999be6053100eab7a5fc7cac86907dc8fd69152e51f2892a8813c6a4e5639"
+      "exploration": {
+        "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/mechanism.json",
+        "sha256": "ff088bb4cc4ef2a0075237e58be51e8e5ece278b1527e92080dfafbb69d2781a"
       },
-      "receipt": {
-        "path": "/Users/bardan/Downloads/consensus-review.tar.gz.json",
-        "sha256": "ed1857f00eee796cd0e4d3f66512a1fb78e42b25676f19139dbb637267476c7c"
+      "supports_direct_retrieval_gain": false,
+      "primary_search": {
+        "asked": 455,
+        "possible": 479,
+        "by_class": [
+          133,
+          99,
+          102,
+          121
+        ],
+        "query_blocks": 25,
+        "qualified": true,
+        "valid_draws": 3000,
+        "macro": {
+          "raw": 0.5387248115116597,
+          "ordinal": 0.540175827187996,
+          "margin": 0.5345540897894214,
+          "event42": 0.5405630057674808,
+          "late42": 0.5289698774852918,
+          "whole42": 0.5072490165087453,
+          "event43": 0.5424376977754184,
+          "late43": 0.5293772469797792,
+          "whole43": 0.5068513128293171,
+          "rank42": 0.5401744720355696,
+          "rank43": 0.5372096294693788
+        },
+        "diff": {
+          "42-raw": [
+            0.0018381942558211017,
+            -0.001881914085097497,
+            0.005415059333021941
+          ],
+          "42-ordinal": [
+            0.00038717857948489254,
+            -0.006415734543922633,
+            0.006733893158507583
+          ],
+          "42-margin": [
+            0.006008915978059415,
+            -0.006135296136692697,
+            0.01866883189624159
+          ],
+          "42-rank42": [
+            0.00038853373191127805,
+            -0.006503273768159395,
+            0.00810898291683435
+          ],
+          "42-late42": [
+            0.011593128282189058,
+            0.000974523914908454,
+            0.02187594528263574
+          ],
+          "42-whole42": [
+            0.03331398925873552,
+            0.022150658408914756,
+            0.04507523609699621
+          ],
+          "43-raw": [
+            0.0037128862637586524,
+            0.0010032988959574635,
+            0.006166824463708446
+          ],
+          "43-ordinal": [
+            0.002261870587422443,
+            -0.002806402817203804,
+            0.007745707094180437
+          ],
+          "43-margin": [
+            0.007883607985996965,
+            -0.004665508784850147,
+            0.021219827886729704
+          ],
+          "43-rank43": [
+            0.005228068306039613,
+            -0.0023031408093648147,
+            0.014898087864668971
+          ],
+          "43-late43": [
+            0.013060450795639222,
+            0.0009366394665832253,
+            0.025694320942325998
+          ],
+          "43-whole43": [
+            0.035586384946101335,
+            0.023611969845744766,
+            0.04887181876434059
+          ]
+        },
+        "passes": false
       },
-      "clean_restore_reported": true,
-      "weights_off_instance": false,
-      "conclusion": "not_passed",
-      "checks": {
-        "beats_simple_price": false,
-        "endpoint_value": true,
-        "extra_embedding_value": true,
-        "improves_price": true,
-        "joint_better": true,
-        "level_guard": true,
-        "supported": true,
-        "tail_guard": true,
-        "turn_guard": false,
-        "useful_repair": false
-      },
-      "holdout": "sealed"
+      "paired_examples": 480,
+      "compact_close_six_correct": 479,
+      "field_examples": 861,
+      "compact_field_six_correct": 838
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "完整状态能提供报价之外的增量线索，整体修复未过。",
-      "remaining": "止于开发样本，不扩展到单行、语义泛化或收益。"
+      "evidence": "把价格还原、回答具体关系和按关系寻找相似行情拆开。无需再以纠正小转折作为同类读头的人为前置。",
+      "remaining": "新诊断只涉及收盘次序、区间关系和价格离散性。不是通用语义验收。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "原过程编码器与价格网络冻结回执齐全。同种子同输入，另用同一读头锁回两处。按输出拆分可复原报价，最大差小于 0.0004 对数基点。",
-      "remaining": "缺完整模型离机副本，无法在本机重放权重。价格组少 49152 个有效输入权重。"
+      "evidence": "直接比较独立 128 根、末 64 根和整窗行。构造需要改变排序的真实三元组。",
+      "remaining": "固定全局排序的局限不能证明单个向量丢失了信息。待验证按问题读取。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "两种子分别核对初始化指纹、6144 条顺序记录、学习率、各组五项加权和与梯度审计。前 6 步三个总损失与预检逐数相同。",
-      "remaining": "日志支持协议执行，未逐步保存实际输入流，不能据此断言已经收敛。"
+      "evidence": "使用发布前已导出的报价与向量。零次学习更新、无新权重、无 GPU。",
+      "remaining": "新思路只作设计判断。尚无任何新模型成绩。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "从逐根四价独立复算 6 套开发样本的各组价位、峰谷、误报和配对区间。核实两次均因召回保护失败。",
-      "remaining": "复用的开发行情。分段和平滑拆分为事后机制诊断，不更改验收。"
+      "evidence": "冻结五类题与早期候选比较。单独实现逐点状态机，核对一分钟主表混淆矩阵和最大最小值形式的穿越事件。",
+      "remaining": "候选方向已知，按查询时间块统计且固定候选库。窗口选择、时间重叠与数据复用限制外推。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "核对原缓存 SHA、采样序列 SHA、上一轮每窗真值与原预测、地址、时间、合约和时间分组。",
-      "remaining": "一分钟 238 窗 27 块，两次共享同一批行情。没有打开独立留出。"
+      "evidence": "核查 18 个预测及状态数组和最小价位快照。扩大样本盘点仅用原缓存训练和开发区，地址摘要已记录。",
+      "remaining": "静态元数据只用于匹配合约事后诊断。独立确认期未使用。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "完整核对复核包、封存发布、清单、计划、完成记录和导出回执。两次干净进程恢复由服务器报告。",
-      "remaining": "完整模型权重包未随附。新两包和前次四包均待离机核验，保留服务器文件。"
+      "evidence": "独立发布、源码与输入 SHA、4 个合成测试、跨实现计数与复算。两个旧实验只读。",
+      "remaining": "旧完整权重离机核验仍开放。没有新增需要导出的模型。"
     }
   },
   "design_rationale": {
-    "data": "沿用旧窗口与开发配对，不换题或读取未来。",
-    "architecture": "每 32 根整体偏差占原收盘误差平方和约 96%，只有两处端点不够解释。",
-    "training": "固定两组过程状态，用同批价格对照、锁定读出和自由读出区分原因。",
-    "evaluation": "同一根同时核对四价与转折，保留远近端、平段和趋势误报。双种子分别判断。"
+    "data": "已复用的开发样本，另做训练与开发样本盘点。",
+    "architecture": "同一候选对在两个参照下所需排序相反。固定相似度无法同时满足。",
+    "training": "本轮仅算术，无训练。按问题读取为未验证提案。",
+    "evaluation": "分开审核规则计算、从价格读回的关系和直接条件检索。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -2468,21 +2430,28 @@
     },
     {
       "id": "F02",
-      "reader_question": "保持同一份记忆，中远段与整窗价位能否更准",
+      "reader_question": "过去范围改变时如何描述相同路径",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "development_closed",
-      "current_role": "保持同一份记忆，中远段与整窗价位能否更准",
-      "implementation": "experiments/20261215_price_consensus_v1",
-      "execution": "completed_2x6144x3_heads",
-      "conclusion": "中段价位和同位四价峰谷共同命中改善。平滑损伤真实转折的召回。",
+      "current_status": "closed_arithmetic_no_promotion",
+      "current_role": "过去范围改变时如何描述相同路径",
+      "implementation": "experiments/20261215_range_reentry_v1",
+      "execution": "computed_arrays_no_optimization",
+      "conclusion": "同一观察段换参照，122 处过程改变。仅改价格网格无法同时守住转折与价位。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+      "review": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
         "implementation": "experiments/20261215_event_memory_v3",
         "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
         "execution": "completed_4x12288"
+      },
+      "closed_consensus_648999be": {
+        "reader_question": "保持同一份记忆，中远段与整窗价位能否更准",
+        "conclusion": "中段价位和同位四价峰谷共同命中改善。平滑损伤真实转折的召回。",
+        "implementation": "experiments/20261215_price_consensus_v1",
+        "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+        "execution": "completed_2x6144x3_heads"
       }
     },
     {
@@ -2510,21 +2479,28 @@
     },
     {
       "id": "F05",
-      "reader_question": "局部行参与共同定价能否修正粗层限制",
+      "reader_question": "同一状态能否按不同参考字段复用",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "development_closed",
-      "current_role": "局部行参与共同定价能否修正粗层限制",
-      "implementation": "experiments/20261215_price_consensus_v1",
-      "execution": "completed_2x6144x3_heads",
-      "conclusion": "相对只看旧报价，额外读取记忆降低中段误差 20.41% / 14.86%。放开两处收盘有独立价值。",
+      "current_status": "closed_arithmetic_no_promotion",
+      "current_role": "同一状态能否按不同参考字段复用",
+      "implementation": "experiments/20261215_range_reentry_v1",
+      "execution": "computed_arrays_no_optimization",
+      "conclusion": "固定距离会遇到相反排序。504 字节的区间序码已足以回答大量已知对齐问题。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+      "review": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
         "implementation": "experiments/20261215_event_memory_v3",
         "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
         "execution": "completed_4x12288"
+      },
+      "closed_consensus_648999be": {
+        "reader_question": "局部行参与共同定价能否修正粗层限制",
+        "conclusion": "相对只看旧报价，额外读取记忆降低中段误差 20.41% / 14.86%。放开两处收盘有独立价值。",
+        "implementation": "experiments/20261215_price_consensus_v1",
+        "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+        "execution": "completed_2x6144x3_heads"
       }
     },
     {
@@ -2584,21 +2560,28 @@
     },
     {
       "id": "F11",
-      "reader_question": "额外读取状态能否超过单用旧报价的后处理",
+      "reader_question": "直接按向量距离找历史是否更有用",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "development_closed",
-      "current_role": "额外读取状态能否超过单用旧报价的后处理",
-      "implementation": "experiments/20261215_price_consensus_v1",
-      "execution": "completed_2x6144x3_heads",
-      "conclusion": "召回保护未过，价位误差高于 DCT，保留机制发现，停止配方，最终留出封存。",
+      "current_status": "closed_arithmetic_no_promotion",
+      "current_role": "直接按向量距离找历史是否更有用",
+      "implementation": "experiments/20261215_range_reentry_v1",
+      "execution": "computed_arrays_no_optimization",
+      "conclusion": "过程向量对同方向同类历史排序约 54%，没有达到比原四价和次序码多 5 个百分点的条件。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+      "review": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
         "implementation": "experiments/20261215_event_memory_v3",
         "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md",
         "execution": "completed_4x12288"
+      },
+      "closed_consensus_648999be": {
+        "reader_question": "额外读取状态能否超过单用旧报价的后处理",
+        "conclusion": "召回保护未过，价位误差高于 DCT，保留机制发现，停止配方，最终留出封存。",
+        "implementation": "experiments/20261215_price_consensus_v1",
+        "review": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+        "execution": "completed_2x6144x3_heads"
       }
     },
     {
@@ -2615,18 +2598,14 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "frozen_consensus_development_review",
-    "implementation": "experiments/20261215_price_consensus_v1",
-    "release_sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba",
-    "real_cuda_result": true,
+    "topic": "range_reentry_arithmetic",
+    "implementation": "experiments/20261215_range_reentry_v1",
+    "release_sha256": "3a506ee5d81fa694d0b94ca469562ee54ef9306e1f0dc80fd3c293342345eb80",
+    "real_cuda_result": false,
     "old_experiments_modified": false,
-    "launch_audit": {
-      "path": "experiments/20261215_price_consensus_v1/reports/20261215_cpu_readiness/audit.json",
-      "sha256": "3f40b2dd4c433387f6e3e52cfd3399e7c6769bb026599ebbe2d4a71d0cc517b5"
-    },
     "review": {
-      "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
-      "sha256": "a990ffe83e77a208ad482e0a81f3b742cf9a701d54abe76d8ae7f76c3cfd8736"
+      "path": "experiments/20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md",
+      "sha256": "61cbfc23cd10c94b0e94161a6f7429b84e59ac17d0514b3630a1d234f6ff66ec"
     }
   },
   "previous_work_mode_20261206": {
@@ -9785,5 +9764,149 @@
     "old_experiment_modified": false,
     "off_instance_model_receipts_verified": false,
     "original_files_must_be_kept": true
+  },
+  "previous_frozen_consensus_648999be": {
+    "release": {
+      "path": "experiments/20261215_price_consensus_v1/release.json",
+      "sha256": "047645e2c6c4101a9a4558ecd09776f58b0167e9ef0385b76c655850b79602ba"
+    },
+    "result": {
+      "date": "2026-12-15",
+      "status": "development_reviewed",
+      "review": {
+        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/review.md",
+        "sha256": "a990ffe83e77a208ad482e0a81f3b742cf9a701d54abe76d8ae7f76c3cfd8736"
+      },
+      "audit": {
+        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/audit.json",
+        "sha256": "9298a828679443895de395178959032de171377df3ea0d30adfc8f864dfcc142"
+      },
+      "scores": {
+        "path": "experiments/20261215_price_consensus_v1/reports/20261215_development_648999be/recomputed.json",
+        "sha256": "7af44b657b37ea7c0f9d424dc1bf844adcf284e906b249f5bf308265538a9887"
+      },
+      "review_package": {
+        "path": "/Users/bardan/Downloads/consensus-review.tar.gz",
+        "sha256": "648999be6053100eab7a5fc7cac86907dc8fd69152e51f2892a8813c6a4e5639"
+      },
+      "receipt": {
+        "path": "/Users/bardan/Downloads/consensus-review.tar.gz.json",
+        "sha256": "ed1857f00eee796cd0e4d3f66512a1fb78e42b25676f19139dbb637267476c7c"
+      },
+      "clean_restore_reported": true,
+      "weights_off_instance": false,
+      "conclusion": "not_passed",
+      "checks": {
+        "beats_simple_price": false,
+        "endpoint_value": true,
+        "extra_embedding_value": true,
+        "improves_price": true,
+        "joint_better": true,
+        "level_guard": true,
+        "supported": true,
+        "tail_guard": true,
+        "turn_guard": false,
+        "useful_repair": false
+      },
+      "holdout": "sealed"
+    },
+    "prior_snapshot": "https://github.com/BardanYu2025/obson/blob/cf1874d67a5ebb67afb1d2dae58ec9ac754d10d3/docs/babel/BABEL_ROADMAP.json",
+    "budget": {
+      "device": "single AutoDL CUDA BF16, same PRO 6000 recommended for exact replay",
+      "wall_seconds": null,
+      "seeds": [
+        42,
+        43
+      ],
+      "arms": [
+        "price",
+        "locked",
+        "free"
+      ],
+      "updates_per_run": 6144,
+      "batch": 32,
+      "parent_windows_per_seed": 196608,
+      "all_tasks_each_update": true,
+      "task_labels": [
+        "price",
+        "interval_displacement",
+        "two_closes",
+        "motion_turn",
+        "quiet_motion"
+      ],
+      "weights": [
+        0.35,
+        0.2,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "checkpoint_every": 256,
+      "selected_step": 6144,
+      "total_reader_updates": 36864,
+      "shared_frozen_forward_batches": 12288,
+      "warmup": 256,
+      "lr_peak": 0.0005,
+      "exposure_sha256": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff"
+    },
+    "archive": {
+      "action": "keep_old_assets_pending_off_instance_checks_and_define_conditional_reuse_gate",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "同等存储下能否通过同一份状态，按问题读出非对齐区间的幅度、顺序、持续，并直接检索相似历史？",
+      "automatic_training": false,
+      "automatic_holdout": false
+    }
+  },
+  "conditional_memory_proposal_20261215": {
+    "status": "idea_only_no_training",
+    "state_bytes": 512,
+    "shape": [
+      256
+    ],
+    "query": "reference, observation, field, relation; no price label supplied",
+    "controls": [
+      "frozen root",
+      "pooled intervals",
+      "full state resource reference",
+      "close ordinal ranking",
+      "504-byte ranks with block high/low",
+      "equal capacity continuous baseline"
+    ],
+    "questions": [
+      "nonaligned relation retrieval",
+      "continuous price and amplitude",
+      "untrained chronological composition"
+    ],
+    "require_before_gpu": [
+      "two seed paired guardrails",
+      "meaningful gap vs strong equal budget baselines",
+      "verify availability of unseen task combinations",
+      "separate reversal and stable controls"
+    ],
+    "tentative_gains": {
+      "search_points": 5,
+      "relative_error": 0.1
+    }
   }
 }

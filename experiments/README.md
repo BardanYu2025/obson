@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[固定记忆后联合修正价位](20261215_price_consensus_v1/README.md)。原过程模型只读。两个种子各比较三种读法，另做同权重约束检查。[判据](20261215_price_consensus_v1/DECISION.md) · [上机前证据](20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md)。[两种子开发集已结案](20261215_price_consensus_v1/reports/20261215_development_648999be/review.md)。额外读取记忆与放开两处收盘均有收益，逐根平滑损伤真实转折召回，正式候选不晋级，完整模型离机核验待办。
+最新为[换参照与跨品种检索](20261215_range_reentry_v1/README.md)。[开发数据复核完成](20261215_range_reentry_v1/reports/20261215_development_arithmetic/review.md)，无 GPU 训练。固定相似排序无法覆盖相互矛盾的提问。待验证按问题读同一份状态。
+
+此前为[固定记忆后联合修正价位](20261215_price_consensus_v1/README.md)。原过程模型只读。两个种子各比较三种读法，另做同权重约束检查。[判据](20261215_price_consensus_v1/DECISION.md) · [上机前证据](20261215_price_consensus_v1/reports/20261215_cpu_readiness/review.md)。[两种子开发集已结案](20261215_price_consensus_v1/reports/20261215_development_648999be/review.md)。额外读取记忆与放开两处收盘均有收益，逐根平滑损伤真实转折召回，正式候选不晋级，完整模型离机核验待办。
 
 已归档的[单行价格与先后、持续和反复](20261215_event_memory_v3/README.md)。四路训练已完成。[开发结果与备份范围](20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md)显示过程题和局部峰谷有改善，价格保护未过，停止该配方。完整模型离机回执待核。[事前判据](20261215_event_memory_v3/DECISION.md)
 
