@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261215_cross_fit_design",
+  "current_iteration": "20261215_crossfit_screen_v1_2a7ac269",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,24 +834,28 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "明确价格、局部形状与过程事实；拟用逐根低比特状态、交叉线性读出与同时混训，检验换样本后的可读性。只完成原始样本算术及方案，未验证新架构。",
+  "current_iteration_scope": "单层 CPU 合成模型八组完成。交叉监督无一致增益，量化碰撞和价格读取均发现损失。停止此组合，未启动真实训练。",
   "current_work_mode": {
-    "mode": "design_only_existing_sample_arithmetic",
+    "mode": "closed_cpu_synthetic_only",
     "training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
-    "new_training_queued": false
+    "new_training_queued": false,
+    "synthetic_implementation": true,
+    "formal_training_code": false
   },
-  "active_phase": "design_unlocked_no_cuda_entry",
+  "active_phase": "closed_synthetic_stop_no_cuda",
   "active_order": [],
   "active_training_budget": {
     "real_updates": 0,
     "active_cuda": false,
     "formal_scheduled": false,
-    "authorized_gpu_hours": 0
+    "authorized_gpu_hours": 0,
+    "synthetic_completed_runs": 8,
+    "synthetic_updates_per_run": 384
   },
   "next_after_active": {
-    "action": "review proposal before any new implementation",
+    "action": "stop this recipe. No tuning or CUDA launch",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -892,7 +896,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在同样的价格、过程、差值和配对任务下，跨样本考核临时线性读出是否增强冻结复用？",
+    "research_question_if_reopened": "同一份保存状态能否让最终价位路径保住已可读的局部变化，同时避免误报并保留换题能力？",
     "automatic_training": false,
     "automatic_holdout": false
   },
@@ -906,12 +910,16 @@
   "current_reference": {
     "previous_experiment": "experiments/20261215_disjoint_readback_v1",
     "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
-    "current_experiment": null,
+    "current_experiment": "experiments/20261215_crossfit_screen_v1",
     "no_current_scientific_result": true,
-    "release": null,
-    "audit": "docs/babel/BABEL_ROADMAP.json#/review",
-    "commit": null,
-    "scope": "design-only, no new training, historical CPU evidence separately retained"
+    "release": {
+      "path": "experiments/20261215_crossfit_screen_v1/release.json",
+      "sha256": "2a7ac26996d7588121755bf696fb0347fa8d9dc6486188bbc6e028c8552201fc"
+    },
+    "audit": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/audit.json",
+    "commit": "645c3e084f74ade7371c30e3cb0d2ce7d1daddbf",
+    "scope": "synthetic CPU screen only, no market model result",
+    "synthetic_review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -960,16 +968,16 @@
       "path": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
     },
     "architecture_decisions": {
-      "head": "20261215_cross_fit_design",
-      "roadmap_anchor": "cross-fit-plan"
+      "head": "20261215_crossfit_screen_v1_2a7ac269",
+      "roadmap_anchor": "cross-fit-result"
     },
-    "current_review_anchor": "cross-fit-plan",
+    "current_review_anchor": "cross-fit-result",
     "reader_guide": {
-      "stages": "cross-fit-plan",
+      "stages": "cross-fit-result",
       "architecture": "cross-fit-plan",
       "execution": "no active GPU entry",
-      "acceptance": "cross-fit-plan",
-      "previous_evidence": "disjoint-proposal"
+      "acceptance": "cross-fit-result",
+      "previous_evidence": "cross-fit-plan"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -1013,184 +1021,123 @@
       "stage": 6,
       "deliverable": "逐根状态和跨样本训练的结构推演",
       "status": "design_only"
+    },
+    {
+      "stage": 7,
+      "deliverable": "逐根硬量化与交叉监督合成验证",
+      "status": "completed_gate_not_met"
+    },
+    {
+      "stage": 8,
+      "deliverable": "相邻行可读性和原解码差异复算",
+      "status": "post_hoc_diagnostic_only"
     }
   ],
   "execution_gates": [
-    "GPU study has no training code release yet",
+    "This synthetic recipe is closed. No current GPU implementation.",
     "require independent frozen implementation, synthetic separation, same initialization and matched schedule",
     "require user CUDA preflight with resource plan and checkpoint replay",
     "only user launches training, no automatic holdout or extra updates"
   ],
   "current_plan": {
-    "status": "design_unlocked_no_cuda_entry",
-    "roadmap_anchor": "cross-fit-plan",
+    "status": "closed_synthetic_stop_no_cuda",
+    "roadmap_anchor": "cross-fit-result",
     "formal_implementation": false,
     "plan_locked": false,
-    "proposed_state": {
-      "positions": 512,
-      "learned_channels": 4,
-      "bits_each": 2,
-      "bytes": 512,
-      "bitpack_required": true,
-      "anchor_extra": true
+    "synthetic_gate_locked": true,
+    "advance": false,
+    "prior_design": "cross-fit-plan",
+    "experiment": "experiments/20261215_crossfit_screen_v1",
+    "review": {
+      "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
+      "sha256": "e40edcb4d1030a590cd9db0781f2a5b6ff87c72c77bd7c89e1c2c2ff1df6be67"
     },
-    "candidate_comparison": "same differentiable ridge heads. train on within-group versus cross-group readout error. Both groups keep all tasks.",
-    "joint_tasks": [
-      "OHLC and local geometry",
-      "cross-sample structural readout",
-      "disjoint observation pairing with masking",
-      "full delta to de-anchored 4-price changes",
-      "aligned 511-bar overlap"
-    ],
-    "arithmetic": {
-      "case": {
-        "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/case.json",
-        "sha256": "9cf753f55df3e17935c837521d85d136918885299505034c1803baaf5bf2d2fa"
+    "decision": {
+      "path": "experiments/20261215_crossfit_screen_v1/DECISION.md",
+      "sha256": "ca327f094c1c49010f74b44f4e165cb7018f1c4566e0d49c0568753894a42d8c"
+    },
+    "score": {
+      "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/score.json",
+      "sha256": "4a3e7825520012f94322155be2af058051bf716830ee743ed40db544e5fcd7aa"
+    },
+    "posthoc": [
+      {
+        "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/loss_location.json",
+        "sha256": "7b8a1e235791af44ec2301f4befaeec727b88253b4103aed10710d282d9234de"
       },
-      "sampling": {
-        "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/market.json",
-        "sha256": "4c1aff28b5aae0e7dd8800c4d1c6bcac87b9cb6b1e5ca113960dddec82d9e996"
-      },
-      "prior": {
-        "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
-        "sha256": "4d0d6b8ad511515839b11ddf5800a9f5152be7139d206d6995927d74e4e0f53e"
-      },
-      "source_calculation": "Recomputed from existing paired addresses only. Upper/lower close runs strictly above/below first open. Log bp ordered excursions rounded to 6 decimals for arithmetic comparators. Linear comparisons use paired differences scaled by train standard deviation, ridge penalty 0.01*n, no intercept, tie 0.5.",
-      "fields": [
-        "drawdown",
-        "rally",
-        "above_total",
-        "above_entries",
-        "above_longest",
-        "below_total",
-        "below_entries",
-        "below_longest"
-      ],
-      "train": {
-        "signature": "f3c3797921fe8e37ead4b102b68b0c31a08a3d282bdc77747a50ee5180981d76",
-        "pairs": 942,
-        "any_difference": 939,
-        "field_differences": [
-          819,
-          807,
-          736,
-          620,
-          714,
-          746,
-          641,
-          742
-        ],
-        "slide_available": 2047,
-        "sliding_whole_changed": [
-          96,
-          116,
-          1793,
-          1294,
-          1553,
-          1742,
-          1317,
-          1535
-        ]
-      },
-      "development": {
-        "signature": "e4cb3cb1a3566156069dc20f4c4a73f7a9715578837885278054c7fac995fa2d",
-        "pairs": 4424,
-        "any_difference": 4418,
-        "field_differences": [
-          3901,
-          3966,
-          3495,
-          2923,
-          3466,
-          3505,
-          2947,
-          3495
-        ],
-        "full_rank_single": 442,
-        "full_rank_pair": 1945,
-        "rank_definition": "8 time-bin rows against 64 slots, based on integer left-closed address overlap. Pair uses horizontal concatenation as supports do not share slots.",
-        "rank_single": [
-          581,
-          4107,
-          2011,
-          1085,
-          622,
-          442
-        ],
-        "rank_pair": [
-          38,
-          281,
-          136,
-          1006,
-          1018,
-          1945
-        ],
-        "rank_order": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "oracle_label_transfer": {
-          "high": 0.6493083807973963,
-          "duration": 0.728112840466926
-        }
-      },
-      "basis_check": {
-        "rows_per_side": 80,
-        "dimensions": 32,
-        "targets": 8,
-        "rng": 1812,
-        "max_abs_difference_upper_bound": 1e-12,
-        "scope": "centered isotropic ridge on continuous readout features only"
+      {
+        "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/local_change.json",
+        "sha256": "d80fb0028f19848a99066eb574d4e2b443ee0916f6fab5509bb0394ffe2ccdeb"
       }
+    ],
+    "receipt": {
+      "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/receipt.json",
+      "sha256": "291587291a2d318c45c36cc243a6e3c6568380c25e6ee0e37a35e161e2b213a8"
+    },
+    "tested": {
+      "width": 16,
+      "layers": 1,
+      "positions": 512,
+      "channels": 4,
+      "storage_bytes": [
+        512,
+        8192
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "steps": 384,
+      "joint_tasks": [
+        "OHLC and local geometry",
+        "cross-sample structural readout",
+        "disjoint observation pairing with masking",
+        "full delta to de-anchored 4-price changes",
+        "aligned 511-bar overlap"
+      ]
     },
     "unresolved": [
-      "quantization error and saturation",
-      "preflight and execution budget",
-      "paired sample isolation",
-      "stability, calibration and gate finalization"
+      "Price and change readout coupling is a hypothesis only. Structural transfer beyond equal storage references is open.",
+      "No market training, timing, deployment or holdout conducted."
     ]
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "规定目标事实和评价，保留可学习坐标。",
-      "remaining": "规则学习与迁移分别验，尚无新效果。"
+      "evidence": "分开评估保存后的换题、价格及对齐。按未过判据停。",
+      "remaining": "没有市场能力晋级。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "旧草案线性覆盖秩由真实地址重算，逐根 4×2 位方案名义同字节。",
-      "remaining": "待实测有效秩、硬量化和独立回读，不推断信息无损。"
+      "evidence": "实打包 512 字节。相同片段字节与四系数差分均复核。",
+      "remaining": "仅测试 16 维一层。128 维六层只测前后向。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "两组均拟同时学习保真、过程、配对和滑窗，提出可微岭回归的自读/交叉比较。",
-      "remaining": "仅设计，梯度尺度、数值稳健性与因果隔离仍需检验。"
+      "evidence": "八组同流，同种子初值与校准一致。同步计算五项内容，384 步末步恢复。",
+      "remaining": "固定资源代理未验证训练上限。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "沿用真实高低先后与换阈值持续样本。显式过程答案已作算术参照。",
-      "remaining": "开发期已复用，不能称独立检验。新判据未锁。"
+      "evidence": "1997 对有效高点题，独立重算 8 组各 2048 个高点预判。未过冻结判据。",
+      "remaining": "事后涨跌读取不能作为新模型选优标准。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "复核真实样本地址摘要和训练窗口可滑动性。仅用已核验缓存，未打开留出。",
-      "remaining": "区别同四价子群与自然流量。"
+      "evidence": "独立模拟父窗，四价同汇总，两窗重对齐。",
+      "remaining": "不模拟真实品种、时间分割或合约交易日。"
     },
     "engineering": {
-      "status": "open",
-      "evidence": "未实现或运行新网络，无新 GPU 入口。",
-      "remaining": "需要另行批准独立实现和预检。"
+      "status": "pass_for_scope",
+      "evidence": "发布版本 645c3e0，10 项测试，八组新进程恢复，本地合成包逐项核验。",
+      "remaining": "旧真实模型离机核验仍待完成。"
     }
   },
   "design_rationale": {
-    "data": "独立开发窗，固定训练区早期候选。",
-    "architecture": "聚合前保留段内地址。两类聚合写入分离，用数学起点保护。",
-    "training": "合成原型过最低通路检查，幅度相对数学起点变差。未证实真实训练会改进。",
-    "evaluation": "相同容量比两项最强参照，保护较远历史、条件变与不变、尾部误差。"
+    "data": "本次使用独立模拟父窗分开拟合与评测。",
+    "architecture": "逐根地址仍可能在量化后失去局部区别。",
+    "training": "交叉监督换题结果方向不一致。",
+    "evaluation": "用同状态相邻地址变化核对价格回放，保留简单同容量对照。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -2443,13 +2390,13 @@
       "id": "F01",
       "reader_question": "能否从另批行情的小样本读法学会结构",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "proposal_only",
+      "current_status": "closed_synthetic_stop_recipe",
       "current_role": "能否从另批行情的小样本读法学会结构",
-      "implementation": null,
-      "execution": "not_executed",
-      "conclusion": "完成设计与旧样本复算，无新模型结果。",
+      "implementation": "experiments/20261215_crossfit_screen_v1",
+      "execution": "cpu_synthetic_only",
+      "conclusion": "交叉组高点增益 +2.05、−1.33 个百分点，未通过。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan",
+      "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2478,19 +2425,27 @@
         "execution": "synthetic_and_arithmetic_only",
         "conclusion": "两种子合成配对通过，写入独立收益未证。",
         "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md"
+      },
+      "prior_crossfit_proposal": {
+        "current_status": "proposal_only",
+        "reader_question": "能否从另批行情的小样本读法学会结构",
+        "implementation": null,
+        "execution": "not_executed",
+        "conclusion": "完成设计与旧样本复算，无新模型结果。",
+        "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
       }
     },
     {
       "id": "F02",
       "reader_question": "逐根地址能否改善切口与细节",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "proposal_only",
+      "current_status": "closed_synthetic_stop_recipe",
       "current_role": "逐根地址能否改善切口与细节",
-      "implementation": null,
-      "execution": "not_executed",
-      "conclusion": "完成设计与旧样本复算，无新模型结果。",
+      "implementation": "experiments/20261215_crossfit_screen_v1",
+      "execution": "cpu_synthetic_only",
+      "conclusion": "两组字节交叉均未命中同位峰谷。浮点状态中可读的局部涨跌有一部分未被原价格头利用。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan",
+      "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2533,19 +2488,27 @@
         "execution": "synthetic_and_arithmetic_only",
         "conclusion": "4424 对真实样本存在可读顺序信号。",
         "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md"
+      },
+      "prior_crossfit_proposal": {
+        "current_status": "proposal_only",
+        "reader_question": "逐根地址能否改善切口与细节",
+        "implementation": null,
+        "execution": "not_executed",
+        "conclusion": "完成设计与旧样本复算，无新模型结果。",
+        "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
       }
     },
     {
       "id": "F03",
       "reader_question": "滑窗同槽差值与共同历史能否兼顾",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "proposal_only",
+      "current_status": "closed_synthetic_stop_recipe",
       "current_role": "滑窗同槽差值与共同历史能否兼顾",
-      "implementation": null,
-      "execution": "not_executed",
-      "conclusion": "完成设计与旧样本复算，无新模型结果。",
+      "implementation": "experiments/20261215_crossfit_screen_v1",
+      "execution": "cpu_synthetic_only",
+      "conclusion": "字节交叉两种子移窗后高点改判 10.07% 和 9.01%。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan",
+      "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
       "previous_before_disjoint": {
         "current_status": "development_closed",
         "reader_question": "相邻形态行差值能否读出停留比例变化",
@@ -2561,6 +2524,14 @@
         "execution": "not_run",
         "conclusion": "本次合成未测相邻窗，仅列为上机保护。",
         "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md"
+      },
+      "prior_crossfit_proposal": {
+        "current_status": "proposal_only",
+        "reader_question": "滑窗同槽差值与共同历史能否兼顾",
+        "implementation": null,
+        "execution": "not_executed",
+        "conclusion": "完成设计与旧样本复算，无新模型结果。",
+        "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
       }
     },
     {
@@ -2578,13 +2549,13 @@
       "id": "F05",
       "reader_question": "同一字节预算下量化代价多大",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "proposal_only",
+      "current_status": "closed_synthetic_stop_recipe",
       "current_role": "同一字节预算下量化代价多大",
-      "implementation": null,
-      "execution": "not_executed",
-      "conclusion": "完成设计与旧样本复算，无新模型结果。",
+      "implementation": "experiments/20261215_crossfit_screen_v1",
+      "execution": "cpu_synthetic_only",
+      "conclusion": "1997 对非平局高点题有 106 和 280 对片段在打包后完全相同。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan",
+      "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -2627,6 +2598,14 @@
         "execution": "synthetic_and_arithmetic_only",
         "conclusion": "同预算最高价次序规则能解决单题。",
         "review": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md"
+      },
+      "prior_crossfit_proposal": {
+        "current_status": "proposal_only",
+        "reader_question": "同一字节预算下量化代价多大",
+        "implementation": null,
+        "execution": "not_executed",
+        "conclusion": "完成设计与旧样本复算，无新模型结果。",
+        "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
       }
     },
     {
@@ -2688,13 +2667,13 @@
       "id": "F11",
       "reader_question": "冻结后换字段和换阈值能否复用",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "proposal_only",
+      "current_status": "closed_synthetic_stop_recipe",
       "current_role": "冻结后换字段和换阈值能否复用",
-      "implementation": null,
-      "execution": "not_executed",
-      "conclusion": "完成设计与旧样本复算，无新模型结果。",
+      "implementation": "experiments/20261215_crossfit_screen_v1",
+      "execution": "cpu_synthetic_only",
+      "conclusion": "同容量简单四根合成高点先后 73.61%，胜过两组字节交叉模型。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan",
+      "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -2737,6 +2716,14 @@
         "execution": "synthetic_and_arithmetic_only",
         "conclusion": "无稳定合成优势，真实配对梯度验证尚未实现。",
         "review": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md"
+      },
+      "prior_crossfit_proposal": {
+        "current_status": "proposal_only",
+        "reader_question": "冻结后换字段和换阈值能否复用",
+        "implementation": null,
+        "execution": "not_executed",
+        "conclusion": "完成设计与旧样本复算，无新模型结果。",
+        "review": "docs/babel/BABEL_ROADMAP.md#cross-fit-plan"
       }
     },
     {
@@ -2753,12 +2740,16 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "20261215_cross_fit_design",
+    "topic": "20261215_crossfit_screen_v1_2a7ac269",
     "real_cuda_result": false,
     "old_experiments_modified": false,
     "review": {
+      "path": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md",
+      "sha256": "e40edcb4d1030a590cd9db0781f2a5b6ff87c72c77bd7c89e1c2c2ff1df6be67"
+    },
+    "roadmap": {
       "path": "docs/babel/BABEL_ROADMAP.md",
-      "sha256": "2610a72caea056b068253cafa6450c92dc4403329ba30c8cd037925939151bb2"
+      "sha256": "25a1fa427f44e794671c5565b5788e8daf0863516f3ebaa79a25fb065e234aa1"
     }
   },
   "previous_work_mode_20261206": {
@@ -10521,6 +10512,190 @@
       "remote_operation": false,
       "assistant_started_real_training": false,
       "new_training_queued": false
+    }
+  },
+  "previous_cross_fit_proposal_20261215": {
+    "current_plan": {
+      "status": "design_unlocked_no_cuda_entry",
+      "roadmap_anchor": "cross-fit-plan",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "proposed_state": {
+        "positions": 512,
+        "learned_channels": 4,
+        "bits_each": 2,
+        "bytes": 512,
+        "bitpack_required": true,
+        "anchor_extra": true
+      },
+      "candidate_comparison": "same differentiable ridge heads. train on within-group versus cross-group readout error. Both groups keep all tasks.",
+      "joint_tasks": [
+        "OHLC and local geometry",
+        "cross-sample structural readout",
+        "disjoint observation pairing with masking",
+        "full delta to de-anchored 4-price changes",
+        "aligned 511-bar overlap"
+      ],
+      "arithmetic": {
+        "case": {
+          "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/case.json",
+          "sha256": "9cf753f55df3e17935c837521d85d136918885299505034c1803baaf5bf2d2fa"
+        },
+        "sampling": {
+          "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/market.json",
+          "sha256": "4c1aff28b5aae0e7dd8800c4d1c6bcac87b9cb6b1e5ca113960dddec82d9e996"
+        },
+        "prior": {
+          "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
+          "sha256": "4d0d6b8ad511515839b11ddf5800a9f5152be7139d206d6995927d74e4e0f53e"
+        },
+        "source_calculation": "Recomputed from existing paired addresses only. Upper/lower close runs strictly above/below first open. Log bp ordered excursions rounded to 6 decimals for arithmetic comparators. Linear comparisons use paired differences scaled by train standard deviation, ridge penalty 0.01*n, no intercept, tie 0.5.",
+        "fields": [
+          "drawdown",
+          "rally",
+          "above_total",
+          "above_entries",
+          "above_longest",
+          "below_total",
+          "below_entries",
+          "below_longest"
+        ],
+        "train": {
+          "signature": "f3c3797921fe8e37ead4b102b68b0c31a08a3d282bdc77747a50ee5180981d76",
+          "pairs": 942,
+          "any_difference": 939,
+          "field_differences": [
+            819,
+            807,
+            736,
+            620,
+            714,
+            746,
+            641,
+            742
+          ],
+          "slide_available": 2047,
+          "sliding_whole_changed": [
+            96,
+            116,
+            1793,
+            1294,
+            1553,
+            1742,
+            1317,
+            1535
+          ]
+        },
+        "development": {
+          "signature": "e4cb3cb1a3566156069dc20f4c4a73f7a9715578837885278054c7fac995fa2d",
+          "pairs": 4424,
+          "any_difference": 4418,
+          "field_differences": [
+            3901,
+            3966,
+            3495,
+            2923,
+            3466,
+            3505,
+            2947,
+            3495
+          ],
+          "full_rank_single": 442,
+          "full_rank_pair": 1945,
+          "rank_definition": "8 time-bin rows against 64 slots, based on integer left-closed address overlap. Pair uses horizontal concatenation as supports do not share slots.",
+          "rank_single": [
+            581,
+            4107,
+            2011,
+            1085,
+            622,
+            442
+          ],
+          "rank_pair": [
+            38,
+            281,
+            136,
+            1006,
+            1018,
+            1945
+          ],
+          "rank_order": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "oracle_label_transfer": {
+            "high": 0.6493083807973963,
+            "duration": 0.728112840466926
+          }
+        },
+        "basis_check": {
+          "rows_per_side": 80,
+          "dimensions": 32,
+          "targets": 8,
+          "rng": 1812,
+          "max_abs_difference_upper_bound": 1e-12,
+          "scope": "centered isotropic ridge on continuous readout features only"
+        }
+      },
+      "unresolved": [
+        "quantization error and saturation",
+        "preflight and execution budget",
+        "paired sample isolation",
+        "stability, calibration and gate finalization"
+      ]
+    },
+    "current_iteration": "20261215_cross_fit_design",
+    "revision_record": {
+      "date": "2026-12-15",
+      "topic": "20261215_cross_fit_design",
+      "real_cuda_result": false,
+      "old_experiments_modified": false,
+      "review": {
+        "path": "docs/babel/BABEL_ROADMAP.md",
+        "sha256": "2610a72caea056b068253cafa6450c92dc4403329ba30c8cd037925939151bb2"
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "规定目标事实和评价，保留可学习坐标。",
+        "remaining": "规则学习与迁移分别验，尚无新效果。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "旧草案线性覆盖秩由真实地址重算，逐根 4×2 位方案名义同字节。",
+        "remaining": "待实测有效秩、硬量化和独立回读，不推断信息无损。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "两组均拟同时学习保真、过程、配对和滑窗，提出可微岭回归的自读/交叉比较。",
+        "remaining": "仅设计，梯度尺度、数值稳健性与因果隔离仍需检验。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "沿用真实高低先后与换阈值持续样本。显式过程答案已作算术参照。",
+        "remaining": "开发期已复用，不能称独立检验。新判据未锁。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "复核真实样本地址摘要和训练窗口可滑动性。仅用已核验缓存，未打开留出。",
+        "remaining": "区别同四价子群与自然流量。"
+      },
+      "engineering": {
+        "status": "open",
+        "evidence": "未实现或运行新网络，无新 GPU 入口。",
+        "remaining": "需要另行批准独立实现和预检。"
+      }
+    },
+    "design_rationale": {
+      "data": "独立开发窗，固定训练区早期候选。",
+      "architecture": "聚合前保留段内地址。两类聚合写入分离，用数学起点保护。",
+      "training": "合成原型过最低通路检查，幅度相对数学起点变差。未证实真实训练会改进。",
+      "evaluation": "相同容量比两项最强参照，保护较远历史、条件变与不变、尾部误差。"
     }
   }
 }

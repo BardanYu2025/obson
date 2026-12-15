@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前结构与训练推演](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,27 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="cross-fit-result"></a>
+
+## 当前结论｜逐根地址保留了，局部变化仍可能消失
+
+**12 月 15 日，停止这套组合，不上 GPU。** [独立实验](../../experiments/20261215_crossfit_screen_v1/README.md) · [事前判据](../../experiments/20261215_crossfit_screen_v1/DECISION.md) · [八组结果与事后定位](../../experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md)。本次跑完了缩小到单层、16 维的 CPU 合成检查，没有训练真实行情。下面的六层模型仍是设计。
+
+**要记住什么可以固定，怎样存仍交给模型学。** 先教价格、最大回落与反弹、在开盘价上下停留多久、反复几次。然后拿掉训练用读头，让模型比较两段四价汇总完全相同的行情，回答哪一段更早到顶。这个问题要求分清内部次序。
+
+| 核对内容 | 新证据 | 对设计的影响 |
+|---|---|---|
+| 一种读法换一批样本是否更通用（F01、F11） | 相对在本批内学和答，高点先后两种子分别 +2.05、−1.33 个百分点。每四根合成四价的同容量参照达 73.61%，交叉组都只在 63% 左右 | 不把交叉监督定成默认方法。训练配对成功不代表换题成功 |
+| 不同的行情会在哪里变得相同（F02、F05） | 1,997 对有效题中，交叉组分别有 106 和 280 对在写成字节时丢掉了两个片段之间的全部逐行区别。八格取平均未新增完全相同对 | 停止这次每根四个两比特值的写法。没有推翻逐根地址或所有 512 字节方案 |
+| 价格头有没有用好状态（F02、F03） | 浮点交叉组从相邻行差值线性读取涨跌，相对猜不变的平方误差降低 42% 和 57%。原价格头输出的涨跌只降低 10% 和 9% | 同一状态有额外可读信息。保留局部差值核对，同时检查重建价位和滑窗一致性 |
+
+**接下来应验证什么。** 先把价格路径与已经能从状态读出的相邻变化放在同一尺度上。设 zₜ 是同一扇已收盘窗口内的第 t 行，四系数读取给出 dₜ=wᵀ(zₜ−zₜ₋₁)。只要 w 在窗内共享，任意区间的变化相加都严格等于 wᵀ(z末−z初)。因此可以直接把 wᵀzₜ 当作一条可检查的相对价格线，再让模型从同一状态估计价位修正 rₜ。最终收盘的变化就是 dₜ+rₜ−rₜ₋₁。这里和两次滑窗整串状态做差是两件事。
+
+某一边 |dₜ| 超过转折阈值 τ 时，若 |rₜ−rₜ₋₁| < |dₜ|−τ，该边修正后仍会保留方向并通过幅度门槛。两边都满足，原来读出的转折就能保住。这只是充分条件。简单读法也有误报，不能强迫所有判断都保留。需配对统计原本命中的转折丢了多少、原本虚报的修掉多少、价位是否漂移，同步核对未教问题。单纯写成加法允许修正项抵消全部信号，本身不提供保证。**这是待检验的结构假设。** 尚未选新模型，未排真实训练或追加调参。
+
 <a name="cross-fit-plan"></a>
 
-## 当前推演｜规定要保留的事实，让网络学习怎样存、怎样换题
+## 本轮原提案｜规定要保留的事实，让网络学习怎样存、怎样换题
 
 **2026 年 12 月 15 日，研究方案，尚无正式实现。** 目标是当每根 K 线收盘时，用同一个编码器得到一份可保存的历史状态。使用者应能检查价格、顺序、持续和反复，也能临时教一个很小的读出器回答新问题。此次只做旧样本重算、可识别性检查与设计。此前[互补观察提案](#disjoint-proposal)仍保留为候选，尚未执行。以下改动及判据供讨论，未批准开训。
 
