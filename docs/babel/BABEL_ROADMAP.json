@@ -137,7 +137,15 @@
       "path": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/audit.json",
       "sha256": "429a0b37bf0c343b1fca1723017edb57076768a1e9508dc506bf9dc3f6064244"
     },
-    "conclusion": "值得做一次固定预算开发对照，先由用户预检。整窗单行要独立受训和验收，过程、价格和复用分别判定。无真实模型成绩。"
+    "conclusion": "值得做一次固定预算开发对照，先由用户预检。整窗单行要独立受训和验收，过程、价格和复用分别判定。无真实模型成绩。",
+    "launch_review": {
+      "path": "experiments/20261215_event_memory_v3/reports/20261215_launch_audit/review.md",
+      "sha256": "341b73fb8c7ffaee1c4fd795b0831b3f2cad2af9745fa3a308dfb0ddf889beae"
+    },
+    "launch_audit": {
+      "path": "experiments/20261215_event_memory_v3/reports/20261215_launch_audit/audit.json",
+      "sha256": "85992a48955e79df3ef521c8fdf9ff705b109bf4eb0f4b63902230e48c8ba3ab"
+    }
   },
   "same_window_review_20261214": {
     "date": "2026-12-14",
@@ -1213,32 +1221,32 @@
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "分开判单行价格路径、出现位置、局部行补充与换题复用。",
+      "evidence": "独立读取、全树补充价值、冻结后复用分别验收，价格与语义没有交叉替代。",
       "remaining": "最终仍要验证新行情和新用途。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "整窗行可独立生成、解码和恢复。合成样本的其他 31 行置 NaN 后输出逐数相等。单行价格对局部行零直接梯度。",
+      "evidence": "核对 32 行排列和解码注入。2048 对训练区窗口仅用真比例和真父段反算，检验相邻窗对齐和九层二分。",
       "remaining": "共享参数，不能估计相对前版本的训练因果增益。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "价格双路等权纳入同一步。完整批次合成审计验证两种训练法的梯度。固定四对合成样本上两路价格损失均可下降。",
+      "evidence": "两个种子共用参数初值逐个配对，原始地址独立重算，校准与试更新不计入正式步数。",
       "remaining": "未实测 CUDA。两组均未证明能复原真实行情。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "同一配对窗比较单行、完整、错配、价格算术，另在一分钟比独立线性读取与未训练初值。另报随机命中期望。",
+      "evidence": "核对三个周期的配对地址，标签、区间和停止逻辑。各周期错配窗均有一次同块复用，目标与错配时间不重叠。",
       "remaining": "线性读取失败无法证明信息不存在。补评只作开发诊断。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "唯一行情库 44 个品种重建，四路同一采样流。2048 个训练期一分钟窗口做算术反例，未对最终留出打分。",
+      "evidence": "从唯一源用正式脚本 prepare 重建缓存，44 品种回执、目录、缓存全字节一致，三个周期各 65536 个训练父窗抽取。",
       "remaining": "样本不代表完全未见市场。15 分钟重复暴露较多。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "39 项合成与工程测试、独立包恢复、三周期合成评分、日志、发布指纹和采样流复核通过。",
+      "evidence": "检查 25 个运行模块和 2 个脚本，重跑 39 项测试、静态检查与发布守卫，确认发布版本与远端一致。",
       "remaining": "真实训练、CUDA 干净恢复和离机备份待核。"
     }
   },
@@ -2639,7 +2647,11 @@
     "implementation": "experiments/20261215_event_memory_v3",
     "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
     "real_cuda_result": "pending",
-    "old_experiments_modified": false
+    "old_experiments_modified": false,
+    "launch_audit": {
+      "path": "experiments/20261215_event_memory_v3/reports/20261215_launch_audit/audit.json",
+      "sha256": "85992a48955e79df3ef521c8fdf9ff705b109bf4eb0f4b63902230e48c8ba3ab"
+    }
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",

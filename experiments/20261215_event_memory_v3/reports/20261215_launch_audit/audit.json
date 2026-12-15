@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-15",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "独立读取、全树补充价值、冻结后复用分别验收，价格与语义没有交叉替代。",
+      "remaining": "最终仍要验证新行情和新用途。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "核对 32 行排列和解码注入。2048 对训练区窗口仅用真比例和真父段反算，检验相邻窗对齐和九层二分。",
+      "remaining": "共享参数，不能估计相对前版本的训练因果增益。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两个种子共用参数初值逐个配对，原始地址独立重算，校准与试更新不计入正式步数。",
+      "remaining": "未实测 CUDA。两组均未证明能复原真实行情。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "核对三个周期的配对地址，标签、区间和停止逻辑。各周期错配窗均有一次同块复用，目标与错配时间不重叠。",
+      "remaining": "线性读取失败无法证明信息不存在。补评只作开发诊断。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "从唯一源用正式脚本 prepare 重建缓存，44 品种回执、目录、缓存全字节一致，三个周期各 65536 个训练父窗抽取。",
+      "remaining": "样本不代表完全未见市场。15 分钟重复暴露较多。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "检查 25 个运行模块和 2 个脚本，重跑 39 项测试、静态检查与发布守卫，确认发布版本与远端一致。",
+      "remaining": "真实训练、CUDA 干净恢复和离机备份待核。"
+    }
+  },
+  "facts": {
+    "release": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
+    "commit": "aba3f15e90b1c298a6e616de32c6a8b64209ee94",
+    "common": {
+      "42": "d4bc42843ac0525247e1e43521e5a55cd219848b86c80d557bb24f70a18db851",
+      "43": "fdc4db570f461e74c9a72a5998cae8672da1f3d863b444bbe006e310e800fd2e"
+    },
+    "total": 196608,
+    "per_period": {
+      "1": 65536,
+      "5": 65536,
+      "15": 65536
+    },
+    "stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff",
+    "catalog": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539",
+    "panels": {
+      "1": {
+        "valid": 238,
+        "blocks": 27,
+        "unique_donors": 237,
+        "time_overlap": 0
+      },
+      "5": {
+        "valid": 95,
+        "blocks": 25,
+        "unique_donors": 94,
+        "time_overlap": 0
+      },
+      "15": {
+        "valid": 45,
+        "blocks": 8,
+        "unique_donors": 44,
+        "time_overlap": 0
+      }
+    },
+    "inverse_controls": {
+      "pairs": 2048,
+      "windows": 4096,
+      "bars_with_repeats": 2097152,
+      "flat_parents": 829,
+      "max_inverse_log_bp": 2.5579538487363607e-13,
+      "max_per_batch_price_loss_using_true_ratios": 5.272200242885456e-12,
+      "max_blocks_per_donor": {
+        "1": 1,
+        "5": 1,
+        "15": 1
+      }
+    },
+    "release_files": 54,
+    "source_lines": 5425,
+    "tests": 39,
+    "real_cuda": false,
+    "train_started": false,
+    "cache_rebuild": {
+      "products": 44,
+      "bars_sha256": "a1e53d74ebd36d685c738f98249fe5c8de997e62968d3f34d97825b3ebab11c1",
+      "receipt": "11dc1936e600ea7bdb6aef07abc6344747eed126a4e28798c4505754d392aa85"
+    }
+  },
+  "conclusion": "可进入用户执行的 CUDA 预检。冻结发布与训练预算不变，尚无真实模型成绩。"
+}

@@ -24,7 +24,7 @@
 
 ## 当前入口｜只保留整窗一行，能否读回中间行情
 
-**2026 年 12 月 15 日 · [预检、启动和恢复](../../experiments/20261215_event_memory_v3/README.md) · [单行判据与停止规则](../../experiments/20261215_event_memory_v3/DECISION.md#single-row) · [开训复核](../../experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md)**。建议只启动这一版。已完成 39 项本机测试和 44 品种数据复算。下一步由用户在 AutoDL 预检。GPU 实测和真实模型成绩仍待核。
+**2026 年 12 月 15 日 · [预检、启动和恢复](../../experiments/20261215_event_memory_v3/README.md) · [单行判据与停止规则](../../experiments/20261215_event_memory_v3/DECISION.md#single-row) · [开训复核](../../experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/review.md)**。[逐行复审与 AutoDL 命令](../../experiments/20261215_event_memory_v3/reports/20261215_launch_audit/review.md)。建议只启动这一版。已完成 39 项本机测试和 44 品种数据复算。下一步由用户在 AutoDL 预检。GPU 实测和真实模型成绩仍待核。
 
 1. **价格和过程各自判。** 同是 512 字节，训练期的余弦压缩只找回 3.69% 的原位峰谷，专存收盘涨跌的差分编码按定义全部找回。两者都没有证明能用一个向量回答新问题。[2,048 窗算术反例](../../experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/evidence.json)只说明两种评价不能互相替代。
 2. **让单行在训练时就独立负责。** 同一步，先拿整窗一行 256 个数还原 512 根，再用相同解码器读取全部 32 行。两份损失平均算入价格项。两组都改，原排序与过程监督对照、两种子和每路 12,288 步保留。四路只训练一次，不能据此推断相对上版训练的因果增益。
