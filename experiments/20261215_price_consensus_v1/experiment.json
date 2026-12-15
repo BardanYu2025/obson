@@ -1,0 +1,52 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261215_price_consensus_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261215_event_memory_v3",
+    "commit": "38fbac7a11683452183e485ee58e2c5caf0a8d7a",
+    "release_sha256": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
+    "impact": "Independent readers and paired scoring. Frozen event-42 and event-43 inference parameters, labels and sampling boundaries only. No reuse of mutable source, checkpoint optimizers or task heads."
+  },
+  "initialization": "Three independently optimized readers with identical initial parameters per seed. Original encoder and original price decoder are read only.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/score.py",
+    "export": "src/archive.py",
+    "inference": "src/fit.py",
+    "verify_restore": "src/cli.py",
+    "cpu_review": "tests/rehearse.py",
+    "archive": "src/assets.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/archive.py",
+    "src/assets.py",
+    "src/cli.py",
+    "src/fit.py",
+    "src/frozen.py",
+    "src/identity.py",
+    "src/reader.py",
+    "src/score.py"
+  ],
+  "data_manifests": [
+    "configs/parents.json",
+    "configs/protocol.json"
+  ]
+}
