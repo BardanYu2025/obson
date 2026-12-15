@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-15",
+  "status": "cpu_ready_pending_cuda",
+  "facts": {
+    "version": "20261215_event_memory_v3",
+    "commit": "aba3f15e90b1c298a6e616de32c6a8b64209ee94",
+    "release": "572a6eaa0efdf303ca92cc6a12d7e8037659de438dc10eab7582db4812d8f897",
+    "previous": "441f6cb541791e076e9d355a1f2f57e31e86f972ab3503fef965d5025f2293f8",
+    "unchanged_from_previous": 32,
+    "modified_files": [
+      "DECISION.md",
+      "README.md",
+      "configs/design.json",
+      "configs/origin.json",
+      "experiment.json",
+      "scripts/autodl.sh",
+      "src/cli.py",
+      "src/common.py",
+      "src/evaluate.py",
+      "src/inference.py",
+      "src/loss.py",
+      "src/model.py",
+      "src/package.py",
+      "src/same_window.py",
+      "src/train.py",
+      "src/transfer.py",
+      "tests/pre_gpu.py",
+      "tests/synthetic_joint.py",
+      "tests/test_representation.py",
+      "tests/test_same_window.py"
+    ],
+    "added_files": [
+      "src/single.py",
+      "tests/test_single.py"
+    ],
+    "tests": 39,
+    "cache_sha256": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539",
+    "training_stream": "16c3a5ad0fbf56cc222aed757a43a3436eaca518d6fa47fe06e72148b13376ff",
+    "real_products_qualified": 44,
+    "development_support": [
+      {
+        "question": "order",
+        "train": 1024,
+        "dev": 9607,
+        "blocks": 27
+      },
+      {
+        "question": "duration",
+        "train": 1024,
+        "dev": 3632,
+        "blocks": 27
+      },
+      {
+        "question": "recurrence",
+        "train": 1024,
+        "dev": 9801,
+        "blocks": 27
+      }
+    ],
+    "supplemental_keys": [
+      "single-row.md",
+      "single-row.json",
+      "single-row.npz"
+    ],
+    "official_semantic_selection_changed": false,
+    "requires_fresh_training": true,
+    "real_model_execution": false,
+    "holdout_scored": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分开判单行价格路径、出现位置、局部行补充与换题复用。",
+      "remaining": "最终仍要验证新行情和新用途。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "整窗行可独立生成、解码和恢复。合成样本的其他 31 行置 NaN 后输出逐数相等。单行价格对局部行零直接梯度。",
+      "remaining": "共享参数，不能估计相对前版本的训练因果增益。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "价格双路等权纳入同一步。完整批次合成审计验证两种训练法的梯度。固定四对合成样本上两路价格损失均可下降。",
+      "remaining": "未实测 CUDA。两组均未证明能复原真实行情。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "同一配对窗比较单行、完整、错配、价格算术，另在一分钟比独立线性读取与未训练初值。另报随机命中期望。",
+      "remaining": "线性读取失败无法证明信息不存在。补评只作开发诊断。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "唯一行情库 44 个品种重建，四路同一采样流。2048 个训练期一分钟窗口做算术反例，未对最终留出打分。",
+      "remaining": "样本不代表完全未见市场。15 分钟重复暴露较多。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "39 项合成与工程测试、独立包恢复、三周期合成评分、日志、发布指纹和采样流复核通过。",
+      "remaining": "真实训练、CUDA 干净恢复和离机备份待核。"
+    }
+  },
+  "arithmetic": {
+    "path": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/evidence.json",
+    "sha256": "793b42d6f9cf925fd96da339b7c34ec021bdd091e984d8d1a083466344e6567e"
+  },
+  "source": {
+    "path": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/source.json",
+    "sha256": "11dc1936e600ea7bdb6aef07abc6344747eed126a4e28798c4505754d392aa85"
+  },
+  "synthetic": {
+    "path": "experiments/20261215_event_memory_v3/reports/20261215_single_row_readiness/synthetic.json",
+    "sha256": "c0e4485c5f794c74833b97c69de01c3972067b2d985eb5ba3463883d6b10febd"
+  },
+  "conclusion": "值得做一次固定预算开发对照，先由用户预检。整窗单行要独立受训和验收，过程、价格和复用分别判定。无真实模型成绩。"
+}
