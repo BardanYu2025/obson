@@ -1,0 +1,40 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261215_conditional_capacity_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "evaluate": "src/qualify.py",
+    "synthetic": "src/prototype.py"
+  },
+  "source_files": [
+    "src/qualify.py",
+    "src/prototype.py",
+    "src/__init__.py"
+  ],
+  "data_manifests": [
+    "configs/reference.json"
+  ],
+  "predecessor": {
+    "experiment": "20261215_range_reentry_v1",
+    "commit": "43932792e2b368af0528992ebfec5667998d9537",
+    "scope": "New decision using arithmetic and synthetic data only. No training on market data, live weights or holdout."
+  }
+}
