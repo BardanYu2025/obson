@@ -1,0 +1,62 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261215_position_memory_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261215_conditional_capacity_v2",
+    "commit": "1822fab6c6a9f75e59748ea15827f41d97cd253e",
+    "release_sha256": "2fecf5dec8d9f651e66d9eabcb3251c89998296c219e6f89e24e5e7df3086f66",
+    "impact": "Independent paired CUDA training. Retains market arithmetic and analytical coordinate conventions only. No old weights."
+  },
+  "initialization": "Two independent copies of one CPU draw per seed including boundary head. Zero final transforms. One input gate.",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/pack.py",
+    "inference": "src/model.py",
+    "verify_restore": "src/cli.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/model.py",
+    "src/operator.py",
+    "src/pack.py",
+    "src/panel.py",
+    "src/prepare.py",
+    "src/reference.py",
+    "src/supervise.py",
+    "src/train.py"
+  ],
+  "data_manifests": [
+    "configs/bases.json",
+    "configs/binding.json",
+    "configs/market-source.json",
+    "configs/origins.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz"
+  ]
+}
