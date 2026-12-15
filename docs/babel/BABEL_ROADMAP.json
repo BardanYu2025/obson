@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261215_position_memory_v1",
+  "current_iteration": "20261215_disjoint_readback_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,82 +834,24 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "双种子与同训对照未过开发门槛，关闭这套段内位置残差配方。固定初值下的边界修正范围受限，位置是否能以其他方式写入仍开放。无新训练排队，未开启最终留出。",
+  "current_iteration_scope": "互补观察的顺序信号通过真实算术与合成通路筛查。去掉两头后状态独立收益未证。只建议一次配对梯度是否传入编码器的有限验证，未发布 GPU 入口。",
   "current_work_mode": {
-    "mode": "paired_position_development_closed",
-    "training_code": true,
+    "mode": "disjoint_view_cpu_checks_closed_gpu_comparison_proposed",
+    "training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false
   },
-  "active_phase": "development_closed_stop_recipe",
+  "active_phase": "proposed_paired_gradient_test_no_cuda_entry",
   "active_order": [],
   "active_training_budget": {
-    "authorized_protocol": {
-      "arms": [
-        "control",
-        "position"
-      ],
-      "seeds": [
-        42,
-        43
-      ],
-      "periods": [
-        1,
-        5,
-        15
-      ],
-      "steps": 4096,
-      "batch": 32,
-      "checkpoint": 256,
-      "lr": 0.0003,
-      "warmup": 256,
-      "clip": 1.0,
-      "weight_decay": 0.01,
-      "weights": [
-        0.35,
-        0.35,
-        0.3
-      ],
-      "sampling": 151215,
-      "lag": [
-        2,
-        4,
-        6,
-        8,
-        10,
-        12,
-        14,
-        16,
-        20,
-        24
-      ],
-      "seconds": 7200,
-      "allocation_gib": 84,
-      "free_disk_gib": 3,
-      "loss_grad_limit": 10000.0,
-      "retrieval_gain": 0.05,
-      "mae_gain": 0.1,
-      "side_margin": 0.02,
-      "guard_mae": 0.05,
-      "position_gain": 0.03,
-      "noninferiority": 0.01,
-      "draws": 3000,
-      "bootstrap": 1516,
-      "eval_batch": 64,
-      "rank_temperature": 4.0
-    },
-    "real_updates": 16384,
+    "real_updates": 0,
     "active_cuda": false,
-    "per_arm_windows": 131072,
-    "wall_charge": "preflight plus active invocations incl. resume, 7200 s",
-    "paired_steps": 8192,
-    "per_arm_per_seed_steps": 4096,
-    "real_updates_scope": "four formal runs excluding disposable preflight and possible retries",
-    "actual_runtime_verified": false
+    "synthetic_only": true,
+    "formal_scheduled": false
   },
   "next_after_active": {
-    "action": "verify_off_instance_copies_no_training",
+    "action": "independent_implementation_if_approved",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -950,28 +892,29 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "如何仅凭状态扣除区间外贡献，在关心的切口和跨度上保持顺序与幅度？",
+    "research_question_if_reopened": "给定完全相同的有序目标，配对误差进入写入端能否改善未教过的线性读取，并保护价格和滑窗？",
     "automatic_training": false,
     "automatic_holdout": false
   },
   "current_task_ids": [
     "F01",
     "F02",
+    "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261215_conditional_capacity_v2",
+    "previous_experiment": "experiments/20261215_disjoint_views_v1",
     "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
-    "current_experiment": "experiments/20261215_position_memory_v1",
-    "no_current_scientific_result": false,
+    "current_experiment": "experiments/20261215_disjoint_readback_v1",
+    "no_current_scientific_result": true,
     "release": {
-      "path": "experiments/20261215_position_memory_v1/release.json",
-      "sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c"
+      "path": "experiments/20261215_disjoint_readback_v1/release.json",
+      "sha256": "3993327eb3a071d9fba6d01434c6f6087b89b297681fdd7533db3022de461900"
     },
-    "audit": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/audit.json",
-    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
-    "scope": "development only, stop-recipe"
+    "audit": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/audit.json",
+    "commit": "aa7116d923834351b8ff7731aa8bee846e8eb6d6",
+    "scope": "Synthetic replay, rule arithmetic and common linear readout only"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -1014,22 +957,22 @@
         }
       ]
     },
-    "current_body": "双种子与同训对照未过开发门槛，关闭这套段内位置残差配方。固定初值下的边界修正范围受限，位置是否能以其他方式写入仍开放。无新训练排队，未开启最终留出。",
+    "current_body": "互补观察的顺序信号通过真实算术与合成通路筛查。去掉两头后状态独立收益未证。只建议一次配对梯度是否传入编码器的有限验证，未发布 GPU 入口。",
     "architecture_figure": {
       "type": "tensor_description",
-      "path": "docs/babel/BABEL_ROADMAP.md#position-memory"
+      "path": "docs/babel/BABEL_ROADMAP.md#disjoint-proposal"
     },
     "architecture_decisions": {
-      "head": "20261215_position_memory_v1",
-      "roadmap_anchor": "position-memory"
+      "head": "20261215_disjoint_readback_v1",
+      "roadmap_anchor": "disjoint-proposal"
     },
-    "current_review_anchor": "position-review",
+    "current_review_anchor": "disjoint-proposal",
     "reader_guide": {
-      "stages": "position-review",
-      "architecture": "position-memory",
-      "execution": "experiments/20261215_position_memory_v1/README.md",
-      "acceptance": "experiments/20261215_position_memory_v1/DECISION.md",
-      "previous_evidence": "conditional-capacity"
+      "stages": "disjoint-proposal",
+      "architecture": "disjoint-proposal",
+      "execution": "no active GPU entry",
+      "acceptance": "disjoint-proposal",
+      "previous_evidence": "position-review"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -1046,33 +989,28 @@
   "stage_sequence": [
     {
       "stage": 1,
-      "deliverable": "原模型完整包离机核验",
+      "deliverable": "原模型完整包离机校验",
       "status": "pending"
     },
     {
       "stage": 2,
-      "deliverable": "共享原型与三个参照",
-      "status": "stopped_second_seed_below_gate"
+      "deliverable": "段内位置同训比较",
+      "status": "closed_stop_recipe"
     },
     {
       "stage": 3,
-      "deliverable": "同数据分支与数学初值复核",
-      "status": "completed_synthetic_pass"
+      "deliverable": "互补观察与同四价算术",
+      "status": "cpu_gate_passed"
     },
     {
       "stage": 4,
-      "deliverable": "压缩前位置反例、等字节复算",
-      "status": "diagnostic_complete"
+      "deliverable": "移除两个训练头的复核",
+      "status": "no_consistent_independent_gain"
     },
     {
       "stage": 5,
-      "deliverable": "真实数据 GPU 配对实现、审计、发布和预检",
-      "status": "completed"
-    },
-    {
-      "stage": 6,
-      "deliverable": "真实训练与离机核验",
-      "status": "training_completed_development_failed_off_instance_pending"
+      "deliverable": "有序卡配对梯度对照",
+      "status": "suggested_not_implemented"
     }
   ],
   "execution_gates": [
@@ -1082,77 +1020,163 @@
     "only user launches training, no automatic holdout or extra updates"
   ],
   "current_plan": {
-    "status": "development_closed_stop_recipe",
-    "roadmap_anchor": "position-memory",
-    "experiment": "experiments/20261215_position_memory_v1",
-    "release_sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c",
-    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
-    "data": {
-      "path": "experiments/20261215_position_memory_v1/configs/binding.json",
-      "sha256": "4025f657e7d2df792b621f878c6ef382d1fce44260c3569db3bad44b2601ebd7"
+    "status": "proposed_paired_gradient_test_no_cuda_entry",
+    "roadmap_anchor": "disjoint-proposal",
+    "cpu_gate": {
+      "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md",
+      "sha256": "de67cb12895fbc0c1531afee23eb8684c15f3c8ce9bd04004a08f8bac3776110"
     },
-    "protocol": {
-      "path": "experiments/20261215_position_memory_v1/configs/protocol.json",
-      "sha256": "5bf71fd2c14f93e4c8393c00ff9b6aa58b1d371120c50f29640c72f6ee3c7e4c"
+    "readback": {
+      "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
+      "sha256": "4d0d6b8ad511515839b11ddf5800a9f5152be7139d206d6995927d74e4e0f53e"
     },
-    "execution": "experiments/20261215_position_memory_v1/README.md",
-    "decision": {
-      "path": "experiments/20261215_position_memory_v1/DECISION.md",
-      "sha256": "218fc1fd7333bef3d8cba77e3270feb325baf995b51b9d433c702d311cba7dfa"
-    },
-    "only_intervention": "retain child-minus-parent evidence or gate to zero",
-    "digest": {
-      "digest": "f7b8df6cde18a8fd8bcb7b715e21dbd97d88096cbba167256b73f7dfe71f58cb",
+    "only_intervention": "encoder receives or stops paired matching gradient",
+    "state": [
+      64,
+      4
+    ],
+    "stored_bytes": 512,
+    "formal_implementation": false,
+    "training": [
+      "price and temporal changes",
+      "order-aware 2 by 2 matching of mutually unobserved bars"
+    ],
+    "proposal": {
+      "arms": [
+        "stop",
+        "joint"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
       "steps": 4096,
-      "windows": 131072,
-      "redraws": 106,
-      "comparisons": 69728,
-      "zero_signs": 10,
-      "zero_sizes": 4,
-      "by_period": {
-        "1": 43691,
-        "5": 43691,
-        "15": 43690
-      }
+      "batch": 32,
+      "total_active_hours": 2,
+      "checkpoint": 256,
+      "lr": 0.0003,
+      "warmup": 256,
+      "periods": [
+        1,
+        5,
+        15
+      ],
+      "lengths": [
+        32,
+        48,
+        64,
+        96,
+        128
+      ],
+      "main": "frozen linear transfer on paired first high timing",
+      "main_n": 3687,
+      "paired_pp": 3,
+      "untrained_and_reference_pp": 5,
+      "draws": 3000,
+      "bootstrap": 151215,
+      "one_model_state": true,
+      "no_holdout": true
     },
-    "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
-    "decision_outcome": "stop-recipe",
-    "evidence": {
-      "path": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/recomputed.json",
-      "sha256": "8ee3f77fef25ce3b40356ecd2eead5b11adbe0ee1a8a0210831c752989d39ae9"
-    },
-    "report_sha256": "ee069d44c6eda7675505069968cabd3e25a612773e19d6b9f1b28e3b6152b4ee"
+    "results": {
+      "arithmetic": {
+        "count": 4424,
+        "products": 39,
+        "blocks": 27,
+        "arithmetic_order_bag_reverse_gain": [
+          0.7093128390596745,
+          0.5806962025316456,
+          0.4568264014466546,
+          0.12861663652802893
+        ],
+        "ci95": [
+          [
+            0.6935126756721526,
+            0.5689712522002905,
+            0.43980526330697384,
+            0.11337669571052571
+          ],
+          [
+            0.7254750380113453,
+            0.592932453589801,
+            0.47396955178967376,
+            0.1426368196848917
+          ]
+        ]
+      },
+      "common_probe": {
+        "first_high": {
+          "train": 764,
+          "dev": 3687,
+          "probe": {
+            "high": 0.6799566042853268,
+            "low": 0.634391103878492,
+            "close": 0.6531055058312991,
+            "mean8": 0.6710062381339843,
+            "ohlc4": 0.6845673989693518,
+            "close4high4": 0.6676159479251423,
+            "raw": 0.6981285598047193
+          }
+        },
+        "first_low": {
+          "train": 787,
+          "dev": 3713,
+          "probe": {
+            "high": 0.6291408564503097,
+            "low": 0.6746566119041206,
+            "close": 0.64907083221115,
+            "mean8": 0.6606517640721788,
+            "ohlc4": 0.6760032318879612,
+            "close4high4": 0.6233503905197953,
+            "raw": 0.6870455157554538
+          }
+        },
+        "longest": {
+          "train": 876,
+          "dev": 4112,
+          "probe": {
+            "high": 0.7482976653696498,
+            "low": 0.7825875486381323,
+            "close": 0.7701848249027238,
+            "mean8": 0.7833171206225681,
+            "ohlc4": 0.7818579766536965,
+            "close4high4": 0.7638618677042801,
+            "raw": 0.7796692607003891
+          }
+        }
+      },
+      "full_run": false
+    }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "F01、F02、F05、F11 评估相同 512 字节下的两类先后偏向检索和有时限的最大幅度。四个末步模型均未过既定门槛。",
-      "remaining": "只对本配方作开发决策。无法据此判断通用 embedding、逐根还原或未来预测。"
+      "evidence": "单次有界复核。拿掉两个训练头，核对高配对分能否归因于历史状态。",
+      "remaining": "没有稳定的写入增益，待新的梯度对照。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "单一输入开关。固定候选权重关闭子段后幅度变差，但保留子段仍劣于独立同训对照。固定数学写入时枚举边界读头可达符号得到乐观上界。",
-      "remaining": "复核包无学习后的坐标和权重。上界只对固定算术状态及当前读头限幅成立。"
+      "evidence": "冻结后只读保存的状态，以相同插值和线性读取提问，另核对错位和未训练初值。",
+      "remaining": "原型在不同区间相位的稳定性和真实状态未测。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "校验两种子完整训练清单、初值记录、第一批损失、前两步审计、全步学习率和配对步数。候选两种子超过 83% 的步触发裁剪。",
-      "remaining": "分项梯度只有 18 个采样点。没有向量内积或逐任务实际更新，不能断言梯度冲突。"
+      "evidence": "重放同种子、同配置、同合成序列，原输出完整 SHA 对上。没有新增优化轮次。",
+      "remaining": "合成反例不能代替真实学习。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "独立重算六个开发面板共 186 行方法指标、候选与区间。两种子检索相对对照仅增加 0.057、0.262 个百分点，幅度误差增加 0.0626、0.0506 对数基点。",
-      "remaining": "两种子共用市场，5 和 15 分钟仅观察。使用原始答案拆解误差只做事后解释。"
+      "evidence": "相同读法没有显示两种子稳定胜出。最高价单字段规则达到满分，单题不能证明通用复用。",
+      "remaining": "自然配对是困难子群，按题线性读出与专用程序须分列。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "只读核对行情与目录指纹。逐步重建训练样本、问题、真值与候选，重放 1、5、15 分钟两区间的参照、地址和真值。",
-      "remaining": "未用保留期和保留品种打分。题目有条件构造，不能推广到自然检索。"
+      "evidence": "同样本复核 3687 道高点先后和 4112 道持续题，未采最终区。",
+      "remaining": "原输入清单注释的 full training 指地址函数的抽样银行，实际训练区一分钟只取 2048 个父窗，含 942 对。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "包 SHA、19 项回执、发布提交、两份末步快照指纹与两份模型包清单相符。无重复上传。",
-      "remaining": "没有模型包实体、实际总耗时账本或独立离机 SHA。只复算算术，未在本地运行真实网络。"
+      "evidence": "本地合成重放和独立算术已交付。两个训练头均不进入线性探针。",
+      "remaining": "GPU 方案仍需独立实现、预检和用户启动。此前完整模型离机核验仍开放。"
     }
   },
   "design_rationale": {
@@ -2410,15 +2434,15 @@
   "future_branches": [
     {
       "id": "F01",
-      "reader_question": "顺序与幅度能否同一步学习",
+      "reader_question": "能否用互补观察生成监督",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "closed_stop_recipe",
-      "current_role": "顺序与幅度能否同一步学习",
-      "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "completed_4x4096",
-      "conclusion": "顺序、幅度、条件排序均有梯度，候选对零更新无双种子稳定检索增益。",
+      "current_status": "cpu_review_closed",
+      "current_role": "能否用互补观察生成监督",
+      "implementation": "experiments/20261215_disjoint_views_v1",
+      "execution": "synthetic_and_arithmetic_only",
+      "conclusion": "两种子合成配对通过，写入独立收益未证。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2431,19 +2455,27 @@
         "execution": "synthetic_and_arithmetic_only",
         "review": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md",
         "conclusion": "两种分支均过合成检查，尚无真实网络结果。"
+      },
+      "previous_before_disjoint": {
+        "current_status": "closed_stop_recipe",
+        "reader_question": "顺序与幅度能否同一步学习",
+        "implementation": "experiments/20261215_position_memory_v1",
+        "execution": "completed_4x4096",
+        "conclusion": "顺序、幅度、条件排序均有梯度，候选对零更新无双种子稳定检索增益。",
+        "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md"
       }
     },
     {
       "id": "F02",
-      "reader_question": "区间切口会丢什么信息",
+      "reader_question": "同四价历史能否辨认过程",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "closed_stop_recipe",
-      "current_role": "区间切口会丢什么信息",
-      "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "completed_4x4096",
-      "conclusion": "子段增益仅 0.057 和 0.262 个百分点，幅度误差在两个种子均劣于同训对照。",
+      "current_status": "cpu_review_closed",
+      "current_role": "同四价历史能否辨认过程",
+      "implementation": "experiments/20261215_disjoint_views_v1",
+      "execution": "synthetic_and_arithmetic_only",
+      "conclusion": "4424 对真实样本存在可读顺序信号。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2470,19 +2502,35 @@
         "execution": "synthetic_and_arithmetic_only",
         "review": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md",
         "conclusion": "同一 16 根段内的事件位置可使输入相同而答案相反。"
+      },
+      "previous_before_disjoint": {
+        "current_status": "closed_stop_recipe",
+        "reader_question": "区间切口会丢什么信息",
+        "implementation": "experiments/20261215_position_memory_v1",
+        "execution": "completed_4x4096",
+        "conclusion": "子段增益仅 0.057 和 0.262 个百分点，幅度误差在两个种子均劣于同训对照。",
+        "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md"
       }
     },
     {
       "id": "F03",
-      "reader_question": "相邻形态行差值能否读出停留比例变化",
+      "reader_question": "滑动一根是否保留相同历史",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "development_closed",
-      "current_role": "相邻形态行差值能否读出停留比例变化",
-      "implementation": "experiments/20261215_event_memory_v3",
-      "execution": "completed_4x12288",
-      "conclusion": "相邻窗重叠和分次停留差值参与训练，未做独立消融，不能归功于该项。",
+      "current_status": "planned_diagnostic_only",
+      "current_role": "滑动一根是否保留相同历史",
+      "implementation": null,
+      "execution": "not_run",
+      "conclusion": "本次合成未测相邻窗，仅列为上机保护。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+      "review": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md",
+      "previous_before_disjoint": {
+        "current_status": "development_closed",
+        "reader_question": "相邻形态行差值能否读出停留比例变化",
+        "implementation": "experiments/20261215_event_memory_v3",
+        "execution": "completed_4x12288",
+        "conclusion": "相邻窗重叠和分次停留差值参与训练，未做独立消融，不能归功于该项。",
+        "review": "experiments/20261215_event_memory_v3/reports/20261215_development_0fe1ea31/review.md"
+      }
     },
     {
       "id": "F04",
@@ -2497,15 +2545,15 @@
     },
     {
       "id": "F05",
-      "reader_question": "同样字节如何分配时间地址与数值精度",
+      "reader_question": "512 字节如何保留可复用顺序",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "closed_stop_recipe",
-      "current_role": "同样字节如何分配时间地址与数值精度",
-      "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "completed_4x4096",
-      "conclusion": "错换状态接近随机。只支持条件读取，未证明开放检索或通用语义。",
+      "current_status": "cpu_review_closed",
+      "current_role": "512 字节如何保留可复用顺序",
+      "implementation": "experiments/20261215_disjoint_readback_v1",
+      "execution": "synthetic_and_arithmetic_only",
+      "conclusion": "同预算最高价次序规则能解决单题。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "review": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -2532,6 +2580,14 @@
         "execution": "synthetic_and_arithmetic_only",
         "review": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md",
         "conclusion": "保留四根子段时有信息增益，直接量化损失明显。"
+      },
+      "previous_before_disjoint": {
+        "current_status": "closed_stop_recipe",
+        "reader_question": "同样字节如何分配时间地址与数值精度",
+        "implementation": "experiments/20261215_position_memory_v1",
+        "execution": "completed_4x4096",
+        "conclusion": "错换状态接近随机。只支持条件读取，未证明开放检索或通用语义。",
+        "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md"
       }
     },
     {
@@ -2591,15 +2647,15 @@
     },
     {
       "id": "F11",
-      "reader_question": "是否值得一次独立 GPU 验证",
+      "reader_question": "去掉配对头后能否迁移",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "closed_stop_recipe",
-      "current_role": "是否值得一次独立 GPU 验证",
-      "implementation": "experiments/20261215_position_memory_v1",
-      "execution": "completed_4x4096",
-      "conclusion": "固定数学初值下仅改变受限读头的顺序上界约 78.03%。学习后的状态上界未知。",
+      "current_status": "cpu_review_closed",
+      "current_role": "去掉配对头后能否迁移",
+      "implementation": "experiments/20261215_disjoint_readback_v1",
+      "execution": "synthetic_and_arithmetic_only",
+      "conclusion": "无稳定合成优势，真实配对梯度验证尚未实现。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "review": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -2626,6 +2682,14 @@
         "execution": "synthetic_and_arithmetic_only",
         "review": "experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md",
         "conclusion": "值得有界验证。只验证真实联合能力，不为全局语义或回放晋级。"
+      },
+      "previous_before_disjoint": {
+        "current_status": "closed_stop_recipe",
+        "reader_question": "是否值得一次独立 GPU 验证",
+        "implementation": "experiments/20261215_position_memory_v1",
+        "execution": "completed_4x4096",
+        "conclusion": "固定数学初值下仅改变受限读头的顺序上界约 78.03%。学习后的状态上界未知。",
+        "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md"
       }
     },
     {
@@ -2642,17 +2706,18 @@
   ],
   "revision_record": {
     "date": "2026-12-15",
-    "topic": "paired_position_development_review",
-    "implementation": "experiments/20261215_position_memory_v1",
-    "release_sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c",
-    "real_cuda_result": true,
+    "topic": "disjoint_views_and_head_free_transfer",
+    "commit": "aa7116d923834351b8ff7731aa8bee846e8eb6d6",
+    "real_cuda_result": false,
     "old_experiments_modified": false,
     "review": {
-      "path": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
-      "sha256": "d8993605e4660f22e3d907dc191e7bbd301c58a0066326d43b9e7c3c1b44227a"
+      "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/review.md",
+      "sha256": "4d0d6b8ad511515839b11ddf5800a9f5152be7139d206d6995927d74e4e0f53e"
     },
-    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
-    "report_sha256": "ee069d44c6eda7675505069968cabd3e25a612773e19d6b9f1b28e3b6152b4ee"
+    "prior": {
+      "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/review.md",
+      "sha256": "e2f5b9be17f228f6f2b8688129e908017f150a92cc924532999d5b3c7321dc14"
+    }
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
@@ -10147,5 +10212,47 @@
     },
     "stop": "last only, both seeds separately, no rescue runs or automatic holdout",
     "requires_user_launch": true
+  },
+  "prior_position_decision_20261215": {
+    "status": "development_closed_stop_recipe",
+    "roadmap_anchor": "position-memory",
+    "experiment": "experiments/20261215_position_memory_v1",
+    "release_sha256": "f115daeb4d05f982a6cf70b6ad1b0916e9e5a3d66bfd80785cc9a6df1838001c",
+    "commit": "f3a31571cd2a083c2d2b0229af08d053b66ea1d0",
+    "data": {
+      "path": "experiments/20261215_position_memory_v1/configs/binding.json",
+      "sha256": "4025f657e7d2df792b621f878c6ef382d1fce44260c3569db3bad44b2601ebd7"
+    },
+    "protocol": {
+      "path": "experiments/20261215_position_memory_v1/configs/protocol.json",
+      "sha256": "5bf71fd2c14f93e4c8393c00ff9b6aa58b1d371120c50f29640c72f6ee3c7e4c"
+    },
+    "execution": "experiments/20261215_position_memory_v1/README.md",
+    "decision": {
+      "path": "experiments/20261215_position_memory_v1/DECISION.md",
+      "sha256": "218fc1fd7333bef3d8cba77e3270feb325baf995b51b9d433c702d311cba7dfa"
+    },
+    "only_intervention": "retain child-minus-parent evidence or gate to zero",
+    "digest": {
+      "digest": "f7b8df6cde18a8fd8bcb7b715e21dbd97d88096cbba167256b73f7dfe71f58cb",
+      "steps": 4096,
+      "windows": 131072,
+      "redraws": 106,
+      "comparisons": 69728,
+      "zero_signs": 10,
+      "zero_sizes": 4,
+      "by_period": {
+        "1": 43691,
+        "5": 43691,
+        "15": 43690
+      }
+    },
+    "review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+    "decision_outcome": "stop-recipe",
+    "evidence": {
+      "path": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/recomputed.json",
+      "sha256": "8ee3f77fef25ce3b40356ecd2eead5b11adbe0ee1a8a0210831c752989d39ae9"
+    },
+    "report_sha256": "ee069d44c6eda7675505069968cabd3e25a612773e19d6b9f1b28e3b6152b4ee"
   }
 }

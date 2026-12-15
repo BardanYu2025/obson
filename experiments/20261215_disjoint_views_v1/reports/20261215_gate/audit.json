@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-15",
+  "release": {
+    "path": "experiments/20261215_disjoint_views_v1/release.json",
+    "sha256": "e5149628ad0625abea864cf8b1f27655513dd83eabd1d68629496e9959d4092f"
+  },
+  "commit": "17d9dba3022b7e16ab59f9fb8261476a765e27be",
+  "artifacts": [
+    {
+      "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/market.json",
+      "sha256": "4c1aff28b5aae0e7dd8800c4d1c6bcac87b9cb6b1e5ca113960dddec82d9e996"
+    },
+    {
+      "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/synthetic.json",
+      "sha256": "832a3ac2b8ba47b3e1d533f98574bdf420304235e7338023fc93c3d3207f381d"
+    },
+    {
+      "path": "experiments/20261215_disjoint_views_v1/reports/20261215_gate/case.json",
+      "sha256": "9cf753f55df3e17935c837521d85d136918885299505034c1803baaf5bf2d2fa"
+    }
+  ],
+  "real_neural": false,
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "原生片段配对替代命名形态与人工距离的监督。",
+      "remaining": "同源匹配不是跨行情通用语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "只有一份 256 维 FP16 状态进入区间读取，两个互补视图无相同原始栏。",
+      "remaining": "无序目标在等集合交换上必输，不能单凭配对分数归因。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "相同合成初值、384 步、每步 16 窗。价格和配对对主干均有梯度。",
+      "remaining": "只能证明合成通路。F03 未验证相邻滚窗。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "按锁定阈值，两种子和真实算术支持均通过。",
+      "remaining": "开发样本已用于设计，最终留出未开。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "核验已封存月份数据缓存。一分钟 4424 对同合约同周期同四价，39 个品种和 27 块。",
+      "remaining": "命中群体偏向重复价位，5、15 分钟仅 84、1 对。训练统计只在 2048 个抽样地址上做。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "合成测试与静态守卫通过，代码、来源哈希与输出独立。",
+      "remaining": "仅 CPU 研究实现。"
+    }
+  }
+}

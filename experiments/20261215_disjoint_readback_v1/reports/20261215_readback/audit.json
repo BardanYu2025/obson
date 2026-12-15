@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-15",
+  "release": {
+    "path": "experiments/20261215_disjoint_readback_v1/release.json",
+    "sha256": "3993327eb3a071d9fba6d01434c6f6087b89b297681fdd7533db3022de461900"
+  },
+  "commit": "aa7116d923834351b8ff7731aa8bee846e8eb6d6",
+  "artifacts": [
+    {
+      "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/check.json",
+      "sha256": "68f11b677ee8d69b061520a038066d2d9ac5661a85e7eec44ca2fd9f0638e775"
+    },
+    {
+      "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/simple.json",
+      "sha256": "fb0a237700ecd789250ca3748093fcdcf6a799611174b1f683e0c2878cb13248"
+    },
+    {
+      "path": "experiments/20261215_disjoint_readback_v1/reports/20261215_readback/ridge.json",
+      "sha256": "200b150f47ba6e4b74afb9e2d6b47128fffa7ba172b106ab339eb616cebb3f74"
+    }
+  ],
+  "real_neural": false,
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "单次有界复核。拿掉两个训练头，核对高配对分能否归因于历史状态。",
+      "remaining": "没有稳定的写入增益，待新的梯度对照。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "冻结后只读保存的状态，以相同插值和线性读取提问，另核对错位和未训练初值。",
+      "remaining": "原型在不同区间相位的稳定性和真实状态未测。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "重放同种子、同配置、同合成序列，原输出完整 SHA 对上。没有新增优化轮次。",
+      "remaining": "合成反例不能代替真实学习。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "相同读法没有显示两种子稳定胜出。最高价单字段规则达到满分，单题不能证明通用复用。",
+      "remaining": "自然配对是困难子群，按题线性读出与专用程序须分列。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "同样本复核 3687 道高点先后和 4112 道持续题，未采最终区。",
+      "remaining": "原输入清单注释的 full training 指地址函数的抽样银行，实际训练区一分钟只取 2048 个父窗，含 942 对。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "本地合成重放和独立算术已交付。两个训练头均不进入线性探针。",
+      "remaining": "GPU 方案仍需独立实现、预检和用户启动。此前完整模型离机核验仍开放。"
+    }
+  }
+}
