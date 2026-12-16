@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前建议与上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[本轮 GPU 入口](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,11 +20,28 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="reference-gpu"></a>
+
+## 当前进度｜价格参照对照已发布，等待 AutoDL 预检
+
+**2026 年 12 月 16 日。** [正式训练与命令](../../experiments/20261216_reference_gpu_v1/README.md) · [冻结判断方法](../../experiments/20261216_reference_gpu_v1/DECISION.md) · [逐文件审查与合成恢复](../../experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md)。发布提交 `61ae437`。此前结果只提供研究依据。本轮尚无真实神经训练结果。
+
+**要回答的问题。** 同一段过去没有改变，最新收盘变了。把每根收盘先减去最新收盘，再送入摘要网络，能让它更准确地记住这段过去相对当前价格的位置和持续情况吗？两组都知道最新收盘相对窗首开的位移。只改摘要局部输入的原点。历史记录 H 和摘要 U 分开验收。
+
+| 交付 | 做法与下一步 |
+|---|---|
+| 联合训练 F01 | 两组各 16,038 个参数，同种子从完全相同的一份初值出发。42、43 两个种子分别运行，两个组每步共用已生成的输入和七项监督，独立更新，共同保存断点。每组固定 4,096 步，单步各取 32 段 1、5、15 分钟的同周期 513 根，统一采样表已锁定 |
+| 价格与滑窗 F02、F03 | 逐根记录 H 要能回放，平线、共同历史、完整四价、局部和末端都要过检查。摘要 U 写入时直接使用已观察的报价。两份已存 U 做差，读出第 2–511 根共同历史中连续至少三根站上参照线的段数变化。另用单份 U 回答段数。训练只教 1、2、4、8 根，三根答案仅用于冻结后的校准读法和评价 |
+| 容量与换题 F05、F11 | 一分钟 1,373 窗单独校准，11,214 窗开发。主判要求两个种子的三类宏平均召回各至少 60%，并各比窗首开组、自身零步、同容量两根均价高至少 3 个百分点，配对区间下界为正，单份 U、错换与价格同时过线。另查 228 对困难样本和同容量专用统计，避免把相关题型迁移解释成普遍能力 |
+| 训练和停止 | 用户先在 AutoDL 验证源码、缓存、地址、梯度和独立恢复，再单独启动。已完成的本地验证只包括合成网络与真实数据算术。开发失败不追加预算，5、15 分钟单列。最终留出和后续任务保持封存。正式包与离机哈希待回收 |
+
+同容量的简单均价与专用统计在真实一分钟开发题上的宏平均召回为 40.97% 和 80.62%。这是训练前的算术参照。**只有专用统计和困难配对也过关，才讨论摘要是否超越了已教规则。** 更广泛的语义、检索和预测都需要其他证据。下节保留合成研究、方法和原提案，正式操作只按上方发布入口。
+
 <a name="stable-content"></a>
 
-## 当前判断｜值得在真实行情上验证一次，先分清历史内容和当前解释
+## 本轮依据｜先分清历史内容和当前解释
 
-**2026 年 12 月 16 日。** [主实验与算术反例](../../experiments/20261216_stable_content_v1/reports/20261216_screen/review.md) · [同价压力检查](../../experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md) · [架构、张量和损失](../../experiments/20261216_stable_content_v1/README.md)。两种子均已通过本地合成筛查。真实数据只做计数、精度和样本检查，尚未发布本轮 GPU 训练入口。此前真实实验保持关闭，最终留出继续封存。
+**2026 年 12 月 16 日。** [主实验与算术反例](../../experiments/20261216_stable_content_v1/reports/20261216_screen/review.md) · [同价压力检查](../../experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md) · [架构、张量和损失](../../experiments/20261216_stable_content_v1/README.md)。两种子均已通过本地合成筛查。真实数据只做计数、精度和样本检查，当时尚未发布 GPU 训练入口。此前真实实验保持关闭，最终留出继续封存。
 
 ### 一个问题为什么能检验两种能力
 
@@ -54,7 +71,7 @@
 3. 换一批有同价的模拟行情，直接在编码时使用观察价，单份 U 读取三根段数误差 0.655 / 0.598 段，简单同字节价格摘要为 1.756 段。另一个问题“最近 97 根首次最高、最低收盘谁在前”仍由简单价格读法领先。结论目前只支持反复、持续类关系值得验证。
 4. 真实同价不能忽略。真实 11,214 个一分钟窗中，只用半精度跳幅和实体累计再硬算，会有 1,992 个方向类别变化。该数属于算术模拟，未运行真实网络。对数收盘先用同一窗首开作基准再转 FP32，本批三个周期严格比较复核均无改判。拟在写入 U 时直接使用当时观察价坐标，两组共同改变。U 随 H 一起保存，不能保证以后只凭 H 重建完全相同的 U。[精度核对](../../experiments/20261216_stable_content_v1/reports/20261216_screen/precision.json)
 
-### 建议的真实 GPU 验证，尚未发布
+### 发布前的真实验证提案（已由上方冻结方案接替）
 
 **只回答一个主问题。** 以当前收盘为原点整理历史，能否让摘要在真实行情上更准确地表达同一段过去与当前价格的关系？原始精度坐标在两组一致。对照看相对窗首开的收盘序列并知道本次末收。候选把这条序列先减去本次末收。其余训练、参数、原始行情、视图、随机数、读法和评价一致。
 

@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261216_reference_precision_v1_1ba30024",
+  "current_iteration": "20261216_reference_gpu_v1_27a4dd68",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,28 +834,43 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "稳定记录与当前解释的 CPU 合成比较、真实题目和精度算术、固定合成权重同价压力复核完成。建议一次真实机制验证。",
+  "current_iteration_scope": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
   "current_work_mode": {
-    "mode": "gpu_proposal_after_synthetic_and_arithmetic_review",
-    "training_code": false,
+    "mode": "published_pending_user_cuda_preflight",
+    "training_code": true,
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "synthetic_implementation": true,
-    "formal_training_code": false
+    "operator": "user_AutoDL_only"
   },
-  "active_phase": "synthetic_screen_passed_propose_one_cuda_comparison_not_released",
-  "active_order": [],
+  "active_phase": "published_pending_user_cuda_preflight",
+  "active_order": [
+    "verify_release_and_user_preflight",
+    "explicit_user_run",
+    "development_review_and_off_machine_receipts"
+  ],
   "active_training_budget": {
-    "synthetic_completed_runs": 4,
-    "synthetic_updates_per_run": 896,
-    "real_updates": 0,
     "active_cuda": false,
     "formal_scheduled": false,
-    "authorized_gpu_hours": 0
+    "arms": [
+      "first",
+      "current"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "updates_per_arm_seed": 4096,
+    "total_model_updates": 16384,
+    "paired_steps_per_seed": 4096,
+    "parents_per_step": 96,
+    "per_period": 32,
+    "real_updates": 0,
+    "wall_deadline": null
   },
   "next_after_active": {
-    "action": "Review and independently implement the proposed matched GPU trial before user preflight. No current launch.",
+    "action": "User preflight on AutoDL, then independent user launch. Verify both completed seeds, review and external checksums.",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -908,30 +923,17 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261216_path_readback_v1",
-    "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
-    "current_experiment": "experiments/20261216_stable_content_v1",
-    "no_current_scientific_result": true,
+    "previous_experiment": "experiments/20261216_stable_content_v1",
+    "current_experiment": "experiments/20261216_reference_gpu_v1",
     "release": {
-      "path": "experiments/20261216_stable_content_v1/release.json",
-      "sha256": "1b4c7a5b03c93ca5fc8b67f9cf689f41522ccbcb2092bdd24707df0bcc543004"
+      "path": "experiments/20261216_reference_gpu_v1/release.json",
+      "sha256": "27a4dd68905691dc03f3dbd6c7043592c3f55bd71688cba5bd64a46c92952dc0"
     },
-    "audit": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
-    "commit": "50d4db4edc39284f5fed9a5f0b737070baec3e9d",
-    "scope": "Synthetic CPU only. Market data arithmetic only. No trained real candidate.",
-    "synthetic_review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
-    "supplement": {
-      "experiment": "experiments/20261216_reference_precision_v1",
-      "commit": "29772668f995fef8a91f2eeb94c61af1d2741fec",
-      "release": {
-        "path": "experiments/20261216_reference_precision_v1/release.json",
-        "sha256": "1ba300243d8b72bf5884fd8208d6c9a4ab41ca693f365ace2ed84e7150b148f2"
-      },
-      "review": {
-        "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md",
-        "sha256": "9b3c6acdcbdf31c9cd52ef43bb5660fc80dc41707d8749201e91c4a67534cfdf"
-      }
-    }
+    "audit": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
+    "commit": "61ae437c0d69bd5eac7b295828d87107dfbbe81f",
+    "no_current_scientific_result": true,
+    "scope": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
+    "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -974,22 +976,22 @@
         }
       ]
     },
-    "current_body": "明确价格、局部形状与过程事实；拟用逐根低比特状态、交叉线性读出与同时混训，检验换样本后的可读性。只完成原始样本算术及方案，未验证新架构。",
+    "current_body": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
     "architecture_figure": {
       "type": "tensor summary",
       "path": "docs/babel/BABEL_ROADMAP.md#stable-content"
     },
     "architecture_decisions": {
-      "head": "20261216_reference_precision_v1_1ba30024",
-      "roadmap_anchor": "stable-content"
+      "head": "20261216_reference_gpu_v1_27a4dd68",
+      "roadmap_anchor": "reference-gpu"
     },
-    "current_review_anchor": "stable-content",
+    "current_review_anchor": "reference-gpu",
     "reader_guide": {
-      "stages": "stable-content",
+      "stages": "reference-gpu",
       "architecture": "stable-content",
-      "execution": "no active GPU entry",
-      "acceptance": "stable-content",
-      "previous_evidence": "path-reading"
+      "execution": "experiments/20261216_reference_gpu_v1/README.md",
+      "acceptance": "experiments/20261216_reference_gpu_v1/DECISION.md",
+      "previous_evidence": "stable-content"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -1062,80 +1064,25 @@
     {
       "stage": 12,
       "deliverable": "真实当前参照与窗首参照的同训对照",
-      "status": "proposal_not_launched"
+      "status": "published_pending_user_cuda_preflight"
     }
   ],
   "execution_gates": [
-    "Independent published CUDA implementation still required. Preserve equal prices and compare FP32 reference inputs to raw quotes.",
-    "Lock eligibility, exposure and sources. Calibrate fresh linear readers on 2022Q4 only.",
-    "Preserve no-change rows, both seeds, strict H protection, single U reads and joint comparison controls.",
-    "Require CUDA preflight and restore. Real launch by user only. No automatic holdout."
+    "Published release and verified cache and schedule, unchanged environment, and clean CUDA restore of the next step on both seeds before a separate launch.",
+    "Both seeds start from scratch, paired checkpoint only, no budget extension or automatic holdout.",
+    "Terminal development only, primary and specialist claims separate. Require complete verified packages and external SHA receipts."
   ],
   "current_plan": {
-    "status": "synthetic_screen_passed_propose_one_cuda_comparison_not_released",
-    "roadmap_anchor": "stable-content",
-    "formal_implementation": false,
-    "plan_locked": false,
-    "recommend_one_mechanism_trial": true,
+    "status": "published_pending_user_cuda_preflight",
+    "roadmap_anchor": "reference-gpu",
+    "formal_implementation": true,
+    "plan_locked": true,
     "launch_allowed_now": false,
+    "preflight_allowed": true,
+    "operator": "user",
+    "training_requires": "verified CUDA preflight receipt and separate user command",
     "market_model_evidence": false,
-    "synthetic": [
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/score.json",
-        "sha256": "d8d0aa58dd24dd6414b410c44befb3227508ddaeeb1f157b25aabbe76caf68ae"
-      },
-      {
-        "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/score.json",
-        "sha256": "05087b103dbcab778ec77bb22d3a2a722fade3c0870626c60cd2a6c7abb1f2d4"
-      }
-    ],
-    "posthoc": [
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/natural_pairs.json",
-        "sha256": "b44e83a20906a957bd0584817d63e6d13b8d54ecb8e66a6c6c8c47be1a078a63"
-      },
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/confusion.json",
-        "sha256": "6cd683655d789a91d9bd3089233c470be1f1f1ef9a8cf82bdb31cc7a8aea7cd1"
-      },
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/precision.json",
-        "sha256": "66300d1039e051862f3df6220096ab42bd2a158588fbd186ecf69d2b39c3313f"
-      },
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/calibration_support.json",
-        "sha256": "c527c53b14193f6925717da1b5299113429d0604b0be890df5c63d5d4512af90"
-      }
-    ],
-    "receipts": [
-      {
-        "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/receipt.json",
-        "sha256": "9224901ef51ee662fcf3de2956ed84b1e6d7933903c9d973a803cd975dc6c6e1"
-      },
-      {
-        "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/receipt.json",
-        "sha256": "b5e86810995254675a5c51f41d2bd9aeb0f359358f8ff8a75ffcd51948619c4d"
-      }
-    ],
-    "state": {
-      "content_H": [
-        512,
-        4
-      ],
-      "summary_U": [
-        8,
-        32
-      ],
-      "precision": "FP16 each, separate anchor and metadata",
-      "total_bytes": 4608,
-      "summary_bytes": 512
-    },
-    "synthetic_pass": {
-      "main": true,
-      "repeated_synthetic_quotes": true,
-      "beats_exact_rule": false
-    },
-    "proposed": {
+    "comparison": {
       "arms": [
         "first",
         "current"
@@ -1180,43 +1127,65 @@
         "no GPU launch before release and preflight"
       ]
     },
-    "unresolved": [
-      "Market generalization",
-      "calibrate H thresholds on training data and confirm full release",
-      "CUDA time and memory",
-      "equal-cost comparison with direct statistics"
-    ]
+    "protocol": {
+      "path": "experiments/20261216_reference_gpu_v1/configs/protocol.json",
+      "sha256": "fa56ac9cf9c8d711cd9506cb74202242e6bb3a78d907ea2383ee7d0812b9bfda"
+    },
+    "data": {
+      "path": "experiments/20261216_reference_gpu_v1/configs/binding.json",
+      "sha256": "8c4c7ab70e3ae9fb66fac068d236ef8700792f6ba46b7406827dd40958d0e8bd"
+    },
+    "schedule": "c0365f8375756677a09211260aef897653ff1a6743d35e35ad53f6f6eb9025a5",
+    "criteria": {
+      "path": "experiments/20261216_reference_gpu_v1/DECISION.md",
+      "sha256": "db82d30dab8d89a905ffbebaf101b9df23fe29cac342d87e68cbaf2cccc74856"
+    },
+    "entry": {
+      "path": "experiments/20261216_reference_gpu_v1/README.md",
+      "sha256": "c5602d479e10ebfd87478552a518ba5425a2731f2cf85e2bd2f999babcf7f2f9"
+    },
+    "audit": {
+      "path": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/audit.json",
+      "sha256": "59a076d6aea8dfb766b6598b444cd3bb3f1fe0abc23004f666cc8776cda17848"
+    },
+    "outputs": "/root/autodl-tmp/babel-reference-gpu-v1/download",
+    "state": {
+      "H": "512x4 FP16",
+      "U": "8x32 FP16",
+      "extra": "external window opening anchor, identity, version"
+    },
+    "final_holdout": false
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "同价风险触发单次定位，两个模拟价位档另报。",
-      "remaining": "没有新真实模型。"
+      "evidence": "两种参照解释共同的 510 根，三根题对编码器留出，结构迁移和价格分别判断。",
+      "remaining": "未验证更广义的行情语义。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "H 与 U 权重冻结，仅换写入 U 时的观察价格坐标。",
-      "remaining": "若舍弃原始输入不能精确重算 U。"
+      "evidence": "私有参数和优化器。同种子同初值，开关仅在九价位输入的非线性前。禁用开关后两组更新相同，交换执行次序结果跟随模型。",
+      "remaining": "仅对合成样本验证，CUDA 预检仍待执行。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "零神经更新。只在新银行重拟合各读法。",
-      "remaining": "真实训练需独立版本。"
+      "evidence": "七项同一步，统一输入、标签、掩码和步数。成对断点包含优化器、随机状态和采样前缀。两种子合成干净恢复下一步一致。",
+      "remaining": "尚无真实网络更新。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "主压力测试和较粗网格两个种子均通过，单份摘要误差另列。",
-      "remaining": "不声称优于专用规则。"
+      "evidence": "统一校准、开发地址、配对重抽和门槛。真实开发题算术与两种非神经摘要对照已复算。",
+      "remaining": "专用统计较强，合成与算术均不能判出两组真实胜负。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "未运行真实网络。真实价格算术检查严格比较，模拟价格复测。",
-      "remaining": "固定对数档未模拟实际全部交易规则。"
+      "evidence": "逐个核对 393216 次抽取、两个满窗与原始报价，未改变高低同价判断。",
+      "remaining": "只对绑定缓存有效，目标机还须核对身份。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "三项补充测试、快照指纹与本地归档核验。",
-      "remaining": "无 GPU 预检或发布入口。"
+      "evidence": "20 项合成测试、目录隔离检查、脚本语法和来源验证通过。完整流程模拟中断和重复启动。",
+      "remaining": "目标机真实 CUDA、实际时间显存、真实完整包及离机回执待核。"
     }
   },
   "design_rationale": {
@@ -2476,13 +2445,13 @@
       "id": "F01",
       "reader_question": "参照原点与多任务联合写入是否有效",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "synthetic_passed_mechanism_proposed",
+      "current_status": "published_pending_user_cuda_preflight",
       "current_role": "参照原点与多任务联合写入是否有效",
-      "implementation": "experiments/20261216_stable_content_v1",
-      "execution": "cpu_synthetic_only",
-      "conclusion": "两种子合成通过，真实比较未执行。",
+      "implementation": "experiments/20261216_reference_gpu_v1",
+      "execution": "user_cuda_preflight_then_run",
+      "conclusion": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2527,19 +2496,26 @@
         "execution": "cpu_synthetic_only",
         "conclusion": "交叉组高点增益 +2.05、−1.33 个百分点，未通过。",
         "review": "experiments/20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md"
+      },
+      "prior_reference_proposal": {
+        "implementation": "experiments/20261216_stable_content_v1",
+        "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+        "execution": "cpu_synthetic_only",
+        "current_status": "synthetic_passed_mechanism_proposed",
+        "conclusion": "两种子合成通过，真实比较未执行。"
       }
     },
     {
       "id": "F02",
       "reader_question": "稳定记录能否保持历史内容",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "synthetic_passed_mechanism_proposed",
+      "current_status": "published_pending_user_cuda_preflight",
       "current_role": "稳定记录能否保持历史内容",
-      "implementation": "experiments/20261216_stable_content_v1",
-      "execution": "cpu_synthetic_only",
-      "conclusion": "H 模拟回放精度过线。严格同价关系不可由近似回放充当真值。",
+      "implementation": "experiments/20261216_reference_gpu_v1",
+      "execution": "user_cuda_preflight_then_run",
+      "conclusion": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2606,19 +2582,26 @@
         "execution": "cpu_synthetic_only",
         "conclusion": "全窗价位和变化改善，整根平移把修正推给开盘跳幅。",
         "review": "experiments/20261216_path_readback_v1/reports/20261216_gate/review.md"
+      },
+      "prior_reference_proposal": {
+        "implementation": "experiments/20261216_stable_content_v1",
+        "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+        "execution": "cpu_synthetic_only",
+        "current_status": "synthetic_passed_mechanism_proposed",
+        "conclusion": "H 模拟回放精度过线。严格同价关系不可由近似回放充当真值。"
       }
     },
     {
       "id": "F03",
       "reader_question": "固定旧行情，当前参照变化时段数如何改变",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "synthetic_passed_mechanism_proposed",
+      "current_status": "published_pending_user_cuda_preflight",
       "current_role": "固定旧行情，当前参照变化时段数如何改变",
-      "implementation": "experiments/20261216_stable_content_v1",
-      "execution": "cpu_synthetic_only",
-      "conclusion": "两份摘要的增减判断有信号。真实效果仍未知。",
+      "implementation": "experiments/20261216_reference_gpu_v1",
+      "execution": "user_cuda_preflight_then_run",
+      "conclusion": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
       "previous_before_disjoint": {
         "current_status": "development_closed",
         "reader_question": "相邻形态行差值能否读出停留比例变化",
@@ -2658,6 +2641,13 @@
         "execution": "cpu_synthetic_only",
         "conclusion": "同位末行差加锚差表现优于猜不变。跨窗同一旧收盘的误差不可忽略。",
         "review": "experiments/20261216_path_readback_v1/reports/20261216_gate/review.md"
+      },
+      "prior_reference_proposal": {
+        "implementation": "experiments/20261216_stable_content_v1",
+        "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+        "execution": "cpu_synthetic_only",
+        "current_status": "synthetic_passed_mechanism_proposed",
+        "conclusion": "两份摘要的增减判断有信号。真实效果仍未知。"
       }
     },
     {
@@ -2675,13 +2665,13 @@
       "id": "F05",
       "reader_question": "逐根记录和可独立使用的摘要如何分工",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "synthetic_passed_mechanism_proposed",
+      "current_status": "published_pending_user_cuda_preflight",
       "current_role": "逐根记录和可独立使用的摘要如何分工",
-      "implementation": "experiments/20261216_stable_content_v1",
-      "execution": "cpu_synthetic_only",
-      "conclusion": "H 4096 字节，U 512 字节，锚与版本另计。",
+      "implementation": "experiments/20261216_reference_gpu_v1",
+      "execution": "user_cuda_preflight_then_run",
+      "conclusion": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -2748,6 +2738,13 @@
         "execution": "cpu_synthetic_only",
         "conclusion": "按真实顺序的分频校正比单比例和等参数乱序校正的涨跌平方误差更小，未过保护。",
         "review": "experiments/20261216_path_readback_v1/reports/20261216_gate/review.md"
+      },
+      "prior_reference_proposal": {
+        "implementation": "experiments/20261216_stable_content_v1",
+        "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+        "execution": "cpu_synthetic_only",
+        "current_status": "synthetic_passed_mechanism_proposed",
+        "conclusion": "H 4096 字节，U 512 字节，锚与版本另计。"
       }
     },
     {
@@ -2809,13 +2806,13 @@
       "id": "F11",
       "reader_question": "摘要能否迁移到新的持续长度与重复问题",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "synthetic_passed_mechanism_proposed",
+      "current_status": "published_pending_user_cuda_preflight",
       "current_role": "摘要能否迁移到新的持续长度与重复问题",
-      "implementation": "experiments/20261216_stable_content_v1",
-      "execution": "cpu_synthetic_only",
-      "conclusion": "验证机会已具备。简单规则仍强，保留困难配对。",
+      "implementation": "experiments/20261216_reference_gpu_v1",
+      "execution": "user_cuda_preflight_then_run",
+      "conclusion": "窗首开与当前收参照的配对训练已独立实现和发布。合成检查、真实地址及非神经对照算术完成，等待用户在 AutoDL 预检。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -2882,6 +2879,13 @@
         "execution": "cpu_synthetic_only",
         "conclusion": "高低先后两个种子方向不同，原始四价读法仍强。",
         "review": "experiments/20261216_path_readback_v1/reports/20261216_gate/review.md"
+      },
+      "prior_reference_proposal": {
+        "implementation": "experiments/20261216_stable_content_v1",
+        "review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+        "execution": "cpu_synthetic_only",
+        "current_status": "synthetic_passed_mechanism_proposed",
+        "conclusion": "验证机会已具备。简单规则仍强，保留困难配对。"
       }
     },
     {
@@ -2898,18 +2902,11 @@
   ],
   "revision_record": {
     "date": "2026-12-16",
-    "topic": "20261216_reference_precision_v1_1ba30024",
-    "primary": "20261216_stable_content_v1_1b4c7a5b",
+    "topic": "20261216_reference_gpu_v1_27a4dd68",
+    "previous": "20261216_reference_precision_v1_1ba30024",
     "real_cuda_result": false,
     "old_experiments_modified": false,
-    "review": {
-      "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md",
-      "sha256": "9b3c6acdcbdf31c9cd52ef43bb5660fc80dc41707d8749201e91c4a67534cfdf"
-    },
-    "roadmap": {
-      "path": "docs/babel/BABEL_ROADMAP.md",
-      "sha256": "f012b38f1651e62f66381e815b62028cc3adb5c74ae1ec98f27600ce79c0131d"
-    }
+    "release_commit": "61ae437c0d69bd5eac7b295828d87107dfbbe81f"
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",
@@ -11138,6 +11135,198 @@
       "status": "pass_for_scope",
       "evidence": "八项测试，四个新进程恢复，核对本地归档。",
       "remaining": "旧正式权重的离机确认仍待办。"
+    }
+  },
+  "reference_proposal_20261216": {
+    "current_iteration": "20261216_reference_precision_v1_1ba30024",
+    "current_plan": {
+      "status": "synthetic_screen_passed_propose_one_cuda_comparison_not_released",
+      "roadmap_anchor": "stable-content",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "recommend_one_mechanism_trial": true,
+      "launch_allowed_now": false,
+      "market_model_evidence": false,
+      "synthetic": [
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/score.json",
+          "sha256": "d8d0aa58dd24dd6414b410c44befb3227508ddaeeb1f157b25aabbe76caf68ae"
+        },
+        {
+          "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/score.json",
+          "sha256": "05087b103dbcab778ec77bb22d3a2a722fade3c0870626c60cd2a6c7abb1f2d4"
+        }
+      ],
+      "posthoc": [
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/natural_pairs.json",
+          "sha256": "b44e83a20906a957bd0584817d63e6d13b8d54ecb8e66a6c6c8c47be1a078a63"
+        },
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/confusion.json",
+          "sha256": "6cd683655d789a91d9bd3089233c470be1f1f1ef9a8cf82bdb31cc7a8aea7cd1"
+        },
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/precision.json",
+          "sha256": "66300d1039e051862f3df6220096ab42bd2a158588fbd186ecf69d2b39c3313f"
+        },
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/calibration_support.json",
+          "sha256": "c527c53b14193f6925717da1b5299113429d0604b0be890df5c63d5d4512af90"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "experiments/20261216_stable_content_v1/reports/20261216_screen/receipt.json",
+          "sha256": "9224901ef51ee662fcf3de2956ed84b1e6d7933903c9d973a803cd975dc6c6e1"
+        },
+        {
+          "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/receipt.json",
+          "sha256": "b5e86810995254675a5c51f41d2bd9aeb0f359358f8ff8a75ffcd51948619c4d"
+        }
+      ],
+      "state": {
+        "content_H": [
+          512,
+          4
+        ],
+        "summary_U": [
+          8,
+          32
+        ],
+        "precision": "FP16 each, separate anchor and metadata",
+        "total_bytes": 4608,
+        "summary_bytes": 512
+      },
+      "synthetic_pass": {
+        "main": true,
+        "repeated_synthetic_quotes": true,
+        "beats_exact_rule": false
+      },
+      "proposed": {
+        "arms": [
+          "first",
+          "current"
+        ],
+        "variable": "Origin of historical log closes before nonlinear transform. Both also see terminal displacement.",
+        "seeds": [
+          42,
+          43
+        ],
+        "parameters": 16038,
+        "updates": 4096,
+        "batch": 96,
+        "periods": [
+          1,
+          5,
+          15
+        ],
+        "calibration_1m": 1373,
+        "development_1m": {
+          "active_blocks": 27,
+          "addresses_sha256": "c72ba5cdc78800b80ed917b3fd3ffecb47ae18887e08d26384dd43bda57a1d70",
+          "blocks": 27,
+          "down": 2886,
+          "price_direction": 0.4287736696197414,
+          "products": 39,
+          "related": {
+            "1": 0.7298657492845193,
+            "2": 0.8474685581422161,
+            "4": 0.8491424578342459,
+            "8": 0.6493219716202296
+          },
+          "same": 5515,
+          "total": 11214,
+          "up": 2813
+        },
+        "primary": "macro recall across decrease, unchanged and increase",
+        "guards": [
+          "H stability and price",
+          "single U error",
+          "hard matched pairs",
+          "dedicated statistics",
+          "no GPU launch before release and preflight"
+        ]
+      },
+      "unresolved": [
+        "Market generalization",
+        "calibrate H thresholds on training data and confirm full release",
+        "CUDA time and memory",
+        "equal-cost comparison with direct statistics"
+      ]
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261216_path_readback_v1",
+      "latest_development_review": "experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md",
+      "current_experiment": "experiments/20261216_stable_content_v1",
+      "no_current_scientific_result": true,
+      "release": {
+        "path": "experiments/20261216_stable_content_v1/release.json",
+        "sha256": "1b4c7a5b03c93ca5fc8b67f9cf689f41522ccbcb2092bdd24707df0bcc543004"
+      },
+      "audit": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "commit": "50d4db4edc39284f5fed9a5f0b737070baec3e9d",
+      "scope": "Synthetic CPU only. Market data arithmetic only. No trained real candidate.",
+      "synthetic_review": "experiments/20261216_stable_content_v1/reports/20261216_screen/review.md",
+      "supplement": {
+        "experiment": "experiments/20261216_reference_precision_v1",
+        "commit": "29772668f995fef8a91f2eeb94c61af1d2741fec",
+        "release": {
+          "path": "experiments/20261216_reference_precision_v1/release.json",
+          "sha256": "1ba300243d8b72bf5884fd8208d6c9a4ab41ca693f365ace2ed84e7150b148f2"
+        },
+        "review": {
+          "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md",
+          "sha256": "9b3c6acdcbdf31c9cd52ef43bb5660fc80dc41707d8749201e91c4a67534cfdf"
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "同价风险触发单次定位，两个模拟价位档另报。",
+        "remaining": "没有新真实模型。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "H 与 U 权重冻结，仅换写入 U 时的观察价格坐标。",
+        "remaining": "若舍弃原始输入不能精确重算 U。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "零神经更新。只在新银行重拟合各读法。",
+        "remaining": "真实训练需独立版本。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "主压力测试和较粗网格两个种子均通过，单份摘要误差另列。",
+        "remaining": "不声称优于专用规则。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "未运行真实网络。真实价格算术检查严格比较，模拟价格复测。",
+        "remaining": "固定对数档未模拟实际全部交易规则。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "三项补充测试、快照指纹与本地归档核验。",
+        "remaining": "无 GPU 预检或发布入口。"
+      }
+    },
+    "revision_record": {
+      "date": "2026-12-16",
+      "topic": "20261216_reference_precision_v1_1ba30024",
+      "primary": "20261216_stable_content_v1_1b4c7a5b",
+      "real_cuda_result": false,
+      "old_experiments_modified": false,
+      "review": {
+        "path": "experiments/20261216_reference_precision_v1/reports/20261216_screen/review.md",
+        "sha256": "9b3c6acdcbdf31c9cd52ef43bb5660fc80dc41707d8749201e91c4a67534cfdf"
+      },
+      "roadmap": {
+        "path": "docs/babel/BABEL_ROADMAP.md",
+        "sha256": "f012b38f1651e62f66381e815b62028cc3adb5c74ae1ec98f27600ce79c0131d"
+      }
     }
   }
 }

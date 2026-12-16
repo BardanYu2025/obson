@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前[稳定记录与当前摘要](20261216_stable_content_v1/reports/20261216_screen/review.md)及[同价补充检查](20261216_reference_precision_v1/reports/20261216_screen/review.md)均已完成。两项只运行合成模型，真实部分只做算术。[真实验证建议](../docs/babel/BABEL_ROADMAP.md#stable-content)尚无 CUDA 启动入口。
+当前为[真实行情价格参照对照](20261216_reference_gpu_v1/README.md)，[正式判据](20261216_reference_gpu_v1/DECISION.md)已经冻结。由用户先做 CUDA 预检，再单独启动两种子的配对训练。尚无真实训练成绩。
+
+此前[稳定记录与当前摘要](20261216_stable_content_v1/reports/20261216_screen/review.md)及[同价补充检查](20261216_reference_precision_v1/reports/20261216_screen/review.md)均已完成。两项只运行合成模型，真实部分只做算术。[原提案](../docs/babel/BABEL_ROADMAP.md#stable-content)的正式实现见上方入口。
 
 此前完成[冻结状态的路径与末端复核](20261216_path_readback_v1/reports/20261216_gate/review.md)。[主判据](20261216_path_readback_v1/DECISION.md)未过，停止整根平移式的价格校正。只作 CPU 合成定位。
 
