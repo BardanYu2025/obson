@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前结论与 GPU 决定](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前结论与 GPU 决定](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,9 +20,28 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="asof"></a>
+
+## 当前结论｜逐根写入，跨窗追问同一条证据
+
+**2026 年 12 月 16 日。建议下一次 GPU 只恢复既有权重，定位顺序信息在哪里变得难读。暂不开新训练。** [技术报告、架构图与判据](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md) · [样本分母和指纹](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/result.json)。本次完成的是四项本地算术和设计。真实权重诊断尚未实现或启动。旧模型完整包仍需核验。
+
+**每根收盘都给一份独立状态。** 第 t 根只能使用自己和之前最多 511 根。连续 512 根从空历史开始，第一份只看一根。取 1,023 根才有 512 份满窗状态。固定品种、月份合约、单个周期。断点后重新开始，旧数据到期必须退出。每次查询只许带一份当时保存的状态。要还原实际价格，另说明价格锚和额外字节。保存原始报价、学习可比较的向量、给出人能核对的判断依据分开验证。
+
+| 本批已核查的问题 | 实测结果与决定 |
+|---|---|
+| [换窗后能否反复读回原位置](../../experiments/20261216_asof_state_v1/reports/20261216_screen/review.md) | 一分钟 2,537 对，固定分组相对每次重分，三次方向与时点均准的配对比率从 69.81% 到 80.09%。保留固定地址对照。示例筛查未到事前门槛。停止双峰题 |
+| [排对是否说明指出了依据](../../experiments/20261216_contact_v1/reports/20261216_screen/review.md) | 已给前高分界时，只存收盘可把 91.08% 的上穿样本对排对，但双方首次越界都找准只有 30.77%。排序单项已被廉价办法解决 |
+| [有远处信息是否等于记住这段过去](../../experiments/20261216_mask_context_v1/reports/20261216_screen/review.md) | 交换同品种相近波幅的远区，混合读法相对错配的优势仅 0.00246 和 0.00489 比特/根。两窗均未到预设 0.005。保留遮挡，停止据此独立上机 |
+| [能否识别旧网络在哪里丢失顺序](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md) | 第 255、256 根只交换高或低，分别有 1,898 和 1,880 个合格一分钟父窗。两项各覆盖 39 品种、27 个市场块。达到诊断的样本要求，还没有网络结果 |
+
+**下一步只做一个判断。** 同一段行情读到第 512、513、639 根，旧的两根在窗内从 255、256 移至 254、255，再到 128、129。原版、干预版和已过期版都要检查。对同一权重、同一问题比较逐根局部量、汇总前的逐行特征、落盘的 512 字节摘要与相同容量的分段对照。若逐行可读、摘要失效、同容量局部写法可恢复，才进入写入结构对照。若摘要已有证据，先处理查询。两种子或两个方向冲突，不选有利的一侧。
+
+**候选架构和训练。** 原行情按时间位置落格，格内保留影线和先后，格间学习相对价位与跨段关系。保存时只写一份有地址的向量，提问时才用所选区间重新定标。同一步保留重建、完整相邻状态差值、遮挡、相似度，加入可核对的跨段关系和时点证据。控制各题有效分母和共享梯度，保证因果、可恢复和公平对照。历史内容、示例排序、位置正确及两者联合分别记分。真实训练版本、预算和发车命令均未发布。
+
 <a name="interval-search"></a>
 
-## 当前结论｜先保存局部信息，提问时再确定价格参照
+## 上次结论｜先保存局部信息，提问时再确定价格参照
 
 **2026 年 12 月 16 日。** [核心复核与反例](../../experiments/20261216_region_access_v1/reports/20261216_screen/review.md) · [给正反例的跨品种检索](../../experiments/20261216_example_search_v1/reports/20261216_screen/review.md) · [判断规则](../../experiments/20261216_region_access_v1/DECISION.md)。本次交付了一种无需训练的局部检索读法。它是后续的强制对照。已有网络没有在这次复核中更新。暂不开下一轮真实训练。
 
