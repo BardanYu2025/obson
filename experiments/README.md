@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前见[GPU 冻结诊断](20261216_frozen_order_gpu_v1/README.md)和[发布复查](20261216_frozen_order_gpu_v1/reports/20261216_release/review.md)。已发布，待用户核对两个原包并运行，一次诊断，零次更新。
+当前见[GPU 冻结诊断](20261216_frozen_order_gpu_v2/README.md)和[预检修复复查](20261216_frozen_order_gpu_v2/reports/20261216_release/review.md)。前版原包校验通过，种子 42 摘要回放有两处偏差。新目录固定原打分运算顺序，等待用户复验，零次权重更新。
 
 此前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。建议用户后续在 AutoDL 核查同一事实在不同层的可读性，未新增真实训练入口。
 
