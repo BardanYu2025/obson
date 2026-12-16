@@ -1,0 +1,45 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261216_small_reader_eval_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261216_example_readout_gpu_v1",
+    "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
+    "release_sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc",
+    "impact": "Independent companion arithmetic. No model update, no changes to frozen primary verdict or deployment criteria."
+  },
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/panel.py",
+    "src/score.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/binding.json",
+    "configs/copies.json",
+    "configs/support.json"
+  ],
+  "operator": "local_cpu_arithmetic",
+  "weight_updates": 0
+}
