@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前上机判断](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -19,6 +19,25 @@
 | 条件用途 · 概率预测（N06） | 将状态与当时已可得的舆情、市场等信息结合，估计未来的可能路径 | 单独验证未来分布与增益。当前编码器不接收未来标签，基础状态的交付不取决于预测或交易收益 |
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
+
+<a name="price-evidence"></a>
+
+## 目前的决定｜保留原能力，下一次 GPU 只研究怎样学会比较行情
+
+**2026 年 12 月 16 日。** [旧能力表与本次结果](../../experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md) · [架构、训练与停止规则](../../experiments/20261216_price_evidence_v1/reports/20261216_screen/design.md) · [运行前判据](../../experiments/20261216_price_evidence_v1/DECISION.md) · [实际分支决定](../../experiments/20261216_price_evidence_v1/reports/20261216_screen/decision.json)。四项工作已在同一个独立实验内完成。真实部分只做行情和既有向量算术，八次小网络试验只用合成序列。没有更新旧权重、运行真实训练或打开独立留出。
+
+**同样都收过前高，第一次越过就收上去，和先越过、后来才收上去，能分清吗？** 在 11,214 个一分钟窗口中先保存完整状态，再指定连续 47 根和其后的 59 根。朝下也做。同一份记录换一种比较方式，检索能力相差很大。
+
+| 本批完成的事 | 结果与决定 |
+|---|---|
+| 1. 旧能力逐项留存 | 重新校验两个 4,096 步原包。逐根价格 H、单份摘要 U 的近期持续和反复、指定区间再定标的强对照各自保留，仍按原题复核。单份摘要未通过精确顺序题 |
+| 2. 固定同一批样本和问法 | 高低顺序的九类保护码可把相邻交换题全部答对。新题上向上 587 对、向下 656 对干预样本的 512 字节完全一样而时点答案不同。相邻顺序不等于全部价格事实 |
+| 3. 同时检查结构和训练目标 | 双种子各四种合成对照，固定编码后训练读取有增益。让网络改写受限编码在两个种子上均变差。高低收监督的增益没有在两个种子上同时过线 |
+| 4. 给下一次上机确定门槛 | 固定带误差反馈的 512 字节记录，按时间分段汇总越界信息时 AUC 为 0.517 / 0.512，按越界活动加权为 0.801 / 0.834，27 个时间块都改善。这是人工读法的开发证据。暂不扩网、不再调该写入器、不引入强化学习 |
+
+**只保留一项真实验证建议。** 同价码、同架构、同初始值、同训练样本与预算。两组都保留内容、差值、遮挡、相似与分区关系。只改变跨品种示例辨认损失是否回传。比较学习带来的净收益，再看是否赢过同成本的简单方法。须把事先存下的整窗向量独立换题和指定区间重新读取分开评分。旧价格记录与旧摘要不替新向量答题。正式 GPU 代码需独立发布，当前没有训练队列。
+
+以下按时间保留每轮的原问题和当时决定，旧入口不自动恢复。
 
 <a name="frozen-order-gpu"></a>
 

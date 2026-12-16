@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前见[冻结顺序诊断复核](20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md)。四组回放逐值相同，16 项记录复算完成。训练后汇总前局部顺序更难读，全局摘要接近猜测。按预定分支停止，不追加训练。
+当前见[保留能力和价格过程核查](20261216_price_evidence_v1/reports/20261216_screen/review.md)与[下一次真实验证的建议](20261216_price_evidence_v1/reports/20261216_screen/design.md)。只运行已发布的本地算术和八次合成试验。停止目前的可写码，保留固定记录上的示例读取问题。未启动真实训练。
+
+此前见[冻结顺序诊断复核](20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md)。四组回放逐值相同，16 项记录复算完成。训练后汇总前局部顺序更难读，全局摘要接近猜测。按预定分支停止，不追加训练。
 
 此前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。此前建议的同一事实逐层诊断已经完成。
 
