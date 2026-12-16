@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[本轮 GPU 入口](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[本轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,11 +20,25 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="reference-review"></a>
+
+## 当前判断｜保留当前收盘参照，结束本轮训练配方
+
+**2026 年 12 月 16 日。** [完整复核与白糖案例](../../experiments/20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md) · [执行与资产](../../experiments/20261216_reference_gpu_v2/reports/20261216_development_139952ad/audit.json) · [冻结判据](../../experiments/20261216_reference_gpu_v2/DECISION.md)。两组、两个种子均跑到 4,096 步。结论只覆盖开发期，不追加步数，不选一组晋级。最终留出封存。
+
+| 我们关心的问题 | 开发集给出的答案 |
+|---|---|
+| 联合训练与滑窗变化 F01、F03 | 在同一段 510 根历史中，识别相对参照价的连续三根以上段数增、减、不变。当前收组 63.82% / 62.94%，同训窗首开组 34.84% / 35.09%。当前收编码器零步搭配同样校准的线性读法已有 64.04% / 62.19%。训练净变化 −0.22 / +0.75 个百分点，均不足规定的 3 点。只变一段时约一半被判作不变 |
+| 历史回放 F02 | 逐根 H 加首开锚通过三周期价格保护。一分钟四价平均误差约 0.0167 对数基点，同字节直接记录约 0.0155。两者峰谷均按规则完全命中。这个成绩属于逐根记录 |
+| 单摘要价值 F05、换题 F11 | 单份 U 读三根题，误差相对零步改善 12.68% / 2.05%，第二个种子低于 5% 底线。最近 97 根的持续、反复误差在两个种子的全部 27 个时间块都比零步、均价和专用段数统计低。保留这项辅助证据。先后仍未超过均价，跨周期表现有差异 |
+
+**下一步先保全权重。** 复核包已核验。两份完整模型包仍待离机核对。后续若重新研究，优先验证单份摘要在不同历史区间能读出什么，区分旧行情因参照改变被重新解释和窗口进出一根带来的变化。目前没有排队中的训练。
+
 <a name="reference-gpu"></a>
 
-## 当前进度｜已修复临时断点写入，等待 AutoDL 重新预检
+## 已执行方案｜两个价格参照的同步训练
 
-**2026 年 12 月 16 日。** [正式训练与命令](../../experiments/20261216_reference_gpu_v2/README.md) · [冻结判断方法](../../experiments/20261216_reference_gpu_v2/DECISION.md) · [断点修复与恢复验证](../../experiments/20261216_reference_gpu_v2/reports/20261216_checkpoint_repair/review.md)。修复版提交 `3936c29`。原版通过行情、地址和样本核对，在写第一份预检断点时失败，正式训练零步。改用二进制文件流写入，旧目录原样保留。两组设计、数据、预算、评分和停止规则全部沿用。请在 `babel-reference-gpu-v2` 重新预检。
+**2026 年 12 月 16 日。** [正式训练与命令](../../experiments/20261216_reference_gpu_v2/README.md) · [冻结判断方法](../../experiments/20261216_reference_gpu_v2/DECISION.md) · [断点修复与恢复验证](../../experiments/20261216_reference_gpu_v2/reports/20261216_checkpoint_repair/review.md)。修复版提交 `3936c29`。原版通过行情、地址和样本核对，在写第一份预检断点时失败，正式训练零步。改用二进制文件流写入，旧目录原样保留。两组设计、数据、预算、评分和停止规则全部沿用。修复版已通过预检并完成训练。
 
 **要回答的问题。** 同一段过去没有改变，最新收盘变了。把每根收盘先减去最新收盘，再送入摘要网络，能让它更准确地记住这段过去相对当前价格的位置和持续情况吗？两组都知道最新收盘相对窗首开的位移。只改摘要局部输入的原点。历史记录 H 和摘要 U 分开验收。
 
@@ -33,9 +47,9 @@
 | 联合训练 F01 | 两组各 16,038 个参数，同种子从完全相同的一份初值出发。42、43 两个种子分别运行，两个组每步共用已生成的输入和七项监督，独立更新，共同保存断点。每组固定 4,096 步，单步各取 32 段 1、5、15 分钟的同周期 513 根，统一采样表已锁定 |
 | 价格与滑窗 F02、F03 | 逐根记录 H 要能回放，平线、共同历史、完整四价、局部和末端都要过检查。摘要 U 写入时直接使用已观察的报价。两份已存 U 做差，读出第 2–511 根共同历史中连续至少三根站上参照线的段数变化。另用单份 U 回答段数。训练只教 1、2、4、8 根，三根答案仅用于冻结后的校准读法和评价 |
 | 容量与换题 F05、F11 | 一分钟 1,373 窗单独校准，11,214 窗开发。主判要求两个种子的三类宏平均召回各至少 60%，并各比窗首开组、自身零步、同容量两根均价高至少 3 个百分点，配对区间下界为正，单份 U、错换与价格同时过线。另查 228 对困难样本和同容量专用统计，避免把相关题型迁移解释成普遍能力 |
-| 训练和停止 | 用户先在 AutoDL 验证源码、缓存、地址、梯度和独立恢复，再单独启动。已完成的本地验证只包括合成网络与真实数据算术。开发失败不追加预算，5、15 分钟单列。最终留出和后续任务保持封存。正式包与离机哈希待回收 |
+| 训练和停止 | 用户在 AutoDL 完成预检和正式训练，5、15 分钟单列。开发未过，不追加预算。最终留出保持封存，完整包离机哈希待核对 |
 
-同容量的简单均价与专用统计在真实一分钟开发题上的宏平均召回为 40.97% 和 80.62%。这是训练前的算术参照。**只有专用统计和困难配对也过关，才讨论摘要是否超越了已教规则。** 更广泛的语义、检索和预测都需要其他证据。下节保留合成研究、方法和原提案，正式操作只按上方发布入口。
+同容量的简单均价与专用统计在真实一分钟开发题上的宏平均召回为 40.97% 和 80.62%。这是训练前的算术参照。**只有专用统计和困难配对也过关，才讨论摘要是否超越了已教规则。** 更广泛的语义、检索和预测都需要其他证据。下节保留合成研究、方法和原提案，本项已结束。
 
 <a name="stable-content"></a>
 

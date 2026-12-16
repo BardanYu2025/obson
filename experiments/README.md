@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前为[真实行情价格参照对照](20261216_reference_gpu_v2/README.md)，[正式判据](20261216_reference_gpu_v2/DECISION.md)已经冻结。原版在写预检断点时失败。修复版使用独立工作目录，由用户重新做 CUDA 预检，再单独启动两种子的配对训练。尚无真实训练成绩。
+[真实行情价格参照对照](20261216_reference_gpu_v2/README.md)四路均完成 4,096 步。[结果与证据](20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md)已按[冻结判据](20261216_reference_gpu_v2/DECISION.md)复核。保留末收参照和近期持续、反复的辅助证据。主判未过，结束本配方，暂不安排新训练。完整权重离机核验待补。
 
 此前[稳定记录与当前摘要](20261216_stable_content_v1/reports/20261216_screen/review.md)及[同价补充检查](20261216_reference_precision_v1/reports/20261216_screen/review.md)均已完成。两项只运行合成模型，真实部分只做算术。[原提案](../docs/babel/BABEL_ROADMAP.md#stable-content)的正式实现见上方入口。
 
