@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前见[保留能力和价格过程核查](20261216_price_evidence_v1/reports/20261216_screen/review.md)与[下一次真实验证的建议](20261216_price_evidence_v1/reports/20261216_screen/design.md)。只运行已发布的本地算术和八次合成试验。停止目前的可写码，保留固定记录上的示例读取问题。未启动真实训练。
+当前见[跨品种示例辨认 GPU 实验](20261216_example_readout_gpu_v1/README.md)。两组只有示例损失是否回传不同。预检与正式启动分开，双种子各配对更新 4,096 步，用户在 AutoDL 操作。此处交付代码，尚无 CUDA 成绩。
+
+此前见[保留能力和价格过程核查](20261216_price_evidence_v1/reports/20261216_screen/review.md)与[下一次真实验证的建议](20261216_price_evidence_v1/reports/20261216_screen/design.md)。只运行已发布的本地算术和八次合成试验。停止目前的可写码，保留固定记录上的示例读取问题。未启动真实训练。
 
 此前见[冻结顺序诊断复核](20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md)。四组回放逐值相同，16 项记录复算完成。训练后汇总前局部顺序更难读，全局摘要接近猜测。按预定分支停止，不追加训练。
 
