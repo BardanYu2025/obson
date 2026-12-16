@@ -1,0 +1,44 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261216_span_transfer_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261216_span_transfer_v1",
+    "commit": "7e76f1cc191a4e28a16071fc6be37ae008d21fa3",
+    "release_sha256": "5561487f013fea362e1ac7e2a8d2a8d049a827834be7bbf20b7998c46983ba1d",
+    "impact": "Data-only input repair. current_pred is not in calibration; never consumed there. No changes to metrics, stopping rule or neural arm. Synthetic branch stays closed."
+  },
+  "entrypoints": {
+    "evaluate": "src/market.py"
+  },
+  "source_files": [
+    "src/common.py",
+    "src/measure.py",
+    "src/market.py",
+    "src/__init__.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/source.json",
+    "configs/predecessor.json"
+  ]
+}
