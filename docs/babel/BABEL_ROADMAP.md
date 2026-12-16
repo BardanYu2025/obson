@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[正式 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[小模型如何评测](#small-reader-eval) · [正式 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,6 +20,21 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="small-reader-eval"></a>
+
+## 先判断小模型值不值得扩大，再看它能否接管应用
+
+**2026 年 12 月 16 日。** 已补上[独立评测规则](../../experiments/20261216_small_reader_eval_v1/DECISION.md)和[评测程序](../../experiments/20261216_small_reader_eval_v1/README.md)。使用原训练导出的 readout-review.tar.gz 和 .json，本机只做向量与行情算术，无需改命令、重训或多租 GPU。当前没有拿到这轮真实分数。
+
+| 评测层次 | 具体问题 | 结果影响 |
+|---|---|---|
+| 同题新行情 | 从单个 512 根整窗向量判断高低点先后、持续和反复。换后来的行情，换给示例的品种 | 对应训练目标，决定有无理由做一次扩大对照 |
+| 换长度 | 用已保存的 106 根指定区间向量回答相同问题 | 检查近迁移，明确区间和分段不同。失败不推翻同题进步 |
+| 新组合、实用性 | 仍用原来的突破过程、定位、21 个固定对照与原能力检查 | 原分数与通过线照录。未过不得替代已有服务 |
+| 不给区间地址却问局部 | 保留原分，单独解释全局和局部关联 | 不作为记忆缺失或否决扩大的证据 |
+
+两种子各与自己的零步比较。匹配后三题同权均分各提高至少 2 个百分点，配对区间下界为正，得分区间下界高于随机，两种子至少相同两题改善，才能作为进一步研究信号。基础组达标即可考虑扩大基础结构。若要把收益归给新增示例训练，示例组必须同时稳定超过零步和基础组。扩大指提出一次独立对照，不代表证明容量不足或自动排队。原任务与小模型补测分别下结论。
+
 <a name="example-readout-gpu"></a>
 
 ## 现在上机验证｜让跨品种示例辨认参与训练，能否改善同一份向量
@@ -33,7 +48,7 @@
 | 唯一变量 | 同种子复制初始权重与缓冲区。两组训练内容、完整向量差值、遮挡、相似、短段关系，共同计算跨品种示例辨认。control 截断示例损失梯度，example 允许这部分梯度回传。共同项、示例系数、优化器、更新数与评测完全一致 |
 | 预算与评测 | 种子 42、43 各配对运行 4,096 步。只看末步，一分钟 1,373 校准窗与 11,214 开发窗。5、15 分钟分列迁移。上下方向、区间读取、整窗向量独立得分。严格定位与原相邻交换题另报，旧资产保持原状 |
 
-只有两个种子两方向全都比对照提升至少 0.03、配对区间下界大于零、前十精度降幅不超过 0.02，才承认示例训练有净收益。实际使用还须赢过强固定对照。整窗不能借助区间重读得分。完整执行只由用户在 AutoDL 启动，无自动后续或最终留出。
+只有两个种子两方向全都比对照提升至少 0.03、配对区间下界大于零、前十精度降幅不超过 0.02，才承认原突破组合题上的示例训练净收益。实际使用还须赢过强固定对照。整窗不能借助区间重读得分。完整执行只由用户在 AutoDL 启动，无自动后续或最终留出。
 
 <a name="price-evidence"></a>
 

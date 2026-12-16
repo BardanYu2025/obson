@@ -42,7 +42,7 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "两组均算六项损失，仅截断对照组的示例辨认梯度。对比区间重新读取和整窗向量独立使用。",
+    "current_commitment": "保留两组同训、只切换示例梯度。用原复核包另外判断高低先后、持续、反复在新行情上是否学会。研究扩大和应用替换分别判。",
     "choices_and_limits": "当前只发布一轮 GPU 训练，预检和正式运行由用户分开启动。旧权重不参与新实验，最终留出封存。",
     "research_and_delivery": {
       "ids": [
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261216_example_readout_gpu_v1_f48877ab",
+  "current_iteration": "20261216_small_reader_eval_v1_cc959f48",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,7 +834,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "固定每根一字节的价格记录。两组只比较跨品种示例辨认是否回传。独立实现、源代码审查、本地合成测试与算术通过，等待用户 AutoDL 预检。",
+  "current_iteration_scope": "原 GPU 训练与判据冻结。增加独立小模型学习评测，区分同题、换长度与原突破组合题。暂无真实分数。",
   "current_work_mode": {
     "mode": "paired_example_training_release",
     "training_code": true,
@@ -849,7 +849,8 @@
   "active_order": [
     "user_AutoDL_preflight",
     "user_AutoDL_run_after_verified_preflight",
-    "review_completed_paired_exports"
+    "review_completed_paired_exports",
+    "separate_cpu_assessment_on_exported_vectors"
   ],
   "active_training_budget": {
     "active_cuda": false,
@@ -938,7 +939,8 @@
         "member": "parents/reference-pair-43.tar.gz",
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
-    ]
+    ],
+    "review_companion": "experiments/20261216_small_reader_eval_v1/DECISION.md"
   },
   "current_task_ids": [
     "F01",
@@ -976,6 +978,40 @@
     "prior_review": {
       "path": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md",
       "sha256": "eb688a896cf4ec4b174f2b59ea06858ac702c68ed5b6ed2adbb971c658100381"
+    },
+    "companion_evaluation": {
+      "experiment": "experiments/20261216_small_reader_eval_v1",
+      "release": {
+        "path": "experiments/20261216_small_reader_eval_v1/release.json",
+        "sha256": "cc959f48fb0c120495b09a325df9f3e2413626c1d7a41e97c666e3602ef8978b"
+      },
+      "commit": "e18b81683afee7ca84ab3ae7133b9095aca1ea57",
+      "design": {
+        "path": "experiments/20261216_small_reader_eval_v1/DECISION.md",
+        "sha256": "46f5540091d03ddece8ead098f0b410c8d9038be15323af74ff8b53c88627d49"
+      },
+      "usage": {
+        "path": "experiments/20261216_small_reader_eval_v1/README.md",
+        "sha256": "fbb0ddbd3b3ac42a2ec96608feef52c861183603350548f773820a7bbfd1a452"
+      },
+      "protocol": {
+        "path": "experiments/20261216_small_reader_eval_v1/configs/protocol.json",
+        "sha256": "01bf2c89bdd8657f3a299d8694b9f479de49924af452dbca901dbb487e7a6318"
+      },
+      "support": {
+        "path": "experiments/20261216_small_reader_eval_v1/configs/support.json",
+        "sha256": "dc74922080b00f32e629243e9757dd39fa29a2c1e3fe5af7514be5002b611d49"
+      },
+      "operator": "local_CPU_from_paired_review",
+      "status": "evaluation_released_pending_source_results",
+      "source_run": "20261216_example_readout_gpu_v1_f48877ab",
+      "parent_training_release": {
+        "path": "experiments/20261216_example_readout_gpu_v1/release.json",
+        "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
+      },
+      "training_changed": false,
+      "real_weight_execution": false,
+      "holdout": false
     }
   },
   "document_policy": {
@@ -1197,11 +1233,19 @@
       "review": "experiments/20261216_example_readout_gpu_v1/AUDIT.md",
       "status": "released_waiting_user_cuda_preflight",
       "implementation": "experiments/20261216_example_readout_gpu_v1"
+    },
+    {
+      "stage": 27,
+      "deliverable": "固定小模型同题、近迁移与扩大依据",
+      "status": "evaluation_released_pending_source_results",
+      "review": "experiments/20261216_small_reader_eval_v1/DECISION.md",
+      "implementation": "experiments/20261216_small_reader_eval_v1"
     }
   ],
   "execution_gates": [
     "User runs CUDA preflight. Require sealed release, shared schedule, reference replay, two disposable paired gradients and clean-process continuation.",
-    "User runs formal training separately. No automatic activation or holdout. Review after signed completion and validate both full archives off-instance."
+    "User runs formal training separately. No automatic activation or holdout. Review after signed completion and validate both full archives off-instance.",
+    "Do not equate the original transfer verdict with the ability to learn on the training task families. Separate companion scores only after both paired exports. No automatic scale increase."
   ],
   "current_plan": {
     "status": "released_waiting_user_cuda_preflight",
@@ -1323,6 +1367,17 @@
         0.8008377309945913,
         0.8341099080401314
       ]
+    },
+    "companion_assessment": {
+      "event_id": "20261216_small_reader_eval_v1_cc959f48",
+      "roadmap_anchor": "small-reader-eval",
+      "original_verdict_unchanged": true,
+      "status": "evaluation_released_pending_source_results",
+      "source_required": [
+        "readout-review.tar.gz",
+        "readout-review.tar.gz.json"
+      ],
+      "automatic_training": false
     }
   },
   "review": {
@@ -2711,7 +2766,8 @@
         "execution": "completed_cpu_arithmetic_and_synthetic",
         "conclusion": "合成五组同训通过梯度检查，可写不占优。仅建议对照跨品种示例项是否回传。",
         "review": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md"
-      }
+      },
+      "evaluation_companion": "experiments/20261216_small_reader_eval_v1/DECISION.md"
     },
     {
       "id": "F02",
@@ -3070,7 +3126,8 @@
         "execution": "completed_cpu_arithmetic_and_synthetic",
         "conclusion": "固定 512 字节的活动读取改善。额外价格记录、查询向量与缓存单计。",
         "review": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md"
-      }
+      },
+      "evaluation_companion": "experiments/20261216_small_reader_eval_v1/DECISION.md"
     },
     {
       "id": "F06",
@@ -3250,7 +3307,8 @@
         "execution": "completed_cpu_arithmetic_and_synthetic",
         "conclusion": "按地址检索和单独向量分开判断，手工对照尚未由神经方法超越。",
         "review": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md"
-      }
+      },
+      "evaluation_companion": "experiments/20261216_small_reader_eval_v1/DECISION.md"
     },
     {
       "id": "F12",
@@ -3266,8 +3324,8 @@
   ],
   "revision_record": {
     "date": "2026-12-16",
-    "topic": "20261216_example_readout_gpu_v1_f48877ab",
-    "previous": "20261216_price_evidence_v1_cpu_752e53b5",
+    "topic": "20261216_small_reader_eval_v1_cc959f48",
+    "previous": "20261216_example_readout_gpu_v1_f48877ab",
     "real_cuda_result": false,
     "old_experiments_modified": false
   },
@@ -12979,5 +13037,46 @@
       "Only a matched test of example-based reading remains a candidate. New isolated implementation and verified preflight required. No launch or holdout."
     ],
     "current_iteration_scope": "同价码按越界活动加权在两方向全部 27 块优于按时间分段。可写码双种子均退化，停止该配方。仅固定记录上的示例读取值得下一次有限验证。"
+  },
+  "small_model_companion_20261216": {
+    "experiment": "experiments/20261216_small_reader_eval_v1",
+    "release": {
+      "path": "experiments/20261216_small_reader_eval_v1/release.json",
+      "sha256": "cc959f48fb0c120495b09a325df9f3e2413626c1d7a41e97c666e3602ef8978b"
+    },
+    "commit": "e18b81683afee7ca84ab3ae7133b9095aca1ea57",
+    "design": {
+      "path": "experiments/20261216_small_reader_eval_v1/DECISION.md",
+      "sha256": "46f5540091d03ddece8ead098f0b410c8d9038be15323af74ff8b53c88627d49"
+    },
+    "usage": {
+      "path": "experiments/20261216_small_reader_eval_v1/README.md",
+      "sha256": "fbb0ddbd3b3ac42a2ec96608feef52c861183603350548f773820a7bbfd1a452"
+    },
+    "protocol": {
+      "path": "experiments/20261216_small_reader_eval_v1/configs/protocol.json",
+      "sha256": "01bf2c89bdd8657f3a299d8694b9f479de49924af452dbca901dbb487e7a6318"
+    },
+    "support": {
+      "path": "experiments/20261216_small_reader_eval_v1/configs/support.json",
+      "sha256": "dc74922080b00f32e629243e9757dd39fa29a2c1e3fe5af7514be5002b611d49"
+    },
+    "operator": "local_CPU_from_paired_review",
+    "status": "evaluation_released_pending_source_results",
+    "source_run": "20261216_example_readout_gpu_v1_f48877ab",
+    "parent_training_release": {
+      "path": "experiments/20261216_example_readout_gpu_v1/release.json",
+      "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
+    },
+    "training_changed": false,
+    "real_weight_execution": false,
+    "holdout": false
+  },
+  "prior_training_publication_20261216": {
+    "date": "2026-12-16",
+    "topic": "20261216_example_readout_gpu_v1_f48877ab",
+    "previous": "20261216_price_evidence_v1_cpu_752e53b5",
+    "real_cuda_result": false,
+    "old_experiments_modified": false
   }
 }
