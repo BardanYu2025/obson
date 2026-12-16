@@ -14,6 +14,8 @@
 
 发布检查包括目录/哈希守卫、对应实验测试、独立目录依赖与干净恢复；静态检查不证明任意动态导入安全或科学有效。方案、分支整理和隔离基础设施沿用已有授权。2026-11-27 用户单独要求在本地核对已下载月份数据的原价、分类与顺序资格。该次 CPU 工作已交付。随后用户明确要求编写首批训练实验并通过 Git 交付。真实数据和设备由用户在 AutoDL 操作。该批入口保留为[早期重建实验](../../experiments/20261202_state_allocation_v6/README.md)。当时的实现见[四任务同一步训练与 AutoDL 命令](../../experiments/20261212_four_task_embedding_v2/README.md)。重建、完整状态差值、相似度、遮挡每步共同参与；两种子各 24,576 步，用户已取消用时上限，种子 43 从第 12,800 步续跑。旧矩阵已按用户请求停止，保留断点与日志。
 
+[冻结状态的路径与末端复核](BABEL_ROADMAP.md#path-reading)已按判据停止。以后分列同窗相邻行、两窗末行和跨窗同一根的读取。合成网络不能给真实行情验收。没有新 GPU 入口。
+
 [逐根字节与交叉出题](BABEL_ROADMAP.md#cross-fit-result)已完成 CPU 合成检查，停止本组合。保留同一窗口相邻位置的涨跌读取，作为事后定位方法。没有真实训练授权或新入口。[原提案](BABEL_ROADMAP.md#cross-fit-plan)仅作对照。[互补观察及独立读回复核](BABEL_ROADMAP.md#disjoint-proposal)在 CPU 上结束。此前配对梯度对照未执行，不与新提案合并归因。
 
 [同容量复核及写入反例](../../experiments/20261215_conditional_capacity_v2/reports/20261215_gate/review.md)已完成。上轮为[段内位置对照](BABEL_ROADMAP.md#position-memory)，[独立入口与恢复命令](../../experiments/20261215_position_memory_v1/README.md)已封存。[双种子开发复核](../../experiments/20261215_position_memory_v1/reports/20261215_development_ee069d44/review.md)未通过原判据，停止该配方，不开启留出。配对模型离机校验待核。

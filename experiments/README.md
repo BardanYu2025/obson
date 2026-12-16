@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-最近完成[逐根字节与交叉出题的合成检查](20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md)。[判据](20261215_crossfit_screen_v1/DECISION.md)未过，停止本组合。无真实训练入口。
+最近完成[冻结状态的路径与末端复核](20261216_path_readback_v1/reports/20261216_gate/review.md)。[主判据](20261216_path_readback_v1/DECISION.md)未过，停止整根平移式的价格校正。只作 CPU 合成定位。
+
+此前完成[逐根字节与交叉出题的合成检查](20261215_crossfit_screen_v1/reports/20261215_synthetic_gate/review.md)。[判据](20261215_crossfit_screen_v1/DECISION.md)未过，停止本组合。无真实训练入口。
 
 此前只含 CPU 研究。[互补观察及合成检查](20261215_disjoint_views_v1/reports/20261215_gate/review.md) · [拿掉配对头的复核](20261215_disjoint_readback_v1/reports/20261215_readback/review.md) · [此前互补观察提案](../docs/babel/BABEL_ROADMAP.md#disjoint-proposal) · [当时的结构提案](../docs/babel/BABEL_ROADMAP.md#cross-fit-plan)。没有真实训练入口，不能用旧命令开训。
 
