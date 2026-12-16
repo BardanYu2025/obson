@@ -1,0 +1,128 @@
+{
+  "previous_preflight": {
+    "received": "2026-12-16",
+    "source": "user terminal text",
+    "sha256": "c3ebd812d433a89ef99eff07bad924076426ebf16044ac1a488f38f0692fdeb6",
+    "preflight_release": "27a4dd68905691dc03f3dbd6c7043592c3f55bd71688cba5bd64a46c92952dc0",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "environment": [
+      "3.12.3",
+      "2.3.3",
+      "2.8.0+cu128"
+    ],
+    "verified": [
+      "release",
+      "market cache",
+      "shared schedule",
+      "panels"
+    ],
+    "failure": "seed 42 disposable checkpoint: inline_container.cc:712 invalid file name .writing-rwpu4flz",
+    "formal_updates": 0,
+    "receipt_issued": false
+  },
+  "changed": [
+    "README.md",
+    "experiment.json",
+    "scripts/autodl.sh",
+    "src/cli.py",
+    "src/identity.py",
+    "src/pack.py"
+  ],
+  "unchanged": [
+    "DECISION.md",
+    "configs/binding.json",
+    "configs/market-source.json",
+    "configs/origin.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz",
+    "requirements.lock",
+    "scripts/install.sh",
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/common.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/evaluate.py",
+    "src/facts.py",
+    "src/history.py",
+    "src/net.py",
+    "src/pool.py",
+    "src/prepare.py",
+    "src/score.py",
+    "src/train.py",
+    "tests/test_pair.py",
+    "tests/test_run.py"
+  ],
+  "new_files": [
+    "configs/predecessor.json",
+    "tests/test_storage.py"
+  ],
+  "synthetic_clean_restore": {
+    "scope": "synthetic CPU, CUDA restore launcher replaced by clean CPU subprocess, two seeds, 6 paired updates plus exact update 7",
+    "release": "9fc9041bf6b94b7f59ece75d26f6d4ee555b874e93a0d33fc25685a091008892",
+    "commit": "3936c29af1b49f2a0c7458ae9158e623959caf86",
+    "records": {
+      "42": {
+        "initial": "b40d2746723882bd726524fb10473d017febf1c21c1b02fe8a1b2ceaa924c816",
+        "after_six": [
+          "6cd9928b315220fc9a20623aef170d09352ada4e1a4c4858f1bb5e76b4cb764f",
+          "cd8d0e718477cc0ee2691e62373e19082764167f12a2c329ac2a7c19567aeab1"
+        ],
+        "after_seven": [
+          "c6a8ea611cd5e63debe914076e5ffad319f515a5dbc6a609e4b1def42f4052c0",
+          "cedf0b992d2c3883abc1b64ae472d2e58ca2f36099935af069d7e9bdc0f3b97b"
+        ],
+        "members": 38,
+        "same_state_next_update": true
+      },
+      "43": {
+        "initial": "268b9ba93b3b90d21570db695d086d8ffeda48d4149ca0537e170347601809bd",
+        "after_six": [
+          "3480115c4bf7c78e62a1abac1004cab8837292f3d10f13b48e97e145839ec035",
+          "8013c75643872dd3c32605a31a10218dcebe06c8505181286d66390ab63efd75"
+        ],
+        "after_seven": [
+          "101ee2099013ecd6c81493e1b365705a2aad54352c209fe50eec884c6c43a8e4",
+          "7a50e44894e762e8157187b2495b914c57bd85803409f36aaeb82b081be9567d"
+        ],
+        "members": 38,
+        "same_state_next_update": true
+      }
+    }
+  },
+  "all_tested_model_fingerprints_match_parent": true,
+  "regression_tests": 23,
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "仅修复第一个临时断点的序列化失败，两个价格参照和原题保留。",
+      "remaining": "尚无正式结果。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "网络实现及参数量不变。",
+      "remaining": "本地只验证合成输入。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "训练、监督和配置与前版哈希一致，两个种子的合成状态重放并复现下一步。",
+      "remaining": "修复版需在目标机从预检开始。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "主判、价格保护、开发与校准评测、专用统计均未修改。",
+      "remaining": "本轮 CUDA 评分未执行。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "旧版在目标机通过行情缓存与地址核验，修复版绑定相同哈希。",
+      "remaining": "仍按原方式自动复验缓存。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "用全 ASCII 路径复现错误。统一写文件流并保留原子替换。23 项测试通过，独立进程恢复验证通过。",
+      "remaining": "AutoDL 的实际 CUDA 预检、模型包和离机备份待核验。"
+    }
+  },
+  "cuda_preflight_completed": false
+}

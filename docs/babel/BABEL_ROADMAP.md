@@ -22,9 +22,9 @@
 
 <a name="reference-gpu"></a>
 
-## 当前进度｜价格参照对照已发布，等待 AutoDL 预检
+## 当前进度｜已修复临时断点写入，等待 AutoDL 重新预检
 
-**2026 年 12 月 16 日。** [正式训练与命令](../../experiments/20261216_reference_gpu_v1/README.md) · [冻结判断方法](../../experiments/20261216_reference_gpu_v1/DECISION.md) · [逐文件审查与合成恢复](../../experiments/20261216_reference_gpu_v1/reports/20261216_readiness/review.md)。发布提交 `61ae437`。此前结果只提供研究依据。本轮尚无真实神经训练结果。
+**2026 年 12 月 16 日。** [正式训练与命令](../../experiments/20261216_reference_gpu_v2/README.md) · [冻结判断方法](../../experiments/20261216_reference_gpu_v2/DECISION.md) · [断点修复与恢复验证](../../experiments/20261216_reference_gpu_v2/reports/20261216_checkpoint_repair/review.md)。修复版提交 `3936c29`。原版通过行情、地址和样本核对，在写第一份预检断点时失败，正式训练零步。改用二进制文件流写入，旧目录原样保留。两组设计、数据、预算、评分和停止规则全部沿用。请在 `babel-reference-gpu-v2` 重新预检。
 
 **要回答的问题。** 同一段过去没有改变，最新收盘变了。把每根收盘先减去最新收盘，再送入摘要网络，能让它更准确地记住这段过去相对当前价格的位置和持续情况吗？两组都知道最新收盘相对窗首开的位移。只改摘要局部输入的原点。历史记录 H 和摘要 U 分开验收。
 
