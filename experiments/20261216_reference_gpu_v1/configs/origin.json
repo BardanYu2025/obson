@@ -1,0 +1,93 @@
+{
+  "commit": "3dcd7e8a8530e73efb129e84ad3ed7aaf5be2574",
+  "references": {
+    "docs/babel/BABEL_ROADMAP.md": "f012b38f1651e62f66381e815b62028cc3adb5c74ae1ec98f27600ce79c0131d",
+    "experiments/20261216_stable_content_v1/reports/20261216_screen/score.json": "d8d0aa58dd24dd6414b410c44befb3227508ddaeeb1f157b25aabbe76caf68ae",
+    "experiments/20261216_stable_content_v1/reports/20261216_screen/natural_pairs.json": "b44e83a20906a957bd0584817d63e6d13b8d54ecb8e66a6c6c8c47be1a078a63",
+    "experiments/20261216_stable_content_v1/reports/20261216_screen/calibration_support.json": "c527c53b14193f6925717da1b5299113429d0604b0be890df5c63d5d4512af90",
+    "experiments/20261216_reference_precision_v1/reports/20261216_screen/score.json": "05087b103dbcab778ec77bb22d3a2a722fade3c0870626c60cd2a6c7abb1f2d4"
+  },
+  "copies": {
+    "experiments/20261215_position_memory_v1/requirements.lock": {
+      "sha256": "984d617f9faa12993ce04739f55e5448a996cd4c4648acf29b97d4d6175ed828",
+      "dest": "requirements.lock",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/configs/market-source.json": {
+      "sha256": "f4dfdcc88408973f5ded1ca6781e875d8aec61ebcd6b18f9093f512e2b8e8c67",
+      "dest": "configs/market-source.json",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/configs/sources.json.gz": {
+      "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+      "dest": "configs/sources.json.gz",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/src/prepare.py": {
+      "sha256": "9fe5da83c2c4f8b761cba82254733d594f6c6c2ae142b38278b5f923cde42bb8",
+      "dest": "src/prepare.py",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/src/calendar.py": {
+      "sha256": "01d8727ff5f53745f92dc950a90c8ef4a1915a5fea78458a2834f8e1203a02ec",
+      "dest": "src/calendar.py",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/src/common.py": {
+      "sha256": "4cd527d059d32bafe20d52998573c1d0cd8d2d7488d992e137cfa32ef1421a50",
+      "dest": "src/common.py",
+      "reuse": "exact"
+    },
+    "experiments/20261215_position_memory_v1/src/identity.py": {
+      "sha256": "1b5efa83424c4aa714014a2803e803402a66ddbeabf1985f4093321417357dfc",
+      "dest": "src/identity.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261215_position_memory_v1/src/pack.py": {
+      "sha256": "b7a56e9865dcab995709969cdef5a52feb01596dc4a12d33069806f7e4bb4b18",
+      "dest": "src/pack.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261215_position_memory_v1/src/data.py": {
+      "sha256": "c5e1f171a1558a31ff7b02467df03a93d85e282dfdc08f4738efa78467c94e31",
+      "dest": "src/data.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261215_position_memory_v1/scripts/autodl.sh": {
+      "sha256": "24b3340a1f3c09c91905097afe0d7a64fbea864a95c049dd58c2b134e242860d",
+      "dest": "scripts/autodl.sh",
+      "reuse": "adapted"
+    },
+    "experiments/20261215_position_memory_v1/scripts/install.sh": {
+      "sha256": "83d01bf029c38b3b313458f9d1715929bed355395d2bd0af645d83259045b84e",
+      "dest": "scripts/install.sh",
+      "reuse": "adapted"
+    },
+    "experiments/20261216_stable_content_v1/src/net.py": {
+      "sha256": "5ed210085ba32a874a6cc05afe0e7ba3a74136d862e713410db10fd15dde9a7c",
+      "dest": "src/net.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261216_stable_content_v1/src/facts.py": {
+      "sha256": "8398c26d3ccdc039b4c1c23f72c191fa60cfbbe64d122a7d08cb889109440394",
+      "dest": "src/facts.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261216_stable_content_v1/src/pool.py": {
+      "sha256": "e3c8a623aeab0e825d607d6ea9a94bca3a627106fd24ac06d89b61be9e63760f",
+      "dest": "src/pool.py",
+      "reuse": "adapted"
+    },
+    "experiments/20261216_stable_content_v1/src/study.py": {
+      "sha256": "7d37b13101c988061e541b83d14064e89f17cf58564c3c8622115b232dfcd2e7",
+      "dest": "src/score.py",
+      "reuse": "adapted"
+    }
+  },
+  "scope": {
+    "raw_cache": "Reuse immutable market schema and data-only source fingerprints. Select only periods 1/5/15. Unused historical model settings in market-source.json never control this study.",
+    "model": "Preserve synthetic screen topology and channel count. Direct observed close for both arms, single before-asinh origin switch, fixed-order prefix replay. No old network imported or loaded.",
+    "runtime": "Paired CUDA training, plan and joint recovery are independent. No other experiment package is imported.",
+    "scoring": "Use direct prices, common 510-bar truth and fresh, identical ridge fitting. Separately score 512-byte specialist and H."
+  }
+}
