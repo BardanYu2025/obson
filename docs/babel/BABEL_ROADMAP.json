@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261216_frozen_order_gpu_v2_2ec45aaa",
+  "current_iteration": "20261216_frozen_order_gpu_v2_development_51238ce5",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,24 +834,20 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+  "current_iteration_scope": "冻结两种子的逐层诊断结束。训练后局部顺序的线性读取变差，全局摘要接近猜测，现有对照不足以单独确定修复途径。完整模型包已离机核验。",
   "current_work_mode": {
-    "mode": "frozen_order_diagnostic_release",
+    "mode": "frozen_order_review_closed",
     "training_code": false,
     "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_only",
-    "diagnostic_implemented": true
+    "diagnostic_implemented": true,
+    "user_completed_cuda": true
   },
-  "active_phase": "published_pending_user_preflight",
-  "active_order": [
-    "verify_archives",
-    "preflight",
-    "frozen_run",
-    "review"
-  ],
+  "active_phase": "completed_development_unresolved_stop",
+  "active_order": [],
   "active_training_budget": {
     "active_cuda": false,
     "formal_scheduled": false,
@@ -860,7 +856,7 @@
     "additional_updates": 0
   },
   "next_after_active": {
-    "action": "Review the frozen diagnostic and verify offline backups. No optimization or automatic follow-up.",
+    "action": "Close the diagnostic. Preserve the verified parent files. No training scheduled.",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -895,7 +891,16 @@
         "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
         "clean_restore": "inferred_from_sealed_export_path",
         "off_instance_verified": false
-      },
+      }
+    ],
+    "parent_manifest": {
+      "path": "docs/babel/archives/20261215-event-memory.json",
+      "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+    },
+    "research_question_if_reopened": "如何同时保留按位置读取的局部事实和整段的收盘过程描述？",
+    "automatic_training": false,
+    "automatic_holdout": false,
+    "verified_reference_models": [
       {
         "bytes": 2967449,
         "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
@@ -903,7 +908,10 @@
         "seed": 42,
         "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
         "clean_restore": "inferred_from_sealed_export_path",
-        "off_instance_verified": false
+        "off_instance_verified": true,
+        "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+        "member": "parents/reference-pair-42.tar.gz",
+        "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       },
       {
         "bytes": 2967645,
@@ -912,16 +920,12 @@
         "seed": 43,
         "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
         "clean_restore": "inferred_from_sealed_export_path",
-        "off_instance_verified": false
+        "off_instance_verified": true,
+        "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+        "member": "parents/reference-pair-43.tar.gz",
+        "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
-    ],
-    "parent_manifest": {
-      "path": "docs/babel/archives/20261215-event-memory.json",
-      "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
-    },
-    "research_question_if_reopened": "同一对已发生的峰谷位置，换窗前后从哪一层开始难读？",
-    "automatic_training": false,
-    "automatic_holdout": false
+    ]
   },
   "current_task_ids": [
     "F01",
@@ -939,9 +943,9 @@
     },
     "audit": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
     "commit": "1001b85ce109e293371ac7ba57891a4aa0edba92",
-    "no_current_scientific_result": true,
-    "scope": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
-    "latest_development_review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+    "no_current_scientific_result": false,
+    "scope": "冻结两种子的逐层诊断结束。训练后局部顺序的线性读取变差，全局摘要接近猜测，现有对照不足以单独确定修复途径。完整模型包已离机核验。",
+    "latest_development_review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
     "previous_gpu_archive": {
       "source": "/Users/bardan/Downloads/reference-review.tar.gz",
       "sha256": "139952adcfe8bffc608b171f8a1c9153d8539026019c3fcd411555c8a3f1e304",
@@ -960,11 +964,49 @@
       "commit": "3936c29af1b49f2a0c7458ae9158e623959caf86",
       "scope": "development only",
       "review_contains_checkpoints": false,
-      "off_machine_full_packages_verified": false
+      "off_machine_full_packages_verified": true,
+      "verification": {
+        "path": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json",
+        "sha256": "d2bb67463dff40928db1d997a1590fd3fd1be3518c9f178f9f7301f48af253e2"
+      }
     },
     "failed_preflight": {
       "path": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_preflight_42/execution.json",
       "sha256": "c59751baa628a435d094d955fe7d508c296734434b6fd43e7302eee441a4c342"
+    },
+    "result_receipt": {
+      "path": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json",
+      "sha256": "d2bb67463dff40928db1d997a1590fd3fd1be3518c9f178f9f7301f48af253e2"
+    },
+    "result_scores": {
+      "path": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/metrics.json",
+      "sha256": "d7f023f557118e7d02e12d3f36e4ea4ed1fcdfaffe558da9b05e9321ae6ca321"
+    },
+    "input_archives": {
+      "full": {
+        "path": "/Users/bardan/Downloads/order-full.tar.gz",
+        "sha256": "cbbbb09409e4e0ebc59a31c2e5566e4234a7f45486a0f65b54b3914bd73e4ad2",
+        "bytes": 8512619,
+        "members": 81,
+        "receipt": {
+          "path": "/Users/bardan/Downloads/order-full.tar.gz.json",
+          "sha256": "1db97a2ae7f442c7eda314b4d5bf8c5fbc8e9439401274ce141d7984d2496ed2",
+          "offline_copy": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz.json"
+        },
+        "offline_copy": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz"
+      },
+      "review": {
+        "path": "/Users/bardan/Downloads/order-review.tar.gz",
+        "sha256": "51238ce51e9020140333dc8fdb3a371425e3d9632484321984062ad941b8fa63",
+        "bytes": 2343984,
+        "members": 51,
+        "receipt": {
+          "path": "/Users/bardan/Downloads/order-review.tar.gz.json",
+          "sha256": "514906376d44faa7b7ac263524816b7fb77790b7468a214cd50293ab78e81a22",
+          "offline_copy": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-review.tar.gz.json"
+        },
+        "offline_copy": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-review.tar.gz"
+      }
     }
   },
   "document_policy": {
@@ -1163,24 +1205,30 @@
     {
       "stage": 23,
       "deliverable": "还原摘要查询的原运算顺序，保持严格回放",
-      "status": "published_pending_user_preflight",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md"
+      "status": "completed_exact_replay",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "outcome": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md"
+    },
+    {
+      "stage": 24,
+      "deliverable": "原权重离机核验及同一双栏顺序的逐层读取",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
+      "status": "completed_development_unresolved_stop"
     }
   ],
   "execution_gates": [
-    "Verify two exact parents including model fingerprints and CUDA witness.",
-    "Freeze H/X/U, matched PCA, price and timing controls, zero-step comparators.",
-    "No holdout or new training. Review both seeds and fields before deciding."
+    "Closed after one frozen diagnostic. Do not rerun or change the primary decision.",
+    "No new training or holdout. Keep separate evidence for local facts and global description."
   ],
   "current_plan": {
-    "status": "published_pending_user_preflight",
+    "status": "completed_development_unresolved_stop",
     "roadmap_anchor": "frozen-order-gpu",
     "formal_implementation": true,
     "plan_locked": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "operator": "user_AutoDL_only",
-    "launch_requires": "Pass both archive checks and CUDA preflight in the same environment and directory",
+    "launch_requires": null,
     "new_market_network": false,
     "weight_updates": 0,
     "protocol": {
@@ -1252,38 +1300,133 @@
       "sha256": "4453fd938a3be191df34df565578a1959b09c2f34c8f7ecee244e36fb4d64c65"
     },
     "replay": "parent-layout mm (frozen); strict H, U, OHLC. v1_U measured only on witness; no fallback.",
-    "work": "/root/autodl-tmp/babel-frozen-order-gpu-v2"
+    "work": "/root/autodl-tmp/babel-frozen-order-gpu-v2",
+    "complete": true,
+    "decision_outcome": "unresolved",
+    "no_automatic_followup": true,
+    "verified_facts": {
+      "updates": 0,
+      "operator": "user_AutoDL_CUDA",
+      "stage": "development",
+      "models_step": 4096,
+      "records": 16,
+      "comparisons_recomputed": 144,
+      "arms": [
+        "first",
+        "current"
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "primary": "unresolved",
+      "learned_U_consistent": false,
+      "offline_reference_archive_count": 2,
+      "witness_exact": true,
+      "old_witness_discrepancy": "42 first U, 2/2048",
+      "reused_parent_data": true,
+      "unique_development_parents": 3067,
+      "high": 1898,
+      "low": 1880,
+      "overlap": 711,
+      "market_blocks": 27,
+      "holdout": false,
+      "plan_sha256": "ef685c54a07e21c0b84babedfc4e83ddcc51c6bbf25fb0295092b03db8598ded",
+      "code_commit": "1001b85ce109e293371ac7ba57891a4aa0edba92",
+      "current_trained": {
+        "42_high_current_trained": {
+          "X_primary": 0.6243414120126449,
+          "X_delta": {
+            "delta": -0.1691253951527924,
+            "ci95": [
+              -0.18942107424512777,
+              -0.14825998761651948
+            ],
+            "blocks_won": 0,
+            "blocks_lost": 27
+          },
+          "U_primary": 0.0,
+          "U_balanced": 0.5021952932911837,
+          "decoded_primary": 1.0
+        },
+        "42_low_current_trained": {
+          "X_primary": 0.4441489361702128,
+          "X_delta": {
+            "delta": -0.36329787234042554,
+            "ci95": [
+              -0.3867509139415238,
+              -0.340424055193923
+            ],
+            "blocks_won": 0,
+            "blocks_lost": 27
+          },
+          "U_primary": 0.0,
+          "U_balanced": 0.5006205673758866,
+          "decoded_primary": 1.0
+        },
+        "43_high_current_trained": {
+          "X_primary": 0.5126448893572181,
+          "X_delta": {
+            "delta": -0.291886195995785,
+            "ci95": [
+              -0.31639692109453127,
+              -0.2666266743578594
+            ],
+            "blocks_won": 0,
+            "blocks_lost": 27
+          },
+          "U_primary": 0.0,
+          "U_balanced": 0.5008781173164735,
+          "decoded_primary": 1.0
+        },
+        "43_low_current_trained": {
+          "X_primary": 0.4106382978723404,
+          "X_delta": {
+            "delta": -0.3771276595744681,
+            "ci95": [
+              -0.3984455958549223,
+              -0.3551971799755177
+            ],
+            "blocks_won": 0,
+            "blocks_lost": 27
+          },
+          "U_primary": 0.0,
+          "U_balanced": 0.500886524822695,
+          "decoded_primary": 1.0
+        }
+      }
+    }
   },
   "review": {
     "purpose": {
-      "status": "pass_for_scope",
-      "evidence": "定位高低顺序的可读性，保留原诊断。",
-      "remaining": "只有预检故障证据。"
+      "status": "closed_for_scope",
+      "evidence": "固定相邻两根，只交换最高价或最低价。",
+      "remaining": "不外推到收盘峰谷和全部价格语义。"
     },
     "architecture": {
-      "status": "pass_for_scope",
-      "evidence": "合成追踪确认查询打分路径不同，显式恢复原二维矩阵乘法。",
-      "remaining": "旧日志未标明参照组，须在同机核对新旧偏差。"
+      "status": "limited",
+      "evidence": "逐根逆算全对，X 局部仍可读，U 线性读取接近猜测。",
+      "remaining": "读取权限与容量不同，不能锁定唯一原因。"
     },
     "training": {
-      "status": "pass_for_scope",
-      "evidence": "冻结两种子两参照，无更新，校准流程未改。",
-      "remaining": "零步与末步均须核验。"
+      "status": "negative_for_transfer",
+      "evidence": "末收组逐栏 X 六次全对率训练后低 16.91 至 37.71 个百分点，各 27 块均下降。",
+      "remaining": "摘要监督只需要收盘路径。未证明单项损失因果。"
     },
     "validation": {
-      "status": "pass_for_scope",
-      "evidence": "H、U、OHLC 逐值相等，旧路径只记差异。",
-      "remaining": "新版本真实回放未确认。"
+      "status": "unresolved",
+      "evidence": "逐窗重算 16 项和 144 项配对比较，四项主判均未决。",
+      "remaining": "离线缺完整激活和连续分数，不能独立重拟合。"
     },
     "data": {
-      "status": "pass_for_scope",
-      "evidence": "复算全部高低样本 225/236 和 1898/1880 的四次裁窗及转换。",
-      "remaining": "最终留出封存。"
+      "status": "verified",
+      "evidence": "一分钟开发 39 品种，1898/1880，合并去重 3067 段。",
+      "remaining": "高低两题共享部分行情，最终留出封存。"
     },
     "engineering": {
-      "status": "pass_for_scope",
-      "evidence": "15 项合成测试和 68 个实验目录守卫通过。独立目录保留现场。",
-      "remaining": "原始完整权重包离机核验待补。"
+      "status": "verified",
+      "evidence": "四组样例零偏差。归档、权重包、成员和原清单均匹配。",
+      "remaining": "包含的两份原包已在本机验 SHA，未在本机执行模型。"
     }
   },
   "design_rationale": {
@@ -2543,13 +2686,13 @@
       "id": "F01",
       "reader_question": "能否避免按规则换题和删除任务",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "published_pending_user_preflight",
+      "current_status": "completed_development_unresolved_stop",
       "current_role": "能否避免按规则换题和删除任务",
       "implementation": "experiments/20261216_frozen_order_gpu_v2",
-      "execution": "user_cuda_after_preflight",
-      "conclusion": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+      "execution": "completed_user_cuda_recomputed",
+      "conclusion": "七项损失中直接训练摘要的目标不随本次交换改变。局部顺序读法相对零步下降，保留此前收盘过程结果。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2632,13 +2775,13 @@
       "id": "F02",
       "reader_question": "逐根生成的状态能否保留四价和时间依据",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "published_pending_user_preflight",
+      "current_status": "completed_development_unresolved_stop",
       "current_role": "逐根生成的状态能否保留四价和时间依据",
       "implementation": "experiments/20261216_frozen_order_gpu_v2",
-      "execution": "user_cuda_after_preflight",
-      "conclusion": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+      "execution": "completed_user_cuda_recomputed",
+      "conclusion": "原价与 H 逆出价格均能判断这两根的相对大小。未证明逐根报价零误差。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2743,13 +2886,13 @@
       "id": "F03",
       "reader_question": "窗口移动后同一事实还可读吗",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "published_pending_user_preflight",
+      "current_status": "completed_development_unresolved_stop",
       "current_role": "窗口移动后同一事实还可读吗",
       "implementation": "experiments/20261216_frozen_order_gpu_v2",
-      "execution": "user_cuda_after_preflight",
-      "conclusion": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+      "execution": "completed_user_cuda_recomputed",
+      "conclusion": "三个截窗下的六次联合判定均无法从 U 可靠读取，第一个时点已接近猜测。过期控制通过。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
       "previous_before_disjoint": {
         "current_status": "development_closed",
         "reader_question": "相邻形态行差值能否读出停留比例变化",
@@ -2838,13 +2981,13 @@
       "id": "F05",
       "reader_question": "按地址存储与整窗汇总在何处产生差异",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "published_pending_user_preflight",
+      "current_status": "completed_development_unresolved_stop",
       "current_role": "按地址存储与整窗汇总在何处产生差异",
       "implementation": "experiments/20261216_frozen_order_gpu_v2",
-      "execution": "user_cuda_after_preflight",
-      "conclusion": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+      "execution": "completed_user_cuda_recomputed",
+      "conclusion": "按地址取两行仍可读。全局摘要和同字节主成分均接近猜测，无法独归因于容量或精度。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -3004,13 +3147,13 @@
       "id": "F11",
       "reader_question": "示例排序和证据时点能否同时成立",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "published_pending_user_preflight",
+      "current_status": "completed_development_unresolved_stop",
       "current_role": "示例排序和证据时点能否同时成立",
       "implementation": "experiments/20261216_frozen_order_gpu_v2",
-      "execution": "user_cuda_after_preflight",
-      "conclusion": "上版在种子 42 回放摘要时停止。锁定原导出的查询乘法路径，双种子逐值复核通过后才能做同一项顺序诊断。未重训。",
+      "execution": "completed_user_cuda_recomputed",
+      "conclusion": "两种参照的线性读法在全局摘要上均未解决相邻高低先后，原有收盘过程用途独立保留。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_release/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -3125,14 +3268,10 @@
   ],
   "revision_record": {
     "date": "2026-12-16",
-    "topic": "20261216_frozen_order_gpu_v2_2ec45aaa",
-    "previous": "20261216_frozen_order_gpu_v1_5774ca28",
-    "real_cuda_result": false,
-    "old_experiments_modified": false,
-    "preflight_failure": {
-      "path": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_preflight_42/execution.json",
-      "sha256": "c59751baa628a435d094d955fe7d508c296734434b6fd43e7302eee441a4c342"
-    }
+    "topic": "20261216_frozen_order_gpu_v2_development_51238ce5",
+    "previous": "20261216_frozen_order_gpu_v2_2ec45aaa",
+    "real_cuda_result": true,
+    "old_experiments_modified": false
   },
   "previous_work_mode_20261206": {
     "mode": "first_batch_code_and_user_operated_autodl",

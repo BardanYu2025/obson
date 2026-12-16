@@ -1,12 +1,12 @@
 # 每个实验独立，发布后不改
 
-当前见[GPU 冻结诊断](20261216_frozen_order_gpu_v2/README.md)和[预检修复复查](20261216_frozen_order_gpu_v2/reports/20261216_release/review.md)。前版原包校验通过，种子 42 摘要回放有两处偏差。新目录固定原打分运算顺序，等待用户复验，零次权重更新。
+当前见[冻结顺序诊断复核](20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/review.md)。四组回放逐值相同，16 项记录复算完成。训练后汇总前局部顺序更难读，全局摘要接近猜测。按预定分支停止，不追加训练。
 
-此前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。建议用户后续在 AutoDL 核查同一事实在不同层的可读性，未新增真实训练入口。
+此前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。此前建议的同一事实逐层诊断已经完成。
 
 此前见[指定区间再定标](20261216_region_access_v1/reports/20261216_screen/review.md)、[示例检索](20261216_example_search_v1/reports/20261216_screen/review.md)、[同时段检验](20261216_shared_episode_v1/reports/20261216_screen/review.md)与[跨度筛查](20261216_span_transfer_v1/reports/20261216_synthetic/review.md)及其[算术修复](20261216_span_transfer_v2/reports/20261216_frozen/review.md)。本批结束，保留无需训练的强对照。没有启用新训练入口。
 
-[真实行情价格参照对照](20261216_reference_gpu_v2/README.md)四路均完成 4,096 步。[结果与证据](20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md)已按[冻结判据](20261216_reference_gpu_v2/DECISION.md)复核。保留末收参照和近期持续、反复的辅助证据。主判未过，结束本配方，暂不安排新训练。完整权重离机核验待补。
+[真实行情价格参照对照](20261216_reference_gpu_v2/README.md)四路均完成 4,096 步。[结果与证据](20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md)已按[冻结判据](20261216_reference_gpu_v2/DECISION.md)复核。保留末收参照和近期持续、反复的辅助证据。主判未过，结束本配方，暂不安排新训练。两份原始完整包已随本轮[离机核验](20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json)。
 
 此前[稳定记录与当前摘要](20261216_stable_content_v1/reports/20261216_screen/review.md)及[同价补充检查](20261216_reference_precision_v1/reports/20261216_screen/review.md)均已完成。两项只运行合成模型，真实部分只做算术。[原提案](../docs/babel/BABEL_ROADMAP.md#stable-content)的正式实现见上方入口。
 

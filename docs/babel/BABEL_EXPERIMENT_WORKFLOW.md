@@ -14,11 +14,11 @@
 
 发布检查包括目录/哈希守卫、对应实验测试、独立目录依赖与干净恢复；静态检查不证明任意动态导入安全或科学有效。方案、分支整理和隔离基础设施沿用已有授权。2026-11-27 用户单独要求在本地核对已下载月份数据的原价、分类与顺序资格。该次 CPU 工作已交付。随后用户明确要求编写首批训练实验并通过 Git 交付。真实数据和设备由用户在 AutoDL 操作。该批入口保留为[早期重建实验](../../experiments/20261202_state_allocation_v6/README.md)。当时的实现见[四任务同一步训练与 AutoDL 命令](../../experiments/20261212_four_task_embedding_v2/README.md)。重建、完整状态差值、相似度、遮挡每步共同参与；两种子各 24,576 步，用户已取消用时上限，种子 43 从第 12,800 步续跑。旧矩阵已按用户请求停止，保留断点与日志。
 
-[当前独立诊断](BABEL_ROADMAP.md#frozen-order-gpu)已按原包回放偏差独立修复。旧算法仅作原样例复核，H、U 与还原四价均须逐值相同。由用户在 AutoDL 先核对原权重包，再预检和运行，助手未执行真实权重。禁止以旧复核包替代两个完整权重包。逐根状态分开报告可见长度、同一事实跨窗定位、已过期隔离、示例排序和证据时点。不得用不同难度的两项分数相减宣称学习空间。
+[冻结顺序诊断](BABEL_ROADMAP.md#frozen-order-gpu)已由用户在 AutoDL 完成，四组 H、U 与还原四价样例逐值相同。事前主判未决，停止本题。复核时明确区分数值有变化、读取答案改变和答案正确。禁止以旧复核包替代两个完整权重包。逐根状态分开报告可见长度、同一事实跨窗定位、已过期隔离、示例排序和证据时点。不得用不同难度的两项分数相减宣称学习空间。
 
 [此前上机判断](BABEL_ROADMAP.md#interval-search)已完成。保留[指定区间后定标](../../experiments/20261216_region_access_v1/reports/20261216_screen/review.md)作为新基线。写入预算、提问时读取的字节数、能否提前看到查询区间与是否使用人工答案要分开报告。当前没有新 GPU 训练。
 
-[价格参照对照](BABEL_ROADMAP.md#reference-review)已经完成，[复核记录](../../experiments/20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md)分列训练前后、价格回放和单份摘要。主判未过，本配方结束。当前没有自动训练任务，仍须核验两个种子的完整模型包离机副本。
+[价格参照对照](BABEL_ROADMAP.md#reference-review)已经完成，[复核记录](../../experiments/20261216_reference_gpu_v2/reports/20261216_development_139952ad/review.md)分列训练前后、价格回放和单份摘要。主判未过，本配方结束。当前没有自动训练任务。两个种子的原包已随本次诊断[离机核验](../../experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json)。
 
 [冻结状态的路径与末端复核](BABEL_ROADMAP.md#path-reading)已按判据停止。以后分列同窗相邻行、两窗末行和跨窗同一根的读取。合成网络不能给真实行情验收。没有新 GPU 入口。
 
