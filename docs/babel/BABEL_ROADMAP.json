@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261216_order_intervention_v1_664bcd2f",
+  "current_iteration": "20261216_frozen_order_gpu_v1_5774ca28",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,19 +834,24 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+  "current_iteration_scope": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
   "current_work_mode": {
-    "mode": "frozen_diagnostic_proposal",
+    "mode": "frozen_order_diagnostic_release",
     "training_code": false,
     "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_only",
-    "diagnostic_implemented": false
+    "diagnostic_implemented": true
   },
-  "active_phase": "eligible_for_frozen_diagnostic_design",
-  "active_order": [],
+  "active_phase": "published_pending_user_preflight",
+  "active_order": [
+    "verify_archives",
+    "preflight",
+    "frozen_run",
+    "review"
+  ],
   "active_training_budget": {
     "active_cuda": false,
     "formal_scheduled": false,
@@ -855,7 +860,7 @@
     "additional_updates": 0
   },
   "next_after_active": {
-    "action": "Only a new, independent, frozen readback diagnostic is recommended. No GPU task is queued. Verify prior model archives before use.",
+    "action": "Review the frozen diagnostic and verify offline backups. No optimization or automatic follow-up.",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -926,16 +931,16 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261216_mask_context_v1",
-    "current_experiment": "experiments/20261216_order_intervention_v1",
+    "previous_experiment": "experiments/20261216_order_intervention_v1",
+    "current_experiment": "experiments/20261216_frozen_order_gpu_v1",
     "release": {
-      "path": "experiments/20261216_order_intervention_v1/release.json",
-      "sha256": "664bcd2f32c98feac33f120a9f1de4a710772232fb5800fcf98aac0d06aa74b7"
+      "path": "experiments/20261216_frozen_order_gpu_v1/release.json",
+      "sha256": "5774ca283d5a9426d251fb3f8f5c65d724be4d7b7cd5db0fb0bd88bf8dbd6427"
     },
-    "audit": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
-    "commit": "23f43f17182ddfe0317b2e997a6fd016ae5963fc",
+    "audit": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
+    "commit": "99de20292ec7aa1c56b69a66ace2651009d5b6b4",
     "no_current_scientific_result": true,
-    "scope": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+    "scope": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
     "latest_development_review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
     "previous_gpu_archive": {
       "source": "/Users/bardan/Downloads/reference-review.tar.gz",
@@ -1143,159 +1148,129 @@
       "deliverable": "同一事实的逐层冻结诊断资格",
       "status": "eligible_for_frozen_diagnostic_design",
       "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
+    },
+    {
+      "stage": 22,
+      "deliverable": "冻结逐根顺序诊断代码",
+      "status": "published_pending_user_preflight",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md"
     }
   ],
   "execution_gates": [
-    "Three reasons for new training closed independently. The fourth screen only verifies diagnostic sample availability.",
-    "Recover and verify both archived seeds before any authorized diagnostic. Do not auto-train or open final.",
-    "One diagnostic, no further small changes on ambiguous evidence."
+    "Verify two exact parents including model fingerprints and CUDA witness.",
+    "Freeze H/X/U, matched PCA, price and timing controls, zero-step comparators.",
+    "No holdout or new training. Review both seeds and fields before deciding."
   ],
   "current_plan": {
-    "status": "eligible_for_frozen_diagnostic_design",
-    "roadmap_anchor": "asof",
-    "formal_implementation": false,
-    "plan_locked": false,
+    "status": "published_pending_user_preflight",
+    "roadmap_anchor": "frozen-order-gpu",
+    "formal_implementation": true,
+    "plan_locked": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
-    "preflight_allowed": false,
-    "market_model_evidence": false,
+    "operator": "user_AutoDL_only",
+    "launch_requires": "Pass both archive checks and CUDA preflight in the same environment and directory",
     "new_market_network": false,
-    "results": [
-      {
-        "experiment": "20261216_asof_state_v1",
-        "release": {
-          "path": "experiments/20261216_asof_state_v1/release.json",
-          "sha256": "61de541a9aa68833d10f8b50e04b5faf1bea09d785871d8d8599b425a342d782"
-        },
-        "commit": "adeede24ed5bb528ad03d98883c220048bc71b01",
-        "report": {
-          "path": "experiments/20261216_asof_state_v1/reports/20261216_screen/review.md",
-          "sha256": "360aff3dd3fd25531e00bfea1feaa758b76e0a08bcaa3f27807efed09f9ee51a"
-        },
-        "evidence": {
-          "path": "experiments/20261216_asof_state_v1/reports/20261216_screen/result.json",
-          "sha256": "68082149e3481074ca54afcb569a1d775e15b066e0c8ffd45b416a004a7fc565"
-        },
-        "status": "closed_keep_address_control"
-      },
-      {
-        "experiment": "20261216_contact_v1",
-        "release": {
-          "path": "experiments/20261216_contact_v1/release.json",
-          "sha256": "5ed2307138c11986ea35762d2dff225ecb6481f3d4c226c70a69b48f91e7bd68"
-        },
-        "commit": "294a96c82ecd62a6e261d789bc1fd19706293eb0",
-        "report": {
-          "path": "experiments/20261216_contact_v1/reports/20261216_screen/review.md",
-          "sha256": "75620386502473383d886c00397f2bfafd58002a7632393825cb0751786ca14e"
-        },
-        "evidence": {
-          "path": "experiments/20261216_contact_v1/reports/20261216_screen/result.json",
-          "sha256": "148a5d7fb8481da3b3f639755e11fafae3d01dab760143c68b835d7c820a2fe2"
-        },
-        "status": "closed_cheap_ranking"
-      },
-      {
-        "experiment": "20261216_mask_context_v1",
-        "release": {
-          "path": "experiments/20261216_mask_context_v1/release.json",
-          "sha256": "6534e5276f31d1b5660581dcdfa67b1884437fa51338a5b69d77179a1e2dfa66"
-        },
-        "commit": "1f4eefcde8f7713caf36cee7a2b95dd2aeabed82",
-        "report": {
-          "path": "experiments/20261216_mask_context_v1/reports/20261216_screen/review.md",
-          "sha256": "89cd84b8a88c6e68ec9a10f094b3ac12397cfdc973e516510168c5edd62c569e"
-        },
-        "evidence": {
-          "path": "experiments/20261216_mask_context_v1/reports/20261216_screen/result.json",
-          "sha256": "001041af09a6af474feb0bb5d0f23879992fcce6d02193dcd7a3d67686ef41ae"
-        },
-        "status": "closed_insufficient_context_gain"
-      },
-      {
-        "experiment": "20261216_order_intervention_v1",
-        "release": {
-          "path": "experiments/20261216_order_intervention_v1/release.json",
-          "sha256": "664bcd2f32c98feac33f120a9f1de4a710772232fb5800fcf98aac0d06aa74b7"
-        },
-        "commit": "23f43f17182ddfe0317b2e997a6fd016ae5963fc",
-        "report": {
-          "path": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
-          "sha256": "7946891f382a3fcffc948ef66a887e22892dc694dbb7dbd3194f8725a7bb7cd0"
-        },
-        "evidence": {
-          "path": "experiments/20261216_order_intervention_v1/reports/20261216_screen/result.json",
-          "sha256": "4433ecfc27a71ee3e14ead376b08cfbc91771dfcf5665e1bb288f37214f1c1bb"
-        },
-        "status": "eligible_for_frozen_diagnostic_design"
-      }
-    ],
-    "order_diagnostic": {
-      "sample_eligibility": true,
+    "weight_updates": 0,
+    "protocol": {
       "positions": [
         255,
         256
+      ],
+      "periods": [
+        1,
+        5,
+        15
       ],
       "ends": [
         512,
         513,
         639
       ],
+      "days": [
+        28,
+        28,
+        84
+      ],
+      "precision": 10000,
+      "products_excluded": [
+        "IF",
+        "lh",
+        "OI",
+        "sn",
+        "SA"
+      ],
+      "primary": 1,
       "expired": 1023,
-      "real_weight_execution": false,
-      "compare": [
-        "H",
-        "X",
-        "U",
-        "address_control",
-        "zero_step",
-        "direct"
+      "arms": [
+        "first",
+        "current"
       ],
-      "operator": "user_AutoDL_only"
+      "seeds": [
+        42,
+        43
+      ],
+      "pca_parents": 512,
+      "batch": 64,
+      "shift": 32,
+      "ridge": 0.01,
+      "rounds": 3000,
+      "random_seed": 1616556,
+      "cap_gib": 8,
+      "rules": {
+        "collision": 0.1,
+        "recovered": 0.99,
+        "poor": 0.65,
+        "strong": 0.8,
+        "gap": 0.15,
+        "advantage": 0.1,
+        "tolerance": 0.05
+      },
+      "updates": 0
     },
-    "candidate_only": {
-      "joint_tasks": [
-        "reconstruction",
-        "full_delta",
-        "mask",
-        "similarity",
-        "relation_and_time"
-      ],
-      "primary_goal": "可逐根复用的历史和当下描述",
-      "forecast": false,
-      "stored_bytes": 512,
-      "window": 512
+    "outputs": [
+      "order-review.tar.gz",
+      "order-full.tar.gz"
+    ],
+    "decision": {
+      "path": "experiments/20261216_frozen_order_gpu_v1/DECISION.md",
+      "sha256": "77c0915ca1635f1070a3afeae5f0e412b112670a2d06fe00a3b66e360c733d8c"
+    },
+    "parent_receipts": {
+      "path": "experiments/20261216_frozen_order_gpu_v1/configs/binding.json",
+      "sha256": "4453fd938a3be191df34df565578a1959b09c2f34c8f7ecee244e36fb4d64c65"
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "分离逐栏、写入与查询。",
-      "remaining": "开发数据和事后对齐区间，非人类偏好。"
+      "evidence": "一次性同位顺序诊断。",
+      "remaining": "不推断完整语义。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "候选固定地址与全局写入同容量。",
-      "remaining": "网络存储与读取尚未实测。"
+      "evidence": "原权重网络并列读取 H/X/U 和 512 字节分段投影。",
+      "remaining": "真实回放待查。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "同一步四项加关系证据仅提案。",
-      "remaining": "不能宣称训练改进。"
+      "evidence": "无参数更新，严格指纹，校准解岭回归。",
+      "remaining": "两种子零步需通过全状态指纹。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "一分钟同位干预样本充足。",
-      "remaining": "不据此晋升模型。"
+      "evidence": "真实地址和三次滑窗核验，模拟双种子恢复复算。",
+      "remaining": "未完成 CUDA 诊断。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "39 品种 27 块，终期未读。",
-      "remaining": "长周期单独说明，最终留出封存。"
+      "evidence": "一分钟 1898/1880，27 块。",
+      "remaining": "PCA 固定前 512 段仅 AP/CF。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "三项合成测试与结果核验。",
-      "remaining": "旧模型包需另核实。"
+      "evidence": "逐行复核，9 项合成测试、守卫和脚本语法通过。",
+      "remaining": "待实际原包验证与离机备份。"
     }
   },
   "design_rationale": {
@@ -2555,13 +2530,13 @@
       "id": "F01",
       "reader_question": "能否避免按规则换题和删除任务",
       "title": "从头混合训练与完整历史覆盖",
-      "current_status": "eligible_for_frozen_diagnostic_design",
+      "current_status": "published_pending_user_preflight",
       "current_role": "能否避免按规则换题和删除任务",
-      "implementation": "experiments/20261216_order_intervention_v1",
-      "execution": "development_arithmetic_only",
-      "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+      "implementation": "experiments/20261216_frozen_order_gpu_v1",
+      "execution": "user_cuda_after_preflight",
+      "conclusion": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/0",
-      "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
       "previous_before_capacity_gate": {
         "reader_question": "用发生事实替代人工排序后，能否学到过程",
         "conclusion": "两种子中，过程监督让近期先后和反复优于排序，持续未胜，历史价位保护未过，整体不晋级。",
@@ -2631,19 +2606,26 @@
         "execution": "synthetic_only",
         "conclusion": "两种子相对零步未达线，不上卡。",
         "review": "experiments/20261216_span_transfer_v1/reports/20261216_synthetic/review.md"
+      },
+      "before_frozen_order": {
+        "current_status": "eligible_for_frozen_diagnostic_design",
+        "implementation": "experiments/20261216_order_intervention_v1",
+        "execution": "development_arithmetic_only",
+        "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+        "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
       }
     },
     {
       "id": "F02",
       "reader_question": "逐根生成的状态能否保留四价和时间依据",
       "title": "可变历史、长短状态与在线记忆",
-      "current_status": "eligible_for_frozen_diagnostic_design",
+      "current_status": "published_pending_user_preflight",
       "current_role": "逐根生成的状态能否保留四价和时间依据",
-      "implementation": "experiments/20261216_order_intervention_v1",
-      "execution": "development_arithmetic_only",
-      "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+      "implementation": "experiments/20261216_frozen_order_gpu_v1",
+      "execution": "user_cuda_after_preflight",
+      "conclusion": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/1",
-      "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "单行在64和512根上能分别保留什么",
         "conclusion": "整窗行能读出整段结构与大致走势。逐根变化与峰谷明显依赖局部行，单行不承担精细回放。",
@@ -2735,19 +2717,26 @@
         "execution": "development_arithmetic_only",
         "conclusion": "收盘图已可重算，不能由此推断四价回放。",
         "review": "experiments/20261216_span_transfer_v2/reports/20261216_frozen/review.md"
+      },
+      "before_frozen_order": {
+        "current_status": "eligible_for_frozen_diagnostic_design",
+        "implementation": "experiments/20261216_order_intervention_v1",
+        "execution": "development_arithmetic_only",
+        "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+        "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
       }
     },
     {
       "id": "F03",
       "reader_question": "窗口移动后同一事实还可读吗",
       "title": "重叠窗口共同历史与逐bar状态增量",
-      "current_status": "eligible_for_frozen_diagnostic_design",
+      "current_status": "published_pending_user_preflight",
       "current_role": "窗口移动后同一事实还可读吗",
-      "implementation": "experiments/20261216_order_intervention_v1",
-      "execution": "development_arithmetic_only",
-      "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+      "implementation": "experiments/20261216_frozen_order_gpu_v1",
+      "execution": "user_cuda_after_preflight",
+      "conclusion": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/2",
-      "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
       "previous_before_disjoint": {
         "current_status": "development_closed",
         "reader_question": "相邻形态行差值能否读出停留比例变化",
@@ -2812,6 +2801,13 @@
         "execution": "development_arithmetic_only",
         "conclusion": "净边界效应只发生在 416 个父窗，不能直接解释多数错误。",
         "review": "experiments/20261216_span_transfer_v2/reports/20261216_frozen/review.md"
+      },
+      "before_frozen_order": {
+        "current_status": "eligible_for_frozen_diagnostic_design",
+        "implementation": "experiments/20261216_order_intervention_v1",
+        "execution": "development_arithmetic_only",
+        "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+        "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
       }
     },
     {
@@ -2829,13 +2825,13 @@
       "id": "F05",
       "reader_question": "按地址存储与整窗汇总在何处产生差异",
       "title": "宽度、层数、头数与信息组织",
-      "current_status": "eligible_for_frozen_diagnostic_design",
+      "current_status": "published_pending_user_preflight",
       "current_role": "按地址存储与整窗汇总在何处产生差异",
-      "implementation": "experiments/20261216_order_intervention_v1",
-      "execution": "development_arithmetic_only",
-      "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+      "implementation": "experiments/20261216_frozen_order_gpu_v1",
+      "execution": "user_cuda_after_preflight",
+      "conclusion": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/4",
-      "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "相同有序架构两套训练信号会学到什么",
         "conclusion": "相同有序主干下，过程组完整记忆的逐根变化和峰谷有实质改进。价格整体偏移与平段误报仍限制交付。",
@@ -2927,6 +2923,13 @@
         "execution": "development_arithmetic_only",
         "conclusion": "局部定标收益明确，保留为强参照。",
         "review": "experiments/20261216_region_access_v1/reports/20261216_screen/review.md"
+      },
+      "before_frozen_order": {
+        "current_status": "eligible_for_frozen_diagnostic_design",
+        "implementation": "experiments/20261216_order_intervention_v1",
+        "execution": "development_arithmetic_only",
+        "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+        "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
       }
     },
     {
@@ -2988,13 +2991,13 @@
       "id": "F11",
       "reader_question": "示例排序和证据时点能否同时成立",
       "title": "冻结用途、重建阶段退出与可用模型交付",
-      "current_status": "eligible_for_frozen_diagnostic_design",
+      "current_status": "published_pending_user_preflight",
       "current_role": "示例排序和证据时点能否同时成立",
-      "implementation": "experiments/20261216_order_intervention_v1",
-      "execution": "development_arithmetic_only",
-      "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+      "implementation": "experiments/20261216_frozen_order_gpu_v1",
+      "execution": "user_cuda_after_preflight",
+      "conclusion": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
       "history_pointer": "https://github.com/BardanYu2025/obson/blob/e060ca98f660579f0784c9f72a2ead6f31f13502/docs/babel/archive/BABEL_ROADMAP_BEFORE_REWRITE_20261125.json#/snapshot/future_branches/10",
-      "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "review": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
       "closed_event_memory_0fe1ea31": {
         "reader_question": "怎样排除初值、手工统计和复杂读头的贡献",
         "conclusion": "整窗先后与反复在冻结后有超过初值、排序和固定算术对照的证据，直接余弦检索没有胜出。",
@@ -3086,6 +3089,13 @@
         "execution": "development_arithmetic_only",
         "conclusion": "反复排序分 96.00%，规则定义的开发题，未知真实偏好。",
         "review": "experiments/20261216_region_access_v1/reports/20261216_screen/review.md"
+      },
+      "before_frozen_order": {
+        "current_status": "eligible_for_frozen_diagnostic_design",
+        "implementation": "experiments/20261216_order_intervention_v1",
+        "execution": "development_arithmetic_only",
+        "conclusion": "逐根状态三项训练理由停止。两侧样本足够做冻结模型同位顺序诊断，只有数据资格结论，尚无训练或诊断结果。",
+        "review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md"
       }
     },
     {
@@ -3102,14 +3112,8 @@
   ],
   "revision_record": {
     "date": "2026-12-16",
-    "topic": "20261216_order_intervention_v1_664bcd2f",
-    "previous": "20261216_region_access_v1_0e3ab3e7",
-    "chain": [
-      "20261216_asof_state_v1_61de541a",
-      "20261216_contact_v1_5ed23071",
-      "20261216_mask_context_v1_6534e527",
-      "20261216_order_intervention_v1_664bcd2f"
-    ],
+    "topic": "20261216_frozen_order_gpu_v1_5774ca28",
+    "previous": "20261216_order_intervention_v1_664bcd2f",
     "real_cuda_result": false,
     "old_experiments_modified": false
   },
@@ -12120,6 +12124,202 @@
       "synthetic_runs": 4,
       "synthetic_updates_per_run": 768,
       "additional_updates": 0
+    }
+  },
+  "prior_asof_review_20261216": {
+    "current_plan": {
+      "status": "eligible_for_frozen_diagnostic_design",
+      "roadmap_anchor": "asof",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "launch_allowed_now": false,
+      "preflight_allowed": false,
+      "market_model_evidence": false,
+      "new_market_network": false,
+      "results": [
+        {
+          "experiment": "20261216_asof_state_v1",
+          "release": {
+            "path": "experiments/20261216_asof_state_v1/release.json",
+            "sha256": "61de541a9aa68833d10f8b50e04b5faf1bea09d785871d8d8599b425a342d782"
+          },
+          "commit": "adeede24ed5bb528ad03d98883c220048bc71b01",
+          "report": {
+            "path": "experiments/20261216_asof_state_v1/reports/20261216_screen/review.md",
+            "sha256": "360aff3dd3fd25531e00bfea1feaa758b76e0a08bcaa3f27807efed09f9ee51a"
+          },
+          "evidence": {
+            "path": "experiments/20261216_asof_state_v1/reports/20261216_screen/result.json",
+            "sha256": "68082149e3481074ca54afcb569a1d775e15b066e0c8ffd45b416a004a7fc565"
+          },
+          "status": "closed_keep_address_control"
+        },
+        {
+          "experiment": "20261216_contact_v1",
+          "release": {
+            "path": "experiments/20261216_contact_v1/release.json",
+            "sha256": "5ed2307138c11986ea35762d2dff225ecb6481f3d4c226c70a69b48f91e7bd68"
+          },
+          "commit": "294a96c82ecd62a6e261d789bc1fd19706293eb0",
+          "report": {
+            "path": "experiments/20261216_contact_v1/reports/20261216_screen/review.md",
+            "sha256": "75620386502473383d886c00397f2bfafd58002a7632393825cb0751786ca14e"
+          },
+          "evidence": {
+            "path": "experiments/20261216_contact_v1/reports/20261216_screen/result.json",
+            "sha256": "148a5d7fb8481da3b3f639755e11fafae3d01dab760143c68b835d7c820a2fe2"
+          },
+          "status": "closed_cheap_ranking"
+        },
+        {
+          "experiment": "20261216_mask_context_v1",
+          "release": {
+            "path": "experiments/20261216_mask_context_v1/release.json",
+            "sha256": "6534e5276f31d1b5660581dcdfa67b1884437fa51338a5b69d77179a1e2dfa66"
+          },
+          "commit": "1f4eefcde8f7713caf36cee7a2b95dd2aeabed82",
+          "report": {
+            "path": "experiments/20261216_mask_context_v1/reports/20261216_screen/review.md",
+            "sha256": "89cd84b8a88c6e68ec9a10f094b3ac12397cfdc973e516510168c5edd62c569e"
+          },
+          "evidence": {
+            "path": "experiments/20261216_mask_context_v1/reports/20261216_screen/result.json",
+            "sha256": "001041af09a6af474feb0bb5d0f23879992fcce6d02193dcd7a3d67686ef41ae"
+          },
+          "status": "closed_insufficient_context_gain"
+        },
+        {
+          "experiment": "20261216_order_intervention_v1",
+          "release": {
+            "path": "experiments/20261216_order_intervention_v1/release.json",
+            "sha256": "664bcd2f32c98feac33f120a9f1de4a710772232fb5800fcf98aac0d06aa74b7"
+          },
+          "commit": "23f43f17182ddfe0317b2e997a6fd016ae5963fc",
+          "report": {
+            "path": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+            "sha256": "7946891f382a3fcffc948ef66a887e22892dc694dbb7dbd3194f8725a7bb7cd0"
+          },
+          "evidence": {
+            "path": "experiments/20261216_order_intervention_v1/reports/20261216_screen/result.json",
+            "sha256": "4433ecfc27a71ee3e14ead376b08cfbc91771dfcf5665e1bb288f37214f1c1bb"
+          },
+          "status": "eligible_for_frozen_diagnostic_design"
+        }
+      ],
+      "order_diagnostic": {
+        "sample_eligibility": true,
+        "positions": [
+          255,
+          256
+        ],
+        "ends": [
+          512,
+          513,
+          639
+        ],
+        "expired": 1023,
+        "real_weight_execution": false,
+        "compare": [
+          "H",
+          "X",
+          "U",
+          "address_control",
+          "zero_step",
+          "direct"
+        ],
+        "operator": "user_AutoDL_only"
+      },
+      "candidate_only": {
+        "joint_tasks": [
+          "reconstruction",
+          "full_delta",
+          "mask",
+          "similarity",
+          "relation_and_time"
+        ],
+        "primary_goal": "可逐根复用的历史和当下描述",
+        "forecast": false,
+        "stored_bytes": 512,
+        "window": 512
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "分离逐栏、写入与查询。",
+        "remaining": "开发数据和事后对齐区间，非人类偏好。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "候选固定地址与全局写入同容量。",
+        "remaining": "网络存储与读取尚未实测。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "同一步四项加关系证据仅提案。",
+        "remaining": "不能宣称训练改进。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "一分钟同位干预样本充足。",
+        "remaining": "不据此晋升模型。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "39 品种 27 块，终期未读。",
+        "remaining": "长周期单独说明，最终留出封存。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "三项合成测试与结果核验。",
+        "remaining": "旧模型包需另核实。"
+      }
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261216_order_intervention_v1",
+      "current_experiment": "experiments/20261216_frozen_order_gpu_v1",
+      "release": {
+        "path": "experiments/20261216_frozen_order_gpu_v1/release.json",
+        "sha256": "5774ca283d5a9426d251fb3f8f5c65d724be4d7b7cd5db0fb0bd88bf8dbd6427"
+      },
+      "audit": "experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md",
+      "commit": "99de20292ec7aa1c56b69a66ace2651009d5b6b4",
+      "no_current_scientific_result": true,
+      "scope": "冻结两个种子的上次完整包，定位高低顺序从何处开始难读。独立发布，待用户核验权重和运行。",
+      "latest_development_review": "experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md",
+      "previous_gpu_archive": {
+        "source": "/Users/bardan/Downloads/reference-review.tar.gz",
+        "sha256": "139952adcfe8bffc608b171f8a1c9153d8539026019c3fcd411555c8a3f1e304",
+        "bytes": 177502161,
+        "receipt": {
+          "path": "/Users/bardan/Downloads/reference-review.tar.gz.json",
+          "sha256": "8f46fc62a1a7c6d86604d6e648260db8cea0ae0a417733f1b522bceb3d5e4f33"
+        },
+        "verified_members": 25,
+        "experiment": "20261216_reference_gpu_v2",
+        "plan_sha256": "38664f59a394634855fc329f1aceb355049989af86b73807d0fd8b2e351c40ad",
+        "release": {
+          "path": "experiments/20261216_reference_gpu_v2/release.json",
+          "sha256": "9fc9041bf6b94b7f59ece75d26f6d4ee555b874e93a0d33fc25685a091008892"
+        },
+        "commit": "3936c29af1b49f2a0c7458ae9158e623959caf86",
+        "scope": "development only",
+        "review_contains_checkpoints": false,
+        "off_machine_full_packages_verified": false
+      }
+    },
+    "revision_record": {
+      "date": "2026-12-16",
+      "topic": "20261216_order_intervention_v1_664bcd2f",
+      "previous": "20261216_region_access_v1_0e3ab3e7",
+      "chain": [
+        "20261216_asof_state_v1_61de541a",
+        "20261216_contact_v1_5ed23071",
+        "20261216_mask_context_v1_6534e527",
+        "20261216_order_intervention_v1_664bcd2f"
+      ],
+      "real_cuda_result": false,
+      "old_experiments_modified": false
     }
   }
 }

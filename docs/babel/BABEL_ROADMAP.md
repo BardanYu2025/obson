@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[当前结论与 GPU 决定](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前 GPU 诊断](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
 
@@ -20,11 +20,21 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="frozen-order-gpu"></a>
+
+## 当前 GPU 诊断｜冻结原权重，定位高低顺序在哪里难读
+
+**2026 年 12 月 16 日。** [最新独立代码与命令](../../experiments/20261216_frozen_order_gpu_v1/README.md) · [逐项审计](../../experiments/20261216_frozen_order_gpu_v1/reports/20261216_release/review.md) · [冻结判据](../../experiments/20261216_frozen_order_gpu_v1/DECISION.md)。已推送代码 `99de202`，本机通过 9 项合成测试和市场地址算术核对。真实权重由用户在 AutoDL 验证、预检和运行。尚无 CUDA 结果。没有重新训练。
+
+先核对上次两个完整包及全部成员。种子 42、43 的第 4,096 步 first、current 各自和同种子零步比较。主判取 current 的两个种子和高低两项，四项冲突就停止。恢复前后校验全部参数，严禁改变权重。对同一份历史只交换相邻高价或低价，在三个收盘时刻分别核对两版。主分是六次都答对的父窗比例。原价应全对，收盘路径、偏移 32 根的局部行和共用错窗应只能达到两版平均 50%。完全过期必须相同。
+
+分开报告原价重放 H、汇总前的 X、最终的 U、同为 512 字节的分段主成分投影与极值位置表。投影仅取既定训练父窗，前 512 个只含 AP 和 CF。按地址对照失败不能单独排除所有局部写法。若只有舍入新增的完全碰撞就达到 10%，先查数值精度。读法不准与记录完全相同必须分开解释。结果写入独立目录 `babel-frozen-order-gpu-v1`，交回 `order-review.tar.gz` 及同名回执，另保存含两份原权重包的完整备份及 SHA。下一步仅复核本次诊断，不自动生成训练任务。
+
 <a name="asof"></a>
 
-## 当前结论｜逐根写入，跨窗追问同一条证据
+## 上机依据｜逐根写入，跨窗追问同一条证据
 
-**2026 年 12 月 16 日。建议下一次 GPU 只恢复既有权重，定位顺序信息在哪里变得难读。暂不开新训练。** [技术报告、架构图与判据](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md) · [样本分母和指纹](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/result.json)。本次完成的是四项本地算术和设计。真实权重诊断尚未实现或启动。旧模型完整包仍需核验。
+**2026 年 12 月 16 日。建议下一次 GPU 只恢复既有权重，定位顺序信息在哪里变得难读。暂不开新训练。** [技术报告、架构图与判据](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/review.md) · [样本分母和指纹](../../experiments/20261216_order_intervention_v1/reports/20261216_screen/result.json)。本节记录立项时的四项本地算术与设计。上方已有独立诊断实现，仍待用户核验完整权重包。
 
 **每根收盘都给一份独立状态。** 第 t 根只能使用自己和之前最多 511 根。连续 512 根从空历史开始，第一份只看一根。取 1,023 根才有 512 份满窗状态。固定品种、月份合约、单个周期。断点后重新开始，旧数据到期必须退出。每次查询只许带一份当时保存的状态。要还原实际价格，另说明价格锚和额外字节。保存原始报价、学习可比较的向量、给出人能核对的判断依据分开验证。
 

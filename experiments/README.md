@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。建议用户后续在 AutoDL 核查同一事实在不同层的可读性，未新增真实训练入口。
+当前见[GPU 冻结诊断](20261216_frozen_order_gpu_v1/README.md)和[发布复查](20261216_frozen_order_gpu_v1/reports/20261216_release/review.md)。已发布，待用户核对两个原包并运行，一次诊断，零次更新。
+
+此前见[逐根状态与冻结干预方案](20261216_order_intervention_v1/reports/20261216_screen/review.md)、[逐根写入](20261216_asof_state_v1/reports/20261216_screen/review.md)、[越界定位](20261216_contact_v1/reports/20261216_screen/review.md)和[遮挡上下文](20261216_mask_context_v1/reports/20261216_screen/review.md)。四项均为已完成的数据算术。建议用户后续在 AutoDL 核查同一事实在不同层的可读性，未新增真实训练入口。
 
 此前见[指定区间再定标](20261216_region_access_v1/reports/20261216_screen/review.md)、[示例检索](20261216_example_search_v1/reports/20261216_screen/review.md)、[同时段检验](20261216_shared_episode_v1/reports/20261216_screen/review.md)与[跨度筛查](20261216_span_transfer_v1/reports/20261216_synthetic/review.md)及其[算术修复](20261216_span_transfer_v2/reports/20261216_frozen/review.md)。本批结束，保留无需训练的强对照。没有启用新训练入口。
 
