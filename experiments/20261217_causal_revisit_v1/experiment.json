@@ -1,0 +1,57 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_causal_revisit_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_cross_observation_v1",
+    "commit": "961aca08a4352a13493d62e1c654d216538e1805",
+    "release_sha256": "92531e6afeb714f52849f4051186203f719eda5141ad588020f9454fc2988c6b",
+    "impact": "Causal sliding merges, shared-price and private difference tasks, compare when to query again. No external learned weights."
+  },
+  "operator": "cpu_synthetic_and_independent_arithmetic",
+  "entrypoints": {
+    "evaluate": "src/run.py",
+    "arithmetic": "src/market.py",
+    "proof": "src/prove.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/evaluate.py",
+    "src/market.py",
+    "src/memory.py",
+    "src/prove.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/run.py",
+    "src/stream.py",
+    "src/synthetic.py",
+    "src/targets.py"
+  ],
+  "data_manifests": [
+    "configs/source.json",
+    "configs/input.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 3073,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 0
+}
