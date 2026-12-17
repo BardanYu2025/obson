@@ -1,0 +1,54 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_conditional_match_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_reflection_memory_v1",
+    "release_sha256": "f9898448690938b7a4c018d0c7d2156c3cd01cb90f09aa9820fc07c2086322e1",
+    "commit": "073bc6829740c3a74b09ca48bf6568d2230db414",
+    "impact": "Do not revise the full-vector verdict. Recover plain and equivariant frozen simulation checkpoints by exact deterministic replay and check every state SHA. New question: can anonymous supports change retrieval for the same library?"
+  },
+  "operator": "cpu_synthetic_checkpoint_replay_and_scoring_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/lift.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/relative.py",
+    "src/replay.py",
+    "src/run.py",
+    "src/score.py",
+    "src/synthetic.py",
+    "src/questions.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 0,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 1600
+}
