@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "保留同一份可逆相对价格向量。分别验证全部报价、按位置的局部顺序、按示例切换用途和移位后的稳定性。",
-    "choices_and_limits": "仅有合成训练及训练区算术。保留主项失败，不能将分块训练目标产生的位移敏感性记为市场语义。",
+    "current_commitment": "先后关系跨窗口可读、逐价逆算和整窗示例检索同批评价。",
+    "choices_and_limits": "仅三组路径监督有差别。真实计算由用户启动，尚无本轮 CUDA 成绩。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261217_phase_transfer_v1_f797cd5c",
+  "current_iteration": "20261217_path_supervision_gpu_v1_6e9105ba",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,29 +834,42 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+  "current_iteration_scope": "正式三组 GPU 实现已发布。每种子一个共同底座，A 不加路径梯度、B 固定块、C 滑动区间。用户在 AutoDL 独立预检通过后手动启动。",
   "current_work_mode": {
-    "mode": "bounded_synthetic_verification",
-    "training_code": false,
-    "formal_training_code": false,
+    "mode": "paired_gpu_release",
+    "training_code": true,
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "synthetic_and_train_split_arithmetic"
+    "operator": "user_autodl_cuda_only"
   },
-  "active_phase": "confirmed_scope_limited",
+  "active_phase": "released_waiting_for_user_cuda_preflight",
   "active_order": [
-    "decide_scoped_real_transfer"
+    "user_preflight",
+    "user_launch_after_verification",
+    "review_terminal_development"
   ],
   "active_training_budget": {
     "active_cuda": false,
     "formal_scheduled": false,
     "real_updates": 0,
-    "synthetic_new_updates": 5600,
-    "synthetic_replay_updates": 800
+    "planned_updates": 20480,
+    "per_seed_common": 4096,
+    "per_branch": 2048,
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "batch": 16
   },
   "next_after_active": {
-    "action": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+    "action": "正式三组 GPU 实现已发布。每种子一个共同底座，A 不加路径梯度、B 固定块、C 滑动区间。用户在 AutoDL 独立预检通过后手动启动。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -897,7 +910,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在真实行情换问题、换品种和滑动窗口后，可逆向量本身能否提供超出强固定法的检索增益？",
+    "research_question_if_reopened": "滑动区间监督能否让不同历史位置上的同一段更稳定地被识别？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -936,17 +949,17 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261217_temporal_attention_v1",
-    "current_experiment": "experiments/20261217_phase_transfer_v1",
-    "commit": "398352bf09ce64b498479c3b22210db5223f2619",
+    "previous_experiment": "experiments/20261217_phase_transfer_v1",
+    "current_experiment": "experiments/20261217_path_supervision_gpu_v1",
+    "commit": "b30ab87e19258cc5a9faec8b7312d2d962b3f3bf",
     "release": {
-      "path": "experiments/20261217_phase_transfer_v1/release.json",
-      "sha256": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad"
+      "path": "experiments/20261217_path_supervision_gpu_v1/release.json",
+      "sha256": "6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579"
     },
-    "scope": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+    "scope": "正式三组 GPU 实现已发布。每种子一个共同底座，A 不加路径梯度、B 固定块、C 滑动区间。用户在 AutoDL 独立预检通过后手动启动。",
     "audit": {
-      "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md",
-      "sha256": "c4fbdbb4ea736feabba591e7d38807e856bd5da27a44ce94dbd1d83c10d01bed"
+      "path": "experiments/20261217_path_supervision_gpu_v1/AUDIT.md",
+      "sha256": "fefbe4dd2076a04f6274a12044c7151877256bfbd8240320f389b9535eda7a12"
     },
     "no_real_model_result": true
   },
@@ -1239,196 +1252,160 @@
       "status": "confirmed_scope_limited",
       "review": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md",
       "implementation": "experiments/20261217_phase_transfer_v1"
+    },
+    {
+      "stage": 37,
+      "deliverable": "同一可逆底座的三组路径监督",
+      "status": "released_waiting_for_user_cuda_preflight",
+      "review": "experiments/20261217_path_supervision_gpu_v1/AUDIT.md",
+      "implementation": "experiments/20261217_path_supervision_gpu_v1"
     }
   ],
   "execution_gates": [
-    "Do not launch earlier GPU jobs or touch holdout. No real-model entrypoint released here.",
-    "Confirm development support, fixed controls, rolling-origin stability, precision and paired budget before user-run CUDA."
+    "User-run AutoDL only, published release and paired panel verified, preflight receipt before run.",
+    "Both seeds must pass C vs A and C vs B. No automatic holdout or promotion."
   ],
   "current_plan": {
-    "status": "confirmed_scope_limited",
-    "roadmap_anchor": "temporal-attention",
-    "formal_implementation": false,
-    "plan_locked": false,
-    "preflight_allowed": false,
+    "status": "released_waiting_for_user_cuda_preflight",
+    "roadmap_anchor": "path-supervision-gpu",
+    "formal_implementation": true,
+    "plan_locked": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
-    "operator": "CPU_synthetic_and_arithmetic_only",
+    "operator": "user_autodl_cuda_only",
     "protocol": {
-      "input": "512 x 4 relative log bp, first gap zero",
-      "storage": "2048 FP64 unnormalized, first open exterior, no hidden states",
-      "controls": "42/43 visibility screen, fresh 44/45 phase confirmation, train-only arithmetic",
-      "signals": [
-        "price_denoise",
-        "window_delta",
-        "mask_fill",
-        "view_alignment",
-        "time_alignment",
-        "instance_match",
-        "path_with_no_gradient_control"
+      "seeds": [
+        42,
+        43
       ],
-      "limits": "Exposure-matched, not FLOP-matched. Fixed paths measured separately. No real model results."
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ],
+      "base_steps": 4096,
+      "branch_steps": 2048,
+      "batch": 16,
+      "lr": 0.002,
+      "decay": 0.01,
+      "clip": 1.0,
+      "weights": [
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fixed": 4.0,
+      "calibration_batches": 5,
+      "checkpoint": 128,
+      "log": 32,
+      "schedule_seed": 177002,
+      "eval_batch": 64,
+      "preflight_steps": 6,
+      "preflight_base": 6,
+      "max_gpu_fraction": 0.88,
+      "cap_gib": 24,
+      "free_disk_gib": 5,
+      "min_triples": 900,
+      "min_blocks": 20,
+      "support": 32,
+      "draws": 3000,
+      "min_gain": 0.02,
+      "protection": 0.02
     },
     "outputs": [
       {
-        "path": "experiments/20261217_temporal_attention_v1/release.json",
-        "sha256": "e13c856a29e6d13069c2f1830c47755840ad9d548359500d6d42bdb4a920ae17"
+        "path": "experiments/20261217_path_supervision_gpu_v1/release.json",
+        "sha256": "6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579"
       },
       {
-        "path": "experiments/20261217_temporal_attention_v1/README.md",
-        "sha256": "42260d74a6139c563e30985993a6c67d768ac1d389350f2d2df4d222c18c2661"
+        "path": "experiments/20261217_path_supervision_gpu_v1/README.md",
+        "sha256": "faadd320ee8af7df917e2ac4e24f737ed41529ac1d72a89becd0b9f97784c941"
       },
       {
-        "path": "experiments/20261217_temporal_attention_v1/reports/20261217_cpu/review.md",
-        "sha256": "bd7327983f91af9e01f36731ef90fa487211ba597db904c87942700e60279d0c"
+        "path": "experiments/20261217_path_supervision_gpu_v1/AUDIT.md",
+        "sha256": "fefbe4dd2076a04f6274a12044c7151877256bfbd8240320f389b9535eda7a12"
       },
       {
-        "path": "experiments/20261217_temporal_attention_v1/reports/20261217_cpu/results.json",
-        "sha256": "a00c3efe7e44f5f66dac3e6c88d3e3405946b7696684783c484927469b1db0ac"
+        "path": "experiments/20261217_path_supervision_gpu_v1/DECISION.md",
+        "sha256": "b92bbea5f21797e02e2a149a87486b2c1405e4072fc6593e4e946e8ddcd52bca"
       },
       {
-        "path": "experiments/20261217_native_order_v1/release.json",
-        "sha256": "387cea232ac793083d7e041b1f33070c71238eba36ed366c17d6fa061f46b954"
+        "path": "experiments/20261217_path_supervision_gpu_v1/configs/protocol.json",
+        "sha256": "00dcd50123c4fd6c91f7071d0058960dd5f47c7b481cc1dd4156a1ae09f9fad7"
       },
       {
-        "path": "experiments/20261217_native_order_v1/README.md",
-        "sha256": "f7b1a4fc2bb1e23ac4435946f845df144315a99d84f3329fb8addc4b5540ab85"
+        "path": "experiments/20261217_path_supervision_gpu_v1/configs/panel.json",
+        "sha256": "12c3f7d89616eaa3642e4c311628e932c6d62608499d2e4517907d4b2b578af0"
       },
       {
-        "path": "experiments/20261217_native_order_v1/reports/20261217_cpu/review.md",
-        "sha256": "a8af1edd199ab5a04b151d8d9821d0b7aa0a701a182c15046b8170797627540d"
-      },
-      {
-        "path": "experiments/20261217_native_order_v1/reports/20261217_cpu/results.json",
-        "sha256": "acc4af928db2ec14bf59b9ecaeb84a03879115f6e2ee0000c65d7cda3e768d59"
-      },
-      {
-        "path": "experiments/20261217_phase_transfer_v1/release.json",
-        "sha256": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad"
-      },
-      {
-        "path": "experiments/20261217_phase_transfer_v1/README.md",
-        "sha256": "b8a2c058fd0e6d2ee66fcb8bcffa4a2732cb484bbd68419d2feb8d760ee027fd"
-      },
-      {
-        "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md",
-        "sha256": "c4fbdbb4ea736feabba591e7d38807e856bd5da27a44ce94dbd1d83c10d01bed"
-      },
-      {
-        "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/results.json",
-        "sha256": "8811417d88b5b7cfee3a9f91372866eace1b448175199ae7209a4643e0c6dc47"
-      },
-      {
-        "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/phase.svg",
-        "sha256": "8027d60b143a83eb3524230ce2b0876728afd993354d77aa162a819b0ebb852e"
+        "path": "experiments/20261217_path_supervision_gpu_v1/configs/origin.json",
+        "sha256": "32f4a2fad7bb3906a30600cb8dd48e4f38df574be233bc7849ac8b43383d01a3"
       }
     ],
-    "decision": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
-    "complete": true,
+    "decision": "Release ready. No empirical CUDA result.",
+    "complete": false,
     "no_automatic_followup": true,
-    "verified_facts": [
-      {
-        "stage": 34,
-        "commit": "bffdd2575ed08e3b49cfb640ed1c26cb9b1cd257",
-        "release": "e13c856a29e6d13069c2f1830c47755840ad9d548359500d6d42bdb4a920ae17",
-        "unit_tests": 9,
-        "guard": 78,
-        "training_operator": "cpu_synthetic_only",
-        "synthetic_new_updates": 2880,
-        "replayed_updates": 800,
-        "real_updates": 0,
-        "real_neural_execution": false,
-        "holdout": false,
-        "automatic_gpu": false,
-        "decision": {
-          "qualified": [
-            "local",
-            "wide"
-          ],
-          "primary_multi": false,
-          "extra_path": false,
-          "extra_scale": false,
-          "extra_width": false,
-          "dense_advantage": false
-        }
-      },
-      {
-        "stage": 35,
-        "commit": "7e215c6d1769e7bdcc5f200babfb7e7a6f112438",
-        "release": "387cea232ac793083d7e041b1f33070c71238eba36ed366c17d6fa061f46b954",
-        "unit_tests": 2,
-        "guard": 79,
-        "training_operator": "cpu_arithmetic_only",
-        "synthetic_new_updates": 0,
-        "replayed_updates": 0,
-        "real_updates": 0,
-        "real_neural_execution": false,
-        "holdout": false,
-        "automatic_gpu": false,
-        "decision": {
-          "qualified_data": true
-        }
-      },
-      {
-        "stage": 36,
-        "commit": "398352bf09ce64b498479c3b22210db5223f2619",
-        "release": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad",
-        "unit_tests": 8,
-        "guard": 80,
-        "training_operator": "cpu_synthetic_only",
-        "synthetic_new_updates": 2720,
-        "replayed_updates": 0,
-        "real_updates": 0,
-        "real_neural_execution": false,
-        "holdout": false,
-        "automatic_gpu": false,
-        "decision": {
-          "qualified": [
-            "wide_local"
-          ],
-          "local_and_path": false,
-          "width": false,
-          "scales_at_width": false
-        }
-      }
-    ]
+    "verified_facts": {
+      "stage": 37,
+      "commit": "b30ab87e19258cc5a9faec8b7312d2d962b3f3bf",
+      "release": "6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579",
+      "unit_tests": 12,
+      "guard": 81,
+      "training_operator": "user_autodl_cuda_only",
+      "real_updates": 0,
+      "real_neural_execution": false,
+      "holdout": false,
+      "automatic_gpu": false,
+      "parent_each": 4096,
+      "paired_each": 2048,
+      "seeds": [
+        42,
+        43
+      ],
+      "dev_questions": 2682,
+      "blocks": 27
+    }
   },
   "review": {
     "purpose": {
-      "status": "confirmed_scope_limited",
-      "evidence": "跨初始化、跨分块的局部顺序是否稳定",
-      "remaining": "真实语义复用未验证"
+      "status": "released_waiting_for_user_cuda_preflight",
+      "evidence": "同一段先后关系跨窗稳定性",
+      "remaining": "未获真实结果"
     },
     "architecture": {
-      "status": "synthetic",
-      "evidence": "保留可逆旧底座，使用等宽局部组对照扩大多尺度组。",
-      "remaining": "可逆原型不压缩存储"
+      "status": "fixed",
+      "evidence": "可逆底座与八头局部更新，1,090,820 个编码参数",
+      "remaining": "真实行情逆算需验证"
     },
     "training": {
-      "status": "synthetic",
-      "evidence": "全新 44、45 种子和训练流，局部路径回传、扩宽和跨尺度逐项判。",
-      "remaining": "真实梯度和硬件未验"
+      "status": "paired",
+      "evidence": "三组共用批次、噪声、遮挡和逐值相同初始权重。六项共同训练并核查两条路径梯度。",
+      "remaining": "等梯度量级只在初值校准"
     },
     "validation": {
-      "status": "confirmed_scope_limited",
-      "evidence": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
-      "remaining": "独立行情未验"
+      "status": "locked",
+      "evidence": "2,682 道题分别移动 16 次，原题先聚合，按 27 个时间块配对重抽。",
+      "remaining": "规则不代表主观形态，独立留出封存"
     },
     "data": {
-      "status": "audit",
-      "evidence": "160 道独立合成题，每题呈现 16 次。固定块内训练目标有 77 题改变答案。",
-      "remaining": "留出未开启"
+      "status": "verified",
+      "evidence": "从 44 品种来源重建并匹配缓存。选 39 品种训练区，两个种子共用 6144×16 地址表。",
+      "remaining": "用户服务器仍须预检"
     },
     "engineering": {
-      "status": "isolated",
-      "evidence": "8 checks, 398352bf09ce64b498479c3b22210db5223f2619",
-      "remaining": "无正式训练入口或真实模型资产"
+      "status": "released",
+      "evidence": "12 项测试，含合成两种子训练、新进程恢复、续跑重放和完整导出。",
+      "remaining": "CUDA 未运行，真实权重及离机回执待用户操作"
     }
   },
   "design_rationale": {
-    "data": "32,771 个母窗，418 道配对，对齐 200，跨块 218。",
-    "architecture": "保留可逆旧底座，使用等宽局部组对照扩大多尺度组。",
-    "training": "全新 44、45 种子和训练流，局部路径回传、扩宽和跨尺度逐项判。",
-    "evaluation": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。"
+    "data": "从 44 品种来源重建并匹配缓存。选 39 品种训练区，两个种子共用 6144×16 地址表。",
+    "architecture": "可逆底座与八头局部更新，1,090,820 个编码参数",
+    "training": "三组共用批次、噪声、遮挡和逐值相同初始权重。六项共同训练并核查两条路径梯度。",
+    "validation": "2,682 道题分别移动 16 次，原题先聚合，按 27 个时间块配对重抽。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -13677,6 +13654,234 @@
       "architecture": "块内中心化的可学习二阶矩与翻转等变可逆更新",
       "training": "同初值和曝光，六项合成训练，附四个重放对照。",
       "evaluation": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。"
+    }
+  },
+  "snapshot_before_path_supervision_gpu_20261217": {
+    "current_iteration": "20261217_phase_transfer_v1_f797cd5c",
+    "current_iteration_scope": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+    "current_work_mode": {
+      "mode": "bounded_synthetic_verification",
+      "training_code": false,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "synthetic_and_train_split_arithmetic"
+    },
+    "active_phase": "confirmed_scope_limited",
+    "active_order": [
+      "decide_scoped_real_transfer"
+    ],
+    "active_training_budget": {
+      "active_cuda": false,
+      "formal_scheduled": false,
+      "real_updates": 0,
+      "synthetic_new_updates": 5600,
+      "synthetic_replay_updates": 800
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261217_temporal_attention_v1",
+      "current_experiment": "experiments/20261217_phase_transfer_v1",
+      "commit": "398352bf09ce64b498479c3b22210db5223f2619",
+      "release": {
+        "path": "experiments/20261217_phase_transfer_v1/release.json",
+        "sha256": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad"
+      },
+      "scope": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+      "audit": {
+        "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md",
+        "sha256": "c4fbdbb4ea736feabba591e7d38807e856bd5da27a44ce94dbd1d83c10d01bed"
+      },
+      "no_real_model_result": true
+    },
+    "current_plan": {
+      "status": "confirmed_scope_limited",
+      "roadmap_anchor": "temporal-attention",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "operator": "CPU_synthetic_and_arithmetic_only",
+      "protocol": {
+        "input": "512 x 4 relative log bp, first gap zero",
+        "storage": "2048 FP64 unnormalized, first open exterior, no hidden states",
+        "controls": "42/43 visibility screen, fresh 44/45 phase confirmation, train-only arithmetic",
+        "signals": [
+          "price_denoise",
+          "window_delta",
+          "mask_fill",
+          "view_alignment",
+          "time_alignment",
+          "instance_match",
+          "path_with_no_gradient_control"
+        ],
+        "limits": "Exposure-matched, not FLOP-matched. Fixed paths measured separately. No real model results."
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261217_temporal_attention_v1/release.json",
+          "sha256": "e13c856a29e6d13069c2f1830c47755840ad9d548359500d6d42bdb4a920ae17"
+        },
+        {
+          "path": "experiments/20261217_temporal_attention_v1/README.md",
+          "sha256": "42260d74a6139c563e30985993a6c67d768ac1d389350f2d2df4d222c18c2661"
+        },
+        {
+          "path": "experiments/20261217_temporal_attention_v1/reports/20261217_cpu/review.md",
+          "sha256": "bd7327983f91af9e01f36731ef90fa487211ba597db904c87942700e60279d0c"
+        },
+        {
+          "path": "experiments/20261217_temporal_attention_v1/reports/20261217_cpu/results.json",
+          "sha256": "a00c3efe7e44f5f66dac3e6c88d3e3405946b7696684783c484927469b1db0ac"
+        },
+        {
+          "path": "experiments/20261217_native_order_v1/release.json",
+          "sha256": "387cea232ac793083d7e041b1f33070c71238eba36ed366c17d6fa061f46b954"
+        },
+        {
+          "path": "experiments/20261217_native_order_v1/README.md",
+          "sha256": "f7b1a4fc2bb1e23ac4435946f845df144315a99d84f3329fb8addc4b5540ab85"
+        },
+        {
+          "path": "experiments/20261217_native_order_v1/reports/20261217_cpu/review.md",
+          "sha256": "a8af1edd199ab5a04b151d8d9821d0b7aa0a701a182c15046b8170797627540d"
+        },
+        {
+          "path": "experiments/20261217_native_order_v1/reports/20261217_cpu/results.json",
+          "sha256": "acc4af928db2ec14bf59b9ecaeb84a03879115f6e2ee0000c65d7cda3e768d59"
+        },
+        {
+          "path": "experiments/20261217_phase_transfer_v1/release.json",
+          "sha256": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad"
+        },
+        {
+          "path": "experiments/20261217_phase_transfer_v1/README.md",
+          "sha256": "b8a2c058fd0e6d2ee66fcb8bcffa4a2732cb484bbd68419d2feb8d760ee027fd"
+        },
+        {
+          "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md",
+          "sha256": "c4fbdbb4ea736feabba591e7d38807e856bd5da27a44ce94dbd1d83c10d01bed"
+        },
+        {
+          "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/results.json",
+          "sha256": "8811417d88b5b7cfee3a9f91372866eace1b448175199ae7209a4643e0c6dc47"
+        },
+        {
+          "path": "experiments/20261217_phase_transfer_v1/reports/20261217_cpu/phase.svg",
+          "sha256": "8027d60b143a83eb3524230ce2b0876728afd993354d77aa162a819b0ebb852e"
+        }
+      ],
+      "decision": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+      "complete": true,
+      "no_automatic_followup": true,
+      "verified_facts": [
+        {
+          "stage": 34,
+          "commit": "bffdd2575ed08e3b49cfb640ed1c26cb9b1cd257",
+          "release": "e13c856a29e6d13069c2f1830c47755840ad9d548359500d6d42bdb4a920ae17",
+          "unit_tests": 9,
+          "guard": 78,
+          "training_operator": "cpu_synthetic_only",
+          "synthetic_new_updates": 2880,
+          "replayed_updates": 800,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "holdout": false,
+          "automatic_gpu": false,
+          "decision": {
+            "qualified": [
+              "local",
+              "wide"
+            ],
+            "primary_multi": false,
+            "extra_path": false,
+            "extra_scale": false,
+            "extra_width": false,
+            "dense_advantage": false
+          }
+        },
+        {
+          "stage": 35,
+          "commit": "7e215c6d1769e7bdcc5f200babfb7e7a6f112438",
+          "release": "387cea232ac793083d7e041b1f33070c71238eba36ed366c17d6fa061f46b954",
+          "unit_tests": 2,
+          "guard": 79,
+          "training_operator": "cpu_arithmetic_only",
+          "synthetic_new_updates": 0,
+          "replayed_updates": 0,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "holdout": false,
+          "automatic_gpu": false,
+          "decision": {
+            "qualified_data": true
+          }
+        },
+        {
+          "stage": 36,
+          "commit": "398352bf09ce64b498479c3b22210db5223f2619",
+          "release": "f797cd5c5dbc8d3691cee19d81597d754d80f5c8a63ca0e7cf7981c395fc9fad",
+          "unit_tests": 8,
+          "guard": 80,
+          "training_operator": "cpu_synthetic_only",
+          "synthetic_new_updates": 2720,
+          "replayed_updates": 0,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "holdout": false,
+          "automatic_gpu": false,
+          "decision": {
+            "qualified": [
+              "wide_local"
+            ],
+            "local_and_path": false,
+            "width": false,
+            "scales_at_width": false
+          }
+        }
+      ]
+    },
+    "review": {
+      "purpose": {
+        "status": "confirmed_scope_limited",
+        "evidence": "跨初始化、跨分块的局部顺序是否稳定",
+        "remaining": "真实语义复用未验证"
+      },
+      "architecture": {
+        "status": "synthetic",
+        "evidence": "保留可逆旧底座，使用等宽局部组对照扩大多尺度组。",
+        "remaining": "可逆原型不压缩存储"
+      },
+      "training": {
+        "status": "synthetic",
+        "evidence": "全新 44、45 种子和训练流，局部路径回传、扩宽和跨尺度逐项判。",
+        "remaining": "真实梯度和硬件未验"
+      },
+      "validation": {
+        "status": "confirmed_scope_limited",
+        "evidence": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。",
+        "remaining": "独立行情未验"
+      },
+      "data": {
+        "status": "audit",
+        "evidence": "160 道独立合成题，每题呈现 16 次。固定块内训练目标有 77 题改变答案。",
+        "remaining": "留出未开启"
+      },
+      "engineering": {
+        "status": "isolated",
+        "evidence": "8 checks, 398352bf09ce64b498479c3b22210db5223f2619",
+        "remaining": "无正式训练入口或真实模型资产"
+      }
+    },
+    "execution_gates": [
+      "Do not launch earlier GPU jobs or touch holdout. No real-model entrypoint released here.",
+      "Confirm development support, fixed controls, rolling-origin stability, precision and paired budget before user-run CUDA."
+    ],
+    "design_rationale": {
+      "data": "32,771 个母窗，418 道配对，对齐 200，跨块 218。",
+      "architecture": "保留可逆旧底座，使用等宽局部组对照扩大多尺度组。",
+      "training": "全新 44、45 种子和训练流，局部路径回传、扩宽和跨尺度逐项判。",
+      "evaluation": "建议一次真实 GPU 迁移对照。保留可逆底座和逐根局部注意力，比较路径不回传、固定块监督和滑动区间监督。扩大局部组通过单组筛查，扩参及新增跨尺度注意力均未证明稳定增益。尚无正式启动入口。"
     }
   }
 }

@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[逐根注意力的跨窗复核](20261217_phase_transfer_v1/reports/20261217_cpu/review.md)。[分块、多尺度和扩大参数对照](20261217_temporal_attention_v1/reports/20261217_cpu/review.md)的主项未通过。[真实训练区先后题](20261217_native_order_v1/reports/20261217_cpu/review.md)只做数据算术。扩大局部组达到合成单组条件。建议一次训练目标对照，三个目录均无真实训练入口。
+当前为[可逆记忆三组 GPU 路径监督](20261217_path_supervision_gpu_v1/README.md)。[判据](20261217_path_supervision_gpu_v1/DECISION.md)与[代码复核](20261217_path_supervision_gpu_v1/AUDIT.md)均已固定。种子 42、43 各自共享底座和三组初值，保持同一批次、步数、整窗评分和跨位置复核。真实运行仍由用户在 AutoDL CUDA 完成。
+
+此前为[逐根注意力的跨窗复核](20261217_phase_transfer_v1/reports/20261217_cpu/review.md)。[分块、多尺度和扩大参数对照](20261217_temporal_attention_v1/reports/20261217_cpu/review.md)的主项未通过。[真实训练区先后题](20261217_native_order_v1/reports/20261217_cpu/review.md)只做数据算术。扩大局部组达到合成单组条件。建议一次训练目标对照，三个目录均无真实训练入口。
 
 此前为[可逆向量的块内变化研究](20261217_centered_lift_v1/reports/20261217_cpu/review.md)。[互补观察](20261217_reversible_views_v1/reports/20261217_cpu/review.md)、[反射对称](20261217_reflection_memory_v1/reports/20261217_cpu/review.md)、[示例检索](20261217_conditional_match_v1/reports/20261217_cpu/review.md)的失败各自保留。新组达到合成筛选标准，建议真实验证。四个目录均无真实 GPU 训练入口。
 
