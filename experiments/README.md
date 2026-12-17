@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[远处顺序表达证明及下一步方案](20261217_remote_order_witness_v1/reports/20261217_cpu/review.md)和[升维可逆记录与左右分布](20261217_lifted_history_v1/reports/20261217_cpu/review.md)。上机只验证真实行情中远处先后能否写进同一行。局部能力合成达标，深层贡献未证实。 合成验证和真实训练区算术分开记录。[逐根可逆的初步核对](20261217_reversible_sequence_v2/reports/20261217_cpu/review.md)、[限定复查](20261217_process_moments_v2/reports/20261217_cpu/review.md)及两次工程中止保留。无自动训练入口。
+当前为[跨合约同期价格监督](20261217_cross_observation_v1/reports/20261217_cpu/review.md)和[513 根真实数据资格](20261217_twin_capacity_v1/reports/20261217_cpu/review.md)。建议一次有对照的跨合约同期涨跌学习研究。只读 192 个学习数做历史检索。真实行情上未训练，未证明超过固定收盘投影。 不启动任何旧 GPU 入口。
+
+此前为[远处顺序表达证明及下一步方案](20261217_remote_order_witness_v1/reports/20261217_cpu/review.md)和[升维可逆记录与左右分布](20261217_lifted_history_v1/reports/20261217_cpu/review.md)。该提案暂停。局部能力合成达标，深层贡献未证实。 合成验证和真实训练区算术分开记录。[逐根可逆的初步核对](20261217_reversible_sequence_v2/reports/20261217_cpu/review.md)、[限定复查](20261217_process_moments_v2/reports/20261217_cpu/review.md)及两次工程中止保留。无自动训练入口。
 
 用户暂停了[可逆记忆三组 GPU 路径监督](20261217_path_supervision_gpu_v1/README.md)。[判据](20261217_path_supervision_gpu_v1/DECISION.md)与[代码复核](20261217_path_supervision_gpu_v1/AUDIT.md)均已固定。种子 42、43 各自共享底座和三组初值，保持同一批次、步数、整窗评分和跨位置复核。该次发布没有开训。
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 850" width="1160" height="850" role="img" aria-labelledby="title">
+<title id="title">每张合约独立编码，训练时交叉核对，应用时单独读取</title>
+<defs><style>
+text{font-family:'PingFang SC','Noto Sans SC',sans-serif;fill:#162f41;font-size:20px}.h{font-size:31px;font-weight:650}.b{font-weight:650}.n{font-size:17px;fill:#405569}
+.box{fill:white;stroke:#c5d3db;stroke-width:1.4}.g{fill:#e1f2ed;stroke:#a8d6c7;stroke-width:1.4}.c{fill:#fff2d8;stroke:#e7c494;stroke-width:1.4}
+.line{fill:none;stroke:#547082;stroke-width:2;marker-end:url(#a)}
+</style><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#547082"/></marker></defs>
+<rect width="1160" height="850" fill="#f5f8fa"/>
+<text class="h" x="48" y="55">一张合约就能使用，另一张只在训练时提供参照</text>
+<text x="50" y="88" class="n">每根收盘后处理当前 512 根。下图省略批次，每个窗口内部只用一种周期。</text>
+<g text-anchor="middle">
+<rect class="box" x="48" y="120" width="708" height="74" rx="11"/>
+<text x="402" y="150" class="b">合约 A  ·  512 × 4 个相对价格字段</text>
+<text x="402" y="176" class="n">跳幅、实体、上下影  +  可见位  →  512 × 5</text>
+<rect class="c" x="787" y="120" width="325" height="74" rx="11"/>
+<text x="949" y="150" class="b">同一品种合约 B</text>
+<text x="949" y="176" class="n">同一时段，另一份独立的成交记录</text>
+<path class="line" d="M402 194V225"/>
+<rect class="box" x="48" y="228" width="708" height="100" rx="11"/>
+<text class="b" x="402" y="261">共享编码器  ·  512 × 256  →  512 × 12</text>
+<text x="402" y="289" class="n">近邻混合和全窗 RoPE 注意力交替，共 8 层</text>
+<text x="402" y="312" class="n">每层保留全部位置，A 与 B 各自单独编码</text>
+<path class="line" d="M402 328V359"/>
+<rect class="box" x="48" y="362" width="708" height="75" rx="11"/>
+<text x="402" y="393" class="b">按 16 条时间曲线汇总整窗</text>
+<text x="402" y="420" class="n">12 个学习通道与 4 个价格通道分别投影</text>
+<path class="line" d="M402 437V467H222V490"/><path class="line" d="M402 467H589V490"/>
+<rect class="g" x="48" y="493" width="348" height="96" rx="11"/>
+<text class="b" x="222" y="526">学习索引  ·  16 × 12</text>
+<text x="222" y="556" class="n">192 个数，检索只用这 768 字节</text>
+<rect class="box" x="414" y="493" width="342" height="96" rx="11"/>
+<text x="585" y="526" class="b">价格投影  ·  16 × 4</text>
+<text x="585" y="556" class="n">64 个数，禁止送入相似度计算</text>
+<path class="line" d="M949 194V307"/>
+<rect class="c" x="787" y="310" width="325" height="188" rx="11"/>
+<text x="949" y="344" class="b">训练时双向核对</text>
+<text x="949" y="380" class="n">从 A 的学习索引读出</text>
+<text x="949" y="405" class="n">B 的 16 个收盘变化系数</text>
+<text x="949" y="439" class="n">反向同理，使用同一读向量</text>
+<text x="949" y="469" class="n">无未来数据，无行情分类标签</text>
+<path d="M222 589V608H949V502" class="line" stroke-dasharray="6 6"/>
+<path class="line" d="M222 589V662"/><path class="line" d="M585 589V662"/><path class="line" d="M350 589V635H535V662"/>
+<rect class="g" x="48" y="665" width="348" height="106" rx="11"/>
+<text x="222" y="700" class="b">历史检索</text><text x="222" y="736" class="n">直接比较两个学习索引的余弦</text>
+<rect class="box" x="414" y="665" width="698" height="106" rx="11"/>
+<text x="763" y="697" class="b">逐根取回报价</text><text x="763" y="724" class="n">256 个投影数 + 2,048 个双精度残差 + 首开和版本</text>
+<text x="763" y="751" class="n">整份记录约 17 KiB，精确反算依赖残差</text>
+</g>
+<text x="48" y="817" class="n">实线为应用路径，虚线只参与训练。当前为 CPU 合成研究，未取得真实行情训练结果。</text>
+</svg>
