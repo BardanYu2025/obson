@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[逐根记忆与回看](20261217_causal_revisit_v1/reports/20261217_cpu/review.md)、[振幅联合训练](20261217_joint_history_v1/reports/20261217_cpu/review.md)。基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。 [研究设计](20261217_joint_history_v1/reports/20261217_cpu/gpu.md)不能作为启动命令。
+当前为[同一转折跨窗口核对](20261217_boundary_audit_v2/reports/20261217_cpu/review.md)和[全位置分辨率检查](20261217_address_resolution_v1/reports/20261217_cpu/review.md)。原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。 [固定题与入口修复](20261217_boundary_audit_v1/reports/20261217_cpu/review.md)保留，没有重新排队。[GPU 决策卡草案](20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md)不含启动命令。
+
+此前为[逐根记忆与回看](20261217_causal_revisit_v1/reports/20261217_cpu/review.md)、[振幅联合训练](20261217_joint_history_v1/reports/20261217_cpu/review.md)。基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。 [研究设计](20261217_joint_history_v1/reports/20261217_cpu/gpu.md)不能作为启动命令。
 
 此前为[跨合约同期价格监督](20261217_cross_observation_v1/reports/20261217_cpu/review.md)和[513 根真实数据资格](20261217_twin_capacity_v1/reports/20261217_cpu/review.md)。此前只读 192 个学习数做历史检索。未训练真实行情，未证明超过固定收盘投影。原上机方案暂停。
 

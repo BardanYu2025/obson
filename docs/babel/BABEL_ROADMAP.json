@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
-    "choices_and_limits": "只读保存状态。价格锚与残差回放单列。两批均为 CPU 合成学习，最终留出关闭。",
+    "current_commitment": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+    "choices_and_limits": "区分训练期限制、同权重压缩和读头。保留全地址和旧题，无真实训练。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261217_joint_history_v1_7440260f",
+  "current_iteration": "20261217_address_resolution_v1_f4a71c45",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,9 +834,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+  "current_iteration_scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
   "current_work_mode": {
-    "mode": "causal_capacity_research",
+    "mode": "causal_rank_resolution_design",
     "training_code": false,
     "formal_training_code": false,
     "remote_operation": false,
@@ -844,9 +844,9 @@
     "new_training_queued": false,
     "operator": "cpu_synthetic_and_arithmetic"
   },
-  "active_phase": "conditional_gpu_research_only",
+  "active_phase": "gpu_design_only",
   "active_order": [
-    "verify_real_contrast_resolution_before_new_gpu_implementation"
+    "lock_full_address_decision_before_separate_cuda_release"
   ],
   "active_training_budget": {
     "active_cuda": false,
@@ -854,7 +854,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "下一研究只改变保存秩 48 或 512，先核实真实题目的分辨率和两组尺度，再独立发布预检。旧 GPU 方案不启动。",
+    "action": "独立准备同宽 48 与 512 的训练对照，加入同权重离线压缩读法。冻结资源、校准和稳定性判据后再由用户启动。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -934,17 +934,17 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261217_joint_history_v1",
-    "support": "experiments/20261217_causal_revisit_v1",
-    "commit": "1f4d7cb7fdc684771aa96f527ed258ddbdc78b8b",
+    "current_experiment": "experiments/20261217_boundary_audit_v2",
+    "support": "experiments/20261217_address_resolution_v1",
+    "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
     "release": {
-      "path": "experiments/20261217_joint_history_v1/release.json",
-      "sha256": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189"
+      "path": "experiments/20261217_boundary_audit_v2/release.json",
+      "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
     },
-    "scope": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+    "scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
     "audit": {
-      "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/review.md",
-      "sha256": "f241b8994e6ab4f7045fd410fea1a8ac54ef296237c21112010f13ec452789e9"
+      "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
+      "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
     },
     "no_real_model_result": true
   },
@@ -1358,378 +1358,207 @@
       "status": "amplitude_feedback_rejected_base_research_only",
       "review": "experiments/20261217_joint_history_v1/reports/20261217_cpu/review.md",
       "implementation": "experiments/20261217_joint_history_v1"
+    },
+    {
+      "stage": 54,
+      "deliverable": "固定题分辨率与零步入口故障",
+      "status": "arithmetic_only_worker_failed",
+      "review": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_boundary_audit_v1"
+    },
+    {
+      "stage": 55,
+      "deliverable": "同一峰谷跨窗联合核对",
+      "status": "closed_no_benefit",
+      "review": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_boundary_audit_v2"
+    },
+    {
+      "stage": 56,
+      "deliverable": "在同一批历史上问遍所有合法位置",
+      "status": "conditional_sensitivity_only",
+      "review": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_address_resolution_v1"
     }
   ],
   "execution_gates": [
-    "No prior GPU proposal is active. Keep revisit off and stop the amplitude loss gradient to the encoder.",
-    "Independent real code, resolution checks, preflight and user launch required. No final holdout."
+    "No previous GPU proposal active. Closed boundary and shift patches, no rereading, detached amplitude only.",
+    "Recheck common support and gradient effects. Require a separate frozen release, resource preflight and user launch. No final holdout."
   ],
   "current_plan": {
-    "status": "conditional_gpu_research_only",
-    "roadmap_anchor": "causal-revisit",
+    "status": "gpu_design_only",
+    "roadmap_anchor": "boundary-audit",
     "formal_implementation": false,
     "plan_locked": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "operator": "CPU_synthetic_and_arithmetic_only",
     "protocol": {
-      "input": "One 512-bar price window per close, separate 513-bar paired histories for training",
-      "storage": "One exported vector, no reader access to raw history or hidden states",
-      "training": "Seven shared terms. Eighth amplitude term for detached diagnostics only.",
-      "evaluation": "Independent access, direct cosine, matched simple baseline and own direction when twins disagree"
+      "input": "512 per close, 513 paired training, 575 repeated evaluation",
+      "storage": "48 vs 512 with same-weight posthoc PCA 48 diagnostic",
+      "training": "Seven shared terms. Detached eighth. No additional bridge or shifted loss.",
+      "evaluation": "225/81/481 legal addresses, repeated turns with shared time clusters and fixed arithmetic"
     },
     "outputs": [
       {
-        "path": "experiments/20261217_causal_revisit_v1/release.json",
-        "sha256": "033af5137aebfb2e80c4ab2888b0ce3621262ef5a7acf4a55faf1105a38523a8"
+        "path": "experiments/20261217_boundary_audit_v1/release.json",
+        "sha256": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/README.md",
-        "sha256": "96e8cc773190547c40adbaa21e762001984c3fe63646d55c412cc77a0382bad3"
+        "path": "experiments/20261217_boundary_audit_v1/README.md",
+        "sha256": "c8dde36fcf01a0e6ea6ffc3f316c153345fb91b82cabb1b1be76d4bc5f608005"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/active-56.npz",
-        "sha256": "3a3f794adfce6a4256b997bdb403ea61331672d0ae3ca0b1272316afb0ef7037"
+        "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/market.json",
+        "sha256": "8f3f4a2d9682c608689c9ea9a789deb0eabbf744b0727f1e922b7b6c647d20ff"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/active-57.npz",
-        "sha256": "320dc76bb778a1ed5e8f66fa77972c75ed358a8cc50193e4d068a0c095fe4403"
+        "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/review.md",
+        "sha256": "fbc73d3891da9470adc6818b55b6785d01b94125357ce0c36e7e7536a56b3233"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/bar-56.npz",
-        "sha256": "efb7a2c7e88e9561f0e36a400342c3e56ccb47560b5c8317f8d24529f0238918"
+        "path": "experiments/20261217_boundary_audit_v2/release.json",
+        "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/bar-57.npz",
-        "sha256": "e0c94c4075f6815d02d490c2fd7c32136b501a1e38bef85bd6d49133cb34f10c"
+        "path": "experiments/20261217_boundary_audit_v2/README.md",
+        "sha256": "71aa5da4fc663e045626c1370e150b286b6127491f0820f064f8551ddd178cf9"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/closed-56.npz",
-        "sha256": "0083d38841255105aec66f8685f068c00974305b60b64c2d620120370b478b98"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-60.npz",
+        "sha256": "47efe4f3574042479968b27dc7fe99658e376d672124818bc65e9c6e2fcbec01"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/closed-57.npz",
-        "sha256": "dbc4a72b84ac28be5086536b93cd5231620786bab6835453d2c53728b81f958c"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-61.npz",
+        "sha256": "395d47bc904c851573ba7f92512dd3028df544f0ebf5d60359159150787fee35"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/fixed.npz",
-        "sha256": "6d3ea587f881a2c741e2def9c824997c7ef4157f6adbbe9a25d74501fac48905"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-60.npz",
+        "sha256": "862b2b578bb101d1bb6bee0b51c937134d74c406c27537a34b9187eb6230ff9f"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/market.json",
-        "sha256": "bc61138e44d916e47619804ccd582bc865d8948cb25a9fb51b46313a750e6085"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-61.npz",
+        "sha256": "ad0a8b100a3aaef31a1957af92d3c89337db87cd423c5d9f7defa14e0f0584ad"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/method.md",
-        "sha256": "b24d7d7ef745fa27ef009daa86d3e58b8c776e3256cfd60bfa3db8a38052a73a"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-60.npz",
+        "sha256": "0655961276f9cefa14eef4ca797a0640af2990427913fd85193c7311445fa543"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/paths.npz",
-        "sha256": "5fbd9db146163a5f941b96ce32256724c702b987ace70027f5c425dad8aef28b"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-61.npz",
+        "sha256": "fd3e2aa5f6c7d2a8575cf4c278d7c0595713c0848db46f9b45f4d3ef51713227"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/proof.json",
-        "sha256": "e6b40c54602a6bb55227bf79713b0726742519e45b39787168b081677adf82d8"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/fixed.npz",
+        "sha256": "783c3139541d1da74279ccc5646fe727052dcb1acb3601efa090a4a4d8342c3c"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/results.json",
-        "sha256": "b4bc48008151c011c4748432aca645659aefd951cb4526f8cd0e09f9b722c837"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md",
+        "sha256": "3acb443dfd9543918556d4bc252068bf743366f36321dcbb624ed949c0dd6da8"
       },
       {
-        "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/review.md",
-        "sha256": "5b9b1061efba39850654adac1062373fc7de823cf1c1a5c5cadab4cf0cdd9a5d"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/results.json",
+        "sha256": "b50027907fe43f9828b1646c4a56cbb979c1942b7acfd460cfee8a194440aaeb"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/release.json",
-        "sha256": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
+        "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/README.md",
-        "sha256": "57323827960cb0650426aa6c814cc8a48ed40e69a9130813c84c32a2936a031d"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-60.npz",
+        "sha256": "8a5aa55700e0ee1ec1333c2f8dd4cb71e3e2e2d2c08aed622e87275994c4a73c"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/base-58.npz",
-        "sha256": "d895f05d662215a83647b66bfa38c4c684ef4a3719ce312f7481e5a1dcf7872f"
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-61.npz",
+        "sha256": "6994f99d8539dc49300113c0c252d6000787807302633c87ea3bc18be0aab83a"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/base-59.npz",
-        "sha256": "7738f7fd4d5df82afde3169967402fc862b7484613c644f024d275d250590b69"
+        "path": "experiments/20261217_address_resolution_v1/release.json",
+        "sha256": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/fixed.npz",
-        "sha256": "d6b9fa0a338c8306d6638a2940597fee2fef56650bca99d67de3daa4181d0b2d"
+        "path": "experiments/20261217_address_resolution_v1/README.md",
+        "sha256": "c4b70a0b570df8fbaacc14fe6357af7ed9130dbe129cdc15faf32a8fe9566636"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/gpu.md",
-        "sha256": "ff1a3cb1269aee2883ec447fcd8283668a40820dcf25f3ea761a3383819ece54"
+        "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/coverage.json",
+        "sha256": "e4ff417bef583f9a585119d72946d5c003b560f5ebc8b5420a05ce8cf96e6347"
       },
       {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/joint-58.npz",
-        "sha256": "947e2ed335ce17354a8db84fe821f21ff4ef1401605afba37feba7c7855f24c9"
-      },
-      {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/joint-59.npz",
-        "sha256": "27e19c7b4192f7899f894b979932691ae5a1f4e1fa0235bc26a717eb5b52b58f"
-      },
-      {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/results.json",
-        "sha256": "77312d5856bdde902fb31c3658d12f5aa23ecb3fe1337cf27b2caa160d1d1245"
-      },
-      {
-        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/review.md",
-        "sha256": "f241b8994e6ab4f7045fd410fea1a8ac54ef296237c21112010f13ec452789e9"
+        "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/review.md",
+        "sha256": "1a90416970e72d67bdcadba348d26774f6b2b13c8103a563f1971be1f67d8bef"
       }
     ],
-    "decision": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+    "decision": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
     "complete": true,
     "no_automatic_followup": true,
     "verified_facts": [
       {
-        "stage": 52,
-        "tests": 6,
-        "guard": 96,
-        "release": "033af5137aebfb2e80c4ab2888b0ce3621262ef5a7acf4a55faf1105a38523a8",
-        "commit": "c08c0d8598958ece7bd0cc9bbec75c9ca58bc638",
-        "synthetic": true,
-        "synthetic_updates": 3073,
+        "stage": 54,
+        "release": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1",
+        "commit": "0fd9dd49770c32f07ef364d586ce5d87a0f31420",
+        "guard": 98,
+        "tests": 9,
         "real_updates": 0,
+        "synthetic_updates": 1,
         "real_neural_execution": false,
-        "development_quotes_read": false,
         "final_opened": false,
-        "parameters": {
-          "total": 30871312,
-          "encoder": 29683200,
-          "stem": 267776,
-          "time": 28366848,
-          "read": 1048576,
-          "heads": 1188112
-        },
-        "small": {
-          "total": 368184,
-          "encoder": 266064,
-          "stem": 2832,
-          "time": 254016,
-          "read": 9216,
-          "heads": 102120
-        },
-        "synthetic_only_scores": {
-          "56-closed": {
-            "far": 0.74658203125,
-            "near": 0.771484375,
-            "own_opposed": 0.5817120622568094,
-            "probe_far": 0.783203125,
-            "direction": 0.5202255249023438,
-            "retrieval": [
-              1.0,
-              0.859375,
-              0.4140625
-            ]
-          },
-          "56-bar": {
-            "far": 0.75,
-            "near": 0.7568359375,
-            "own_opposed": 0.5797665369649806,
-            "probe_far": 0.78564453125,
-            "direction": 0.5206832885742188,
-            "retrieval": [
-              1.0,
-              0.875,
-              0.4296875
-            ]
-          },
-          "56-active": {
-            "far": 0.7578125,
-            "near": 0.76171875,
-            "own_opposed": 0.5817120622568094,
-            "probe_far": 0.796875,
-            "direction": 0.52093505859375,
-            "retrieval": [
-              1.0,
-              0.859375,
-              0.453125
-            ]
-          },
-          "57-closed": {
-            "far": 0.75048828125,
-            "near": 0.77099609375,
-            "own_opposed": 0.6011673151750972,
-            "probe_far": 0.7958984375,
-            "direction": 0.5218772888183594,
-            "retrieval": [
-              1.0,
-              0.859375,
-              0.2734375
-            ]
-          },
-          "57-bar": {
-            "far": 0.77294921875,
-            "near": 0.77294921875,
-            "own_opposed": 0.622568093385214,
-            "probe_far": 0.80908203125,
-            "direction": 0.5239906311035156,
-            "retrieval": [
-              1.0,
-              0.875,
-              0.265625
-            ]
-          },
-          "57-active": {
-            "far": 0.775390625,
-            "near": 0.78662109375,
-            "own_opposed": 0.6167315175097277,
-            "probe_far": 0.818359375,
-            "direction": 0.5234260559082031,
-            "retrieval": [
-              1.0,
-              0.8671875,
-              0.234375
-            ]
-          }
-        },
-        "witness": {
-          "full_error": 0.0,
-          "linear_rank": 512,
-          "price_projection": "identity",
-          "probe": {
-            "closed": [
-              0.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            "bar": [
-              0.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            "active": [
-              2.5286708514813374,
-              -2.5286708514813374,
-              -0.001750144365486868,
-              0.001750144365486868
-            ]
-          }
-        },
-        "addresses": {
-          "train": {
-            "singles": 32771,
-            "pairs": 3840,
-            "products": 39,
-            "blocks": 88,
-            "eligible": 3832,
-            "digest": "60b759ea426e69c6f884c3bf4ab7bbfa699231350f732507436a08a53b78d40e",
-            "max_error": 2.3874235921539366e-12,
-            "direction": {
-              "questions": 30720,
-              "nonzero": 28381,
-              "opposite": 2450,
-              "windows_with_opposite": 1615
-            }
-          },
-          "development": {
-            "singles": 11214,
-            "pairs": 1795,
-            "products": 39,
-            "blocks": 27,
-            "eligible": 1743,
-            "digest": "d22ec77e01661b2b05d4856f45997eb387b249e9a2bf30874c71c7a43291dc16"
-          }
-        }
+        "development_quotes_read": false,
+        "worker_updates": 0,
+        "error": "missing full in evaluate()",
+        "opposite_mde_proxy": 0.03800343653176315
       },
       {
-        "stage": 53,
-        "tests": 3,
-        "guard": 97,
-        "release": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189",
-        "commit": "1f4d7cb7fdc684771aa96f527ed258ddbdc78b8b",
-        "synthetic": true,
-        "synthetic_updates": 2049,
+        "stage": 55,
+        "release": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2",
+        "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
+        "guard": 99,
+        "tests": 9,
         "real_updates": 0,
+        "synthetic_updates": 4097,
         "real_neural_execution": false,
-        "development_quotes_read": false,
         "final_opened": false,
-        "parameters": {
-          "total": 30879504,
-          "encoder": 29683200,
-          "stem": 267776,
-          "time": 28366848,
-          "read": 1048576,
-          "heads": 1196304
+        "development_quotes_read": false,
+        "main": {
+          "60_base": 0.014727706920294445,
+          "60_edge": 0.012881329166095436,
+          "60_shift": 0.011934509529180418,
+          "60_both": 0.014753292074863094,
+          "61_base": 0.013694506134521098,
+          "61_edge": 0.01382122424683356,
+          "61_shift": 0.009328319843384988,
+          "61_both": 0.013509602315429265
         },
-        "small": {
-          "total": 368952,
-          "encoder": 266064,
-          "stem": 2832,
-          "time": 254016,
-          "read": 9216,
-          "heads": 102888
+        "decision": "All three alternatives closed. Readout rank bound is specific to affine spike reconstruction.",
+        "cold_fix": "full=False",
+        "full_smoke": 1
+      },
+      {
+        "stage": 56,
+        "release": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c",
+        "commit": "6a68bf5737d63f868df99394f470aa4bfeb57b4c",
+        "guard": 100,
+        "tests": 2,
+        "real_updates": 0,
+        "synthetic_updates": 0,
+        "real_neural_execution": false,
+        "final_opened": false,
+        "development_quotes_read": false,
+        "proxy_mde": {
+          "far": [
+            0.012014089420412054,
+            0.003443501380696298
+          ],
+          "profile": [
+            0.006360801713643785,
+            0.004159321153626925
+          ],
+          "opposed": [
+            0.03800343653176315,
+            0.00860387799161897
+          ]
         },
-        "synthetic_only_scores": {
-          "58-base": {
-            "far": 0.7861328125,
-            "near": 0.76953125,
-            "own_opposed": 0.5988372093023255,
-            "probe_far": 0.8349609375,
-            "direction": 0.5233192443847656,
-            "retrieval": [
-              1.0,
-              0.875,
-              0.32421875,
-              0.73046875
-            ]
-          },
-          "58-joint": {
-            "far": 0.75,
-            "near": 0.75244140625,
-            "own_opposed": 0.5833333333333334,
-            "probe_far": 0.70361328125,
-            "direction": 0.5175590515136719,
-            "retrieval": [
-              1.0,
-              0.875,
-              0.57421875,
-              1.0
-            ]
-          },
-          "59-base": {
-            "far": 0.7734375,
-            "near": 0.765625,
-            "own_opposed": 0.6298449612403101,
-            "probe_far": 0.83056640625,
-            "direction": 0.5220451354980469,
-            "retrieval": [
-              1.0,
-              0.8671875,
-              0.30859375,
-              0.703125
-            ]
-          },
-          "59-joint": {
-            "far": 0.73583984375,
-            "near": 0.736328125,
-            "own_opposed": 0.5833333333333334,
-            "probe_far": 0.70166015625,
-            "direction": 0.51885986328125,
-            "retrieval": [
-              1.0,
-              0.859375,
-              0.51171875,
-              1.0
-            ]
-          }
-        },
-        "witness": {
-          "rank_signed": 482,
-          "range_rank": 16,
-          "sums": 4,
-          "used": 502,
-          "width": 512,
-          "signed_error": 8.881784197001252e-15,
-          "per_bin_mean_range_error": 6.19593754707104e-05,
-          "bound": 0.0001953125,
-          "total_error": 5.684341886080802e-14
-        }
+        "time_clusters": 27
       }
     ],
     "proposed_only": {
@@ -1738,6 +1567,7 @@
         48,
         512
       ],
+      "posthoc_rank": 48,
       "width": 512,
       "seeds": 2,
       "updates": 1024,
@@ -1748,41 +1578,41 @@
   },
   "review": {
     "purpose": {
-      "status": "amplitude_feedback_rejected_base_research_only",
-      "evidence": "方向与振幅的联合表达",
-      "remaining": "No trading or forecasting claim"
+      "status": "closed_no_benefit",
+      "evidence": "同一峰谷跨窗联合核对",
+      "remaining": "No real model acceptance"
     },
     "architecture": {
-      "status": "constructive_only",
-      "evidence": "Nine dyadic causal merges with each gap on its internal edge. 512-dimensional expressivity is a witness, not learned.",
-      "remaining": "Full-size learning pending"
+      "status": "limited",
+      "evidence": "Matched nine-level time tree, optional boundary feature and loss translation",
+      "remaining": "No whole-architecture attribution"
     },
     "training": {
-      "status": "synthetic_only",
-      "evidence": "Matched seeds, masks and samples. Same eighth head, only amplitude to encoder gradient changed.",
-      "remaining": "No real training"
+      "status": "no_real_updates",
+      "evidence": "Synthetic only, 4097 updates including temporary checks",
+      "remaining": "No GPU execution"
     },
     "validation": {
-      "status": "paired",
-      "evidence": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
-      "remaining": "No independent market acceptance"
+      "status": "conditional_sensitivity_only",
+      "evidence": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+      "remaining": "Independent market confirmation pending"
     },
     "data": {
-      "status": "synthetic_only",
-      "evidence": "New synthetic generators seeds. No market input.",
-      "remaining": "Final holdout sealed"
+      "status": "verified",
+      "evidence": "Train arithmetic and immutable cache hashes only. No development labels.",
+      "remaining": "No final split"
     },
     "engineering": {
-      "status": "checked",
-      "evidence": "Release and CPU tests. In-memory replay on synthetic inputs.",
-      "remaining": "No CUDA release or real weights"
+      "status": "guard_passed",
+      "evidence": "Source identity and tests. See isolated reports.",
+      "remaining": "No real model assets"
     }
   },
   "design_rationale": {
-    "data": "3832 同期训练对符合分批。1795 开发地址只看时间。",
-    "architecture": "九级有序因果合并，512 宽。无额外回看。",
-    "training": "七项共同更新，振幅时间分布只作观察。",
-    "evaluation": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。"
+    "data": "原八题不足，按市场时间块核对全位置。",
+    "architecture": "九级因果合并，512 宽，独立估计读出秩限制。",
+    "training": "七项共同更新，振幅只读。两组梯度并不相同。",
+    "evaluation": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -15463,6 +15293,449 @@
     "execution_gates": [
       "Prior remote-order and three-path GPU proposals are inactive.",
       "No formal CUDA code in this release. New version, common paired samples, preflight and user launch required. No final holdout."
+    ]
+  },
+  "snapshot_before_boundary_audit_20261217": {
+    "current_iteration": "20261217_joint_history_v1_7440260f",
+    "current_iteration_scope": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+    "current_plan": {
+      "status": "conditional_gpu_research_only",
+      "roadmap_anchor": "causal-revisit",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "operator": "CPU_synthetic_and_arithmetic_only",
+      "protocol": {
+        "input": "One 512-bar price window per close, separate 513-bar paired histories for training",
+        "storage": "One exported vector, no reader access to raw history or hidden states",
+        "training": "Seven shared terms. Eighth amplitude term for detached diagnostics only.",
+        "evaluation": "Independent access, direct cosine, matched simple baseline and own direction when twins disagree"
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261217_causal_revisit_v1/release.json",
+          "sha256": "033af5137aebfb2e80c4ab2888b0ce3621262ef5a7acf4a55faf1105a38523a8"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/README.md",
+          "sha256": "96e8cc773190547c40adbaa21e762001984c3fe63646d55c412cc77a0382bad3"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/active-56.npz",
+          "sha256": "3a3f794adfce6a4256b997bdb403ea61331672d0ae3ca0b1272316afb0ef7037"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/active-57.npz",
+          "sha256": "320dc76bb778a1ed5e8f66fa77972c75ed358a8cc50193e4d068a0c095fe4403"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/bar-56.npz",
+          "sha256": "efb7a2c7e88e9561f0e36a400342c3e56ccb47560b5c8317f8d24529f0238918"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/bar-57.npz",
+          "sha256": "e0c94c4075f6815d02d490c2fd7c32136b501a1e38bef85bd6d49133cb34f10c"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/closed-56.npz",
+          "sha256": "0083d38841255105aec66f8685f068c00974305b60b64c2d620120370b478b98"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/closed-57.npz",
+          "sha256": "dbc4a72b84ac28be5086536b93cd5231620786bab6835453d2c53728b81f958c"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/fixed.npz",
+          "sha256": "6d3ea587f881a2c741e2def9c824997c7ef4157f6adbbe9a25d74501fac48905"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/market.json",
+          "sha256": "bc61138e44d916e47619804ccd582bc865d8948cb25a9fb51b46313a750e6085"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/method.md",
+          "sha256": "b24d7d7ef745fa27ef009daa86d3e58b8c776e3256cfd60bfa3db8a38052a73a"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/paths.npz",
+          "sha256": "5fbd9db146163a5f941b96ce32256724c702b987ace70027f5c425dad8aef28b"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/proof.json",
+          "sha256": "e6b40c54602a6bb55227bf79713b0726742519e45b39787168b081677adf82d8"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/results.json",
+          "sha256": "b4bc48008151c011c4748432aca645659aefd951cb4526f8cd0e09f9b722c837"
+        },
+        {
+          "path": "experiments/20261217_causal_revisit_v1/reports/20261217_cpu/review.md",
+          "sha256": "5b9b1061efba39850654adac1062373fc7de823cf1c1a5c5cadab4cf0cdd9a5d"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/release.json",
+          "sha256": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/README.md",
+          "sha256": "57323827960cb0650426aa6c814cc8a48ed40e69a9130813c84c32a2936a031d"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/base-58.npz",
+          "sha256": "d895f05d662215a83647b66bfa38c4c684ef4a3719ce312f7481e5a1dcf7872f"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/base-59.npz",
+          "sha256": "7738f7fd4d5df82afde3169967402fc862b7484613c644f024d275d250590b69"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/fixed.npz",
+          "sha256": "d6b9fa0a338c8306d6638a2940597fee2fef56650bca99d67de3daa4181d0b2d"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/gpu.md",
+          "sha256": "ff1a3cb1269aee2883ec447fcd8283668a40820dcf25f3ea761a3383819ece54"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/joint-58.npz",
+          "sha256": "947e2ed335ce17354a8db84fe821f21ff4ef1401605afba37feba7c7855f24c9"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/joint-59.npz",
+          "sha256": "27e19c7b4192f7899f894b979932691ae5a1f4e1fa0235bc26a717eb5b52b58f"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/results.json",
+          "sha256": "77312d5856bdde902fb31c3658d12f5aa23ecb3fe1337cf27b2caa160d1d1245"
+        },
+        {
+          "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/review.md",
+          "sha256": "f241b8994e6ab4f7045fd410fea1a8ac54ef296237c21112010f13ec452789e9"
+        }
+      ],
+      "decision": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+      "complete": true,
+      "no_automatic_followup": true,
+      "verified_facts": [
+        {
+          "stage": 52,
+          "tests": 6,
+          "guard": 96,
+          "release": "033af5137aebfb2e80c4ab2888b0ce3621262ef5a7acf4a55faf1105a38523a8",
+          "commit": "c08c0d8598958ece7bd0cc9bbec75c9ca58bc638",
+          "synthetic": true,
+          "synthetic_updates": 3073,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "development_quotes_read": false,
+          "final_opened": false,
+          "parameters": {
+            "total": 30871312,
+            "encoder": 29683200,
+            "stem": 267776,
+            "time": 28366848,
+            "read": 1048576,
+            "heads": 1188112
+          },
+          "small": {
+            "total": 368184,
+            "encoder": 266064,
+            "stem": 2832,
+            "time": 254016,
+            "read": 9216,
+            "heads": 102120
+          },
+          "synthetic_only_scores": {
+            "56-closed": {
+              "far": 0.74658203125,
+              "near": 0.771484375,
+              "own_opposed": 0.5817120622568094,
+              "probe_far": 0.783203125,
+              "direction": 0.5202255249023438,
+              "retrieval": [
+                1.0,
+                0.859375,
+                0.4140625
+              ]
+            },
+            "56-bar": {
+              "far": 0.75,
+              "near": 0.7568359375,
+              "own_opposed": 0.5797665369649806,
+              "probe_far": 0.78564453125,
+              "direction": 0.5206832885742188,
+              "retrieval": [
+                1.0,
+                0.875,
+                0.4296875
+              ]
+            },
+            "56-active": {
+              "far": 0.7578125,
+              "near": 0.76171875,
+              "own_opposed": 0.5817120622568094,
+              "probe_far": 0.796875,
+              "direction": 0.52093505859375,
+              "retrieval": [
+                1.0,
+                0.859375,
+                0.453125
+              ]
+            },
+            "57-closed": {
+              "far": 0.75048828125,
+              "near": 0.77099609375,
+              "own_opposed": 0.6011673151750972,
+              "probe_far": 0.7958984375,
+              "direction": 0.5218772888183594,
+              "retrieval": [
+                1.0,
+                0.859375,
+                0.2734375
+              ]
+            },
+            "57-bar": {
+              "far": 0.77294921875,
+              "near": 0.77294921875,
+              "own_opposed": 0.622568093385214,
+              "probe_far": 0.80908203125,
+              "direction": 0.5239906311035156,
+              "retrieval": [
+                1.0,
+                0.875,
+                0.265625
+              ]
+            },
+            "57-active": {
+              "far": 0.775390625,
+              "near": 0.78662109375,
+              "own_opposed": 0.6167315175097277,
+              "probe_far": 0.818359375,
+              "direction": 0.5234260559082031,
+              "retrieval": [
+                1.0,
+                0.8671875,
+                0.234375
+              ]
+            }
+          },
+          "witness": {
+            "full_error": 0.0,
+            "linear_rank": 512,
+            "price_projection": "identity",
+            "probe": {
+              "closed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bar": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "active": [
+                2.5286708514813374,
+                -2.5286708514813374,
+                -0.001750144365486868,
+                0.001750144365486868
+              ]
+            }
+          },
+          "addresses": {
+            "train": {
+              "singles": 32771,
+              "pairs": 3840,
+              "products": 39,
+              "blocks": 88,
+              "eligible": 3832,
+              "digest": "60b759ea426e69c6f884c3bf4ab7bbfa699231350f732507436a08a53b78d40e",
+              "max_error": 2.3874235921539366e-12,
+              "direction": {
+                "questions": 30720,
+                "nonzero": 28381,
+                "opposite": 2450,
+                "windows_with_opposite": 1615
+              }
+            },
+            "development": {
+              "singles": 11214,
+              "pairs": 1795,
+              "products": 39,
+              "blocks": 27,
+              "eligible": 1743,
+              "digest": "d22ec77e01661b2b05d4856f45997eb387b249e9a2bf30874c71c7a43291dc16"
+            }
+          }
+        },
+        {
+          "stage": 53,
+          "tests": 3,
+          "guard": 97,
+          "release": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189",
+          "commit": "1f4d7cb7fdc684771aa96f527ed258ddbdc78b8b",
+          "synthetic": true,
+          "synthetic_updates": 2049,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "development_quotes_read": false,
+          "final_opened": false,
+          "parameters": {
+            "total": 30879504,
+            "encoder": 29683200,
+            "stem": 267776,
+            "time": 28366848,
+            "read": 1048576,
+            "heads": 1196304
+          },
+          "small": {
+            "total": 368952,
+            "encoder": 266064,
+            "stem": 2832,
+            "time": 254016,
+            "read": 9216,
+            "heads": 102888
+          },
+          "synthetic_only_scores": {
+            "58-base": {
+              "far": 0.7861328125,
+              "near": 0.76953125,
+              "own_opposed": 0.5988372093023255,
+              "probe_far": 0.8349609375,
+              "direction": 0.5233192443847656,
+              "retrieval": [
+                1.0,
+                0.875,
+                0.32421875,
+                0.73046875
+              ]
+            },
+            "58-joint": {
+              "far": 0.75,
+              "near": 0.75244140625,
+              "own_opposed": 0.5833333333333334,
+              "probe_far": 0.70361328125,
+              "direction": 0.5175590515136719,
+              "retrieval": [
+                1.0,
+                0.875,
+                0.57421875,
+                1.0
+              ]
+            },
+            "59-base": {
+              "far": 0.7734375,
+              "near": 0.765625,
+              "own_opposed": 0.6298449612403101,
+              "probe_far": 0.83056640625,
+              "direction": 0.5220451354980469,
+              "retrieval": [
+                1.0,
+                0.8671875,
+                0.30859375,
+                0.703125
+              ]
+            },
+            "59-joint": {
+              "far": 0.73583984375,
+              "near": 0.736328125,
+              "own_opposed": 0.5833333333333334,
+              "probe_far": 0.70166015625,
+              "direction": 0.51885986328125,
+              "retrieval": [
+                1.0,
+                0.859375,
+                0.51171875,
+                1.0
+              ]
+            }
+          },
+          "witness": {
+            "rank_signed": 482,
+            "range_rank": 16,
+            "sums": 4,
+            "used": 502,
+            "width": 512,
+            "signed_error": 8.881784197001252e-15,
+            "per_bin_mean_range_error": 6.19593754707104e-05,
+            "bound": 0.0001953125,
+            "total_error": 5.684341886080802e-14
+          }
+        }
+      ],
+      "proposed_only": {
+        "arms": 2,
+        "output_ranks": [
+          48,
+          512
+        ],
+        "width": 512,
+        "seeds": 2,
+        "updates": 1024,
+        "batch_pairs": 8,
+        "locked": false,
+        "executable": false
+      }
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261217_joint_history_v1",
+      "support": "experiments/20261217_causal_revisit_v1",
+      "commit": "1f4d7cb7fdc684771aa96f527ed258ddbdc78b8b",
+      "release": {
+        "path": "experiments/20261217_joint_history_v1/release.json",
+        "sha256": "7440260fbd843178c21b7b1bc9c9a53883c8715dabc24deab8c4f6ff1fe74189"
+      },
+      "scope": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+      "audit": {
+        "path": "experiments/20261217_joint_history_v1/reports/20261217_cpu/review.md",
+        "sha256": "f241b8994e6ab4f7045fd410fea1a8ac54ef296237c21112010f13ec452789e9"
+      },
+      "no_real_model_result": true
+    },
+    "review": {
+      "purpose": {
+        "status": "amplitude_feedback_rejected_base_research_only",
+        "evidence": "方向与振幅的联合表达",
+        "remaining": "No trading or forecasting claim"
+      },
+      "architecture": {
+        "status": "constructive_only",
+        "evidence": "Nine dyadic causal merges with each gap on its internal edge. 512-dimensional expressivity is a witness, not learned.",
+        "remaining": "Full-size learning pending"
+      },
+      "training": {
+        "status": "synthetic_only",
+        "evidence": "Matched seeds, masks and samples. Same eighth head, only amplitude to encoder gradient changed.",
+        "remaining": "No real training"
+      },
+      "validation": {
+        "status": "paired",
+        "evidence": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。",
+        "remaining": "No independent market acceptance"
+      },
+      "data": {
+        "status": "synthetic_only",
+        "evidence": "New synthetic generators seeds. No market input.",
+        "remaining": "Final holdout sealed"
+      },
+      "engineering": {
+        "status": "checked",
+        "evidence": "Release and CPU tests. In-memory replay on synthetic inputs.",
+        "remaining": "No CUDA release or real weights"
+      }
+    },
+    "design_rationale": {
+      "data": "3832 同期训练对符合分批。1795 开发地址只看时间。",
+      "architecture": "九级有序因果合并，512 宽。无额外回看。",
+      "training": "七项共同更新，振幅时间分布只作观察。",
+      "evaluation": "基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。"
+    },
+    "execution_gates": [
+      "No prior GPU proposal is active. Keep revisit off and stop the amplitude loss gradient to the encoder.",
+      "Independent real code, resolution checks, preflight and user launch required. No final holdout."
     ]
   }
 }
