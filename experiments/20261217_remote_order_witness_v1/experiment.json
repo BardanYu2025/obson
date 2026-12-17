@@ -1,0 +1,53 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_remote_order_witness_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_lifted_history_v1",
+    "commit": "7e12daa3aa2cb55224da9c9abac0edae48203d7c",
+    "release_sha256": "2597e159ed7fa3472dc58be78e59ebce460c92d89bc61e39a4217d280d5117b8",
+    "impact": "Deterministic reachability only. No learning and no change to earlier verdict."
+  },
+  "operator": "cpu_synthetic_and_independent_arithmetic",
+  "entrypoints": {
+    "evaluate": "src/run.py",
+    "arithmetic": "src/arithmetic.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/sequence.py",
+    "src/pool.py",
+    "src/market.py",
+    "src/subset.py",
+    "src/run.py",
+    "src/arithmetic.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/parent.json",
+    "configs/source.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 0,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 0
+}
