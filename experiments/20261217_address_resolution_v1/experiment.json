@@ -1,0 +1,48 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_address_resolution_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_boundary_audit_v1",
+    "commit": "0fd9dd49770c32f07ef364d586ce5d87a0f31420",
+    "release_sha256": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1",
+    "impact": "Arithmetic only, expand coverage of the same units in a single predeclared test of label support. No change to neural comparison."
+  },
+  "operator": "cpu_train_split_arithmetic_only",
+  "entrypoints": {
+    "evaluate": "src/coverage.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/addresses.py",
+    "src/coverage.py",
+    "src/relative.py"
+  ],
+  "data_manifests": [
+    "configs/source.json",
+    "configs/input.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 0,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 0
+}
