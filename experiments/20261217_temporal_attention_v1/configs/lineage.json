@@ -1,0 +1,51 @@
+{
+  "source": {
+    "experiment": "20261217_centered_lift_v1",
+    "commit": "9ec5a279a4aa7991b0d3f522d15f9caa04e0d479",
+    "release_sha256": "db2b3be1663b65355573e7de8e1eef37dba6f0cb96046b2ea5c0eb18d01f396a",
+    "impact": "Frozen centered synthetic memory with new reversible temporal layer. Separate control for order supervision, scale and visibility."
+  },
+  "source_files": {
+    "README.md": "e386165b0bfe61f553ab5fd9663dcde9d820cf478ab6341cf6ac9707a396f34b",
+    "configs/input.json": "5224cdc30fdfbc414980509e9dc2f367d2b390614fe0b25bd8f4962aa5bd858b",
+    "configs/lineage.json": "8252ad69970c07e1cb0844c8d0f0ec5538bb8935f6f2faf832ac30a35c91cd9e",
+    "experiment.json": "c44375e4e776a40657f15556c92228e74eb3cc4d7a239e959efe5b7a80c9e2f4",
+    "requirements.lock": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+    "src/__init__.py": "1ca3442e1c589a2b083921b7fe62f22b471f25b54f37358841232f9a254858e0",
+    "src/lift.py": "caff89450e8e5003931b574949929766694ef4422f9f0d49fcbba9bff1a0c7ea",
+    "src/market.py": "e17d114f8d14264393c27945a27f2ff99c3b7ad9be68c5e4d19efe4e8ecd1870",
+    "src/pool.py": "82ff807517664466fd4ecca7da25fd698ed0a8718d982a71a918513c91133767",
+    "src/questions.py": "5ad605f618f0813002b06e488db940dd299496affdd84fe35bed8990e9c830e6",
+    "src/relative.py": "dfe6c479e09157b3a0fa7c9e8abbc0f65ba172fde33a8685106b78f100c91bf3",
+    "src/replay.py": "ed8fe8da58885b661596f28c5496fac12c9ba732f7837ae4dd88d5f68b1cf9b2",
+    "src/run.py": "363937c0a17432ba4b32a9a5771847b7ca9ce40c85a1b8bdb17a42bf2711f77a",
+    "src/score.py": "93b9bc65ebb9367082b145fe0a08736c46ddeb4d0365f8a782f06d8de13ed4d6",
+    "src/synthetic.py": "85faab417f2e7f5e5261459d79b6d2eba32d871a56f363fb4206dac8f46e05c3",
+    "tests/test_questions.py": "5fddd0ef1de5cb468f465422ff4669b53ebe272b47ac0729c18e512ec4a867bf",
+    "tests/test_replay.py": "41618b5af009a63ce8a4b78b17d0c6477ce26e0033a78dba45afdc79d6b0681d"
+  },
+  "exact": [
+    "configs/input.json",
+    "requirements.lock",
+    "src/__init__.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/score.py",
+    "src/synthetic.py"
+  ],
+  "replay": {
+    "42": {
+      "init": "3c268c3fad181cea06d5bc9cfd7efa9b16942dd38c3786cdcec154f0a6d145c8",
+      "exposure": "574898f953a447a0e8faf4ecd0e1f3e1e4cbdba02c7b44a477cfd5f491089f8e",
+      "final": "966a584b6bd58badc0866ad00ce10681d4cba4463f81090f968d56a875078509"
+    },
+    "43": {
+      "init": "96220ada794b0bfcf0895ab2ce55497b0414ff7746450f7d6c5323dfc908f47d",
+      "exposure": "574898f953a447a0e8faf4ecd0e1f3e1e4cbdba02c7b44a477cfd5f491089f8e",
+      "final": "2444c2d442c3338dd4496abeb933cd6475871a19c161fa9cd70884b1fbbfbf1c"
+    }
+  },
+  "changes": "Adapted lift to expose z in loss for synthetic continuation, replay returns model plus auxiliaries. retain.py contains independent copy of price and retrieval checks from run.py. New src/temporal.py, panel.py, run.py and tests. No external experiment import."
+}

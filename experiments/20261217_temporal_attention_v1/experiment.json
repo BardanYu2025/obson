@@ -1,0 +1,57 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_temporal_attention_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_centered_lift_v1",
+    "commit": "9ec5a279a4aa7991b0d3f522d15f9caa04e0d479",
+    "release_sha256": "db2b3be1663b65355573e7de8e1eef37dba6f0cb96046b2ea5c0eb18d01f396a",
+    "impact": "Frozen centered synthetic memory with new reversible temporal layer. Separate control for order supervision, scale and visibility."
+  },
+  "operator": "cpu_synthetic_training_with_paired_replay",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/lift.py",
+    "src/market.py",
+    "src/panel.py",
+    "src/pool.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/replay.py",
+    "src/retain.py",
+    "src/run.py",
+    "src/score.py",
+    "src/synthetic.py",
+    "src/temporal.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 2880,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 800
+}
