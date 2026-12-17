@@ -4,9 +4,9 @@
 
 ## 我们最终要拿到什么
 
-[三组 GPU 实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[当前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
-**每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。向量里每个数的含义由模型自己学习。
+**每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。模型在定好的保存和读取方式下学习如何表达行情。每轮都要说明哪些含义由设计者指定。
 
 看两段简化的收盘序列。甲是 `100 → 96 → 104 → 101`，乙是 `100 → 104 → 96 → 101`。两段的起点、终点、最高和最低收盘价都一样。甲最后从高处回落，乙最后从低处反弹。**能记住高低点出现的先后，是历史记忆。能据此区分回落和反弹，是当前描述。** 这两件事都可以在收盘当下核对，无须知道下一根怎么走。
 
@@ -20,11 +20,27 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="reversible-sequence"></a>
+
+## 当前研究｜在逐根可逆记录中学习先后和波动
+
+**2026 年 12 月 17 日。上机只验证真实行情中远处先后能否写进同一行。局部能力合成达标，深层贡献未证实。** 用户决定旧三组不开训。以下神经结果只来自合成学习，真实训练区仅做数据算术，最终留出封存。
+
+[结果、能力边界和下一步](../../experiments/20261217_lifted_history_v1/reports/20261217_cpu/review.md) · [架构图](../../experiments/20261217_lifted_history_v1/reports/20261217_cpu/architecture.svg) · [新目标数学构造与事前判据](../../experiments/20261217_lifted_history_v1/README.md) · [原写入限制及逆算证明](../../experiments/20261217_reversible_sequence_v2/reports/20261217_cpu/proof.md) · [三列初筛](../../experiments/20261217_reversible_sequence_v2/reports/20261217_cpu/review.md) · [三列检索复查](../../experiments/20261217_process_moments_v2/reports/20261217_cpu/review.md)
+
+**历史记忆 F02 和滑动更新 F03。** 同周期 512 根、纯相对价格，首开另存。对全部 497 个连续 16 根区间精确拟合去均值收盘路径，意味着整窗响应必须等于累计价加常数。原三组中的滑动目标受写入幅度限制，在 20,634 个核对过的真实训练窗口上全部违反必要条件。新构造同时满足所有窗口的价格目标，四位报价零变化。该结论是代数和算术证据。旧三组没有真实训练成绩。
+
+**架构容量 F05。** 每次收盘形成一份双向整窗状态。512 个位置经过两次各四层的近邻混合与 RoPE 全窗注意力。总计 632.20 万参数，时序层内约 210.33 万用于跨位置投影。完整八列包含一个读价坐标、三列结合原字段的可逆更新和四列前后分布。每窗 32 KiB，较前一候选加倍。需要固定模型与首开价才能回到原价。中间行带着窗内后来信息，逐根实时状态按当时窗口重新生成。
+
+**联合训练 F01 和迁移 F11。** 每步保留抗噪逆算、相邻状态差分、遮挡补全、视图一致、时间错位、同源匹配和完整滑动价格。新增每个内部位置对左右涨跌分布的评分。本次合成检索禁用读价坐标和原三列，只给新四列。方向和波动的题目有设计先验。缩小版两种子在合成题的同位合计方向为 86.77%、86.89%，左右强弱 79.25%、78.81%。关闭深层修正时后者仍有 79.25%、79.15%。不能据此归功于深层网络。
+
+**为什么值得单独验证远处先后。** 固定中心 17 根，交换两端更远的相对 K 线。247 个距离有解析构造，完整网络七处复算均能区分，局部七处全部同分。单个构造注意力头就能答对，不能用这项成绩证明大模型值得。建议两种子只对比新增顺序项是否回传，在未交换的自然行情上读同一行，判断左右两段累计变化哪段更强。[表达证明、真实训练区计数及上机设计](../../experiments/20261217_remote_order_witness_v1/reports/20261217_cpu/review.md)。下一步须独立实现一次同等预算的远处顺序学习对照，报价、局部保护、未教的整段用途各算各的，不启动旧包。
+
 <a name="path-supervision-gpu"></a>
 
-## 当前路线｜同一份行情记忆，三种路径监督
+## 已暂停｜同一份行情记忆，三种路径监督
 
-**2026 年 12 月 17 日，正式代码已发布，待 AutoDL 预检。** [操作步骤](../../experiments/20261217_path_supervision_gpu_v1/README.md) · [事前判据](../../experiments/20261217_path_supervision_gpu_v1/DECISION.md) · [逐项审查](../../experiments/20261217_path_supervision_gpu_v1/AUDIT.md) · [来源](../../experiments/20261217_path_supervision_gpu_v1/configs/origin.json)
+**2026 年 12 月 17 日，代码保留，用户决定不运行。以下操作仅供追溯。** [操作步骤](../../experiments/20261217_path_supervision_gpu_v1/README.md) · [事前判据](../../experiments/20261217_path_supervision_gpu_v1/DECISION.md) · [逐项审查](../../experiments/20261217_path_supervision_gpu_v1/AUDIT.md) · [来源](../../experiments/20261217_path_supervision_gpu_v1/configs/origin.json)
 
 **F02 历史和 F03 滚动。** 同一段先涨后跌的行情随窗口移动，价格应能还原，直接从保存向量找出的近邻也应稳定。同合约 512 根 1 分钟相对价格进入可逆编码器，32 段间交流和段内八头逐根查询共同产生一份 2,048 维双精度向量。首开只用于换算报价。整窗编码每次重算，不能把中间行当成对应时刻的历史状态。
 
@@ -32,13 +48,13 @@
 
 **F11 换题。** 2,682 道真实开发题逐题经过 16 个窗口位置。按 27 个时间块配对复算。C 对 A 和 B 在两个种子上均至少高 2 个百分点，区间下端大于零，全程答对率提高，方向与波动各不退超过 2 点，报价零改动，才保留研究资格。直接价格曲线、固定统计和逆算套规则分列。最终留出继续封存。原训练区 418 题只作设计依据。初步完成离线算术、合成联调和独立恢复，未作真实神经计算。
 
-发布提交 `b30ab87e19258cc5a9faec8b7312d2d962b3f3bf`，发布清单 SHA256 `6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579`。脚本固定输出在 `/root/autodl-tmp/babel-path-supervision-gpu-v1`。预检与正式入口分开，正式中断可重用 run。结果先取 path-review.tar.gz 及同名 .json，两个完整权重包分别备份。
+原发布提交 `b30ab87e19258cc5a9faec8b7312d2d962b3f3bf`，发布清单 SHA256 `6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579`。脚本固定输出在 `/root/autodl-tmp/babel-path-supervision-gpu-v1`。预检与正式入口分开，正式中断可重用 run。结果先取 path-review.tar.gz 及同名 .json，两个完整权重包分别备份。
 
 <a name="temporal-attention"></a>
 
 ## 上机前依据｜同一段行情换到别的位置，还能不能认出来
 
-**2026 年 12 月 17 日。建议做一次真实 GPU 对照，重点检查局部顺序能否跨窗口复用。** 固定可逆底座和逐根局部注意力，只比较训练时怎样要求它保留路径。完整相对价格继续保留。后续正式实现见本页最前面的三组 GPU 实验。
+**2026 年 12 月 17 日。当时建议真实对照。后续已暂停，见当前研究。** 固定可逆底座和逐根局部注意力，只比较训练时怎样要求它保留路径。完整相对价格继续保留。后续正式实现见本页最前面的三组 GPU 实验。
 
 [结论、逐位置图和下一次对照](../../experiments/20261217_phase_transfer_v1/reports/20261217_cpu/review.md) · [逐根、全局与多尺度对照](../../experiments/20261217_temporal_attention_v1/reports/20261217_cpu/review.md) · [真实训练区出题条件](../../experiments/20261217_native_order_v1/reports/20261217_cpu/review.md)
 

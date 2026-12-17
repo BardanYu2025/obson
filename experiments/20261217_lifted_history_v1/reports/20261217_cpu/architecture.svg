@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="895" viewBox="0 0 1080 895" role="img" aria-labelledby="title desc">
+<title id="title">512 根逐根可逆编码，读价与检索分工</title>
+<desc id="desc">收盘变化和缺口先写入两条影线坐标，用四列前后分布和更新的影线写回缺口。累计价另有可逆修正。只存一份记录。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#597282"/></marker>
+<style>
+text{font-family:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;fill:#192f3c}
+.title{font-size:30px;font-weight:650}.head{font-size:20px;font-weight:600}.sub{font-size:16px;fill:#416071}.note{font-size:15px;fill:#445968}.ink{fill:#164f47}
+.arr{fill:none;stroke:#597282;stroke-width:2;marker-end:url(#arrow);stroke-linejoin:round}
+</style>
+</defs>
+<rect width="1080" height="895" fill="#f8faf8"/>
+<text x="44" y="55" class="title">同一份可逆记录，分开检验读价和行情理解</text>
+<text x="45" y="90" class="sub">候选规模 632.20 万参数  ·  每一层保留 512 个时间位置  ·  隐藏状态不落盘</text>
+<g text-anchor="middle">
+<rect x="42" y="119" width="996" height="68" rx="12" stroke="#bdcbd1" fill="white"/>
+<text x="540" y="148" class="head">512 根同周期行情  ×  4 个完整相对价格字段</text>
+<text x="540" y="174" class="sub">缺口、实体、上影、下影  →  收盘变化、缺口、上影、下影</text>
+<path class="arr" d="M215 187 V226"/><path class="arr" d="M722 187 V226"/>
+<rect x="42" y="229" width="346" height="209" rx="12" stroke="#dfbe87" fill="#fff5df"/>
+<text x="215" y="268" class="head">累计相对收盘价 C</text>
+<text x="215" y="304" class="sub">512 × 1</text>
+<text x="215" y="348" class="sub">每一根都从同一窗首起算</text>
+<text x="215" y="378" class="sub">无固定分块、无分段清零</text>
+<text x="215" y="406" class="sub">首开价只在报价换算时使用</text>
+<rect x="410" y="229" width="628" height="93" rx="12" stroke="#75ae9b" fill="#e5f3ec"/>
+<text x="724" y="258" class="head ink">F  ·  收盘变化和缺口 → 两列影线修正、四列上下文修正</text>
+<text x="724" y="283" class="sub">512 × 2 → 512 × 256 → 512 × 6</text>
+<text x="724" y="306" class="note">四列上下文修正与局部 17 根的学习结果相加，得到 P</text>
+<path class="arr" d="M724 322 V343"/>
+<rect x="410" y="346" width="628" height="92" rx="12" stroke="#75ae9b" fill="#e5f3ec"/>
+<text x="724" y="377" class="head ink">G  ·  用收盘变化、更新后的两影和 P，写回缺口</text>
+<text x="724" y="402" class="sub">512 × 7 → 512 × 256 → 512 × 1</text>
+<text x="724" y="424" class="note">同结构、独立参数。F 和 G 各四层，每一层都有逐根前馈。</text>
+<path class="arr" d="M724 438 V473"/><path class="arr" d="M215 438 V473"/>
+<rect x="410" y="476" width="628" height="76" rx="12" stroke="#75ae9b" fill="#e5f3ec"/>
+<text x="724" y="507" class="head ink">三列可逆坐标 M  +  四列前后关系 P</text>
+<text x="724" y="535" class="sub">M 存更新后的两影和缺口，P 分别描述前后方向与波动</text>
+<path class="arr" d="M410 513 H360"/>
+<rect x="42" y="476" width="315" height="76" rx="12" stroke="#dfbe87" fill="#fff5df"/>
+<text x="200" y="507" class="head">读价坐标 h  ·  512 × 1</text>
+<text x="200" y="535" class="sub">C 加上由 M 控制的修正</text>
+<path class="arr" d="M201 552 V592"/><path class="arr" d="M724 552 V592"/>
+<rect x="42" y="595" width="996" height="72" rx="12" fill="#183d4b"/>
+<text x="540" y="625" class="head" style="fill:white">唯一保存的 Kline Embedding  ·  Z = (h, M, P)</text>
+<text x="540" y="651" class="sub" style="fill:#cde7e8">512 × 8 个双精度数，32 KiB，另存首开价和模型身份</text>
+<path class="arr" d="M280 667 V707"/><path class="arr" d="M800 667 V707"/>
+<rect x="42" y="710" width="479" height="105" rx="12" stroke="#dfbe87" fill="#fff5df"/>
+<text x="282" y="744" class="head">历史还原用全部八列</text>
+<text x="282" y="774" class="sub">恢复累计价 → 依次撤销 G、F</text>
+<text x="282" y="798" class="sub">逐根核对开、高、低、收</text>
+<rect x="539" y="710" width="499" height="105" rx="12" stroke="#75ae9b" fill="#e5f3ec"/>
+<text x="789" y="744" class="head ink">结构验证只准读取 P</text>
+<text x="789" y="774" class="sub">遮挡处只给一行的四个数，检验邻域信息</text>
+<text x="789" y="798" class="sub">整窗比较检验走势、波动、持续和反复</text>
+</g>
+<text x="45" y="863" class="note">收盘后重算当前满窗。内部行可见窗内其他位置，不能冒充过去某个时刻的实时状态。</text>
+</svg>
