@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[变长与历史地址](20261217_growing_history_v1/reports/20261217_cpu/review.md)、[固定参照复算](20261217_growing_history_v2/reports/20261217_cpu/review.md)和[真实相反顺序资格](20261217_confirmed_turns_v1/reports/20261217_cpu/review.md)。直接变长替换未通过。正式实现暂停，[容量与读取设计](20261217_growing_history_v1/reports/20261217_cpu/gpu.md)只作研究建议，禁止沿用旧命令。
+当前为[容量与独立读取 GPU 实验](20261217_capacity_readout_gpu_v1/README.md)。[判据](20261217_capacity_readout_gpu_v1/DECISION.md)与[审计](20261217_capacity_readout_gpu_v1/AUDIT.md)已固定。两个种子各两组，每组 3,984 步。只由用户在 AutoDL 完成预检后单独启动，真实结果待回传。
+
+前次为[变长与历史地址](20261217_growing_history_v1/reports/20261217_cpu/review.md)、[固定参照复算](20261217_growing_history_v2/reports/20261217_cpu/review.md)和[真实相反顺序资格](20261217_confirmed_turns_v1/reports/20261217_cpu/review.md)。直接变长替换未通过。正式实现暂停，[容量与读取设计](20261217_growing_history_v1/reports/20261217_cpu/gpu.md)只作研究建议，禁止沿用旧命令。
 
 此前为[同一转折跨窗口核对](20261217_boundary_audit_v2/reports/20261217_cpu/review.md)和[全位置分辨率检查](20261217_address_resolution_v1/reports/20261217_cpu/review.md)。原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。 [固定题与入口修复](20261217_boundary_audit_v1/reports/20261217_cpu/review.md)保留，没有重新排队。[GPU 决策卡草案](20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md)不含启动命令。
 
