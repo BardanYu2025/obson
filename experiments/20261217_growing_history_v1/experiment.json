@@ -1,0 +1,50 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_growing_history_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_boundary_audit_v2",
+    "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
+    "release_sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2",
+    "impact": "New bounded CPU growth protocol isolates history origin, grid placement and conditional readout. No archived weights."
+  },
+  "operator": "cpu_synthetic_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/binding.py",
+    "src/memory.py",
+    "src/probes.py",
+    "src/run.py",
+    "src/stream.py",
+    "src/targets.py"
+  ],
+  "data_manifests": [
+    "configs/source.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 4097,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 0
+}
