@@ -1,0 +1,21 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_relative_embedding_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": ["F02","F05","F03","F01","F11"],
+  "requirement_ids": ["N01","N02","N03","N04","N05","N07","N08","N09"],
+  "predecessor": {
+    "experiment": "20261216_example_readout_gpu_v1",
+    "release_sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc",
+    "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
+    "impact": "New input and single-vector interface only. No changes to the previous GPU jobs, historical reports or scoring."
+  },
+  "operator": "CPU_quote_arithmetic_and_synthetic_interface_checks_only",
+  "entrypoints": {"evaluate": "src/audit.py"},
+  "source_files": ["src/__init__.py","src/relative.py","src/model.py","src/signals.py","src/pool.py","src/audit.py"],
+  "data_manifests": ["configs/input.json"],
+  "weight_updates": 0,
+  "real_network_execution": false
+}
