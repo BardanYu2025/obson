@@ -1,0 +1,56 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_reversible_sequence_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_path_supervision_gpu_v1",
+    "commit": "b30ab87e19258cc5a9faec8b7312d2d962b3f3bf",
+    "release_sha256": "6e9105bab18e429a6bd4040acbff748404f7350952d92e5fed148c46aa3ba579",
+    "impact": "Reproduce address identity and old mathematical limits only, with a new fully independent reversible architecture. No GPU launch."
+  },
+  "operator": "cpu_synthetic_and_independent_arithmetic",
+  "entrypoints": {
+    "evaluate": "src/run.py",
+    "arithmetic": "src/arithmetic.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/arithmetic.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/probe.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/run.py",
+    "src/sequence.py",
+    "src/subset.py",
+    "src/synthetic.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/parent.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 897,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 0
+}
