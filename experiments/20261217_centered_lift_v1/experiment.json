@@ -1,0 +1,54 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_centered_lift_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_conditional_match_v1",
+    "release_sha256": "5717b994af93de8b2c04e181eee417b5472e56c515da7323677f4161a2364ad4",
+    "commit": "58e3088f9f9df0013fcc0635155daad38120b972",
+    "impact": "Previous transfer failed when wick lengths were independent of return dispersion. New centered learned second-moment coupling. Same readout, stronger gate, separate held-out examples."
+  },
+  "operator": "cpu_synthetic_training_with_paired_replay",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/lift.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/relative.py",
+    "src/replay.py",
+    "src/run.py",
+    "src/score.py",
+    "src/synthetic.py",
+    "src/questions.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 800,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 1600
+}
