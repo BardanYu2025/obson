@@ -1,0 +1,51 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_reflection_memory_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_reversible_views_v1",
+    "release_sha256": "2d78e811ed933557142d4e4e9657f3d2f4532f0e9bcc3a8dad0776570097b4bd",
+    "commit": "0c564a18baceec620800b0a3f94e0e7faebf2cd5",
+    "impact": "Previous matched-view study failed its learning gate with large spread in repeated activity. New equivariant representation plus supervision vs unchanged disjoint control, fresh test episodes."
+  },
+  "operator": "CPU_quote_arithmetic_and_synthetic_interface_checks_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/lift.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/relative.py",
+    "src/run.py",
+    "src/score.py",
+    "src/synthetic.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 1600,
+  "real_weight_updates": 0
+}
