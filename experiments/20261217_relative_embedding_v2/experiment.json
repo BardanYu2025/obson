@@ -1,0 +1,48 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_relative_embedding_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_relative_embedding_v1",
+    "commit": "45aa4b8be9ee5565ae1e777211e5a5bd3cda13aa",
+    "release_sha256": "99c4e5e41b25a788b7c59a4464f2f783c4c56eab616a0c413222a247d34ed079",
+    "impact": "Use double precision through the first projection. Same train windows and acceptance criteria. Previous FP32 arithmetic failed the quote-precision test. No weight updates."
+  },
+  "operator": "CPU_quote_arithmetic_and_synthetic_interface_checks_only",
+  "entrypoints": {
+    "evaluate": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/relative.py",
+    "src/model.py",
+    "src/signals.py",
+    "src/pool.py",
+    "src/audit.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "weight_updates": 0,
+  "real_network_execution": false
+}
