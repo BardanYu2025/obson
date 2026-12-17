@@ -1,0 +1,43 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_native_order_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_temporal_attention_v1",
+    "commit": "bffdd2575ed08e3b49cfb640ed1c26cb9b1cd257",
+    "release_sha256": "e13c856a29e6d13069c2f1830c47755840ad9d548359500d6d42bdb4a920ae17",
+    "impact": "Independent train-only qualification. Copy binding and split. Return product and block IDs in panel. No network or changes to temporal screening."
+  },
+  "operator": "cpu_train_split_arithmetic_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/market.py",
+    "src/pool.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/input.json",
+    "configs/lineage.json"
+  ],
+  "real_weight_updates": 0,
+  "real_network_execution": false
+}
