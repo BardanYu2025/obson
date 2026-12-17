@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[跨合约同期价格监督](20261217_cross_observation_v1/reports/20261217_cpu/review.md)和[513 根真实数据资格](20261217_twin_capacity_v1/reports/20261217_cpu/review.md)。建议一次有对照的跨合约同期涨跌学习研究。只读 192 个学习数做历史检索。真实行情上未训练，未证明超过固定收盘投影。 不启动任何旧 GPU 入口。
+当前为[逐根记忆与回看](20261217_causal_revisit_v1/reports/20261217_cpu/review.md)、[振幅联合训练](20261217_joint_history_v1/reports/20261217_cpu/review.md)。基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。 [研究设计](20261217_joint_history_v1/reports/20261217_cpu/gpu.md)不能作为启动命令。
+
+此前为[跨合约同期价格监督](20261217_cross_observation_v1/reports/20261217_cpu/review.md)和[513 根真实数据资格](20261217_twin_capacity_v1/reports/20261217_cpu/review.md)。此前只读 192 个学习数做历史检索。未训练真实行情，未证明超过固定收盘投影。原上机方案暂停。
 
 此前为[远处顺序表达证明及下一步方案](20261217_remote_order_witness_v1/reports/20261217_cpu/review.md)和[升维可逆记录与左右分布](20261217_lifted_history_v1/reports/20261217_cpu/review.md)。该提案暂停。局部能力合成达标，深层贡献未证实。 合成验证和真实训练区算术分开记录。[逐根可逆的初步核对](20261217_reversible_sequence_v2/reports/20261217_cpu/review.md)、[限定复查](20261217_process_moments_v2/reports/20261217_cpu/review.md)及两次工程中止保留。无自动训练入口。
 
