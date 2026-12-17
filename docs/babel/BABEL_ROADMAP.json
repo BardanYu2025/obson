@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每当一根K线收盘，用截至该时刻已发生的行情生成一个可保存、比较和复用的状态。每个坐标的含义由模型学习。",
@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "保留两组同训、只切换示例梯度。用原复核包另外判断高低先后、持续、反复在新行情上是否学会。研究扩大和应用替换分别判。",
-    "choices_and_limits": "当前只发布一轮 GPU 训练，预检和正式运行由用户分开启动。旧权重不参与新实验，最终留出封存。",
+    "current_commitment": "保持完整相对四价，整窗只保存可独立使用的一个向量。输入、信息路径和学习能力分别验收。",
+    "choices_and_limits": "当前仅训练区报价核对与合成接口。真实训练与真实权重只在用户的 AutoDL，旧协议单独保留。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261216_small_reader_eval_v1_cc959f48",
+  "current_iteration": "20261217_relative_embedding_v2_ec81fcd0",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,43 +834,29 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "原 GPU 训练与判据冻结。增加独立小模型学习评测，区分同题、换长度与原突破组合题。暂无真实分数。",
+  "current_iteration_scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
   "current_work_mode": {
-    "mode": "paired_example_training_release",
-    "training_code": true,
-    "formal_training_code": true,
+    "mode": "relative_input_single_vector_audit",
+    "training_code": false,
+    "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "user_AutoDL_only",
-    "user_completed_cuda": false
+    "operator": "cpu_audit_only"
   },
-  "active_phase": "released_waiting_user_cuda_preflight",
+  "active_phase": "input_interface_verified_only",
   "active_order": [
-    "user_AutoDL_preflight",
-    "user_AutoDL_run_after_verified_preflight",
-    "review_completed_paired_exports",
-    "separate_cpu_assessment_on_exported_vectors"
+    "retain_previous_releases",
+    "review_real_results_separately_if_supplied"
   ],
   "active_training_budget": {
     "active_cuda": false,
     "formal_scheduled": false,
     "real_updates": 0,
-    "seeds": [
-      42,
-      43
-    ],
-    "arms": [
-      "control",
-      "example"
-    ],
-    "updates_per_arm_seed": 4096,
-    "total_optimizer_updates": 16384,
-    "parents_per_batch": 96,
-    "preflight_disposable": true
+    "synthetic_updates": 0
   },
   "next_after_active": {
-    "action": "User CUDA preflight, explicit user start, then review two paired exports. No follow-up training or holdout.",
+    "action": "No automatic training. Preserve prior GPU and companion reporting separately.",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -911,7 +897,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "只让示例关系提供额外梯度是否能提高未知问题上的检索能力？",
+    "research_question_if_reopened": "同一份保存向量能否独立支持历史位置查询与跨品种比较？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -943,75 +929,25 @@
     "review_companion": "experiments/20261216_small_reader_eval_v1/DECISION.md"
   },
   "current_task_ids": [
-    "F01",
     "F02",
-    "F03",
     "F05",
+    "F03",
+    "F01",
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261216_price_evidence_v1",
-    "current_experiment": "experiments/20261216_example_readout_gpu_v1",
+    "previous_experiment": "experiments/20261217_relative_embedding_v1",
+    "current_experiment": "experiments/20261217_relative_embedding_v2",
     "release": {
-      "path": "experiments/20261216_example_readout_gpu_v1/release.json",
-      "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
+      "path": "experiments/20261217_relative_embedding_v2/release.json",
+      "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
     },
-    "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
-    "scope": "固定每根一字节的价格记录。两组只比较跨品种示例辨认是否回传。独立实现、源代码审查、本地合成测试与算术通过，等待用户 AutoDL 预检。",
+    "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+    "scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
     "no_current_scientific_result": true,
     "audit": {
-      "path": "experiments/20261216_example_readout_gpu_v1/AUDIT.md",
-      "sha256": "788ac418a6998676d6d8e85c0df7630c75c01d35f6b875f88c16c06a1bd9b33b"
-    },
-    "launch": {
-      "path": "experiments/20261216_example_readout_gpu_v1/README.md",
-      "sha256": "5e21dbef45c9a7e0d7408ed4ce071e4b27e7fad0256e603a15d8ff8b74f4a8c3"
-    },
-    "design": {
-      "path": "experiments/20261216_example_readout_gpu_v1/DECISION.md",
-      "sha256": "05a25580032181a05c34d7d0b386caf15b1394d8ffe2cd4835b4f7247f0484bb"
-    },
-    "address_manifest": {
-      "path": "experiments/20261216_example_readout_gpu_v1/configs/train-addresses.json",
-      "sha256": "9a47c45fb756af84cca065182da469a03792a05b2d4bfe729a713d244141b3c5"
-    },
-    "prior_review": {
-      "path": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md",
-      "sha256": "eb688a896cf4ec4b174f2b59ea06858ac702c68ed5b6ed2adbb971c658100381"
-    },
-    "companion_evaluation": {
-      "experiment": "experiments/20261216_small_reader_eval_v1",
-      "release": {
-        "path": "experiments/20261216_small_reader_eval_v1/release.json",
-        "sha256": "cc959f48fb0c120495b09a325df9f3e2413626c1d7a41e97c666e3602ef8978b"
-      },
-      "commit": "e18b81683afee7ca84ab3ae7133b9095aca1ea57",
-      "design": {
-        "path": "experiments/20261216_small_reader_eval_v1/DECISION.md",
-        "sha256": "46f5540091d03ddece8ead098f0b410c8d9038be15323af74ff8b53c88627d49"
-      },
-      "usage": {
-        "path": "experiments/20261216_small_reader_eval_v1/README.md",
-        "sha256": "fbb0ddbd3b3ac42a2ec96608feef52c861183603350548f773820a7bbfd1a452"
-      },
-      "protocol": {
-        "path": "experiments/20261216_small_reader_eval_v1/configs/protocol.json",
-        "sha256": "01bf2c89bdd8657f3a299d8694b9f479de49924af452dbca901dbb487e7a6318"
-      },
-      "support": {
-        "path": "experiments/20261216_small_reader_eval_v1/configs/support.json",
-        "sha256": "dc74922080b00f32e629243e9757dd39fa29a2c1e3fe5af7514be5002b611d49"
-      },
-      "operator": "local_CPU_from_paired_review",
-      "status": "evaluation_released_pending_source_results",
-      "source_run": "20261216_example_readout_gpu_v1_f48877ab",
-      "parent_training_release": {
-        "path": "experiments/20261216_example_readout_gpu_v1/release.json",
-        "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
-      },
-      "training_changed": false,
-      "real_weight_execution": false,
-      "holdout": false
+      "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
+      "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
     }
   },
   "document_policy": {
@@ -1240,183 +1176,151 @@
       "status": "evaluation_released_pending_source_results",
       "review": "experiments/20261216_small_reader_eval_v1/DECISION.md",
       "implementation": "experiments/20261216_small_reader_eval_v1"
+    },
+    {
+      "stage": 28,
+      "deliverable": "连续相对价格先转 FP32 未达到原库万分位可逆标准。原始失败保留。",
+      "status": "input_roundtrip_precision_failed",
+      "implementation": "experiments/20261217_relative_embedding_v1",
+      "review": "experiments/20261217_relative_embedding_v1/reports/20261217_quote_precision/review.md"
+    },
+    {
+      "stage": 29,
+      "deliverable": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+      "status": "input_interface_verified_only",
+      "implementation": "experiments/20261217_relative_embedding_v2",
+      "review": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md"
     }
   ],
   "execution_gates": [
-    "User runs CUDA preflight. Require sealed release, shared schedule, reference replay, two disposable paired gradients and clean-process continuation.",
-    "User runs formal training separately. No automatic activation or holdout. Review after signed completion and validate both full archives off-instance.",
-    "Do not equate the original transfer verdict with the ability to learn on the training task families. Separate companion scores only after both paired exports. No automatic scale increase."
+    "These audit versions do not train or launch CUDA.",
+    "Prior GPU and companion results keep their original protocol.",
+    "A new real study requires a separate implementation and user execution on AutoDL."
   ],
   "current_plan": {
-    "status": "released_waiting_user_cuda_preflight",
-    "roadmap_anchor": "example-readout-gpu",
-    "formal_implementation": true,
+    "status": "input_interface_verified_only",
+    "roadmap_anchor": "relative-embedding",
+    "formal_implementation": false,
     "plan_locked": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
-    "operator": "user_AutoDL_only",
-    "launch_requires": "User launch after passing both preflight restores and verifying the matching plan receipt",
-    "new_market_network": true,
+    "operator": "CPU_arithmetic_synthetic_only",
     "weight_updates": 0,
     "protocol": {
-      "seeds": [
-        42,
-        43
-      ],
-      "arms": [
-        "control",
+      "input": "log bp gap/body/upper/lower, first gap zero, FP64 through first projection",
+      "anchor": "first open external only for display or roundtrip",
+      "hidden": "two four-head rotary blocks, learned summary, hidden FP32",
+      "output": "one unit 256-vector per window",
+      "readout": "z and range only. No original codes or hidden rows.",
+      "signals": [
+        "content",
+        "delta",
+        "mask",
+        "similarity",
+        "relations",
         "example"
       ],
-      "periods": [
-        1,
-        5,
-        15
-      ],
-      "length": 512,
-      "parent": 513,
-      "updates": 4096,
-      "warmup": 256,
-      "lr": 0.0006,
-      "decay": 0.01,
-      "clip": 1.0,
-      "checkpoint": 128,
-      "log": 32,
-      "draws": 3000,
-      "schedule_seed": 162801,
-      "weights": [
-        1,
-        0.5,
-        0.25,
-        0.1,
-        1
-      ],
-      "ridge": 0.01,
-      "cut": 0.5,
-      "block_count": 27,
-      "eval_batch": 96,
-      "max_gpu_fraction": 0.88,
-      "cap_gib": 84,
-      "free_disk_gib": 5,
-      "preflight_updates": 6,
-      "training_period": 1,
-      "calibration_batches": 5,
-      "example_temperature": 0.1,
-      "similarity_temperature": 0.1,
-      "lengths": [
-        64,
-        96,
-        160,
-        256,
-        384,
-        512
-      ],
-      "panel_seed": 1616951,
-      "max_p10_drop": 0.02,
-      "control_gain": 0.03,
-      "fixed_gain": 0.02,
-      "retention_error": 1.05,
-      "retention_drop": 0.02,
-      "mask": 64,
-      "parameters": 150898
+      "limits": "Synthetic connectivity only. No formal training or model choice."
     },
-    "outputs": "/root/autodl-tmp/babel-example-readout-gpu-v1",
-    "decision": {
-      "path": "experiments/20261216_example_readout_gpu_v1/DECISION.md",
-      "sha256": "05a25580032181a05c34d7d0b386caf15b1394d8ffe2cd4835b4f7247f0484bb"
-    },
-    "complete": false,
+    "outputs": [
+      {
+        "path": "experiments/20261217_relative_embedding_v2/release.json",
+        "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
+      },
+      {
+        "path": "experiments/20261217_relative_embedding_v2/README.md",
+        "sha256": "03b0255cd28d0744efdb422a90d2be9a442d64a745e28c7d866e05afb39e0328"
+      },
+      {
+        "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
+        "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
+      },
+      {
+        "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/results.json",
+        "sha256": "80adb0eb7b5276271a52acf01a133bd7f7429282c32d2fc3b9197dc393769697"
+      }
+    ],
+    "decision": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+    "complete": true,
     "no_automatic_followup": true,
     "verified_facts": {
-      "operator": "user_AutoDL_only",
-      "stage": 26,
-      "release": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc",
-      "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
-      "unit_tests": 17,
-      "experiment_guard": 70,
-      "train_schedule": "6626d809c12146887fbdb532fabb25bda659c4bf8a9d88ad529b4c3c0d51bb03",
+      "stage": 29,
+      "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+      "release": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f",
+      "operator": "CPU_arithmetic_synthetic_only",
       "real_weight_updates": 0,
-      "real_neural_execution": false,
-      "steps": 4096,
-      "train_period": 1,
-      "directions": [
-        "upper",
-        "lower"
-      ],
-      "seeds": [
-        42,
-        43
-      ],
-      "paired_arms": [
-        "control",
-        "example"
-      ],
-      "sole_change": "example_gradient",
-      "parameters": 150898,
-      "periods_evaluated": [
-        1,
-        5,
-        15
-      ],
+      "synthetic_weight_updates": 0,
+      "unit_tests": 9,
+      "guard": 73,
       "holdout": false,
-      "market_groups": 27,
-      "train_candidates": 32771,
-      "distinct_draws": 32612,
-      "draws_per_arm": 393216,
-      "minimum_contrastive_negatives": 90,
-      "fixed_auc": [
-        0.8008377309945913,
-        0.8341099080401314
-      ]
-    },
-    "companion_assessment": {
-      "event_id": "20261216_small_reader_eval_v1_cc959f48",
-      "roadmap_anchor": "small-reader-eval",
-      "original_verdict_unchanged": true,
-      "status": "evaluation_released_pending_source_results",
-      "source_required": [
-        "readout-review.tar.gz",
-        "readout-review.tar.gz.json"
-      ],
-      "automatic_training": false
+      "results": {
+        "split": "train",
+        "period": 1,
+        "candidates": 32771,
+        "bars": 16778752,
+        "products": 39,
+        "input_dtype": "float64",
+        "preprojection": "asinh",
+        "anchor": "first_open_float64_external",
+        "max_abs_price_error": 5.820766091346741e-11,
+        "changed_fields_at_1e_4": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "float32_control_changed_fields_at_1e_4": [
+          99074,
+          99381,
+          99161,
+          99387
+        ],
+        "max_abs_error_in_window_grids": 5.820766091346741e-12,
+        "gaps": 128018,
+        "nonzero_gap_features": 128018,
+        "old_distance_exceeds_3": 5196667,
+        "neural_market_inference": false,
+        "ok": true
+      }
     }
   },
   "review": {
     "purpose": {
-      "status": "release_checked_execution_pending",
-      "evidence": "只检验跨品种示例训练的净增益。",
-      "remaining": "尚无真实模型分数。"
+      "status": "interface_checked",
+      "evidence": "完整相对价格和只从存盘向量读指定位置",
+      "remaining": "未验证真实历史记忆"
     },
     "architecture": {
-      "status": "release_checked_execution_pending",
-      "evidence": "4+2+2 固定码，普通位置和活动进度，默认或指定区间分别输出 256 维。",
-      "remaining": "旧回放和新向量分别核算。"
+      "status": "synthetic_only",
+      "evidence": "单个汇总位置，256 维单位向量。独立读取不接触逐根特征",
+      "remaining": "容量与读头能力未知"
     },
     "training": {
-      "status": "release_checked_execution_pending",
-      "evidence": "完整批两组同初值、同数据、同预算，六项同算，控制新增梯度。",
-      "remaining": "CUDA 预检待执行。"
+      "status": "synthetic_gradients",
+      "evidence": "六项均通过梯度通路检查，未更新参数",
+      "remaining": "任务平衡、配对样本与跨品种学习待验证"
     },
     "validation": {
-      "status": "release_checked_execution_pending",
-      "evidence": "同面板复算固定基线，两方向两种子都须过线。",
-      "remaining": "正式末步和独立确认未执行。"
+      "status": "arithmetic_pass",
+      "evidence": "[0, 0, 0, 0] 为开高低收在万分位变化的字段数",
+      "remaining": "未作神经网络重建评测"
     },
     "data": {
-      "status": "release_checked_execution_pending",
-      "evidence": "核对 4096×96 训练表及 1373 校准、11214 开发窗。",
-      "remaining": "仅 1 分钟训练。"
+      "status": "train_only",
+      "evidence": "校验 39 品种 32,771 个候选，16,778,752 根，旧两项距离超上限 5,196,667 根",
+      "remaining": "未测其他周期或独立留出"
     },
     "engineering": {
-      "status": "release_checked_execution_pending",
-      "evidence": "发布守卫、17 项测试、合成独立进程续步通过。",
-      "remaining": "真机清洁恢复与双包离机回执待核对。"
+      "status": "isolated",
+      "evidence": "9 synthetic tests, guard 73, commit bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+      "remaining": "无 GPU 训练或模型交付"
     }
   },
   "design_rationale": {
-    "data": "同合约同周期窗口。锚相对价直接来自收盘时已发生的数据。",
-    "architecture": "H 保持内容，U 允许重新解释。",
-    "training": "候选与对照均保留联合任务，唯一变量是非线性前价格原点。",
-    "evaluation": "先判三类变化与单份摘要，再看同条件反例和专用参考。"
+    "data": "不截断价格，窗口内独立定起点，首开外置用于原价。",
+    "architecture": "每窗一个单位向量，无逐根价格或隐藏状态旁路。",
+    "training": "六项只做合成梯度检查。",
+    "evaluation": "先检查输入和读出路径，真实记忆、相似性和迁移另验。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -13078,5 +12982,284 @@
     "previous": "20261216_price_evidence_v1_cpu_752e53b5",
     "real_cuda_result": false,
     "old_experiments_modified": false
+  },
+  "snapshot_before_continuous_relative_input_20261217": {
+    "current_iteration": "20261216_small_reader_eval_v1_cc959f48",
+    "current_iteration_scope": "原 GPU 训练与判据冻结。增加独立小模型学习评测，区分同题、换长度与原突破组合题。暂无真实分数。",
+    "current_work_mode": {
+      "mode": "paired_example_training_release",
+      "training_code": true,
+      "formal_training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_only",
+      "user_completed_cuda": false
+    },
+    "active_phase": "released_waiting_user_cuda_preflight",
+    "active_order": [
+      "user_AutoDL_preflight",
+      "user_AutoDL_run_after_verified_preflight",
+      "review_completed_paired_exports",
+      "separate_cpu_assessment_on_exported_vectors"
+    ],
+    "active_training_budget": {
+      "active_cuda": false,
+      "formal_scheduled": false,
+      "real_updates": 0,
+      "seeds": [
+        42,
+        43
+      ],
+      "arms": [
+        "control",
+        "example"
+      ],
+      "updates_per_arm_seed": 4096,
+      "total_optimizer_updates": 16384,
+      "parents_per_batch": 96,
+      "preflight_disposable": true
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261216_price_evidence_v1",
+      "current_experiment": "experiments/20261216_example_readout_gpu_v1",
+      "release": {
+        "path": "experiments/20261216_example_readout_gpu_v1/release.json",
+        "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
+      },
+      "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
+      "scope": "固定每根一字节的价格记录。两组只比较跨品种示例辨认是否回传。独立实现、源代码审查、本地合成测试与算术通过，等待用户 AutoDL 预检。",
+      "no_current_scientific_result": true,
+      "audit": {
+        "path": "experiments/20261216_example_readout_gpu_v1/AUDIT.md",
+        "sha256": "788ac418a6998676d6d8e85c0df7630c75c01d35f6b875f88c16c06a1bd9b33b"
+      },
+      "launch": {
+        "path": "experiments/20261216_example_readout_gpu_v1/README.md",
+        "sha256": "5e21dbef45c9a7e0d7408ed4ce071e4b27e7fad0256e603a15d8ff8b74f4a8c3"
+      },
+      "design": {
+        "path": "experiments/20261216_example_readout_gpu_v1/DECISION.md",
+        "sha256": "05a25580032181a05c34d7d0b386caf15b1394d8ffe2cd4835b4f7247f0484bb"
+      },
+      "address_manifest": {
+        "path": "experiments/20261216_example_readout_gpu_v1/configs/train-addresses.json",
+        "sha256": "9a47c45fb756af84cca065182da469a03792a05b2d4bfe729a713d244141b3c5"
+      },
+      "prior_review": {
+        "path": "experiments/20261216_price_evidence_v1/reports/20261216_screen/review.md",
+        "sha256": "eb688a896cf4ec4b174f2b59ea06858ac702c68ed5b6ed2adbb971c658100381"
+      },
+      "companion_evaluation": {
+        "experiment": "experiments/20261216_small_reader_eval_v1",
+        "release": {
+          "path": "experiments/20261216_small_reader_eval_v1/release.json",
+          "sha256": "cc959f48fb0c120495b09a325df9f3e2413626c1d7a41e97c666e3602ef8978b"
+        },
+        "commit": "e18b81683afee7ca84ab3ae7133b9095aca1ea57",
+        "design": {
+          "path": "experiments/20261216_small_reader_eval_v1/DECISION.md",
+          "sha256": "46f5540091d03ddece8ead098f0b410c8d9038be15323af74ff8b53c88627d49"
+        },
+        "usage": {
+          "path": "experiments/20261216_small_reader_eval_v1/README.md",
+          "sha256": "fbb0ddbd3b3ac42a2ec96608feef52c861183603350548f773820a7bbfd1a452"
+        },
+        "protocol": {
+          "path": "experiments/20261216_small_reader_eval_v1/configs/protocol.json",
+          "sha256": "01bf2c89bdd8657f3a299d8694b9f479de49924af452dbca901dbb487e7a6318"
+        },
+        "support": {
+          "path": "experiments/20261216_small_reader_eval_v1/configs/support.json",
+          "sha256": "dc74922080b00f32e629243e9757dd39fa29a2c1e3fe5af7514be5002b611d49"
+        },
+        "operator": "local_CPU_from_paired_review",
+        "status": "evaluation_released_pending_source_results",
+        "source_run": "20261216_example_readout_gpu_v1_f48877ab",
+        "parent_training_release": {
+          "path": "experiments/20261216_example_readout_gpu_v1/release.json",
+          "sha256": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc"
+        },
+        "training_changed": false,
+        "real_weight_execution": false,
+        "holdout": false
+      }
+    },
+    "current_plan": {
+      "status": "released_waiting_user_cuda_preflight",
+      "roadmap_anchor": "example-readout-gpu",
+      "formal_implementation": true,
+      "plan_locked": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "operator": "user_AutoDL_only",
+      "launch_requires": "User launch after passing both preflight restores and verifying the matching plan receipt",
+      "new_market_network": true,
+      "weight_updates": 0,
+      "protocol": {
+        "seeds": [
+          42,
+          43
+        ],
+        "arms": [
+          "control",
+          "example"
+        ],
+        "periods": [
+          1,
+          5,
+          15
+        ],
+        "length": 512,
+        "parent": 513,
+        "updates": 4096,
+        "warmup": 256,
+        "lr": 0.0006,
+        "decay": 0.01,
+        "clip": 1.0,
+        "checkpoint": 128,
+        "log": 32,
+        "draws": 3000,
+        "schedule_seed": 162801,
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.1,
+          1
+        ],
+        "ridge": 0.01,
+        "cut": 0.5,
+        "block_count": 27,
+        "eval_batch": 96,
+        "max_gpu_fraction": 0.88,
+        "cap_gib": 84,
+        "free_disk_gib": 5,
+        "preflight_updates": 6,
+        "training_period": 1,
+        "calibration_batches": 5,
+        "example_temperature": 0.1,
+        "similarity_temperature": 0.1,
+        "lengths": [
+          64,
+          96,
+          160,
+          256,
+          384,
+          512
+        ],
+        "panel_seed": 1616951,
+        "max_p10_drop": 0.02,
+        "control_gain": 0.03,
+        "fixed_gain": 0.02,
+        "retention_error": 1.05,
+        "retention_drop": 0.02,
+        "mask": 64,
+        "parameters": 150898
+      },
+      "outputs": "/root/autodl-tmp/babel-example-readout-gpu-v1",
+      "decision": {
+        "path": "experiments/20261216_example_readout_gpu_v1/DECISION.md",
+        "sha256": "05a25580032181a05c34d7d0b386caf15b1394d8ffe2cd4835b4f7247f0484bb"
+      },
+      "complete": false,
+      "no_automatic_followup": true,
+      "verified_facts": {
+        "operator": "user_AutoDL_only",
+        "stage": 26,
+        "release": "f48877ab538094093277fe65e1b2e9ef490ea0af4d9c42f17adde252b388c7cc",
+        "commit": "ca03ebc23eb812a329c94cd4c8f236babe28acb2",
+        "unit_tests": 17,
+        "experiment_guard": 70,
+        "train_schedule": "6626d809c12146887fbdb532fabb25bda659c4bf8a9d88ad529b4c3c0d51bb03",
+        "real_weight_updates": 0,
+        "real_neural_execution": false,
+        "steps": 4096,
+        "train_period": 1,
+        "directions": [
+          "upper",
+          "lower"
+        ],
+        "seeds": [
+          42,
+          43
+        ],
+        "paired_arms": [
+          "control",
+          "example"
+        ],
+        "sole_change": "example_gradient",
+        "parameters": 150898,
+        "periods_evaluated": [
+          1,
+          5,
+          15
+        ],
+        "holdout": false,
+        "market_groups": 27,
+        "train_candidates": 32771,
+        "distinct_draws": 32612,
+        "draws_per_arm": 393216,
+        "minimum_contrastive_negatives": 90,
+        "fixed_auc": [
+          0.8008377309945913,
+          0.8341099080401314
+        ]
+      },
+      "companion_assessment": {
+        "event_id": "20261216_small_reader_eval_v1_cc959f48",
+        "roadmap_anchor": "small-reader-eval",
+        "original_verdict_unchanged": true,
+        "status": "evaluation_released_pending_source_results",
+        "source_required": [
+          "readout-review.tar.gz",
+          "readout-review.tar.gz.json"
+        ],
+        "automatic_training": false
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "release_checked_execution_pending",
+        "evidence": "只检验跨品种示例训练的净增益。",
+        "remaining": "尚无真实模型分数。"
+      },
+      "architecture": {
+        "status": "release_checked_execution_pending",
+        "evidence": "4+2+2 固定码，普通位置和活动进度，默认或指定区间分别输出 256 维。",
+        "remaining": "旧回放和新向量分别核算。"
+      },
+      "training": {
+        "status": "release_checked_execution_pending",
+        "evidence": "完整批两组同初值、同数据、同预算，六项同算，控制新增梯度。",
+        "remaining": "CUDA 预检待执行。"
+      },
+      "validation": {
+        "status": "release_checked_execution_pending",
+        "evidence": "同面板复算固定基线，两方向两种子都须过线。",
+        "remaining": "正式末步和独立确认未执行。"
+      },
+      "data": {
+        "status": "release_checked_execution_pending",
+        "evidence": "核对 4096×96 训练表及 1373 校准、11214 开发窗。",
+        "remaining": "仅 1 分钟训练。"
+      },
+      "engineering": {
+        "status": "release_checked_execution_pending",
+        "evidence": "发布守卫、17 项测试、合成独立进程续步通过。",
+        "remaining": "真机清洁恢复与双包离机回执待核对。"
+      }
+    },
+    "execution_gates": [
+      "User runs CUDA preflight. Require sealed release, shared schedule, reference replay, two disposable paired gradients and clean-process continuation.",
+      "User runs formal training separately. No automatic activation or holdout. Review after signed completion and validate both full archives off-instance.",
+      "Do not equate the original transfer verdict with the ability to learn on the training task families. Separate companion scores only after both paired exports. No automatic scale increase."
+    ],
+    "design_rationale": {
+      "data": "同合约同周期窗口。锚相对价直接来自收盘时已发生的数据。",
+      "architecture": "H 保持内容，U 允许重新解释。",
+      "training": "候选与对照均保留联合任务，唯一变量是非线性前价格原点。",
+      "evaluation": "先判三类变化与单份摘要，再看同条件反例和专用参考。"
+    }
   }
 }
