@@ -1,0 +1,75 @@
+{
+  "source": {
+    "experiment": "20261217_reversible_sequence_v2",
+    "commit": "ffe6c5ce928d78471b823575dedcf315693ad4ed",
+    "release_sha256": "dc37db3bce1ec4332465d0773b088e6ab2699b3f3fcdcb5757d1724e81b32b4e",
+    "impact": "One localization, same seeds and ordered initialization. Recovery of signed information and variation read separately. New synthetic queries. No further search."
+  },
+  "files": {
+    "README.md": "aebaf4f2cd15cafa24b6134e81f3e18c5b918baade4837b1dd74b443dc59abfc",
+    "configs/input.json": "5224cdc30fdfbc414980509e9dc2f367d2b390614fe0b25bd8f4962aa5bd858b",
+    "configs/parent.json": "fc0430cfe4b3cf7521dbfcc1711b8825fe4c7b22afa021d051110ca139d7d4a5",
+    "experiment.json": "f7af36b464a6638566434c9a6d595f5dbba0356cb3b7da31a300c1b87c93c068",
+    "requirements.lock": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+    "src/__init__.py": "922d1318d8bb9eb775487d21ca5ea0a6e4f49d67afc9ee492449eef0eaae1b55",
+    "src/arithmetic.py": "2d03bd4ad26b335eb111f252e3e5d2ecab558c113e3e4d831162c23aa8d1f302",
+    "src/market.py": "ef934f7176a18e68565c06f267992dd2f4387c01e55f99c14e89693dae6abfe2",
+    "src/pool.py": "82ff807517664466fd4ecca7da25fd698ed0a8718d982a71a918513c91133767",
+    "src/probe.py": "c898790329f17d276b19c6b8687fd952f20c5dcf4c88c02797b99cb6786d0983",
+    "src/questions.py": "39d28bf15aae544a2bcf5a8c2fd49cbf3cc907c689597aee674d5a7603b00a04",
+    "src/relative.py": "dfe6c479e09157b3a0fa7c9e8abbc0f65ba172fde33a8685106b78f100c91bf3",
+    "src/run.py": "a84aa1c4340ee676ed8d1e07518250ffd3ad8dc0be7f84a443ce6813898341d4",
+    "src/sequence.py": "aba820cd416958954b6697910f6a3e0d1e138bae74fe603a5ada9158534d7e8b",
+    "src/subset.py": "5527b765dd2f329783779fa9ecd0426504c94620aee1e0c6443b8fccc1974c18",
+    "src/synthetic.py": "85faab417f2e7f5e5261459d79b6d2eba32d871a56f363fb4206dac8f46e05c3",
+    "tests/test_math.py": "0867390c0caa9a695d244b8d863c27b66f7a6f5804f0a559b9c54056eddf8e9f"
+  },
+  "previous_sha256": "17c068c55efcf673b5fb780165a5236a0dcb5bb5c8334325b36c960da32a7a08",
+  "replay": {
+    "46": {
+      "ordered": {
+        "init": "c018d92fde6e2e7781cefd138477e90b80948275ce6e6cbb84bb50577bdbb3a2",
+        "final": "1d6f92788c4376f6ec586a728d0e377dcd56f0ad49df5caa147993ccf16b85f5",
+        "exposure": "0902b635d627ae551f28c729db5a48423bd273ee4e385f79ad4fa628c771227a"
+      },
+      "permuted": {
+        "init": "c018d92fde6e2e7781cefd138477e90b80948275ce6e6cbb84bb50577bdbb3a2",
+        "final": "21622b56d44c84d00957e09d4d955c7b13045611485bc0dd66b6f7235421893e",
+        "exposure": "0902b635d627ae551f28c729db5a48423bd273ee4e385f79ad4fa628c771227a"
+      }
+    },
+    "47": {
+      "ordered": {
+        "init": "5a6011cd8f60c0be6d174bb1b0e6a122fdd48472c3f5f4d93bb9dacce5588bcb",
+        "final": "c2983b43c7a7a9b6fd8554dc0ac2f107cd4eb243439d05b1334f6028487f1071",
+        "exposure": "0902b635d627ae551f28c729db5a48423bd273ee4e385f79ad4fa628c771227a"
+      },
+      "permuted": {
+        "init": "5a6011cd8f60c0be6d174bb1b0e6a122fdd48472c3f5f4d93bb9dacce5588bcb",
+        "final": "8a6c09279044913033b3a29c0cb11cda9837cfe7901681ecb0d9df07c337b9f4",
+        "exposure": "0902b635d627ae551f28c729db5a48423bd273ee4e385f79ad4fa628c771227a"
+      }
+    }
+  },
+  "reuse": "Keep pricing, architecture, generators, probes, tests and training loop. Extend task statistics, train and evaluate a matched arm. No market loader.",
+  "fix": {
+    "experiment": "20261217_process_moments_v1",
+    "commit": "ef8c5fd6c99c0ca42954e42f619788bbf707209b",
+    "release_sha256": "f6e7c2672445694fad7f0db50a8ebff986dcba9880e75181bc1b575e2c8e3f11",
+    "impact": "Prevent zero denominator in training dispersion statistics. Both views and clean reference use the same valid positions. No change to previous mean runs, data, steps, evaluation or gate.",
+    "files": {
+      "README.md": "8f35b8a534866bc6191db127f8f0d3a072594d97c910e172aa8698878e6cc86b",
+      "configs/lineage.json": "a6f345cc790b2e7d21f07eaea0671c5a4e6e3859c957e3eab7c9ebf92ef8b43a",
+      "experiment.json": "19bb2f356a4e6162f82fb29fac0bce046f2e7a6b69a8b978e8868a9ec88b27fb",
+      "requirements.lock": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+      "src/__init__.py": "922d1318d8bb9eb775487d21ca5ea0a6e4f49d67afc9ee492449eef0eaae1b55",
+      "src/probe.py": "cb9d844ed7b805bdc9575733ec2d963f0b234f9863226b09053d06bfeec7d996",
+      "src/questions.py": "39d28bf15aae544a2bcf5a8c2fd49cbf3cc907c689597aee674d5a7603b00a04",
+      "src/relative.py": "dfe6c479e09157b3a0fa7c9e8abbc0f65ba172fde33a8685106b78f100c91bf3",
+      "src/run.py": "0a2d8d7ef4368e7805be4035c88c263fffcf537a49b9a3d94bdda38b747946b5",
+      "src/sequence.py": "49b15f6995dfebae1294569fff10c645f6c29a0525395ea265ea8aac2e974a9d",
+      "src/synthetic.py": "85faab417f2e7f5e5261459d79b6d2eba32d871a56f363fb4206dac8f46e05c3",
+      "tests/test_math.py": "ad22fd98bd94542ab718fe5d08b2793fc41708a713d316404ca5db5457b37afd"
+    }
+  }
+}

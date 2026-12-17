@@ -1,0 +1,50 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_process_moments_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_process_moments_v1",
+    "commit": "ef8c5fd6c99c0ca42954e42f619788bbf707209b",
+    "release_sha256": "f6e7c2672445694fad7f0db50a8ebff986dcba9880e75181bc1b575e2c8e3f11",
+    "impact": "Prevent zero denominator in training dispersion statistics. Both views and clean reference use the same valid positions. No change to previous mean runs, data, steps, evaluation or gate."
+  },
+  "operator": "cpu_synthetic_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/sequence.py",
+    "src/probe.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/synthetic.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 896,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 896
+}
