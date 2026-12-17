@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "保持完整相对四价，整窗只保存可独立使用的一个向量。输入、信息路径和学习能力分别验收。",
-    "choices_and_limits": "当前仅训练区报价核对与合成接口。真实训练与真实权重只在用户的 AutoDL，旧协议单独保留。",
+    "current_commitment": "同一个可逆向量保留相对四价并支持不同问题的检索。完整向量与给示例的得分分列。",
+    "choices_and_limits": "当前只验证合成学习与训练区数据算术。真实研究由用户在 AutoDL 启动，旧实验单独保留。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261217_relative_embedding_v2_ec81fcd0",
+  "current_iteration": "20261217_centered_lift_v1_db2b3be1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,29 +834,29 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+  "current_iteration_scope": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。",
   "current_work_mode": {
-    "mode": "relative_input_single_vector_audit",
+    "mode": "bounded_synthetic_verification",
     "training_code": false,
     "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "cpu_audit_only"
+    "operator": "cpu_synthetic_only"
   },
-  "active_phase": "input_interface_verified_only",
+  "active_phase": "synthetic_gate_passed",
   "active_order": [
-    "retain_previous_releases",
-    "review_real_results_separately_if_supplied"
+    "conditional_retrieval_research_review"
   ],
   "active_training_budget": {
     "active_cuda": false,
     "formal_scheduled": false,
     "real_updates": 0,
-    "synthetic_updates": 0
+    "synthetic_new_updates": 4000,
+    "synthetic_replay_updates": 3200
   },
   "next_after_active": {
-    "action": "No automatic training. Preserve prior GPU and companion reporting separately.",
+    "action": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -897,7 +897,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同一份保存向量能否独立支持历史位置查询与跨品种比较？",
+    "research_question_if_reopened": "真实数据能否在保留逐价还原的同时支持按示例比较方向和波动？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -936,19 +936,19 @@
     "F11"
   ],
   "current_reference": {
-    "previous_experiment": "experiments/20261217_relative_embedding_v1",
-    "current_experiment": "experiments/20261217_relative_embedding_v2",
+    "previous_experiment": "experiments/20261217_conditional_match_v1",
+    "current_experiment": "experiments/20261217_centered_lift_v1",
+    "commit": "9ec5a279a4aa7991b0d3f522d15f9caa04e0d479",
     "release": {
-      "path": "experiments/20261217_relative_embedding_v2/release.json",
-      "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
+      "path": "experiments/20261217_centered_lift_v1/release.json",
+      "sha256": "db2b3be1663b65355573e7de8e1eef37dba6f0cb96046b2ea5c0eb18d01f396a"
     },
-    "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
-    "scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
-    "no_current_scientific_result": true,
+    "scope": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。",
     "audit": {
-      "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
-      "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
-    }
+      "path": "experiments/20261217_centered_lift_v1/reports/20261217_cpu/review.md",
+      "sha256": "a2190f18cb24bb46aa55f7585843f6bdaf45e4efedba705e104889df41a50ff0"
+    },
+    "no_real_model_result": true
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -1190,137 +1190,136 @@
       "status": "input_interface_verified_only",
       "implementation": "experiments/20261217_relative_embedding_v2",
       "review": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md"
+    },
+    {
+      "stage": 30,
+      "deliverable": "减少重复观察",
+      "status": "closed_not_qualified",
+      "review": "experiments/20261217_reversible_views_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_reversible_views_v1"
+    },
+    {
+      "stage": 31,
+      "deliverable": "方向反射",
+      "status": "closed_not_qualified",
+      "review": "experiments/20261217_reflection_memory_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_reflection_memory_v1"
+    },
+    {
+      "stage": 32,
+      "deliverable": "示例决定比较内容",
+      "status": "closed_not_qualified",
+      "review": "experiments/20261217_conditional_match_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_conditional_match_v1"
+    },
+    {
+      "stage": 33,
+      "deliverable": "段内波动与完整价格",
+      "status": "synthetic_gate_passed",
+      "review": "experiments/20261217_centered_lift_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_centered_lift_v1"
     }
   ],
   "execution_gates": [
-    "These audit versions do not train or launch CUDA.",
-    "Prior GPU and companion results keep their original protocol.",
-    "A new real study requires a separate implementation and user execution on AutoDL."
+    "No GPU training code in these screens. Do not launch previous jobs.",
+    "No independent holdout. Verify original quote precision and retain all prior failures."
   ],
   "current_plan": {
-    "status": "input_interface_verified_only",
-    "roadmap_anchor": "relative-embedding",
+    "status": "synthetic_gate_passed",
+    "roadmap_anchor": "reversible-views",
     "formal_implementation": false,
     "plan_locked": true,
     "preflight_allowed": false,
     "launch_allowed_now": false,
-    "operator": "CPU_arithmetic_synthetic_only",
-    "weight_updates": 0,
+    "operator": "CPU_synthetic_only",
     "protocol": {
-      "input": "log bp gap/body/upper/lower, first gap zero, FP64 through first projection",
-      "anchor": "first open external only for display or roundtrip",
-      "hidden": "two four-head rotary blocks, learned summary, hidden FP32",
-      "output": "one unit 256-vector per window",
-      "readout": "z and range only. No original codes or hidden rows.",
+      "input": "512 x 4 relative log bp, first gap zero",
+      "storage": "2048 FP64 unnormalized, first open exterior, no hidden states",
+      "controls": "two synthetic seeds, 400 updates per model, hashed replay, fresh examples",
       "signals": [
-        "content",
-        "delta",
-        "mask",
-        "similarity",
-        "relations",
-        "example"
+        "price_denoise",
+        "window_delta",
+        "mask_fill",
+        "view_alignment",
+        "time_alignment",
+        "instance_match"
       ],
-      "limits": "Synthetic connectivity only. No formal training or model choice."
+      "limits": "No GPU results, arithmetic does not prove memory on real data."
     },
     "outputs": [
       {
-        "path": "experiments/20261217_relative_embedding_v2/release.json",
-        "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
+        "path": "experiments/20261217_centered_lift_v1/release.json",
+        "sha256": "db2b3be1663b65355573e7de8e1eef37dba6f0cb96046b2ea5c0eb18d01f396a"
       },
       {
-        "path": "experiments/20261217_relative_embedding_v2/README.md",
-        "sha256": "03b0255cd28d0744efdb422a90d2be9a442d64a745e28c7d866e05afb39e0328"
+        "path": "experiments/20261217_centered_lift_v1/README.md",
+        "sha256": "e386165b0bfe61f553ab5fd9663dcde9d820cf478ab6341cf6ac9707a396f34b"
       },
       {
-        "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
-        "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
+        "path": "experiments/20261217_centered_lift_v1/reports/20261217_cpu/review.md",
+        "sha256": "a2190f18cb24bb46aa55f7585843f6bdaf45e4efedba705e104889df41a50ff0"
       },
       {
-        "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/results.json",
-        "sha256": "80adb0eb7b5276271a52acf01a133bd7f7429282c32d2fc3b9197dc393769697"
+        "path": "experiments/20261217_centered_lift_v1/reports/20261217_cpu/results.json",
+        "sha256": "dd8f32cef91bc903f2e242921771b3822c4f7e92d08f7831c982410ba3a14526"
       }
     ],
-    "decision": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+    "decision": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。",
     "complete": true,
     "no_automatic_followup": true,
     "verified_facts": {
-      "stage": 29,
-      "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
-      "release": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f",
-      "operator": "CPU_arithmetic_synthetic_only",
-      "real_weight_updates": 0,
-      "synthetic_weight_updates": 0,
-      "unit_tests": 9,
-      "guard": 73,
+      "stage": 33,
+      "commit": "9ec5a279a4aa7991b0d3f522d15f9caa04e0d479",
+      "release": "db2b3be1663b65355573e7de8e1eef37dba6f0cb96046b2ea5c0eb18d01f396a",
+      "unit_tests": 14,
+      "guard": 77,
+      "training_operator": "cpu_synthetic_only",
+      "synthetic_new_updates": 800,
+      "replayed_updates": 1600,
+      "real_updates": 0,
+      "real_neural_execution": false,
       "holdout": false,
-      "results": {
-        "split": "train",
-        "period": 1,
-        "candidates": 32771,
-        "bars": 16778752,
-        "products": 39,
-        "input_dtype": "float64",
-        "preprojection": "asinh",
-        "anchor": "first_open_float64_external",
-        "max_abs_price_error": 5.820766091346741e-11,
-        "changed_fields_at_1e_4": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "float32_control_changed_fields_at_1e_4": [
-          99074,
-          99381,
-          99161,
-          99387
-        ],
-        "max_abs_error_in_window_grids": 5.820766091346741e-12,
-        "gaps": 128018,
-        "nonzero_gap_features": 128018,
-        "old_distance_exceeds_3": 5196667,
-        "neural_market_inference": false,
-        "ok": true
-      }
+      "automatic_gpu": false,
+      "recommend_cuda": true
     }
   },
   "review": {
     "purpose": {
-      "status": "interface_checked",
-      "evidence": "完整相对价格和只从存盘向量读指定位置",
-      "remaining": "未验证真实历史记忆"
+      "status": "synthetic_gate_passed",
+      "evidence": "在同一示例协议下隔离漂移与波动",
+      "remaining": "真实语义复用未知"
     },
     "architecture": {
-      "status": "synthetic_only",
-      "evidence": "单个汇总位置，256 维单位向量。独立读取不接触逐根特征",
-      "remaining": "容量与读头能力未知"
+      "status": "synthetic",
+      "evidence": "块内中心化的可学习二阶矩与翻转等变可逆更新",
+      "remaining": "全精度向量无压缩收益"
     },
     "training": {
-      "status": "synthetic_gradients",
-      "evidence": "六项均通过梯度通路检查，未更新参数",
-      "remaining": "任务平衡、配对样本与跨品种学习待验证"
+      "status": "synthetic",
+      "evidence": "同初值和曝光，六项合成训练，附四个重放对照。",
+      "remaining": "实际市场梯度和算力未验证"
     },
     "validation": {
-      "status": "arithmetic_pass",
-      "evidence": "[0, 0, 0, 0] 为开高低收在万分位变化的字段数",
-      "remaining": "未作神经网络重建评测"
+      "status": "synthetic_gate_passed",
+      "evidence": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。",
+      "remaining": "生成器外推未确认"
     },
     "data": {
-      "status": "train_only",
-      "evidence": "校验 39 品种 32,771 个候选，16,778,752 根，旧两项距离超上限 5,196,667 根",
-      "remaining": "未测其他周期或独立留出"
+      "status": "audit",
+      "evidence": "价位按合成四位报价复核，真数据无神经执行。",
+      "remaining": "未动独立留出"
     },
     "engineering": {
       "status": "isolated",
-      "evidence": "9 synthetic tests, guard 73, commit bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
-      "remaining": "无 GPU 训练或模型交付"
+      "evidence": "14 checks, 9ec5a279a4aa7991b0d3f522d15f9caa04e0d479",
+      "remaining": "未提供真实 GPU 脚本或资产"
     }
   },
   "design_rationale": {
-    "data": "不截断价格，窗口内独立定起点，首开外置用于原价。",
-    "architecture": "每窗一个单位向量，无逐根价格或隐藏状态旁路。",
-    "training": "六项只做合成梯度检查。",
-    "evaluation": "先检查输入和读出路径，真实记忆、相似性和迁移另验。"
+    "data": "价位按合成四位报价复核，真数据无神经执行。",
+    "architecture": "块内中心化的可学习二阶矩与翻转等变可逆更新",
+    "training": "同初值和曝光，六项合成训练，附四个重放对照。",
+    "evaluation": "建议进行一次有边界的真实 GPU 科研验证，不自动开训。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -13260,6 +13259,175 @@
       "architecture": "H 保持内容，U 允许重新解释。",
       "training": "候选与对照均保留联合任务，唯一变量是非线性前价格原点。",
       "evaluation": "先判三类变化与单份摘要，再看同条件反例和专用参考。"
+    }
+  },
+  "snapshot_before_reversible_20261217": {
+    "current_iteration": "20261217_relative_embedding_v2_ec81fcd0",
+    "current_iteration_scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+    "current_work_mode": {
+      "mode": "relative_input_single_vector_audit",
+      "training_code": false,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "cpu_audit_only"
+    },
+    "active_phase": "input_interface_verified_only",
+    "active_order": [
+      "retain_previous_releases",
+      "review_real_results_separately_if_supplied"
+    ],
+    "active_training_budget": {
+      "active_cuda": false,
+      "formal_scheduled": false,
+      "real_updates": 0,
+      "synthetic_updates": 0
+    },
+    "current_reference": {
+      "previous_experiment": "experiments/20261217_relative_embedding_v1",
+      "current_experiment": "experiments/20261217_relative_embedding_v2",
+      "release": {
+        "path": "experiments/20261217_relative_embedding_v2/release.json",
+        "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
+      },
+      "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+      "scope": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+      "no_current_scientific_result": true,
+      "audit": {
+        "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
+        "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
+      }
+    },
+    "current_plan": {
+      "status": "input_interface_verified_only",
+      "roadmap_anchor": "relative-embedding",
+      "formal_implementation": false,
+      "plan_locked": true,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "operator": "CPU_arithmetic_synthetic_only",
+      "weight_updates": 0,
+      "protocol": {
+        "input": "log bp gap/body/upper/lower, first gap zero, FP64 through first projection",
+        "anchor": "first open external only for display or roundtrip",
+        "hidden": "two four-head rotary blocks, learned summary, hidden FP32",
+        "output": "one unit 256-vector per window",
+        "readout": "z and range only. No original codes or hidden rows.",
+        "signals": [
+          "content",
+          "delta",
+          "mask",
+          "similarity",
+          "relations",
+          "example"
+        ],
+        "limits": "Synthetic connectivity only. No formal training or model choice."
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261217_relative_embedding_v2/release.json",
+          "sha256": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f"
+        },
+        {
+          "path": "experiments/20261217_relative_embedding_v2/README.md",
+          "sha256": "03b0255cd28d0744efdb422a90d2be9a442d64a745e28c7d866e05afb39e0328"
+        },
+        {
+          "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md",
+          "sha256": "f1f06ada18392d1528e047dc94d10c90365a0ac868c857458869ecdab2ba6858"
+        },
+        {
+          "path": "experiments/20261217_relative_embedding_v2/reports/20261217_input_and_routes/results.json",
+          "sha256": "80adb0eb7b5276271a52acf01a133bd7f7429282c32d2fc3b9197dc393769697"
+        }
+      ],
+      "decision": "完整相对四项在首层前按原库精度可逆。单向量通路和六项反传通过合成检查。未证明模型能力。",
+      "complete": true,
+      "no_automatic_followup": true,
+      "verified_facts": {
+        "stage": 29,
+        "commit": "bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+        "release": "ec81fcd0a1e3f411c6d698a2d4e847a9519076cc0d1b277579d7e8173d510a6f",
+        "operator": "CPU_arithmetic_synthetic_only",
+        "real_weight_updates": 0,
+        "synthetic_weight_updates": 0,
+        "unit_tests": 9,
+        "guard": 73,
+        "holdout": false,
+        "results": {
+          "split": "train",
+          "period": 1,
+          "candidates": 32771,
+          "bars": 16778752,
+          "products": 39,
+          "input_dtype": "float64",
+          "preprojection": "asinh",
+          "anchor": "first_open_float64_external",
+          "max_abs_price_error": 5.820766091346741e-11,
+          "changed_fields_at_1e_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "float32_control_changed_fields_at_1e_4": [
+            99074,
+            99381,
+            99161,
+            99387
+          ],
+          "max_abs_error_in_window_grids": 5.820766091346741e-12,
+          "gaps": 128018,
+          "nonzero_gap_features": 128018,
+          "old_distance_exceeds_3": 5196667,
+          "neural_market_inference": false,
+          "ok": true
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "interface_checked",
+        "evidence": "完整相对价格和只从存盘向量读指定位置",
+        "remaining": "未验证真实历史记忆"
+      },
+      "architecture": {
+        "status": "synthetic_only",
+        "evidence": "单个汇总位置，256 维单位向量。独立读取不接触逐根特征",
+        "remaining": "容量与读头能力未知"
+      },
+      "training": {
+        "status": "synthetic_gradients",
+        "evidence": "六项均通过梯度通路检查，未更新参数",
+        "remaining": "任务平衡、配对样本与跨品种学习待验证"
+      },
+      "validation": {
+        "status": "arithmetic_pass",
+        "evidence": "[0, 0, 0, 0] 为开高低收在万分位变化的字段数",
+        "remaining": "未作神经网络重建评测"
+      },
+      "data": {
+        "status": "train_only",
+        "evidence": "校验 39 品种 32,771 个候选，16,778,752 根，旧两项距离超上限 5,196,667 根",
+        "remaining": "未测其他周期或独立留出"
+      },
+      "engineering": {
+        "status": "isolated",
+        "evidence": "9 synthetic tests, guard 73, commit bd0a5f08bc34fb31fe2f9c85492c671c206d5097",
+        "remaining": "无 GPU 训练或模型交付"
+      }
+    },
+    "execution_gates": [
+      "These audit versions do not train or launch CUDA.",
+      "Prior GPU and companion results keep their original protocol.",
+      "A new real study requires a separate implementation and user execution on AutoDL."
+    ],
+    "design_rationale": {
+      "data": "不截断价格，窗口内独立定起点，首开外置用于原价。",
+      "architecture": "每窗一个单位向量，无逐根价格或隐藏状态旁路。",
+      "training": "六项只做合成梯度检查。",
+      "evaluation": "先检查输入和读出路径，真实记忆、相似性和迁移另验。"
     }
   }
 }

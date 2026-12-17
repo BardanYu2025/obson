@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[完整相对价格与单向量读取](20261217_relative_embedding_v2/README.md)。[精度复核与信息来源](20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md)通过输入检查和合成接口验证。第一次[单精度检查](20261217_relative_embedding_v1/reports/20261217_quote_precision/review.md)未过，记录保留。新目录没有正式训练入口。
+当前为[可逆向量的块内变化研究](20261217_centered_lift_v1/reports/20261217_cpu/review.md)。[互补观察](20261217_reversible_views_v1/reports/20261217_cpu/review.md)、[反射对称](20261217_reflection_memory_v1/reports/20261217_cpu/review.md)、[示例检索](20261217_conditional_match_v1/reports/20261217_cpu/review.md)的失败各自保留。新组达到合成筛选标准，建议真实验证。四个目录均无真实 GPU 训练入口。
+
+此前为[完整相对价格与单向量读取](20261217_relative_embedding_v2/README.md)。[精度复核与信息来源](20261217_relative_embedding_v2/reports/20261217_input_and_routes/review.md)通过输入检查和合成接口验证。第一次[单精度检查](20261217_relative_embedding_v1/reports/20261217_quote_precision/review.md)未过，记录保留。新目录没有正式训练入口。
 
 此前另有[小模型同题与换长度评测](20261216_small_reader_eval_v1/README.md)。冻结主训练不变。补测只读取轻量复核包中已经保存的向量及可核对的历史行情，在本机做算术。两项分别记录，不重训。
 
