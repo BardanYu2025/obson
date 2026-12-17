@@ -1,0 +1,69 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_capacity_readout_gpu_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_growing_history_v1",
+    "commit": "5ea9ff6231258e0cd4ae03148c5b0ea565cc5fc3",
+    "release_sha256": "fb09632301524171ec69325692396ed120edfc4f4c6262ed453891d7f7e62d5c",
+    "impact": "Lock rank A and B plus frozen B-to-C compression, calendar-clustered comparisons, matched and natural turns. Full-length fresh weights only."
+  },
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/delivery.py",
+    "verify_restore": "src/cli.py",
+    "inference": "src/model.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/install.sh",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/matching.py",
+    "src/memory.py",
+    "src/model.py",
+    "src/pack.py",
+    "src/panel.py",
+    "src/prepare.py",
+    "src/questions.py",
+    "src/readout.py",
+    "src/relative.py",
+    "src/statistics.py",
+    "src/train.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/market-source.json",
+    "configs/origin.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz"
+  ]
+}
