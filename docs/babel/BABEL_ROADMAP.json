@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "双种子容量与读取实验已封存。固定 512 根，48 与 512 成对训练，同权重另作 48 维压缩。正式启动须先通过用户的 AutoDL 预检。",
-    "choices_and_limits": "只判断末步开发结果。区分容量效应、同状态换读法、连续辨认和固定法对照。无训练结果、无留出验收。",
+    "current_commitment": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。",
+    "choices_and_limits": "协议修订发生于看到覆盖数后、生成模型分数前。不能追认原口径。保留两套结果和原区间要求。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261217_capacity_readout_gpu_v1_81c65d3e",
+  "current_iteration": "20261217_capacity_readout_gpu_v2_ffe25ba6",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,7 +834,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "双种子容量与读取实验已封存。固定 512 根，48 与 512 成对训练，同权重另作 48 维压缩。正式启动须先通过用户的 AutoDL 预检。",
+  "current_iteration_scope": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。",
   "current_work_mode": {
     "mode": "capacity_readout_gpu_release",
     "training_code": true,
@@ -872,7 +872,7 @@
     "disk_gib_after_cache": 25
   },
   "next_after_active": {
-    "action": "由用户核对同版本离线包，预检通过后正式运行。回传 capacity-review.tar.gz 与 .json，分开备份两个成对权重包。",
+    "action": "用户导入第二版离线补丁，单独预检，取得新回执再决定是否训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -952,20 +952,20 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261217_capacity_readout_gpu_v1",
-    "commit": "cbe9e09a382313b649c537198cf56b907e14dbca",
+    "current_experiment": "experiments/20261217_capacity_readout_gpu_v2",
+    "commit": "72f9ba8442bb1dedf75dcbdb195ddcef03853191",
     "release": {
-      "path": "experiments/20261217_capacity_readout_gpu_v1/release.json",
-      "sha256": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2"
+      "path": "experiments/20261217_capacity_readout_gpu_v2/release.json",
+      "sha256": "ffe25ba64c95513758898841def0be49b5d051cd3d4b967ee84170f26291e4d9"
     },
-    "scope": "双种子容量与读取实验已封存。固定 512 根，48 与 512 成对训练，同权重另作 48 维压缩。正式启动须先通过用户的 AutoDL 预检。",
+    "scope": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。",
     "audit": {
-      "path": "experiments/20261217_capacity_readout_gpu_v1/AUDIT.md",
-      "sha256": "735643b5e3210172cb6e58079ac7aed8bf76fefbdffabd6d83d966f7b396b85d"
+      "path": "experiments/20261217_capacity_readout_gpu_v2/AUDIT.md",
+      "sha256": "4125b903e94d8eb9820615ed18df6db0e25f6edbaf5efe7a936b09adbfb53571"
     },
     "decision": {
-      "path": "experiments/20261217_capacity_readout_gpu_v1/DECISION.md",
-      "sha256": "4b056a3a672a57905e2476356f31d1fdeeb156217b6ae95af384163ba9fed239"
+      "path": "experiments/20261217_capacity_readout_gpu_v2/DECISION.md",
+      "sha256": "1dc1fb3a1cb1568b4be270d56c70762d4df62cdefe9e3de34d638438abcc14ca"
     },
     "no_real_model_result": true
   },
@@ -1428,11 +1428,26 @@
       "status": "await_user_cuda_preflight",
       "review": "experiments/20261217_capacity_readout_gpu_v1/AUDIT.md",
       "implementation": "experiments/20261217_capacity_readout_gpu_v1"
+    },
+    {
+      "stage": 61,
+      "deliverable": "第一版题量权重下反向题有效块数 14.9768，未达 16。未执行试更新或训练。",
+      "status": "stopped_coverage",
+      "review": "experiments/20261217_capacity_readout_gpu_v1/reports/20261217_autodl_coverage/review.md",
+      "implementation": "experiments/20261217_capacity_readout_gpu_v1"
+    },
+    {
+      "stage": 62,
+      "deliverable": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。",
+      "status": "await_user_cuda_preflight",
+      "review": "experiments/20261217_capacity_readout_gpu_v2/reports/20261217_coverage/review.md",
+      "implementation": "experiments/20261217_capacity_readout_gpu_v2"
     }
   ],
   "execution_gates": [
     "Published commit and locked source, verified market and paired addresses, coverage, gradient, disk, clean replay and projected time within budget.",
-    "User preflight receipt and separate launch. No automatic final holdout."
+    "User preflight receipt and separate launch. No automatic final holdout.",
+    "V2 macro score weights for far, profile and opposed before any pilot. V1 raw opposed coverage remains failed."
   ],
   "current_plan": {
     "status": "await_user_cuda_preflight",
@@ -1443,7 +1458,7 @@
     "launch_allowed_now": false,
     "operator": "user_AutoDL_CUDA_only",
     "protocol": {
-      "experiment": "20261217_capacity_readout_gpu_v1",
+      "experiment": "20261217_capacity_readout_gpu_v2",
       "seeds": [
         42,
         43
@@ -1524,100 +1539,117 @@
     },
     "outputs": [
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/release.json",
-        "sha256": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/release.json",
+        "sha256": "ffe25ba64c95513758898841def0be49b5d051cd3d4b967ee84170f26291e4d9"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/README.md",
-        "sha256": "f825d9b47c640ce439e3ee81f35df4d2d13e41f09556465f9bfad0e38faddef1"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/README.md",
+        "sha256": "0bfae356f8a1cc8271699efa269bd5269294d4ecc0916c297dca8ce0c498437b"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/DECISION.md",
-        "sha256": "4b056a3a672a57905e2476356f31d1fdeeb156217b6ae95af384163ba9fed239"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/AUDIT.md",
+        "sha256": "4125b903e94d8eb9820615ed18df6db0e25f6edbaf5efe7a936b09adbfb53571"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/AUDIT.md",
-        "sha256": "735643b5e3210172cb6e58079ac7aed8bf76fefbdffabd6d83d966f7b396b85d"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/DECISION.md",
+        "sha256": "1dc1fb3a1cb1568b4be270d56c70762d4df62cdefe9e3de34d638438abcc14ca"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/configs/addresses.json",
+        "path": "experiments/20261217_capacity_readout_gpu_v2/configs/addresses.json",
         "sha256": "9cc2ee2b898dfe6295472cd28d5840bf562110b2823d80eca6b7e57b10df8138"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/configs/protocol.json",
-        "sha256": "7e34fcb1a4e1ed32366d3014f15739e0938e0f01a4ac0d931204e5388d9fe64a"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/configs/protocol.json",
+        "sha256": "af0a9310484d3f66d8a44d4ee5593ecf52d58cd2fe4a722ab2da2cd7e57a5f87"
       },
       {
-        "path": "experiments/20261217_capacity_readout_gpu_v1/configs/origin.json",
-        "sha256": "0e49336614767e72a2c1eb7db309921d47b493d925b9a833c1d1053897a47772"
+        "path": "experiments/20261217_capacity_readout_gpu_v2/configs/origin.json",
+        "sha256": "950001502cbc841de290be99b4838c227554311053bff4ec7346e695c8a578cf"
+      },
+      {
+        "path": "experiments/20261217_capacity_readout_gpu_v2/reports/20261217_coverage/local-support.json",
+        "sha256": "a60e390ed7c8b701a100abfdf1fd643d04e65a75498f31f203df90bec8c3cc92"
+      },
+      {
+        "path": "experiments/20261217_capacity_readout_gpu_v2/reports/20261217_coverage/review.md",
+        "sha256": "4dde06e88c6a62eb19bc8a16d1b7dc21faf69692fd3cd9b7da0acbce7dc221e3"
       }
     ],
-    "decision": "只判断末步开发结果。区分容量效应、同状态换读法、连续辨认和固定法对照。无训练结果、无留出验收。",
+    "decision": "协议修订发生于看到覆盖数后、生成模型分数前。不能追认原口径。保留两套结果和原区间要求。",
     "complete": false,
     "no_automatic_followup": true,
     "verified_facts": [
       {
-        "stage": 60,
-        "commit": "cbe9e09a382313b649c537198cf56b907e14dbca",
+        "stage": 61,
         "release": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2",
-        "guard": 105,
-        "guard_includes_local_unpublished_draft": true,
-        "tests": 13,
-        "full_synthetic_paired_updates": 2,
-        "raw_cache_rebuild_verified": true,
-        "train_arithmetic_windows": 28528,
-        "train_products": 37,
-        "train_pairs": 3832,
-        "exposures_per_arm": 31872,
-        "exposure_min": 8,
-        "exposure_max": 11,
-        "parameters": 30879504,
-        "encoder": 29683200,
+        "commit": "cbe9e09a382313b649c537198cf56b907e14dbca",
+        "preflight_passed": false,
         "real_updates": 0,
         "real_neural_execution": false,
-        "preflight_passed": false,
         "development_model_scored": false,
-        "final_opened": false
+        "development_coverage_reviewed": true,
+        "final_opened": false,
+        "opposed_questions": 53670,
+        "opposed_raw": 14.976784615331342,
+        "min_effective": 16
+      },
+      {
+        "stage": 62,
+        "release": "ffe25ba64c95513758898841def0be49b5d051cd3d4b967ee84170f26291e4d9",
+        "commit": "72f9ba8442bb1dedf75dcbdb195ddcef03853191",
+        "preflight_passed": false,
+        "real_updates": 0,
+        "real_neural_execution": false,
+        "development_model_scored": false,
+        "development_coverage_reviewed": true,
+        "final_opened": false,
+        "opposed_questions": 53670,
+        "opposed_raw": 14.976784615331342,
+        "min_effective": 16,
+        "guard": 106,
+        "tests": 15,
+        "opposed_macro": 16.371600858030313,
+        "locally_verified_weights": 81
       }
     ]
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "独立时点状态，历史内容和描述共同核验。",
-      "remaining": "未验证通用语义。"
+      "evidence": "评测资格，不改变研究目标。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "九级 512 宽成对模型，全宽合成更新及滑动地址核对。",
-      "remaining": "真实容量效应待测。"
+      "evidence": "同一九级合并编码器。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "按全覆盖轮次配对，七项非零梯度，独立振幅项主干梯度零。",
-      "remaining": "CUDA 预检待执行。"
+      "evidence": "每路仍为 3984 步，未启动。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "原头与独立读取、错配、反向合约与峰谷、固定方法和成组区间。",
-      "remaining": "开发区覆盖和效果待测。"
+      "evidence": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "从原始数据重建缓存并核对摘要，28,528 个训练片段校验。",
-      "remaining": "开发答案未用于本地选择。"
+      "evidence": "原缓存、相同地址，未用模型打分。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     },
     "engineering": {
       "status": "open",
-      "evidence": "合成两种子断点恢复、打包、干净进程复现。",
-      "remaining": "真实设备回执、完整权重及离机备份待核。"
+      "evidence": "独立目录，核对全部时间块的实际评分权重。",
+      "remaining": "真实 CUDA 预检尚待执行。"
     }
   },
   "design_rationale": {
     "data": "每轮覆盖 3832 对，角色交替。",
     "architecture": "九级 512 宽成对模型，全宽合成更新及滑动地址核对。",
     "training": "按全覆盖轮次配对，七项非零梯度，独立振幅项主干梯度零。",
-    "evaluation": "只判断末步开发结果。区分容量效应、同状态换读法、连续辨认和固定法对照。无训练结果、无留出验收。"
+    "evaluation": "第二版预检对方向、振幅、合约反向采用正式评分权重。反向题 16.3716 个有效块。用户须在 AutoDL 重新预检。协议修订发生于看到覆盖数后、生成模型分数前。不能追认原口径。保留两套结果和原区间要求。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -16295,5 +16327,210 @@
       "formal_scheduled": false,
       "real_updates": 0
     }
+  },
+  "snapshot_before_coverage_revision_20261217": {
+    "current_iteration": "20261217_capacity_readout_gpu_v1_81c65d3e",
+    "current_iteration_scope": "双种子容量与读取实验已封存。固定 512 根，48 与 512 成对训练，同权重另作 48 维压缩。正式启动须先通过用户的 AutoDL 预检。",
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "独立时点状态，历史内容和描述共同核验。",
+        "remaining": "未验证通用语义。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "九级 512 宽成对模型，全宽合成更新及滑动地址核对。",
+        "remaining": "真实容量效应待测。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "按全覆盖轮次配对，七项非零梯度，独立振幅项主干梯度零。",
+        "remaining": "CUDA 预检待执行。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "原头与独立读取、错配、反向合约与峰谷、固定方法和成组区间。",
+        "remaining": "开发区覆盖和效果待测。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "从原始数据重建缓存并核对摘要，28,528 个训练片段校验。",
+        "remaining": "开发答案未用于本地选择。"
+      },
+      "engineering": {
+        "status": "open",
+        "evidence": "合成两种子断点恢复、打包、干净进程复现。",
+        "remaining": "真实设备回执、完整权重及离机备份待核。"
+      }
+    },
+    "current_plan": {
+      "status": "await_user_cuda_preflight",
+      "roadmap_anchor": "capacity-readout",
+      "formal_implementation": true,
+      "plan_locked": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "protocol": {
+        "experiment": "20261217_capacity_readout_gpu_v1",
+        "seeds": [
+          42,
+          43
+        ],
+        "width": 512,
+        "heads": 8,
+        "compact": 48,
+        "steps": 3984,
+        "batch": 8,
+        "lr": 0.00025,
+        "warmup": 249,
+        "floor": 0.2,
+        "decay": 0.01,
+        "clip": 1.0,
+        "marks": [
+          0,
+          498,
+          996,
+          1992,
+          2988,
+          3984
+        ],
+        "save_every": 249,
+        "audit_every": 249,
+        "max_gpu_fraction": 0.86,
+        "cap_gib": 26,
+        "free_disk_gib": 25,
+        "budget_hours": 8,
+        "block_days": 28,
+        "min_products": 30,
+        "min_blocks": 20,
+        "resamples": 10000,
+        "ridge": 0.03,
+        "monitor_windows": 512,
+        "evaluation_batch": 32,
+        "gain": 0.03,
+        "guard": 0.02,
+        "stable_gain": 0.02,
+        "alpha": 0.05,
+        "tasks": [
+          "content",
+          "delta",
+          "fill",
+          "same",
+          "private",
+          "peer",
+          "twin",
+          "amplitude_detached"
+        ],
+        "weights": [
+          1.0,
+          0.12,
+          0.3,
+          0.18,
+          0.18,
+          0.12,
+          0.12,
+          0.35
+        ],
+        "basis_seed": 56147,
+        "monitor_seed": 428695,
+        "bootstrap_seed": 561205,
+        "address_counts": {
+          "single": 11214,
+          "turn": 9956,
+          "opposite": 1795,
+          "training": 3832,
+          "calibration": 1373,
+          "turnpairs": 9898
+        },
+        "epochs": 8,
+        "per_epoch": 498,
+        "min_effective": 16,
+        "min_pairs": 500,
+        "min_pair_products": 20,
+        "synthetic_cases": 384,
+        "pilot_steps": 8
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/release.json",
+          "sha256": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/README.md",
+          "sha256": "f825d9b47c640ce439e3ee81f35df4d2d13e41f09556465f9bfad0e38faddef1"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/DECISION.md",
+          "sha256": "4b056a3a672a57905e2476356f31d1fdeeb156217b6ae95af384163ba9fed239"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/AUDIT.md",
+          "sha256": "735643b5e3210172cb6e58079ac7aed8bf76fefbdffabd6d83d966f7b396b85d"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/configs/addresses.json",
+          "sha256": "9cc2ee2b898dfe6295472cd28d5840bf562110b2823d80eca6b7e57b10df8138"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/configs/protocol.json",
+          "sha256": "7e34fcb1a4e1ed32366d3014f15739e0938e0f01a4ac0d931204e5388d9fe64a"
+        },
+        {
+          "path": "experiments/20261217_capacity_readout_gpu_v1/configs/origin.json",
+          "sha256": "0e49336614767e72a2c1eb7db309921d47b493d925b9a833c1d1053897a47772"
+        }
+      ],
+      "decision": "只判断末步开发结果。区分容量效应、同状态换读法、连续辨认和固定法对照。无训练结果、无留出验收。",
+      "complete": false,
+      "no_automatic_followup": true,
+      "verified_facts": [
+        {
+          "stage": 60,
+          "commit": "cbe9e09a382313b649c537198cf56b907e14dbca",
+          "release": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2",
+          "guard": 105,
+          "guard_includes_local_unpublished_draft": true,
+          "tests": 13,
+          "full_synthetic_paired_updates": 2,
+          "raw_cache_rebuild_verified": true,
+          "train_arithmetic_windows": 28528,
+          "train_products": 37,
+          "train_pairs": 3832,
+          "exposures_per_arm": 31872,
+          "exposure_min": 8,
+          "exposure_max": 11,
+          "parameters": 30879504,
+          "encoder": 29683200,
+          "real_updates": 0,
+          "real_neural_execution": false,
+          "preflight_passed": false,
+          "development_model_scored": false,
+          "final_opened": false
+        }
+      ]
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261217_capacity_readout_gpu_v1",
+      "commit": "cbe9e09a382313b649c537198cf56b907e14dbca",
+      "release": {
+        "path": "experiments/20261217_capacity_readout_gpu_v1/release.json",
+        "sha256": "81c65d3e942e74dbdc399789d982fd668bcf09627807d186f42c3de09f7ff7a2"
+      },
+      "scope": "双种子容量与读取实验已封存。固定 512 根，48 与 512 成对训练，同权重另作 48 维压缩。正式启动须先通过用户的 AutoDL 预检。",
+      "audit": {
+        "path": "experiments/20261217_capacity_readout_gpu_v1/AUDIT.md",
+        "sha256": "735643b5e3210172cb6e58079ac7aed8bf76fefbdffabd6d83d966f7b396b85d"
+      },
+      "decision": {
+        "path": "experiments/20261217_capacity_readout_gpu_v1/DECISION.md",
+        "sha256": "4b056a3a672a57905e2476356f31d1fdeeb156217b6ae95af384163ba9fed239"
+      },
+      "no_real_model_result": true
+    },
+    "execution_gates": [
+      "Published commit and locked source, verified market and paired addresses, coverage, gradient, disk, clean replay and projected time within budget.",
+      "User preflight receipt and separate launch. No automatic final holdout."
+    ]
   }
 }

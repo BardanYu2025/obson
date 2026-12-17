@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前为[容量与独立读取 GPU 实验](20261217_capacity_readout_gpu_v1/README.md)。[判据](20261217_capacity_readout_gpu_v1/DECISION.md)与[审计](20261217_capacity_readout_gpu_v1/AUDIT.md)已固定。两个种子各两组，每组 3,984 步。只由用户在 AutoDL 完成预检后单独启动，真实结果待回传。
+[第一版预检](20261217_capacity_readout_gpu_v1/reports/20261217_autodl_coverage/review.md)按原题数权重停止，没有执行任何更新。当前为[容量与独立读取 GPU 实验](20261217_capacity_readout_gpu_v2/README.md)。[判据](20261217_capacity_readout_gpu_v2/DECISION.md)与[审计](20261217_capacity_readout_gpu_v2/AUDIT.md)已固定。两个种子各两组，每组 3,984 步。只由用户在 AutoDL 完成预检后单独启动，真实结果待回传。
 
 前次为[变长与历史地址](20261217_growing_history_v1/reports/20261217_cpu/review.md)、[固定参照复算](20261217_growing_history_v2/reports/20261217_cpu/review.md)和[真实相反顺序资格](20261217_confirmed_turns_v1/reports/20261217_cpu/review.md)。直接变长替换未通过。正式实现暂停，[容量与读取设计](20261217_growing_history_v1/reports/20261217_cpu/gpu.md)只作研究建议，禁止沿用旧命令。
 

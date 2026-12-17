@@ -24,7 +24,7 @@
 
 ## 当前 GPU 实验｜同一份历史，保存空间和读取方式各限制了多少
 
-**2026 年 12 月 17 日。正式代码已封存。下一步由用户在 AutoDL 单独预检，当前没有真实训练结果。** 此前暂停的正式草稿不发布。直接变长方案维持结案。本轮固定 512 根一分钟行情，每根收盘独立产生一个状态。
+**2026 年 12 月 17 日。第一版停在题量覆盖检查，正式训练尚未开始。请用第二版单独预检。** [原预检](../../experiments/20261217_capacity_readout_gpu_v1/reports/20261217_autodl_coverage/review.md)中同期反向题按原始题数的有效块数为 14.98，未达 16。看到题量后，在未产生任何模型分数时修订预检。方向、振幅和反向题按各自正式评分的品种与方向等权计算，反向题为 16.37。两组原始地址、训练预算、阈值和评分方式未变。[逐块复核](../../experiments/20261217_capacity_readout_gpu_v2/reports/20261217_coverage/review.md)只证明新口径可计算，不追认原版，不替代统计区间。 此前暂停的正式草稿不发布。直接变长方案维持结案。本轮固定 512 根一分钟行情，每根收盘独立产生一个状态。
 
 | 想查什么 | 怎么查 | 结果会改变什么 |
 |---|---|---|
@@ -35,7 +35,7 @@
 
 每组 30,879,504 个参数，九级有序合并，每步七项主任务加单独振幅诊断。种子 42 和 43 各训练两组，C 无额外训练。3,832 对训练行情每轮 498 步，整批固定 8 轮，每组 3,984 步，每种子两组共用输入。只看末步。缓存后需 25 GiB 空间。预检根据本卡速度、保存和恢复成本核算 8 小时预算，超限不启动，无墙钟倒计时。数字分别代表代码和训练计划，完成程度以回执为准。
 
-[AutoDL 入口](../../experiments/20261217_capacity_readout_gpu_v1/README.md) · [阈值与结论分叉](../../experiments/20261217_capacity_readout_gpu_v1/DECISION.md) · [逐项审计](../../experiments/20261217_capacity_readout_gpu_v1/AUDIT.md) · [封存清单](../../experiments/20261217_capacity_readout_gpu_v1/release.json)
+[AutoDL 入口](../../experiments/20261217_capacity_readout_gpu_v2/README.md) · [阈值与结论分叉](../../experiments/20261217_capacity_readout_gpu_v2/DECISION.md) · [逐项审计](../../experiments/20261217_capacity_readout_gpu_v2/AUDIT.md) · [封存清单](../../experiments/20261217_capacity_readout_gpu_v2/release.json)
 
 <a name="growing-history"></a>
 
