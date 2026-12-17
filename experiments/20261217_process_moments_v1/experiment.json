@@ -1,0 +1,50 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261217_process_moments_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F03",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261217_reversible_sequence_v2",
+    "commit": "ffe6c5ce928d78471b823575dedcf315693ad4ed",
+    "release_sha256": "dc37db3bce1ec4332465d0773b088e6ab2699b3f3fcdcb5757d1724e81b32b4e",
+    "impact": "One localization, same seeds and ordered initialization. Recovery of signed information and variation read separately. New synthetic queries. No further search."
+  },
+  "operator": "cpu_synthetic_only",
+  "entrypoints": {
+    "evaluate": "src/run.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/sequence.py",
+    "src/probe.py",
+    "src/questions.py",
+    "src/relative.py",
+    "src/synthetic.py",
+    "src/run.py"
+  ],
+  "data_manifests": [
+    "configs/lineage.json"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 896,
+  "real_weight_updates": 0,
+  "synthetic_replay_updates": 896
+}
