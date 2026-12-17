@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-当前为[同一转折跨窗口核对](20261217_boundary_audit_v2/reports/20261217_cpu/review.md)和[全位置分辨率检查](20261217_address_resolution_v1/reports/20261217_cpu/review.md)。原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。 [固定题与入口修复](20261217_boundary_audit_v1/reports/20261217_cpu/review.md)保留，没有重新排队。[GPU 决策卡草案](20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md)不含启动命令。
+当前为[变长与历史地址](20261217_growing_history_v1/reports/20261217_cpu/review.md)、[固定参照复算](20261217_growing_history_v2/reports/20261217_cpu/review.md)和[真实相反顺序资格](20261217_confirmed_turns_v1/reports/20261217_cpu/review.md)。直接变长替换未通过。正式实现暂停，[容量与读取设计](20261217_growing_history_v1/reports/20261217_cpu/gpu.md)只作研究建议，禁止沿用旧命令。
+
+此前为[同一转折跨窗口核对](20261217_boundary_audit_v2/reports/20261217_cpu/review.md)和[全位置分辨率检查](20261217_address_resolution_v1/reports/20261217_cpu/review.md)。原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。 [固定题与入口修复](20261217_boundary_audit_v1/reports/20261217_cpu/review.md)保留，没有重新排队。[GPU 决策卡草案](20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md)不含启动命令。
 
 此前为[逐根记忆与回看](20261217_causal_revisit_v1/reports/20261217_cpu/review.md)、[振幅联合训练](20261217_joint_history_v1/reports/20261217_cpu/review.md)。基础方案值得做一次真实容量验证。每根收盘只交付一个状态，九级合并，不额外回看。振幅共同更新损伤方向，保留作诊断。未发布正式训练入口。 [研究设计](20261217_joint_history_v1/reports/20261217_cpu/gpu.md)不能作为启动命令。
 

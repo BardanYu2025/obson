@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
-    "choices_and_limits": "区分训练期限制、同权重压缩和读头。保留全地址和旧题，无真实训练。",
+    "current_commitment": "直接变长替换未通过。固定地址减少改口，原读头未可靠读出反向峰谷。真实训练区有可用配对。建议一次保存容量与读取诊断，正式 GPU 实现暂停。",
+    "choices_and_limits": "变长与位置分开核对，配对反例和自然误报并列。独立读取不能替换原主判。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261217_address_resolution_v1_f4a71c45",
+  "current_iteration": "20261217_confirmed_turns_v1_58300be4",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,9 +834,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+  "current_iteration_scope": "直接变长替换未通过。固定地址减少改口，原读头未可靠读出反向峰谷。真实训练区有可用配对。建议一次保存容量与读取诊断，正式 GPU 实现暂停。",
   "current_work_mode": {
-    "mode": "causal_rank_resolution_design",
+    "mode": "growing_history_closed_capacity_readout_design",
     "training_code": false,
     "formal_training_code": false,
     "remote_operation": false,
@@ -846,7 +846,7 @@
   },
   "active_phase": "gpu_design_only",
   "active_order": [
-    "lock_full_address_decision_before_separate_cuda_release"
+    "design_only_no_formal_implementation"
   ],
   "active_training_budget": {
     "active_cuda": false,
@@ -854,7 +854,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "独立准备同宽 48 与 512 的训练对照，加入同权重离线压缩读法。冻结资源、校准和稳定性判据后再由用户启动。",
+    "action": "保留满 512 根为统一观察条件。若恢复正式工程，先锁定开发覆盖、共同校准、梯度与恢复检查。用户启动前不执行真实网络。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -934,17 +934,22 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261217_boundary_audit_v2",
-    "support": "experiments/20261217_address_resolution_v1",
-    "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
+    "current_experiment": "experiments/20261217_growing_history_v1",
+    "support": "experiments/20261217_confirmed_turns_v1",
+    "fixed_reference_repair": "experiments/20261217_growing_history_v2",
+    "commit": "5ea9ff6231258e0cd4ae03148c5b0ea565cc5fc3",
     "release": {
-      "path": "experiments/20261217_boundary_audit_v2/release.json",
-      "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
+      "path": "experiments/20261217_growing_history_v1/release.json",
+      "sha256": "fb09632301524171ec69325692396ed120edfc4f4c6262ed453891d7f7e62d5c"
     },
-    "scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+    "scope": "直接变长替换未通过。固定地址减少改口，原读头未可靠读出反向峰谷。真实训练区有可用配对。建议一次保存容量与读取诊断，正式 GPU 实现暂停。",
     "audit": {
-      "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
-      "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
+      "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/review.md",
+      "sha256": "a9deb79d33fab062f386f8d78c238460759e7c9bb56cdb9a43194aa4bd747336"
+    },
+    "gpu_design": {
+      "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/gpu.md",
+      "sha256": "54a3098382b3b55c4302404aaf6fd8c723124821f80a490abe3b93b1ef24d55a"
     },
     "no_real_model_result": true
   },
@@ -1379,186 +1384,222 @@
       "status": "conditional_sensitivity_only",
       "review": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/review.md",
       "implementation": "experiments/20261217_address_resolution_v1"
+    },
+    {
+      "stage": 57,
+      "deliverable": "稳定历史起点和变长训练能否持续读对同一峰谷",
+      "status": "closed_not_replacement",
+      "review": "experiments/20261217_growing_history_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_growing_history_v1"
+    },
+    {
+      "stage": 58,
+      "deliverable": "修正固定余弦参照，复算同向量的读取差异",
+      "status": "corrected_same_decision",
+      "review": "experiments/20261217_growing_history_v2/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_growing_history_v2"
+    },
+    {
+      "stage": 59,
+      "deliverable": "核对真实等幅反向峰谷配对资格",
+      "status": "train_support_only",
+      "review": "experiments/20261217_confirmed_turns_v1/reports/20261217_cpu/review.md",
+      "implementation": "experiments/20261217_confirmed_turns_v1"
     }
   ],
   "execution_gates": [
-    "No previous GPU proposal active. Closed boundary and shift patches, no rereading, detached amplitude only.",
-    "Recheck common support and gradient effects. Require a separate frozen release, resource preflight and user launch. No final holdout."
+    "保留满 512 根为统一观察条件。若恢复正式工程，先锁定开发覆盖、共同校准、梯度与恢复检查。用户启动前不执行真实网络。",
+    "No carryover of growing-history replacement, no automatic run. Check index oracle, time-block precision and class support before interpreting any gains. Stop on failed audit, restoration, identity or resource checks."
   ],
   "current_plan": {
     "status": "gpu_design_only",
-    "roadmap_anchor": "boundary-audit",
+    "roadmap_anchor": "growing-history",
     "formal_implementation": false,
     "plan_locked": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "operator": "CPU_synthetic_and_arithmetic_only",
     "protocol": {
-      "input": "512 per close, 513 paired training, 575 repeated evaluation",
+      "input": "Proposed only. Matched rolling 512, paired 513, stability 575, opposite order 576.",
       "storage": "48 vs 512 with same-weight posthoc PCA 48 diagnostic",
       "training": "Seven shared terms. Detached eighth. No additional bridge or shifted loss.",
-      "evaluation": "225/81/481 legal addresses, repeated turns with shared time clusters and fixed arithmetic"
+      "evaluation": "Same timestamps, genuine matched pairs, 225/81/481 addresses, frozen linear, zero step, swapped states, simple and full controls. No final holdout."
     },
     "outputs": [
       {
-        "path": "experiments/20261217_boundary_audit_v1/release.json",
-        "sha256": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1"
+        "path": "experiments/20261217_growing_history_v1/release.json",
+        "sha256": "fb09632301524171ec69325692396ed120edfc4f4c6262ed453891d7f7e62d5c"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v1/README.md",
-        "sha256": "c8dde36fcf01a0e6ea6ffc3f316c153345fb91b82cabb1b1be76d4bc5f608005"
+        "path": "experiments/20261217_growing_history_v1/README.md",
+        "sha256": "7102b141811f107ea7fdae41e1333379aacf4cc30fc507424934631a2abc5e8c"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/market.json",
-        "sha256": "8f3f4a2d9682c608689c9ea9a789deb0eabbf744b0727f1e922b7b6c647d20ff"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/fixed-62.npz",
+        "sha256": "1ae284587d84b133df458a0ecb2acc16a2f8cfcfc23fec361313c4c26acffc66"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/review.md",
-        "sha256": "fbc73d3891da9470adc6818b55b6785d01b94125357ce0c36e7e7536a56b3233"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/fixed-63.npz",
+        "sha256": "891a076ee3c69182f96e8dfe2c57d257f6f0f74ca47928262053512ead818ba2"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/release.json",
-        "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/gpu.md",
+        "sha256": "54a3098382b3b55c4302404aaf6fd8c723124821f80a490abe3b93b1ef24d55a"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/README.md",
-        "sha256": "71aa5da4fc663e045626c1370e150b286b6127491f0820f064f8551ddd178cf9"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/left-62.npz",
+        "sha256": "14243d05a1d5a10f2965528a07f04585dc68065a9af0c1406e0421940396b32f"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-60.npz",
-        "sha256": "47efe4f3574042479968b27dc7fe99658e376d672124818bc65e9c6e2fcbec01"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/left-63.npz",
+        "sha256": "5973ae9cbc7d5d3a17615b7152287e98d798c525b2c9b8ab2381469958e5daeb"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-61.npz",
-        "sha256": "395d47bc904c851573ba7f92512dd3028df544f0ebf5d60359159150787fee35"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/narrow-62.npz",
+        "sha256": "3775a24d46f53dec831f87c4be347f64fcd9f555abfeded877b65b5f478b46e4"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-60.npz",
-        "sha256": "862b2b578bb101d1bb6bee0b51c937134d74c406c27537a34b9187eb6230ff9f"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/narrow-63.npz",
+        "sha256": "a8fe61715542a947da1a6a9b40ee9238ee01f3ad082208bf19be8e276238aed1"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-61.npz",
-        "sha256": "ad0a8b100a3aaef31a1957af92d3c89337db87cd423c5d9f7defa14e0f0584ad"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/results.json",
+        "sha256": "ce308285613fa1fd2e06983594da68f040e3b2f25d6f88cb2d0045ec22579c9c"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-60.npz",
-        "sha256": "0655961276f9cefa14eef4ca797a0640af2990427913fd85193c7311445fa543"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/review.md",
+        "sha256": "a9deb79d33fab062f386f8d78c238460759e7c9bb56cdb9a43194aa4bd747336"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-61.npz",
-        "sha256": "fd3e2aa5f6c7d2a8575cf4c278d7c0595713c0848db46f9b45f4d3ef51713227"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/right-62.npz",
+        "sha256": "2fb55ff9ec8fbf7d762e730f0f992e77d9cd97775bff7a676bbce9d7c27e6413"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/fixed.npz",
-        "sha256": "783c3139541d1da74279ccc5646fe727052dcb1acb3601efa090a4a4d8342c3c"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/right-63.npz",
+        "sha256": "5d0caf32a9f43129454c4247a0cd7dd8b7230473c7fab276055c01d576b22ae2"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md",
-        "sha256": "3acb443dfd9543918556d4bc252068bf743366f36321dcbb624ed949c0dd6da8"
+        "path": "experiments/20261217_growing_history_v1/reports/20261217_cpu/truth.npz",
+        "sha256": "fa67ba5955c8fe69c14cd5ef58cf638b4b5dfc8f8ed79e62197b9819eefabe30"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/results.json",
-        "sha256": "b50027907fe43f9828b1646c4a56cbb979c1942b7acfd460cfee8a194440aaeb"
+        "path": "experiments/20261217_growing_history_v2/release.json",
+        "sha256": "f8955b4e7340fcf42961d6ebb7c1655af4e2ea1533e52795cc41803e4a09f7ef"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
-        "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
+        "path": "experiments/20261217_growing_history_v2/README.md",
+        "sha256": "717f57226d79babe0fe87b7e914a510aeb228249920286726fcd453b66b963b0"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-60.npz",
-        "sha256": "8a5aa55700e0ee1ec1333c2f8dd4cb71e3e2e2d2c08aed622e87275994c4a73c"
+        "path": "experiments/20261217_growing_history_v2/reports/20261217_cpu/aligned.npz",
+        "sha256": "d9e428008256d37bdb8315a4f8007201652a928ba0fb9f747755f8e2546a091e"
       },
       {
-        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-61.npz",
-        "sha256": "6994f99d8539dc49300113c0c252d6000787807302633c87ea3bc18be0aab83a"
+        "path": "experiments/20261217_growing_history_v2/reports/20261217_cpu/review.json",
+        "sha256": "8755413dd782dd18c2de72a3bd1c9b31c1d989007dffbddb63028fb23816b44d"
       },
       {
-        "path": "experiments/20261217_address_resolution_v1/release.json",
-        "sha256": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c"
+        "path": "experiments/20261217_growing_history_v2/reports/20261217_cpu/review.md",
+        "sha256": "919cc121da035ad75e407afc32fd9268b1c877f3509532968b00d0726aef52fa"
       },
       {
-        "path": "experiments/20261217_address_resolution_v1/README.md",
-        "sha256": "c4b70a0b570df8fbaacc14fe6357af7ed9130dbe129cdc15faf32a8fe9566636"
+        "path": "experiments/20261217_confirmed_turns_v1/release.json",
+        "sha256": "58300be4288e9cf1c10c58ed51b3e27ef874c440560e94ad716b73bcf19bceeb"
       },
       {
-        "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/coverage.json",
-        "sha256": "e4ff417bef583f9a585119d72946d5c003b560f5ebc8b5420a05ce8cf96e6347"
+        "path": "experiments/20261217_confirmed_turns_v1/README.md",
+        "sha256": "3f840aa554d0addf5a34c2cd58d979e8896ccd7598be9f34958a88d4ca2faf9b"
       },
       {
-        "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/review.md",
-        "sha256": "1a90416970e72d67bdcadba348d26774f6b2b13c8103a563f1971be1f67d8bef"
+        "path": "experiments/20261217_confirmed_turns_v1/reports/20261217_cpu/addresses.npz",
+        "sha256": "cc3234916ddc7e82b722bd3cdbe88c5be91cf44cd90e19ffe2621937896dd56a"
+      },
+      {
+        "path": "experiments/20261217_confirmed_turns_v1/reports/20261217_cpu/review.md",
+        "sha256": "a1633240e3c95d241ec6f0c63672c37f6db11fd28af21f41b1dd44ae4af0cf6e"
+      },
+      {
+        "path": "experiments/20261217_confirmed_turns_v1/reports/20261217_cpu/support.json",
+        "sha256": "bad6e18879dcf66189914408d81798466958d066636d6333c49674af7cadb426"
       }
     ],
-    "decision": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+    "decision": "直接变长替换未通过。固定地址减少改口，原读头未可靠读出反向峰谷。真实训练区有可用配对。建议一次保存容量与读取诊断，正式 GPU 实现暂停。",
     "complete": true,
     "no_automatic_followup": true,
     "verified_facts": [
       {
-        "stage": 54,
-        "release": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1",
-        "commit": "0fd9dd49770c32f07ef364d586ce5d87a0f31420",
-        "guard": 98,
-        "tests": 9,
-        "real_updates": 0,
-        "synthetic_updates": 1,
-        "real_neural_execution": false,
-        "final_opened": false,
-        "development_quotes_read": false,
-        "worker_updates": 0,
-        "error": "missing full in evaluate()",
-        "opposite_mde_proxy": 0.03800343653176315
-      },
-      {
-        "stage": 55,
-        "release": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2",
-        "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
-        "guard": 99,
-        "tests": 9,
+        "stage": 57,
+        "release": "fb09632301524171ec69325692396ed120edfc4f4c6262ed453891d7f7e62d5c",
+        "commit": "5ea9ff6231258e0cd4ae03148c5b0ea565cc5fc3",
+        "guard": 102,
+        "guard_includes_local_unpublished_draft": true,
+        "tests": 8,
         "real_updates": 0,
         "synthetic_updates": 4097,
         "real_neural_execution": false,
         "final_opened": false,
         "development_quotes_read": false,
-        "main": {
-          "60_base": 0.014727706920294445,
-          "60_edge": 0.012881329166095436,
-          "60_shift": 0.011934509529180418,
-          "60_both": 0.014753292074863094,
-          "61_base": 0.013694506134521098,
-          "61_edge": 0.01382122424683356,
-          "61_shift": 0.009328319843384988,
-          "61_both": 0.013509602315429265
-        },
-        "decision": "All three alternatives closed. Readout rank bound is specific to affine spike reconstruction.",
-        "cold_fix": "full=False",
-        "full_smoke": 1
+        "four_correct": [
+          3,
+          11
+        ],
+        "needed_per_seed": 20,
+        "full_smoke": 1,
+        "actual_new_bars": [
+          1572864,
+          1051176,
+          1051176,
+          1051176,
+          1572864,
+          1077648,
+          1077648,
+          1077648
+        ],
+        "fixed_reference_exception": "right fixed48 superseded by v2"
       },
       {
-        "stage": 56,
-        "release": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c",
-        "commit": "6a68bf5737d63f868df99394f470aa4bfeb57b4c",
-        "guard": 100,
+        "stage": 58,
+        "release": "f8955b4e7340fcf42961d6ebb7c1655af4e2ea1533e52795cc41803e4a09f7ef",
+        "commit": "aa58123d46a0845ccb6b4c68cfa0d03e914d2547",
+        "guard": 103,
+        "guard_includes_local_unpublished_draft": true,
         "tests": 2,
         "real_updates": 0,
         "synthetic_updates": 0,
         "real_neural_execution": false,
         "final_opened": false,
         "development_quotes_read": false,
-        "proxy_mde": {
-          "far": [
-            0.012014089420412054,
-            0.003443501380696298
-          ],
-          "profile": [
-            0.006360801713643785,
-            0.004159321153626925
-          ],
-          "opposed": [
-            0.03800343653176315,
-            0.00860387799161897
-          ]
-        },
-        "time_clusters": 27
+        "offset": "512-N for unpadded right baseline",
+        "address_checks": 65,
+        "original_predictions_recounted": true,
+        "linear": [
+          58,
+          65
+        ],
+        "pca24": [
+          28,
+          8
+        ]
+      },
+      {
+        "stage": 59,
+        "release": "58300be4288e9cf1c10c58ed51b3e27ef874c440560e94ad716b73bcf19bceeb",
+        "commit": "03eb4dd618ae2bde7ce5e8ad304ce1d34f21b093",
+        "guard": 104,
+        "guard_includes_local_unpublished_draft": true,
+        "tests": 2,
+        "real_updates": 0,
+        "synthetic_updates": 0,
+        "real_neural_execution": false,
+        "final_opened": false,
+        "development_quotes_read": false,
+        "pairs": 10248,
+        "products": 38,
+        "blocks": 88,
+        "max_block": 160,
+        "dev_addresses": 9898,
+        "dev_blocks": 27,
+        "eligible": true
       }
     ],
     "proposed_only": {
@@ -1578,41 +1619,41 @@
   },
   "review": {
     "purpose": {
-      "status": "closed_no_benefit",
-      "evidence": "同一峰谷跨窗联合核对",
-      "remaining": "No real model acceptance"
+      "status": "closed_not_replacement",
+      "evidence": "稳定历史起点和变长训练能否持续读对同一峰谷",
+      "remaining": "无真实模型结论。"
     },
     "architecture": {
-      "status": "limited",
-      "evidence": "Matched nine-level time tree, optional boundary feature and loss translation",
-      "remaining": "No whole-architecture attribution"
+      "status": "checked_within_scope",
+      "evidence": "四组同宽九级有序合并，分别改变可见范围、地址和投影。",
+      "remaining": "单时点状态能否稳定读取待实测。"
     },
     "training": {
-      "status": "no_real_updates",
-      "evidence": "Synthetic only, 4097 updates including temporary checks",
-      "remaining": "No GPU execution"
+      "status": "checked_within_scope",
+      "evidence": "两个种子四组，每组 512 步，七项训练，振幅单独读。",
+      "remaining": "正式实现暂停。"
     },
     "validation": {
-      "status": "conditional_sensitivity_only",
-      "evidence": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
-      "remaining": "Independent market confirmation pending"
+      "status": "checked_within_scope",
+      "evidence": "左右固定参考相同。原主判复现。独立线性读取四问全对 58 和 65 段。训练区 10,248 对，38 个品种，88 个时间块。完整变化对照逐问全对。",
+      "remaining": "开发功效未知。"
     },
     "data": {
-      "status": "verified",
-      "evidence": "Train arithmetic and immutable cache hashes only. No development labels.",
-      "remaining": "No final split"
+      "status": "checked_within_scope",
+      "evidence": "合成对照与真实训练区算术独立，开发只用地址。",
+      "remaining": "最终留出未开启。"
     },
     "engineering": {
-      "status": "guard_passed",
-      "evidence": "Source identity and tests. See isolated reports.",
-      "remaining": "No real model assets"
+      "status": "checked_within_scope",
+      "evidence": "小模型内存恢复及全宽一次合成更新。辅助固定参照用 v2 修正。",
+      "remaining": "无正式 CUDA 发布。"
     }
   },
   "design_rationale": {
-    "data": "原八题不足，按市场时间块核对全位置。",
-    "architecture": "九级因果合并，512 宽，独立估计读出秩限制。",
-    "training": "七项共同更新，振幅只读。两组梯度并不相同。",
-    "evaluation": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。"
+    "data": "训练区 10,248 对，38 个品种，88 个时间块。完整变化对照逐问全对。",
+    "architecture": "保留九级合并和单状态。限制训练时输出与同权重压缩分开。",
+    "training": "七项共同梯度，振幅独立。不用新增网络补救失败的主判。",
+    "evaluation": "直接变长替换未通过。固定地址减少改口，原读头未可靠读出反向峰谷。真实训练区有可用配对。建议一次保存容量与读取诊断，正式 GPU 实现暂停。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -15736,6 +15777,270 @@
     "execution_gates": [
       "No prior GPU proposal is active. Keep revisit off and stop the amplitude loss gradient to the encoder.",
       "Independent real code, resolution checks, preflight and user launch required. No final holdout."
+    ]
+  },
+  "snapshot_before_growing_history_20261217": {
+    "current_iteration": "20261217_address_resolution_v1_f4a71c45",
+    "current_iteration_scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+    "current_plan": {
+      "status": "gpu_design_only",
+      "roadmap_anchor": "boundary-audit",
+      "formal_implementation": false,
+      "plan_locked": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "operator": "CPU_synthetic_and_arithmetic_only",
+      "protocol": {
+        "input": "512 per close, 513 paired training, 575 repeated evaluation",
+        "storage": "48 vs 512 with same-weight posthoc PCA 48 diagnostic",
+        "training": "Seven shared terms. Detached eighth. No additional bridge or shifted loss.",
+        "evaluation": "225/81/481 legal addresses, repeated turns with shared time clusters and fixed arithmetic"
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261217_boundary_audit_v1/release.json",
+          "sha256": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v1/README.md",
+          "sha256": "c8dde36fcf01a0e6ea6ffc3f316c153345fb91b82cabb1b1be76d4bc5f608005"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/market.json",
+          "sha256": "8f3f4a2d9682c608689c9ea9a789deb0eabbf744b0727f1e922b7b6c647d20ff"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v1/reports/20261217_cpu/review.md",
+          "sha256": "fbc73d3891da9470adc6818b55b6785d01b94125357ce0c36e7e7536a56b3233"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/release.json",
+          "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/README.md",
+          "sha256": "71aa5da4fc663e045626c1370e150b286b6127491f0820f064f8551ddd178cf9"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-60.npz",
+          "sha256": "47efe4f3574042479968b27dc7fe99658e376d672124818bc65e9c6e2fcbec01"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/base-61.npz",
+          "sha256": "395d47bc904c851573ba7f92512dd3028df544f0ebf5d60359159150787fee35"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-60.npz",
+          "sha256": "862b2b578bb101d1bb6bee0b51c937134d74c406c27537a34b9187eb6230ff9f"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/both-61.npz",
+          "sha256": "ad0a8b100a3aaef31a1957af92d3c89337db87cd423c5d9f7defa14e0f0584ad"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-60.npz",
+          "sha256": "0655961276f9cefa14eef4ca797a0640af2990427913fd85193c7311445fa543"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/edge-61.npz",
+          "sha256": "fd3e2aa5f6c7d2a8575cf4c278d7c0595713c0848db46f9b45f4d3ef51713227"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/fixed.npz",
+          "sha256": "783c3139541d1da74279ccc5646fe727052dcb1acb3601efa090a4a4d8342c3c"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/gpu.md",
+          "sha256": "3acb443dfd9543918556d4bc252068bf743366f36321dcbb624ed949c0dd6da8"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/results.json",
+          "sha256": "b50027907fe43f9828b1646c4a56cbb979c1942b7acfd460cfee8a194440aaeb"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
+          "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-60.npz",
+          "sha256": "8a5aa55700e0ee1ec1333c2f8dd4cb71e3e2e2d2c08aed622e87275994c4a73c"
+        },
+        {
+          "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/shift-61.npz",
+          "sha256": "6994f99d8539dc49300113c0c252d6000787807302633c87ea3bc18be0aab83a"
+        },
+        {
+          "path": "experiments/20261217_address_resolution_v1/release.json",
+          "sha256": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c"
+        },
+        {
+          "path": "experiments/20261217_address_resolution_v1/README.md",
+          "sha256": "c4b70a0b570df8fbaacc14fe6357af7ed9130dbe129cdc15faf32a8fe9566636"
+        },
+        {
+          "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/coverage.json",
+          "sha256": "e4ff417bef583f9a585119d72946d5c003b560f5ebc8b5420a05ce8cf96e6347"
+        },
+        {
+          "path": "experiments/20261217_address_resolution_v1/reports/20261217_cpu/review.md",
+          "sha256": "1a90416970e72d67bdcadba348d26774f6b2b13c8103a563f1971be1f67d8bef"
+        }
+      ],
+      "decision": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+      "complete": true,
+      "no_automatic_followup": true,
+      "verified_facts": [
+        {
+          "stage": 54,
+          "release": "7fb14a435fdd30cae8cc7f94522d8e13b2b13f0a6e42aceaa5b84a32fdd7cdb1",
+          "commit": "0fd9dd49770c32f07ef364d586ce5d87a0f31420",
+          "guard": 98,
+          "tests": 9,
+          "real_updates": 0,
+          "synthetic_updates": 1,
+          "real_neural_execution": false,
+          "final_opened": false,
+          "development_quotes_read": false,
+          "worker_updates": 0,
+          "error": "missing full in evaluate()",
+          "opposite_mde_proxy": 0.03800343653176315
+        },
+        {
+          "stage": 55,
+          "release": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2",
+          "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
+          "guard": 99,
+          "tests": 9,
+          "real_updates": 0,
+          "synthetic_updates": 4097,
+          "real_neural_execution": false,
+          "final_opened": false,
+          "development_quotes_read": false,
+          "main": {
+            "60_base": 0.014727706920294445,
+            "60_edge": 0.012881329166095436,
+            "60_shift": 0.011934509529180418,
+            "60_both": 0.014753292074863094,
+            "61_base": 0.013694506134521098,
+            "61_edge": 0.01382122424683356,
+            "61_shift": 0.009328319843384988,
+            "61_both": 0.013509602315429265
+          },
+          "decision": "All three alternatives closed. Readout rank bound is specific to affine spike reconstruction.",
+          "cold_fix": "full=False",
+          "full_smoke": 1
+        },
+        {
+          "stage": 56,
+          "release": "f4a71c45d2380659a2c43f7c61f1d60d81fcb9d296689f01aabfa1b830b4c80c",
+          "commit": "6a68bf5737d63f868df99394f470aa4bfeb57b4c",
+          "guard": 100,
+          "tests": 2,
+          "real_updates": 0,
+          "synthetic_updates": 0,
+          "real_neural_execution": false,
+          "final_opened": false,
+          "development_quotes_read": false,
+          "proxy_mde": {
+            "far": [
+              0.012014089420412054,
+              0.003443501380696298
+            ],
+            "profile": [
+              0.006360801713643785,
+              0.004159321153626925
+            ],
+            "opposed": [
+              0.03800343653176315,
+              0.00860387799161897
+            ]
+          },
+          "time_clusters": 27
+        }
+      ],
+      "proposed_only": {
+        "arms": 2,
+        "output_ranks": [
+          48,
+          512
+        ],
+        "posthoc_rank": 48,
+        "width": 512,
+        "seeds": 2,
+        "updates": 1024,
+        "batch_pairs": 8,
+        "locked": false,
+        "executable": false
+      }
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261217_boundary_audit_v2",
+      "support": "experiments/20261217_address_resolution_v1",
+      "commit": "3af7d839da67f9d9cd8b6d58774f1da60e8b35cf",
+      "release": {
+        "path": "experiments/20261217_boundary_audit_v2/release.json",
+        "sha256": "432b9050225f2cbc66aedf2578b62750dabda60adf7e056eefbcf232b89d6fa2"
+      },
+      "scope": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+      "audit": {
+        "path": "experiments/20261217_boundary_audit_v2/reports/20261217_cpu/review.md",
+        "sha256": "46a5948d9c8eb00b02c2d69ec2ec57eb90db0392a807e1112470cda9afe778af"
+      },
+      "no_real_model_result": true
+    },
+    "current_work_mode": {
+      "mode": "causal_rank_resolution_design",
+      "training_code": false,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "cpu_synthetic_and_arithmetic"
+    },
+    "review": {
+      "purpose": {
+        "status": "closed_no_benefit",
+        "evidence": "同一峰谷跨窗联合核对",
+        "remaining": "No real model acceptance"
+      },
+      "architecture": {
+        "status": "limited",
+        "evidence": "Matched nine-level time tree, optional boundary feature and loss translation",
+        "remaining": "No whole-architecture attribution"
+      },
+      "training": {
+        "status": "no_real_updates",
+        "evidence": "Synthetic only, 4097 updates including temporary checks",
+        "remaining": "No GPU execution"
+      },
+      "validation": {
+        "status": "conditional_sensitivity_only",
+        "evidence": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。",
+        "remaining": "Independent market confirmation pending"
+      },
+      "data": {
+        "status": "verified",
+        "evidence": "Train arithmetic and immutable cache hashes only. No development labels.",
+        "remaining": "No final split"
+      },
+      "engineering": {
+        "status": "guard_passed",
+        "evidence": "Source identity and tests. See isolated reports.",
+        "remaining": "No real model assets"
+      }
+    },
+    "design_rationale": {
+      "data": "原八题不足，按市场时间块核对全位置。",
+      "architecture": "九级因果合并，512 宽，独立估计读出秩限制。",
+      "training": "七项共同更新，振幅只读。两组梯度并不相同。",
+      "evaluation": "原小模型未能跨窗稳定辨认峰谷，交界网络和平移损失均关闭。全地址评测通过算术灵敏度筛查，建议一次保存容量验证，尚无正式 GPU 入口。"
+    },
+    "execution_gates": [
+      "No previous GPU proposal active. Closed boundary and shift patches, no rereading, detached amplitude only.",
+      "Recheck common support and gradient effects. Require a separate frozen release, resource preflight and user launch. No final holdout."
+    ],
+    "active_order": [
+      "lock_full_address_decision_before_separate_cuda_release"
     ]
   }
 }
