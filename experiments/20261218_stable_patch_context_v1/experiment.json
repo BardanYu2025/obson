@@ -1,0 +1,49 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261218_stable_patch_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 1024,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "experiment": "20261218_remote_information_v1",
+    "commit": "9031b2344e01a788bf03a5cae3c6c76791bb431d",
+    "release": "4ebd8940bc818bc350464c788139ab87f7b89ded574916de6e0da8b1aa113887",
+    "impact": "Independent synthetic context stress and paired arithmetic only on training split. Do not use market data in neural tests."
+  },
+  "entrypoints": {
+    "arithmetic": "src/market.py",
+    "evaluate": "src/screen.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/artificial.py",
+    "src/encoder.py",
+    "src/market.py",
+    "src/screen.py",
+    "src/source.py"
+  ],
+  "data_manifests": [
+    "configs/design.json",
+    "configs/source.json"
+  ]
+}
