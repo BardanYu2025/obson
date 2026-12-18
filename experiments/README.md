@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-最新为[尺度与移位筛查](20261218_scale_and_shift_v1/reports/20261218_cpu/review.md)和[互补时间观察](20261218_disjoint_clock_v1/reports/20261218_cpu/review.md)。两批均只运行合成网络及训练区算术。首次结构检索未过，单次补验通过研究条件，误报有代价，未超过强固定法。[下一次 GPU 研究建议](20261218_disjoint_clock_v1/reports/20261218_cpu/gpu.md)尚无正式启动入口。
+当前为[互补分钟四组 GPU 训练](20261218_disjoint_clock_gpu_v1/README.md)。用户预检通过后另行启动。双种子四组只比较两项相似度的可见分钟和梯度，检查结构顺序、整窗应用、连续峰谷和非转折误报。[预先判据](20261218_disjoint_clock_gpu_v1/DECISION.md)仅用于机制探索，合约反向题仍未决。
+
+此前为[尺度与移位筛查](20261218_scale_and_shift_v1/reports/20261218_cpu/review.md)和[互补时间观察](20261218_disjoint_clock_v1/reports/20261218_cpu/review.md)。两批均只运行合成网络及训练区算术。首次结构检索未过，单次补验通过研究条件，误报有代价，未超过强固定法。[GPU 研究建议](20261218_disjoint_clock_v1/reports/20261218_cpu/gpu.md)由上述独立实验落实。
 
 此前已完成[历史记忆机制复核](20261217_memory_mechanisms_gpu_v1/reports/20261218_development_fa15a98f/review.md)。两个种子各两组 3,984 步已评测，保留[原判据](20261217_memory_mechanisms_gpu_v1/DECISION.md)。增大保存空间有助于方向和振幅，训练后短折返的独立线性可读性下降，三项均未胜固定法。合约反向题覆盖仍不足。配方结案，无新训练排队，禁止晋升与解封最终留出。完整包备份仍待核验。
 
