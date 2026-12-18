@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-当前为[历史记忆机制探索](20261217_memory_mechanisms_gpu_v1/README.md)。[独立判据](20261217_memory_mechanisms_gpu_v1/DECISION.md)及[审计记录](20261217_memory_mechanisms_gpu_v1/AUDIT.md)已锁定。按[第一版预检](20261217_capacity_readout_gpu_v1/reports/20261217_autodl_coverage/review.md)保留反向覆盖不足，等权统计只作补充。只运行新目录，所有原分数继续计算，禁止晋升。本轮由用户预检后单独启动。
+当前已完成[历史记忆机制复核](20261217_memory_mechanisms_gpu_v1/reports/20261218_development_fa15a98f/review.md)。两个种子各两组 3,984 步已评测，保留[原判据](20261217_memory_mechanisms_gpu_v1/DECISION.md)。增大保存空间有助于方向和振幅，训练后短折返的独立线性可读性下降，三项均未胜固定法。合约反向题覆盖仍不足。配方结案，无新训练排队，禁止晋升与解封最终留出。完整包备份仍待核验。
 
 前次为[变长与历史地址](20261217_growing_history_v1/reports/20261217_cpu/review.md)、[固定参照复算](20261217_growing_history_v2/reports/20261217_cpu/review.md)和[真实相反顺序资格](20261217_confirmed_turns_v1/reports/20261217_cpu/review.md)。直接变长替换未通过。正式实现暂停，[容量与读取设计](20261217_growing_history_v1/reports/20261217_cpu/gpu.md)只作研究建议，禁止沿用旧命令。
 
