@@ -1,0 +1,53 @@
+{
+  "studies": {
+    "20261218_scale_and_shift_v1": {
+      "release": "38cf32042d3976f0f2d428cd2acce5f0c6a9204cd6067877bf5455e45b23041e",
+      "saved": {
+        "71_grid_old.npz": "d6a2b8205394266dc23ab822cb26d49cdc56368033ff162ac044baf4aa3b2448",
+        "71_grid_frame.npz": "7f908567310c062476ad8f4ddbb8fbe64fc95e9faa19c5f853abd81d4db8caff",
+        "71_rolling_old.npz": "e1f0c5a2ea4e8e2fbf3e3b458465b9ec96dba145d01c5b7778be41d0e69365db",
+        "71_rolling_frame.npz": "cebf99dd2b887d9e386b27d24408f0bd9b4aba28a43d417ae9d023c248fd3702",
+        "71_rolling_stop.npz": "b6e738312f1ee3d5e8fe2dea14aae28f22438d81aa48ff670908fb54b3c90b17",
+        "72_grid_old.npz": "b3ddd4db9edd1e548e6e1efa0ea4534cecd5a8be3f281a2b327d510082c035b3",
+        "72_grid_frame.npz": "1b436c45fa9a52d1bae5c8be2537e76e300ef4383c0711d2e3414720aac713fa",
+        "72_rolling_old.npz": "3454bbfd312c92efc2f67c4c3278444c4b5e00b2b13ffab3de7b44b99c3f5ba1",
+        "72_rolling_frame.npz": "5644c13bc7e27ba6e36af42ac54d07c93fef92a524557aaeb6fc90ac217c3c28",
+        "72_rolling_stop.npz": "7230c79fca5db01689f0370c44c0b154b760f5d42ec540d1a5436d9d12f9460b"
+      },
+      "gate": false,
+      "steps": 6400,
+      "records": 10
+    },
+    "20261218_disjoint_clock_v1": {
+      "release": "071d5268b08ba5b0064f6af6ae81c449896a01006fad71355463396a1d437c23",
+      "saved": {
+        "71_prior.npz": "65a269237a3231baacdaa4f60c568b350317f59d74b9cc1ba076d36be6db7682",
+        "71_within.npz": "59e24c0cb85c3fe6a34f6100db371827c8f14bfea229542778ef78c88d56d79b",
+        "71_between.npz": "c5b25cfb53038c812a4d39f80b2380818adbb262b7a8671b5e6f1a22956fb2ab",
+        "71_aligned.npz": "44eeb058291e1b5be31bc9c384f929730f7570eae7fdcc493576ed01f171d1f9",
+        "71_disjoint.npz": "eaa1119b55863f80deb07fee5213f065ddd5db1faf39c1e951c0cf6fa98307c2",
+        "71_stop.npz": "2e850fff9a816ccd9d2c53fba999e923f45508dcefc3044047687ca7fcdd19e7",
+        "72_prior.npz": "946c23fba77cebf26de6c24d4948a2e3e91d5d34615ba68c188bd3ffa7a87a93",
+        "72_within.npz": "62ff9ba02f65932e44d10689f63e4c4ab6492e502853f138804acc02473b2b30",
+        "72_between.npz": "3e192d14eaf0f062a17dc93747cf463b32273914cefd65793d53dd0d28776bd7",
+        "72_aligned.npz": "a39e3f933c894a94a3de4a76a930f9ea608ca459f3d603a718ed9b364a6b2b83",
+        "72_disjoint.npz": "2c0f88f0c826552d6f54a157300ff1825eb963cfa699f60fd7fe916fb430f005",
+        "72_stop.npz": "46b178150e918f70188e7e6989ca0e10274653039d37191d0339cedd224aa584"
+      },
+      "gate": true,
+      "steps": 7680,
+      "records": 12
+    }
+  },
+  "prior_npz_all_matching": true,
+  "storage": "2 KiB FP16, no actual market model inference",
+  "limitations": "synthetic only; no independent inference of live styles, same gate and matched random streams; post hoc order_floor training arithmetic only",
+  "checks": [
+    "verified releases and run arrays",
+    "paired streams",
+    "loss first/last 64",
+    "both states, counts and mean accuracies",
+    "paired process and unequal-duration intervals against prior, aligned and stop",
+    "confirmed loss of stability vs prior"
+  ]
+}

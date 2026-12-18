@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[最新机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[下一次真实验证建议](#disjoint-clock) · [上次机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。模型在定好的保存和读取方式下学习如何表达行情。每轮都要说明哪些含义由设计者指定。
 
@@ -20,9 +20,26 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="disjoint-clock"></a>
+
+## 最新研究｜保住每分钟的变化，能否学出行情的先后顺序
+
+**2026 年 12 月 18 日。建议一次真实 GPU 机制验证。合成筛查已结束，真实训练尚未启动。** 当前只有独立的本地验证实现与研究建议，不能用此前的命令启动新方案。最终留出继续封存。
+
+[两个因素的首次筛查](../../experiments/20261218_scale_and_shift_v1/reports/20261218_cpu/review.md) · [相似度定位结果](../../experiments/20261218_disjoint_clock_v1/reports/20261218_cpu/review.md) · [架构与数学证明](../../experiments/20261218_disjoint_clock_v1/reports/20261218_cpu/proof.md) · [上机设计和停止规则](../../experiments/20261218_disjoint_clock_v1/reports/20261218_cpu/gpu.md)
+
+| 问题 | 目前得到的证据 | 决定 |
+|---|---|---|
+| 短促折返能否得到足够的训练信号（F02、F03） | 逐根误差加全部起点的多尺度均值误差，使等平方和的收盘误差受到的走势惩罚最多相差两倍。固定分组下连续峰谷分提高，平均所有起点时未显示额外增益 | 保留数学保护，检查方向代价。不能把理论界限换算成准确率 |
+| 如何避免旧行情随着窗口移动被重新分组（F11） | 保留 512 个位置，聚合每个位置所在的全部 2、8、32 根区间。内部逐根输出共享同一邻域。第一批合成对照中四项分组比较的连续峰谷分均改善 | 验证边界、平收误报及真实反向配对，单纯稳定不能代替正确 |
+| 一份 embedding 怎样同时回答细节和描述（F02、F05） | 2 KiB 内保存 512 个学习得到的收盘变化及八列各 64 个时间系数。拿走逐根列，合成试验中仍可用独立线性读取早段方向和振幅 | 无输入旁路，读价和结构分开核查。未解决四价无损还原 |
+| 如何验证学习到的相似性（F01、F05） | 原相似度任务拿 14.1% 的合成波动顺序题。两份观察不共用同一分钟，原网络直接比较结构系数得到 65.5% / 67.2%。固定振幅法仍有 85.7%。非转折误报上升 | 双种子过研究线。原配方失败保留。下一步只验证真实增益与代价，不晋升 |
+
+每次更新保留内容重建、向量差值、遮挡、同窗相似、合约独有变化、交叉估计和同期辨认。另有独立振幅观察层。真实训练区算术表明，八选一顺序题仅靠振幅已达 97.7%，只作基础检查。下一步建议考察更局部的先后关系，用原配方、相同可见分钟、互补分钟、截断相似度梯度四组，继续检查同字节固定法、零步、常规全窗与误报。原合约反向保护有效块 14.98，未达 16，禁止据此开放资格。
+
 <a name="capacity-readout"></a>
 
-## 最新结论｜较长走势学到了，滚动后的旧转折仍不可靠
+## 上次真实训练｜较长走势学到了，滚动后的旧转折仍不可靠
 
 **2026 年 12 月 18 日。两种子、两组均已完成开发评测。这份配方结案。** 每次收盘用最近 512 根一分钟 K 线生成一份向量。训练时允许保存 512 个数的 B 比只能保存 48 个数的 A 更能描述一段行情，但两个模型在主要问题上都落后于同存储预算的固定参照。保留固定参照和原有模型资产，不晋升，不开放最终留出，无新训练排队。
 
@@ -37,7 +54,7 @@
 
 [原预检](../../experiments/20261217_capacity_readout_gpu_v1/reports/20261217_autodl_coverage/review.md)的合约反向题有效时间块仍为 14.98，未达 16。[按品种与方向等权的 16.37](../../experiments/20261217_capacity_readout_gpu_v2/reports/20261217_coverage/review.md)只作补充。原保护结论未决。即使只看数值，两项描述和转折稳定性也均未通过与固定法的比较。
 
-**下一步先分清损失和位置的影响。** [复核中的算术反例](../../experiments/20261217_memory_mechanisms_gpu_v1/reports/20261218_development_fa15a98f/loss-arithmetic.json)表明，每个尺度先取平均再等权，会低估某些短折返的代价。九级合并也会随窗口起点改变相邻分组。重新立项前，要能在相同存储条件下区分损失的尺度偏好和分组移位的影响，同时保留固定参照、粗走势和反向题。不得用本次结果另挑读头、种子或步数。原训练已结束，只待核对服务器完成标记及两个完整包的离机回执。
+**该批结束时提出的定位问题，后续已在上文执行。** [复核中的算术反例](../../experiments/20261217_memory_mechanisms_gpu_v1/reports/20261218_development_fa15a98f/loss-arithmetic.json)表明，每个尺度先取平均再等权，会低估某些短折返的代价。九级合并也会随窗口起点改变相邻分组。重新立项前，要能在相同存储条件下区分损失的尺度偏好和分组移位的影响，同时保留固定参照、粗走势和反向题。不得用本次结果另挑读头、种子或步数。原训练已结束，只待核对服务器完成标记及两个完整包的离机回执。
 
 <a name="growing-history"></a>
 
