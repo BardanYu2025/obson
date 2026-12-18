@@ -1,0 +1,81 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261218_disjoint_clock_gpu_v2",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261218_disjoint_clock_gpu_v1",
+    "commit": "57437338ed0ce7b8213b1f8eb99c29e8c1d0f1da",
+    "release_sha256": "1bbd46231c1fbeecd809a162a271e992fb93a1671b1d93f12ce8fd7763e34a0b",
+    "impact": "Supersedes the unstarted eight-epoch package. Keep identical training prefix and endpoints, increase to 24 epochs, replay 14 snapshots after both fits. No checkpoint selection or promotion."
+  },
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/delivery.py",
+    "verify_restore": "src/cli.py",
+    "inference": "src/core.py",
+    "curves": "src/curves.py",
+    "trajectory": "src/trajectory.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/install.sh",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/address.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/core.py",
+    "src/curves.py",
+    "src/dashboard.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/matching.py",
+    "src/order.py",
+    "src/pack.py",
+    "src/panel.py",
+    "src/prepare.py",
+    "src/questions.py",
+    "src/readout.py",
+    "src/relative.py",
+    "src/scope.py",
+    "src/scoring.py",
+    "src/statistics.py",
+    "src/targets.py",
+    "src/train.py",
+    "src/trajectory.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/extra.json",
+    "configs/market-source.json",
+    "configs/origin.json",
+    "configs/original-coverage.json",
+    "configs/prefix.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz"
+  ]
+}
