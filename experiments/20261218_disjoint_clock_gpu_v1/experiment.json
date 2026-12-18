@@ -1,0 +1,75 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261218_disjoint_clock_gpu_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "experiment": "20261218_disjoint_clock_v1",
+    "commit": "91939cf8f52b18dcac5cb47a55c130ee199411f0",
+    "release_sha256": "071d5268b08ba5b0064f6af6ae81c449896a01006fad71355463396a1d437c23",
+    "impact": "Real GPU experiment after synthetic screening. Single candidate, no reused weights. Keep previous coverage shortfall and sealed holdout."
+  },
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "evaluate": "src/evaluate.py",
+    "export": "src/delivery.py",
+    "verify_restore": "src/cli.py",
+    "inference": "src/core.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/install.sh",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/address.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/core.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/matching.py",
+    "src/order.py",
+    "src/pack.py",
+    "src/panel.py",
+    "src/prepare.py",
+    "src/questions.py",
+    "src/readout.py",
+    "src/relative.py",
+    "src/scope.py",
+    "src/scoring.py",
+    "src/statistics.py",
+    "src/targets.py",
+    "src/train.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/extra.json",
+    "configs/market-source.json",
+    "configs/origin.json",
+    "configs/original-coverage.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz"
+  ]
+}
