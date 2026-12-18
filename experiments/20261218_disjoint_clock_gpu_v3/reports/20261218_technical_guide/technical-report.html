@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 线向量怎样记住先后 · Babel 四组对照实验技术报告</title>
+<style>
+:root{--ink:#122c3c;--mut:#496171;--line:#cad9df;--a:#0b706b;--b:#3454a1;--bg:#f1f5f6;--ab:#e7f5f1;--bb:#ecf0fb;--w:#9a531c;--wb:#fff4e6}
+*{box-sizing:border-box}body{margin:0;background:#e3eaec;color:var(--ink);font:15px/1.64 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.sheet{width:794px;min-height:1122px;margin:24px auto;padding:38px 50px 34px;background:white;display:flex;flex-direction:column;break-after:page;box-shadow:0 5px 19px #173e4811;scroll-margin-top:64px}
+.sheet:last-of-type{break-after:auto}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:12px;letter-spacing:.08em;color:var(--mut)}
+header{padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:24px}
+header b{color:var(--a);letter-spacing:.15em}
+footer{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:11.6px;letter-spacing:.03em}
+footer b{font:600 12px 'Menlo',monospace;color:var(--a)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:10px max(14px,calc(50vw - 347px));gap:8px;flex-wrap:wrap}
+nav a,nav button{font:500 13px "PingFang SC",sans-serif;color:#fff;text-decoration:none;padding:4px 5px;background:transparent;border:0;cursor:pointer}nav a:hover,nav button:hover{background:#284b5b}
+h1,h2,h3,h4,p,figure{margin:0}h1,h2{line-height:1.25;letter-spacing:-.025em}h1{font-size:36px}h2{font-size:29px}h3{font-size:18px;line-height:1.45;margin:21px 0 8px}h4{font-size:16px;margin-bottom:4px}
+p+p{margin-top:8px}b,strong{font-weight:600}main{padding-bottom:18px}
+.lead{font-size:16.6px;line-height:1.65;margin:11px 0 18px;color:#304c60}
+.small,figcaption{font-size:13px;color:var(--mut);line-height:1.58}
+figcaption{margin-top:7px} .stamp{color:var(--a);font-size:13.2px;font-weight:600;margin-bottom:6px;letter-spacing:.06em}
+.a{color:var(--a)}.b{color:var(--b)}.w{color:var(--w)}
+.mono,code{font:500 .91em/1.5 "Menlo",monospace;letter-spacing:-.025em;overflow-wrap:anywhere}
+.box,.note,.warn,.math,.choice{background:var(--bg);padding:14px 17px;border-radius:6px}
+.note,.warn{margin-top:15px;border-left:3px solid var(--a);background:var(--ab);border-radius:0;font-size:14.3px}
+.warn{border-left-color:var(--w);background:var(--wb)}
+.math{font:500 16px/1.6 "Times New Roman","PingFang SC",serif;letter-spacing:.025em;margin:10px 0;color:var(--ink)}
+.math small{display:block;font:400 13px/1.58 "PingFang SC",sans-serif;letter-spacing:.015em;margin:4px 0;color:var(--mut)}
+sub,sup{font-size:.7em;line-height:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.duo>div{min-width:0}
+.plate{padding:13px 15px;background:var(--ab);border-top:3px solid var(--a);font-size:14px}
+.plate h4{color:var(--a)}.plate+div{background:var(--bb);border-color:var(--b)}.plate+div h4{color:var(--b)}
+table{width:100%;border-collapse:collapse;line-height:1.54;font-size:14px;text-align:left;margin-top:8px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e9f0f3;font-weight:600;color:#314a58}td:first-child{font-weight:600;white-space:nowrap}
+tr.pick td{background:var(--ab)}.tight td,.tight th{padding:6px 8px}.gap{margin-top:12px}
+.flow{border:1px solid var(--line);border-radius:7px;padding:17px 20px;margin:15px 0}
+.lane{text-align:center;position:relative;background:var(--bg);padding:7px 8px;font-size:14px;line-height:1.5}
+.lane b{font-size:15px}.lane span{color:var(--mut);margin-left:10px;font-size:13px}
+.down{height:21px;display:flex;align-items:center;justify-content:center;color:#5d7988;font-size:17px;line-height:1}
+.break{display:flex;gap:0;overflow:hidden;font-size:14px;text-align:center;font-weight:600;line-height:1.48}
+.break>div{flex:1;background:var(--a);color:white;padding:10px 4px}.break>div+div{background:var(--b)}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:"PingFang SC",sans-serif}
+.tnum{font-family:"Menlo",monospace;font-size:.94em}
+.rail{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}.rail>b{color:var(--a)}
+.lens{padding:12px 14px;background:var(--bg)}
+.clock{display:grid;grid-template-columns:95px repeat(8,1fr);gap:5px;align-items:center;margin:5px 0;font-size:13px}
+.clock span{text-align:center;font-weight:500;padding:3px 0;color:#456275}.clock .off{background:#dfe7ea;color:#526977}.clock .on{background:var(--a);color:white}.clock .inverse{background:var(--b);color:white}
+.btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.btns button{font:500 14px "PingFang SC",sans-serif;border:1px solid var(--line);color:var(--ink);padding:6px 10px;background:white;border-radius:4px;cursor:pointer}
+.btns [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#modeText{font-size:13px;color:var(--mut);margin-top:8px;min-height:22px}
+#mask-demo{margin-top:12px}
+.hideprint{display:block}.showprint{display:none}
+@media print{
+:is(#p3,#p4,#p5,#p6,#p7,#p8) .lead{font-size:16px;margin-bottom:15px;line-height:1.55}
+:is(#p3,#p4,#p5,#p6,#p7,#p8) h3{margin-top:15px;margin-bottom:6px}
+:is(#p3,#p4,#p5,#p6,#p7,#p8) header{margin-bottom:19px}
+:is(#p3,#p4,#p5,#p6,#p7,#p8) .note,:is(#p3,#p4,#p5,#p6,#p7,#p8) .warn{padding:11px 15px;margin-top:12px}
+:is(#p4,#p6,#p7) .rail{padding:8px 0;font-size:14.3px;line-height:1.55}
+:is(#p5,#p7,#p8) td,:is(#p5,#p7,#p8) th{font-size:13.8px;line-height:1.51}
+#p7 .math,#p6 .math{padding:10px 15px}
+#p6 .box{padding:10px 16px}
+#p7 figure svg{margin:auto;width:89%}
+}
+@page{size:A4;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.hideprint{display:none!important}.showprint{display:block}body{background:white}.sheet{width:210mm;height:296.7mm;min-height:0;margin:0;box-shadow:none;break-inside:avoid}.sheet:last-of-type{break-after:auto}}
+@media screen and (max-width:800px){.sheet{width:100%;margin:12px 0;min-height:0;padding:28px 5%}nav{position:static}.sheet{scroll-margin-top:0}h1{font-size:29px}h2{font-size:25px}}
+@media screen and (max-width:560px){body{font-size:15px}.duo{grid-template-columns:1fr;gap:8px}.lead{font-size:15px}header,footer{font-size:10px;letter-spacing:0;gap:8px;flex-wrap:wrap}.flow{padding:10px}.rail{grid-template-columns:1fr;gap:2px}table,.tight{font-size:13px}td,th,.tight td,.tight th{padding:6px 4px;white-space:normal!important}table{table-layout:auto;overflow-wrap:anywhere}td:first-child{min-width:60px}.clock{grid-template-columns:55px repeat(8,1fr);gap:3px;font-size:11px}.clock b{font-size:11px}.math{font-size:15px;overflow-wrap:anywhere}.lane span{display:block;margin-left:0}.break>div{font-size:12px}footer span{overflow-wrap:anywhere}.small,figcaption{font-size:13px}}
+</style></head><body>
+<nav aria-label="技术报告章节"><a href="#p1">总览</a><a href="#p2">输入</a><a href="#p3">读写</a><a href="#p4">四组对照</a><a href="#p5">损失</a><a href="#p6">顺序</a><a href="#p7">峰谷</a><a href="#p8">判定</a><button onclick="window.print()">打印</button></nav>
+<section class="sheet" id="p1"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">01　研究问题　/　技术报告</div><h1>K 线向量怎样记住先后</h1><p class="lead">只保留最近 512 根一分钟 K 线的一份向量，能否看出行情是先跌后涨，还是先涨后跌？这轮让模型从互补的分钟里寻找共同变化，再检查它是否丢掉了局部峰谷。</p>
+<figure><svg viewBox="0 0 652 139" role="img" aria-label="示意走势。两段行情起终点、最高和最低收盘相同，先后相反。"><text x="11" y="18" font-size="15" fill="#0b706b" font-weight="600">片段一　先见低点，末段回落</text><path d="M15 85h293" stroke="#b0c2c9" stroke-dasharray="3,5"/><polyline points="41,85 121,121 201,49 281,76" fill="none" stroke="#0b706b" stroke-width="2.7"/><circle cx="41" cy="85" r="4" fill="#0b706b"/><text x="41" y="75" fill="#203b4d" text-anchor="middle" font-size="13.5">100</text><circle cx="121" cy="121" r="4" fill="#0b706b"/><text x="121" y="138" fill="#203b4d" text-anchor="middle" font-size="13.5">96</text><circle cx="201" cy="49" r="4" fill="#0b706b"/><text x="201" y="39" fill="#203b4d" text-anchor="middle" font-size="13.5">104</text><circle cx="281" cy="76" r="4" fill="#0b706b"/><text x="281" y="66" fill="#203b4d" text-anchor="middle" font-size="13.5">101</text><text x="345" y="18" font-size="15" fill="#3454a1" font-weight="600">片段二　先见高点，末段反弹</text><path d="M349 85h293" stroke="#b0c2c9" stroke-dasharray="3,5"/><polyline points="375,85 455,49 535,121 615,76" fill="none" stroke="#3454a1" stroke-width="2.7"/><circle cx="375" cy="85" r="4" fill="#3454a1"/><text x="375" y="75" fill="#203b4d" text-anchor="middle" font-size="13.5">100</text><circle cx="455" cy="49" r="4" fill="#3454a1"/><text x="455" y="39" fill="#203b4d" text-anchor="middle" font-size="13.5">104</text><circle cx="535" cy="121" r="4" fill="#3454a1"/><text x="535" y="138" fill="#203b4d" text-anchor="middle" font-size="13.5">96</text><circle cx="615" cy="76" r="4" fill="#3454a1"/><text x="615" y="66" fill="#203b4d" text-anchor="middle" font-size="13.5">101</text></svg><figcaption>示意收盘价。只保存首尾和极值，两段完全相同。要区分两种过程，还得保留变化发生的顺序。</figcaption></figure>
+<h3>从一个窗口到一份可查询的记录</h3>
+<div class="flow">
+<div class="lane"><b>单张合约 · 512 根已收盘的一分钟 K 线</b><span>开、高、低、收</span></div>
+<div class="down">↓</div>
+<div class="lane"><b>相对价格与局部上下文</b><span>每根 5 维，汇总为 35 维</span></div>
+<div class="down">↓</div>
+<div class="lane"><b>每个位置使用同一套神经网络</b><span>35 → 24 → 9</span></div>
+<svg viewBox="0 0 650 29" aria-hidden="true"><path d="M325 0v10H163v15m-5 -5 5 5 5 -5 M325 10H487v15m-5 -5 5 5 5 -5" stroke="#597282" fill="none" stroke-width="1.5"/></svg>
+<div class="break"><div>前 512 个数 · 逐根涨跌</div><div>后 512 个数 · 64 × 8 个结构系数</div></div>
+<div class="duo" style="text-align:center;margin-top:9px;font-size:14px"><div class="a">用相邻两个涨跌判断峰谷</div><div class="b">单独看结构能否分清先后</div></div>
+<div class="lane gap"><b>两部分合用</b><span>读出缺口和影线，再用窗首开盘价还原四价</span></div>
+</div>
+<p><b>核心假设</b>　若同品种两张合约的输入能看见同一分钟，模型可能靠那一分钟的共同波动完成匹配。让两侧看不同的分钟，可能促使它学习一段行情如何演变，也可能只学到两边都很活跃。四组对照专门区分这些解释。</p>
+<div class="note"><b>阅读顺序</b>　先看第 2、3 页的写入与读取，第 4、5 页看四组怎样训练，最后三页看如何排除位置偏差、核查转折和判断训练是否充分。本文说明开训前的协议，图中示例均非实训成绩。</div></main><footer><span>研究范围　F01 / F02 / F03 / F05 / F11　　训练代码 fbed3ea</span><b>01 / 08</b></footer></section>
+<section class="sheet" id="p2"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">02　数据与编码器</div><h2>一分钟 K 线怎样变成 35 个输入量</h2><p class="lead">每个窗口只用一张真实月份合约。训练时另找同品种、同一分钟的另一张合约做对照。两张合约分别编码，日常保存一段行情时只需要其中一张。</p>
+<h3>以一根上涨的 K 线为例</h3>
+<div class="box" style="display:grid;grid-template-columns:27% 1fr;gap:15px;align-items:center">
+<svg viewBox="0 0 175 174" role="img" aria-label="示例开100.10，收100.40，最高100.50，最低99.90，前收100.00">
+<path d="M42 17v137" stroke="#086e68" stroke-width="2"/><rect x="24" y="40" width="36" height="69" fill="#0b706b"/><path d="M44 17h31M62 40h13M62 109h13M44 154h31" stroke="#7daaa4"/><path d="M4 132h72" stroke="#9a531c" stroke-dasharray="3 3"/>
+<g fill="#163749" font-size="12.5"><text x="80" y="21">高 100.50</text><text x="80" y="44">收 100.40</text><text x="80" y="113">开 100.10</text><text x="80" y="136" fill="#9a531c">前收 100.00</text><text x="80" y="158">低 99.90</text></g></svg>
+<div><p class="small">先求两个价格之比的自然对数，再乘 10,000，得到对数基点。下表尚未除以品种尺度。</p>
+<table class="tight"><thead><tr><th>字段</th><th>相除的两个价格</th><th>示例值</th></tr></thead><tbody>
+<tr><td>缺口 g</td><td>开盘 ÷ 前收</td><td>10.00</td></tr>
+<tr><td>实体 b</td><td>收盘 ÷ 开盘</td><td>29.93</td></tr>
+<tr><td>上影 u</td><td>最高 ÷ 开收较高者</td><td>9.96</td></tr>
+<tr><td>下影 w</td><td>开收较低者 ÷ 最低</td><td>20.00</td></tr>
+</tbody></table></div></div>
+<p class="gap">这根线的收盘涨跌 <b>r = g + b ≈ 39.92</b> 个对数基点，按未舍入值计算。四项再除以本品种训练窗口平均振幅的中位数。窗首缺口归零。第 5 个量记录这根线是否可见，区分“被遮掉”和“真实不动”。</p>
+<h3>模型从哪里看见前后关系</h3>
+<div class="rail"><b>每根 5 维</b><span>四项相对价格与可见标记。网络不接收原始价位、合约编号、时刻、量仓或技术指标。</span></div>
+<div class="rail"><b>每根 35 维</b><span>对 2、8、32 根三种长度，枚举覆盖当前位置的所有起点。先分别取左半、右半均值，再跨起点平均，边缘补零。原始 5 维加上 3 × 2 × 5 维。</span></div>
+<div class="rail"><b>每根 9 维</b><span>35 维线性映射到 24 维，经过 GELU 激活。再走两层 24 维线性层，中间用 GELU，结果乘 0.25 加回主路，最后线性输出 9 个数。</span></div>
+<p class="gap small">这是一套共享的小型前馈网络，含读头共 2,373 个可训练参数。第 200 根的局部输出最多用到第 169 至 231 根的输入行。长距离信息还要靠下一页的整窗投影。这里没有自注意力、RoPE 或专家路由。</p>
+<div class="note"><b>数据边界</b>　只用 tqdata_2015 的月份合约。补齐栏、无效价、缺失和换月按日历及来源规则隔离。2022 年 10 月前训练，随后三个月校准，2023 至 2024 年做开发评测。最终留出与保留品种封存。</div></main><footer><span>代码　src/relative.py　·　src/panel.py　·　src/core.py</span><b>02 / 08</b></footer></section>
+<section class="sheet" id="p3"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">03　写入与读取</div><h2>只给一个向量，怎样读出第 200 根</h2><p class="lead">设当前窗口从最早到最近依次编号 1 至 512。这里问第 200 根曾发生什么。网络已经看完这 512 根，所以可以用之后收盘的 K 线帮助回忆。</p>
+<div class="duo">
+<div class="plate"><h4>逐根涨跌 d　[512]</h4>取每行输出的第一列。每个数都被要求估计该根相对于前收的涨跌，首根相对于窗首开盘价。它有明确的物理含义。</div>
+<div class="plate"><h4>结构系数 S　[64 × 8]</h4>把另外八列组成 Y。每一列用 64 条固定余弦曲线表达。网络自己学习八列各自写什么，允许保留的时间分量由设计者选定。</div>
+</div>
+<div class="math"><b>写入</b>　S = Qᵀ Y　　 z = 拼接(d, 展平 S)　　 <b>读取</b>　U = Q S
+<small>Q 的形状为 [512, 64]，含常量和前 63 个非恒定余弦分量。Y 为 [512, 8]。z 有 1,024 个 FP16 数，共 2,048 字节。模型参数、品种尺度、窗首价格和定位信息另计。</small></div>
+<p>由于 Q 的列正交，展开得到 U = QQᵀY。沿时间轴只能恢复落在这 64 个分量里的部分。窄而急的折返可能被抹平，所以保留一列逐根涨跌，专门承担高频细节。模型是否真能保住它，要靠第 7 页的题验证。</p>
+<h3>第 200 根的读取路径</h3>
+<div class="box">
+<div class="row" style="gap:14px;text-align:center;line-height:1.55;font-size:14px"><div style="flex:1" class="a"><b>从 d 取出第 200 个数</b><br>1 个估计涨跌</div><b>＋</b><div style="flex:1" class="b"><b>从 U 取出第 200 行</b><br>8 个展开后的结构值</div></div>
+<div class="down">↓</div>
+<div class="lane" style="background:white"><b>9 个输入经过同一个线性读头，得到缺口、上影、下影</b></div>
+</div>
+<p class="gap">先乘回品种尺度，把估计值还原成对数基点。用 c、o、h、l 表示相对窗首开盘价的收、开、高、低。用 u 和 w 表示上下影线。</p>
+<div class="math">c<sub>200</sub> = r<sub>1</sub> + … + r<sub>200</sub>　　　 o<sub>200</sub> = c<sub>200</sub> − r<sub>200</sub> + g<sub>200</sub><br>h<sub>200</sub> = max(o<sub>200</sub>, c<sub>200</sub>) + u<sub>200</sub>　　 l<sub>200</sub> = min(o<sub>200</sub>, c<sub>200</sub>) − w<sub>200</sub>
+<small>每个实际价格 = 窗首开盘价 × exp(对应值 ÷ 10,000)。例如窗首为 100，前 199 根累计涨跌恰好为 0，第 200 根若读准上一页所列变化，就能还原 100.10、100.50、99.90、100.40。</small></div>
+<div class="warn"><b>应用限制</b>　前面任一分钟的涨跌误差都会影响第 200 根的价位。当第 513 根收盘，要用第 2 到 513 根重算一份新向量。若需要第 200 根当时就能使用的状态，必须回到那个时刻取满窗再编码。</div></main><footer><span>代码　src/core.py · Memory.write_state / read　　src/readout.py · direct / price_error</span><b>03 / 08</b></footer></section>
+<section class="sheet" id="p4"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">04　训练样本与四组对照</div><h2>让两边看不到同一分钟，还能互相认出吗</h2><p class="lead">沿用单张合约的窗口，称它为甲。再找同品种、不同交割月的合约乙，要求时间逐分钟对齐。两边价格可以不同，模型要从共同变化中辨认同期行情。</p>
+<h3>先把一对历史变成八份输入</h3>
+<p>取连续 513 根。甲的第 1 至 512 根构成旧窗，第 2 至 513 根构成当前窗。乙取与甲当前窗同期的 512 根。再生成甲的遮挡版 V，以及甲、乙各自的 M 和 N。四组都计算这八份，模型分别编码每份。</p>
+<figure class="gap"><div class="lens">
+<div class="clock"><b>甲 · 完整</b><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="on">8</span></div><div class="clock"><b>原遮挡 V</b><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="off">·</span><span class="off">·</span><span class="off">·</span><span class="off">·</span></div><div class="clock"><b>观察 M</b><span class="on">1</span><span class="off">·</span><span class="off">·</span><span class="on">4</span><span class="on">5</span><span class="off">·</span><span class="off">·</span><span class="on">8</span></div><div class="clock"><b>互补 N</b><span class="off">·</span><span class="inverse">2</span><span class="inverse">3</span><span class="off">·</span><span class="off">·</span><span class="inverse">6</span><span class="inverse">7</span><span class="off">·</span></div>
+</div><figcaption>以 8 根为例，数字表示可见位置，圆点表示隐藏。V 每 8 根随机保留前半或后半。M 每两根随机取一根，N 取另一根。遮住一根时，还会遮住下一根引用该收盘价的开盘缺口。</figcaption></figure>
+<h3>四组只在两项相似度上分开</h3>
+<table><thead><tr><th>组别</th><th>同合约配对</th><th>跨合约配对</th><th>这两项梯度</th></tr></thead><tbody>
+<tr><td>A　原配方</td><td>甲完整 ↔ 甲 V</td><td>甲完整 ↔ 乙完整</td><td>回传</td></tr>
+<tr><td>B　同分钟</td><td>甲 M ↔ 甲 M</td><td>甲 M ↔ 乙 M</td><td>回传</td></tr>
+<tr class="pick"><td>C　互补分钟</td><td>甲 M ↔ 甲 N</td><td>甲 M ↔ 乙 N</td><td>回传</td></tr>
+<tr><td>D　互补截断</td><td>甲 M ↔ 甲 N</td><td>甲 M ↔ 乙 N</td><td>只算分，不回传</td></tr>
+</tbody></table>
+<div class="hideprint lens" id="mask-demo">
+<div class="btns" role="group" aria-label="演示跨合约可见分钟"><b>跨合约演示</b><button aria-pressed="false">A 原配方</button><button aria-pressed="false">B 同分钟</button><button aria-pressed="true">C 互补</button><button aria-pressed="false">D 截断</button></div>
+<div id="mc"><div class="clock"><b>甲</b><span class="on">1</span><span class="off">·</span><span class="off">·</span><span class="on">4</span><span class="on">5</span><span class="off">·</span><span class="off">·</span><span class="on">8</span></div><div class="clock"><b>乙</b><span class="off">·</span><span class="inverse">2</span><span class="inverse">3</span><span class="off">·</span><span class="off">·</span><span class="inverse">6</span><span class="inverse">7</span><span class="off">·</span></div></div><p id="modeText" aria-live="polite">两边各看 4 根，共同可见 0 根。两项相似度都更新编码器。</p></div>
+<div class="rail"><b>C 对 A</b><span>相对原配方，整套改动有没有实际收益？这个比较同时改变了重叠和可见数量。</span></div>
+<div class="rail"><b>C 对 B</b><span>两侧各看 256 根时，互补是否优于重叠？B 的同合约正样本与自身比较，仍要排除同批其他时段，题目难度也随配对方式改变。</span></div>
+<div class="rail"><b>C 对 D</b><span>在观察内容相同时，给两项相似度传回梯度是否有用？这只能估计两项合起来的作用，不能拆出每一项的单独贡献。</span></div>
+<div class="note"><b>公平性</b>　每个种子从同一份新权重复制四份。四组共享每步的样本、合约角色与遮挡，独立维护优化器。评测时每组都答所有题。唯一事先指定的候选是 C。</div></main><footer><span>代码　src/panel.py · raw_batch　　src/core.py · prepare / objective / effective　　src/train.py</span><b>04 / 08</b></footer></section>
+<section class="sheet" id="p5"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">05　多任务训练</div><h2>一次更新，哪些错误会改变向量</h2><p class="lead">每步选同一品种、来自 8 个不同时间块的 8 对行情。每对生成 8 个窗口版本，共 64 份输入。各组独立算完下表的损失，加权求和，做一次反向传播和一次参数更新。</p>
+<table class="tight"><thead><tr><th>损失项</th><th>权重</th><th>怎样出题，怎样计错</th></tr></thead><tbody>
+<tr><td>内容重建</td><td>1.00</td><td>甲、乙完整窗口都参加。60% 看逐根和多种长度的涨跌误差，40% 看缺口、上影和下影的平滑绝对误差。</td></tr>
+<tr><td>相邻窗差值</td><td>0.12</td><td>将甲当前向量减去旧向量，把涨跌差求和，再取 8 个常量系数的差并校正尺度。用这 9 个数线性估计涨跌、缺口、上下影的整窗总量变化。</td></tr>
+<tr><td>遮挡补全</td><td>0.30</td><td>从甲 V 恢复涨跌、缺口和两根影线，只在隐藏位置计平滑绝对误差。可见位置不在这项里重复计分。</td></tr>
+<tr class="pick"><td>同合约相似</td><td>0.18</td><td>从同批 8 个候选里辨认同一段行情，双向计错。</td></tr>
+<tr><td>合约差异</td><td>0.18</td><td>每 32 根的两合约涨跌总量相减，与真实差值比。这样能惩罚把两份不同的波动读成相同的结果。</td></tr>
+<tr><td>同期共同变化</td><td>0.12</td><td>仅用甲的结构估计乙同期每 32 根的涨跌总量，再交换方向。用均方误差，所有区间总量都除以 √32。</td></tr>
+<tr class="pick"><td>跨合约相似</td><td>0.12</td><td>在 8 段乙合约观察中找到与甲同期的那段，反向也要认出。</td></tr>
+<tr><td>独立振幅观察</td><td>0.35</td><td>从结构估计本合约每 32 根的振幅总量。所有组都截断传向编码器的梯度，只训练这个观察用的线性层。</td></tr>
+</tbody></table>
+<h3>相似度训练实际比较什么</h3>
+<p>只取后半结构系数，移除 8 个常量系数，剩下 63 × 8 = 504 维。向量归一化后，两侧两两做内积，除以温度 0.16，得到 8 × 8 的分数表。每行和每列都要求对角线得分相对更高，取两次交叉熵的均值。这里辨认的是配对关系，价格仍按连续数值学习。</p>
+<h3>为何逐根误差不会被长段误差淹没</h3>
+<div class="math">H = I + (1/9) Σ Aₖᵀ Aₖ　　 L<sub>涨跌</sub> = eᵀ H e / (2 tr H)
+<small>e 是 512 个涨跌误差。Aₖ 取长度为 k 的所有滑动均值，k 取 2、4、8 等直到 512 共九种长度。均值矩阵行和为 1，列和不超过 1，故 H 的特征值在 1 到 2 之间。上式按窗口平均。</small></div>
+<div class="note"><b>梯度去向</b>　绿色两项是唯一实验变量。A、B、C 有七项向编码器回传，D 有五项。总损失含八项，不能据此排名。训练没有单独教峰谷标签，转折能力要看能否从估计涨跌里读出。</div></main><footer><span>代码　src/core.py · quadratic / contrast / objective　　src/train.py · update　　configs/protocol.json</span><b>05 / 08</b></footer></section>
+<section class="sheet" id="p6"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">06　评测一　/　结构单独使用</div><h2>拿掉逐根涨跌，怎样判断还记不记得顺序</h2><p class="lead">评测只读向量后半。展开八条结构序列，把 512 根分成 8 段，每段 64 根。对每段问一次，甲乙两张合约按原来的前后配对更像，还是把其中一边交换后更像？</p>
+<figure class="box"><svg viewBox="0 0 654 141" role="img" aria-label="匹配前后半段或交换，两种内积和相减。"><g transform="translate(0,0)">
+<text x="159" y="17" text-anchor="middle" fill="#172f43" font-size="14" font-weight="600">原序　前接前，后接后</text>
+<rect x="42" y="30" width="110" height="32" rx="4" fill="#e1f1ec"/><rect x="167" y="30" width="110" height="32" rx="4" fill="#e9eefb"/><text x="97" y="51" font-size="14" text-anchor="middle" fill="#0b6961">甲 · 前 32 根</text><text x="222" y="51" font-size="14" text-anchor="middle" fill="#3454a1">甲 · 后 32 根</text><rect x="42" y="103" width="110" height="32" rx="4" fill="#e1f1ec"/><rect x="167" y="103" width="110" height="32" rx="4" fill="#e9eefb"/><text x="97" y="124" font-size="14" text-anchor="middle" fill="#0b6961">乙 · 前 32 根</text><text x="222" y="124" font-size="14" text-anchor="middle" fill="#3454a1">乙 · 后 32 根</text>
+<path d="M97 65L97 100M222 65L222 100" fill="none" stroke="#34546b" stroke-width="1.8" /></g><g transform="translate(332,0)">
+<text x="159" y="17" text-anchor="middle" fill="#172f43" font-size="14" font-weight="600">交换　前接后，后接前</text>
+<rect x="42" y="30" width="110" height="32" rx="4" fill="#e1f1ec"/><rect x="167" y="30" width="110" height="32" rx="4" fill="#e9eefb"/><text x="97" y="51" font-size="14" text-anchor="middle" fill="#0b6961">甲 · 前 32 根</text><text x="222" y="51" font-size="14" text-anchor="middle" fill="#3454a1">甲 · 后 32 根</text><rect x="42" y="103" width="110" height="32" rx="4" fill="#e1f1ec"/><rect x="167" y="103" width="110" height="32" rx="4" fill="#e9eefb"/><text x="97" y="124" font-size="14" text-anchor="middle" fill="#0b6961">乙 · 前 32 根</text><text x="222" y="124" font-size="14" text-anchor="middle" fill="#3454a1">乙 · 后 32 根</text>
+<path d="M97 65L222 100M222 65L97 100" fill="none" stroke="#a4652c" stroke-width="1.8" stroke-dasharray="5 4"/></g></svg><figcaption>取每半段可见位置的 8 维均值。交错题里一侧看奇数分钟，另一侧看偶数分钟，再交换角色，各半有 16 个可见值。全窗题两侧都看完整的 32 根。两项都要过关。</figcaption></figure>
+<div class="math">Δ = (甲<sub>后</sub> − 甲<sub>前</sub>) · (乙<sub>后</sub> − 乙<sub>前</sub>)
+<small>这是原序的两个内积之和减去交换后的两个内积之和。Δ 为正记 1 分，为负记 0 分，平局记 0.5 分。先汇总一对行情的 8 段和可见角色，再汇总 1,795 对开发行情。</small></div>
+<p><b>用一个通道算一遍</b>　若甲的前后段均值从 1 变为 3，乙从 2 变为 5，则 Δ = 2 × 3 = 6，原序胜。把乙的两半交换，Δ 变成 −6。这个分数检验双方变化能否对上，无法单独区分共同涨跌、共同振幅和共有的位置特征。</p>
+<h3>为什么原始分到 100% 仍可能没学到行情</h3>
+<p>如果网络每次都在窗首、窗尾给出固定反应，两侧前后差都等于同一个非零向量 v。即使所有价格变化都清零，Δ 仍是正数 v · v。开训前的合成反例中，两个未训练种子的全窗分都达到 100%。</p>
+<div class="rail"><b>同位置相减</b><span>1,710 对行情各有同品种、同 28 日块内的不重叠参照。两侧先减去参照历史同位置的表示再算 Δ，固定加性项抵消。清零反例回到 50% 平局分。</span></div>
+<div class="rail"><b>同钟点错日</b><span>另有 1,547 对可以换成同品种、同开盘分钟的另一天。若换日后仍一样高，可能认出了开盘节奏。错日只做描述性核查。</span></div>
+<div class="rail"><b>简单算法</b><span>把表示换成实体、实体绝对值、振幅、对振幅基点做 log(1+x) 的数值，答同样的题，检查神经网络有没有超出这些直接计算的信号。</span></div>
+<div class="warn"><b>结论上限</b>　“全窗顺序”表示两边看到了完整输入，打分仍按 64 根一段。通过也只支持段内前后能配对，不能证明理解任意排列、形态名称或未来走势。</div></main><footer><span>代码　src/order.py · halves / compare　　src/challenge.py · excess　　src/scoring.py</span><b>06 / 08</b></footer></section>
+<section class="sheet" id="p7"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">07　评测二　/　回到原行情</div><h2>方向读得准，峰谷也能保住吗</h2><p class="lead">沿用第 200 根的例子。第 199、200、201 根收盘若为 100、100.40、100.20，要等第 201 根收盘，才知道第 200 根是峰。</p>
+<figure><svg viewBox="0 0 653 111" role="img" aria-label="峰谷和平坦段的三根收盘示意"><g transform="translate(3,0)"><path d="M14 75h122" stroke="#cddadf" fill="none"/><polyline points="23,68 74,20 125,52" stroke="#08726b" stroke-width="2.5" fill="none"/><circle cx="23" cy="68" r="4" fill="#08726b"/><circle cx="74" cy="20" r="4" fill="#08726b"/><circle cx="125" cy="52" r="4" fill="#08726b"/><text x="75" y="99" fill="#183344" text-anchor="middle" font-size="14">先涨后跌 · 峰</text></g><g transform="translate(168,0)"><path d="M14 75h122" stroke="#cddadf" fill="none"/><polyline points="23,20 74,68 125,36" stroke="#08726b" stroke-width="2.5" fill="none"/><circle cx="23" cy="20" r="4" fill="#08726b"/><circle cx="74" cy="68" r="4" fill="#08726b"/><circle cx="125" cy="36" r="4" fill="#08726b"/><text x="75" y="99" fill="#183344" text-anchor="middle" font-size="14">先跌后涨 · 谷</text></g><g transform="translate(333,0)"><path d="M14 75h122" stroke="#cddadf" fill="none"/><polyline points="23,68 74,36 125,36" stroke="#526c88" stroke-width="2.5" fill="none"/><circle cx="23" cy="68" r="4" fill="#526c88"/><circle cx="74" cy="36" r="4" fill="#526c88"/><circle cx="125" cy="36" r="4" fill="#526c88"/><text x="75" y="99" fill="#183344" text-anchor="middle" font-size="14">一侧持平 · 无</text></g><g transform="translate(498,0)"><path d="M14 75h122" stroke="#cddadf" fill="none"/><polyline points="23,68 74,52 125,20" stroke="#526c88" stroke-width="2.5" fill="none"/><circle cx="23" cy="68" r="4" fill="#526c88"/><circle cx="74" cy="52" r="4" fill="#526c88"/><circle cx="125" cy="20" r="4" fill="#526c88"/><text x="75" y="99" fill="#183344" text-anchor="middle" font-size="14">连续上涨 · 无</text></g></svg><figcaption>转折只读前半的两个相邻涨跌。判别严格看正负，任一侧持平都不算峰谷。真值取原始三根收盘。模型读出的涨跌先保留九位小数，每组沿用同一规则。</figcaption></figure>
+<h3>同一个真实时刻，换个窗口再问一次</h3>
+<p>9,956 段行情，每段 575 根，滑出 64 个满窗。每滑一格，同一根的编号减一。相邻两次都报对同类才算命中，任一次报出就算报出。</p>
+<div class="math">连续 F1 = 2 × 两次都正确的次数 ÷ (真实次数 + 至少一次报出的次数)
+<small>峰与谷分别算后取平均。原题有 25,529 个真实峰谷。另在 44,163 个非转折位置的 64 次观察上算误报率。把峰报成谷单独列出，不与平稳位置的误报混计。</small></div>
+<table class="tight"><thead><tr><th>观察位置</th><th>输入发生了什么</th><th>可以据此判断什么</th></tr></thead><tbody>
+<tr><td>窗口内部</td><td>每段跟踪 7 个位置。441 次相邻比较里，440 次的局部输入相同。</td><td>能否读对峰谷。反复给出相同答案，不能证明长期保持能力。</td></tr>
+<tr><td>刚刚确认</td><td>先从窗口倒数第二根开始，再逐次加入右侧上下文，观察 32 次。</td><td>后来的行情是否改变原判断，新增信息让结果变好还是变坏。</td></tr>
+<tr><td>即将移出</td><td>逐步移走左侧上下文，直到窗口的第二根，仍有前后收盘价可用。</td><td>失去旧上下文后能否读准。两类边界是不同事件，不能相减当遗忘率。</td></tr>
+</tbody></table>
+<h3>另用三种办法核对整体与细节</h3>
+<div class="rail"><b>整份向量</b><span>11,214 个开发窗，检查相隔 31 根的收盘方向、相隔 129 根的两段 47 根平均振幅谁大。另看远中近段、四价误差、首开偏差和负影线比例。</span></div>
+<div class="rail"><b>只读结构</b><span>用独立的 1,373 个校准窗拟合共享线性读头，再测方向与振幅。这个分数含读头的贡献。第 6 页的顺序题完全不拟合读头。</span></div>
+<div class="rail"><b>反向折返</b><span>3,516 对同位置、同幅度、峰谷相反的真实片段，各在两个相邻窗口回答，四问全对才得分。另用直接存储的涨跌作对照，不能把真值替换算成学习成果。</span></div></main><footer><span>代码　src/readout.py　·　src/targets.py　·　src/statistics.py　·　src/challenge.py</span><b>07 / 08</b></footer></section>
+<section class="sheet" id="p8"><header><b>BABEL　/　KLINE EMBEDDING</b><span>机制研究　·　2026.12.18　/　v3</span></header><main><div class="stamp">08　预算与判定</div><h2>训练结束后，怎样决定这条路是否值得保留</h2><p class="lead">种子 42 和 43 各自运行四组，每组 24 轮，每轮 498 步。每路 11,952 步反复使用 3,832 对训练行情。训练量增加了，独立市场时段没有增加。</p>
+<figure class="box" style="padding:13px 16px 10px"><svg viewBox="0 0 654 92" role="img" aria-label="总共十四个测量时点，第八轮是旧预算，第二十四轮是终点"><path d="M22 43H631" fill="none" stroke="#9fb6c0" stroke-width="2"/><circle cx="22" cy="43" r="4" fill="#597184"/><text x="22" y="69" font-size="13" fill="#122c3c" text-anchor="middle">0</text><circle cx="47.3" cy="43" r="4" fill="#597184"/><text x="47.3" y="69" font-size="13" fill="#122c3c" text-anchor="middle">1</text><circle cx="72.6" cy="43" r="4" fill="#597184"/><text x="72.6" y="69" font-size="13" fill="#122c3c" text-anchor="middle">2</text><circle cx="123.2" cy="43" r="4" fill="#597184"/><text x="123.2" y="69" font-size="13" fill="#122c3c" text-anchor="middle">4</text><circle cx="173.8" cy="43" r="4" fill="#597184"/><text x="173.8" y="69" font-size="13" fill="#122c3c" text-anchor="middle">6</text><circle cx="224.4" cy="43" r="6" fill="#0b706b"/><text x="224.4" y="69" font-size="13" fill="#122c3c" text-anchor="middle">8</text><circle cx="275" cy="43" r="4" fill="#597184"/><text x="275" y="69" font-size="13" fill="#122c3c" text-anchor="middle">10</text><circle cx="325.6" cy="43" r="4" fill="#597184"/><text x="325.6" y="69" font-size="13" fill="#122c3c" text-anchor="middle">12</text><circle cx="376.2" cy="43" r="4" fill="#597184"/><text x="376.2" y="69" font-size="13" fill="#122c3c" text-anchor="middle">14</text><circle cx="426.8" cy="43" r="6" fill="#0b706b"/><text x="426.8" y="69" font-size="13" fill="#122c3c" text-anchor="middle">16</text><circle cx="477.40000000000003" cy="43" r="4" fill="#597184"/><text x="477.40000000000003" y="69" font-size="13" fill="#122c3c" text-anchor="middle">18</text><circle cx="528" cy="43" r="6" fill="#0b706b"/><text x="528" y="69" font-size="13" fill="#122c3c" text-anchor="middle">20</text><circle cx="578.6" cy="43" r="4" fill="#597184"/><text x="578.6" y="69" font-size="13" fill="#122c3c" text-anchor="middle">22</text><circle cx="629.2" cy="43" r="6" fill="#0b706b"/><text x="629.2" y="69" font-size="13" fill="#122c3c" text-anchor="middle">24</text><g fill="#0b706b" font-weight="600" font-size="13"><text x="22" y="19">初值</text><text x="224" y="19" text-anchor="middle">原预算</text><text x="476" y="19" text-anchor="middle">两个后期参照</text><text x="637" y="19" text-anchor="end">末步</text></g></svg><figcaption style="margin-top:-6px">横轴为训练轮次。14 个时点统一存权重，两个种子全部训练结束后再重放。固定 AdamW，学习率 0.002，权重衰减 0.01，主干与观察头分别裁剪至 1。前八轮沿用原采样和遮挡顺序。</figcaption></figure>
+<h3>先看第 24 轮的结论，再看中间过程</h3>
+<table class="tight"><thead><tr><th>问题</th><th>两种子须分别满足的主要条件</th></tr></thead><tbody>
+<tr><td>顺序有提高吗</td><td>交错和全窗两题，C 对 A、B 都至少提高 3 个百分点，区间下限为正。对 D 和初值也要有正的下限。交错题胜四种固定算法，两题均胜错日配对。</td></tr>
+<tr><td>依赖固定位置吗</td><td>同位置相减后，两题对 50% 平局线、A、B、D 和初值都要有正的差值下限。同钟点的异日相减分也要超过 50%。</td></tr>
+<tr><td>牺牲了什么</td><td>完整与结构单独读取的早段方向、振幅，以及原题和两类边界的连续 F1，对 A 的差值下限须高于 −2 个百分点。各误报增量上限低于 2 个百分点，真实四问要胜错配。</td></tr>
+</tbody></table>
+<p class="gap small">按相同 28 日市场块配对重采样 10,000 次，形成近似 95% 同时区间。原末步 82 项、原曲线 336 项、补充末步 28 项、补充曲线 252 项各自校正。区间半宽达到 3 个百分点或方差不能估计，保留未决。</p>
+<h3>区分训练不够与方法收益有限</h3>
+<p>比较第 24 轮与第 8、16、20 轮。既看 C 自身，也看 C 对其他组的优势是否扩大。第 16 和 20 轮到末轮的变化要一致。两个种子都提高至少 1 个百分点且区间下限为正，才标记后期仍在提高。误报率下降才算改善。</p>
+<p class="gap">若后期变化区间都严格落在 ±1 个百分点内，且两个种子对同一个必要对照 A 或 B 的末步优势上限都低于 3 个百分点，才支持本预算下增益有限。曲线只解释过程，不选最佳时点。原题和新增题分歧时单列，不能替代原判据。</p>
+<div class="warn"><b>最终边界</b>　原条件和新增检查都满足才支持这组机制。原合约反向题有效时间块为 14.98，低于预设 16。本轮不能据此晋升模型、打开最终留出，或推断预测和交易价值。</div>
+<p class="small gap"><b>复查入口</b>　训练包 e101c0a　/　20261218_disjoint_clock_gpu_v3　/　DECISION.md、AUDIT.md<br>先读 decision.json 的 conclusions.attribution_supported，再核对 curves.html 和 trajectory.json。</p></main><footer><span>代码　src/scoring.py　·　src/challenge.py　·　src/trajectory.py　　协议冻结于训练前</span><b>08 / 08</b></footer></section>
+<script>
+(()=>{const buttons=[...document.querySelectorAll('#mask-demo button')],mc=document.getElementById('mc'),text=document.getElementById('modeText');
+function set(i){const a=i?'10011001':'11111111',b=i>=2?'01100110':a;
+buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)))
+mc.querySelectorAll('.clock').forEach((r,k)=>r.querySelectorAll('span').forEach((s,j)=>{let ok=[a,b][k][j]==='1';s.textContent=ok?String(j+1):'·';s.className=ok?(k?'inverse':'on'):'off'}))
+text.textContent='两边各看 '+(i?4:8)+' 根，共同可见 '+(i>=2?0:i?4:8)+' 根。'+(i==3?'两项相似度只记录分数，其他任务继续更新编码器。':'两项相似度都更新编码器。')}
+buttons.forEach((x,i)=>x.addEventListener('click',()=>set(i)))})();
+</script></body></html>

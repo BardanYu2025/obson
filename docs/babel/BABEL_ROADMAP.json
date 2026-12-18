@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
-    "choices_and_limits": "两种子共用原训练流程，逐步复核输入链和合成梯度。价格变化清零后，两个初值的全窗原始分均为满分，同位置相减后均为平局。原转折题 441 次相邻比较有 440 次局部输入相同。已补两类窗口边界，并保留原题原判据。未运行真实模型。只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+    "current_commitment": "时间与价格关系能否进入可保存的 K 线表示，同时保留逐根细节。仅做数学、合成网络与真实训练区算术。",
+    "choices_and_limits": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261218_disjoint_clock_gpu_v3_release_704b92ba",
+  "current_iteration": "20261218_disjoint_clock_gpu_v3_paused_unstarted",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,65 +834,28 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+  "current_iteration_scope": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。时间与价格关系能否进入可保存的 K 线表示，同时保留逐根细节。仅做数学、合成网络与真实训练区算术。",
   "current_work_mode": {
-    "mode": "released_pending_user_cuda_preflight",
-    "training_code": "experiments/20261218_disjoint_clock_gpu_v3",
-    "formal_training_code": true,
+    "mode": "time_price_local_research",
+    "training_code": null,
+    "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "released_pending_user_cuda_preflight",
+  "active_phase": "time_price_local_research",
   "active_order": [
-    "user_offline_import",
-    "user_cuda_preflight",
-    "separate_user_run_after_receipt",
-    "review_last_step_and_offsite_receipts"
+    "geometry_and_readout_screen",
+    "review_no_automatic_training"
   ],
   "active_training_budget": {
-    "active_cuda": false,
-    "formal_scheduled": false,
     "real_updates": 0,
-    "seeds": [
-      42,
-      43
-    ],
-    "arms": [
-      "prior",
-      "aligned",
-      "disjoint",
-      "stop"
-    ],
-    "steps_per_arm": 11952,
-    "epochs": 24,
-    "curve_marks": [
-      0,
-      498,
-      996,
-      1992,
-      2988,
-      3984,
-      4980,
-      5976,
-      6972,
-      7968,
-      8964,
-      9960,
-      10956,
-      11952
-    ],
-    "batch": 8,
-    "total_planned_model_updates": 95616,
-    "preflight_steps": 16,
-    "preflight_cold_next": 17,
-    "forecast_cap_hours": 6,
-    "wall_deadline": false,
-    "allocator_cap_gib": 20
+    "active_cuda": false,
+    "formal_scheduled": false
   },
   "next_after_active": {
-    "action": "按第 24 轮原判据结案，另列同位置相减和窗口边界结果，核对完整包离机回执。",
+    "action": "独立判定二维注意力和多任务的上机研究价值，禁止自动训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -990,39 +953,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
-    "commit": "fbed3ea2da0a40dff53eb49a7d9cde79b4515195",
+    "paused_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
     "release": {
       "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
       "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
     },
-    "scope": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
-    "review": {
-      "path": "experiments/20261218_disjoint_clock_gpu_v3/AUDIT.md",
-      "sha256": "eaed475886baf992485ed7ce27792ecdc1ca8591f406ded80a5cb3b35820162a"
-    },
-    "curve_schedule": [
-      0,
-      498,
-      996,
-      1992,
-      2988,
-      3984,
-      4980,
-      5976,
-      6972,
-      7968,
-      8964,
-      9960,
-      10956,
-      11952
-    ],
-    "decision": {
-      "path": "experiments/20261218_disjoint_clock_gpu_v3/DECISION.md",
-      "sha256": "502193c756db76dbc5d4b6cd089ca2150b061a7dab358288a9b5ced544e5d53d"
-    },
-    "predecessor": "experiments/20261218_disjoint_clock_gpu_v2",
-    "no_real_model_result": true
+    "status": "paused_by_user_unstarted"
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -1547,197 +1483,55 @@
     {
       "stage": 69,
       "deliverable": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
-      "status": "released_pending_user_cuda_preflight",
+      "status": "paused_by_user_unstarted",
       "review": "experiments/20261218_disjoint_clock_gpu_v3/AUDIT.md",
       "implementation": "experiments/20261218_disjoint_clock_gpu_v3"
     }
   ],
-  "execution_gates": "只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+  "execution_gates": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。时间与价格关系能否进入可保存的 K 线表示，同时保留逐根细节。仅做数学、合成网络与真实训练区算术。",
   "current_plan": {
-    "status": "released_pending_user_cuda_preflight",
-    "roadmap_anchor": "clock-gpu",
-    "formal_implementation": true,
-    "plan_locked": false,
-    "protocol_locked": true,
-    "preflight_allowed": true,
+    "status": "local_research",
+    "roadmap_anchor": "time-price-research",
+    "formal_implementation": false,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
-    "operator": "user_AutoDL_CUDA_only",
-    "outputs": [
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
-        "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/experiment.json",
-        "sha256": "ced5280a5a882fff56e06b058b53d36cf578acc93dfa4b615daee183fb0ef889"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/README.md",
-        "sha256": "9a3ea9ba968a534ce172099ff82ff9f78a5de8960ac0b366d0e6e8f4017ce93e"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/DECISION.md",
-        "sha256": "502193c756db76dbc5d4b6cd089ca2150b061a7dab358288a9b5ced544e5d53d"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/AUDIT.md",
-        "sha256": "eaed475886baf992485ed7ce27792ecdc1ca8591f406ded80a5cb3b35820162a"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/origin.json",
-        "sha256": "482849e307b29456ea1fcb02a1b45769c9b3cfca1b7f07763d22cf65712e0a63"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/protocol.json",
-        "sha256": "623b37e5d4ee79f4b9cab556ce44a30b2ac55987443682c73453d9af548902da"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/challenge.json",
-        "sha256": "e6d5835ccf7a67936815d07ba5958743f715ee0c143cae1047b9e861fd6510d2"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/compare.json",
-        "sha256": "8cba90fa5d7a14ee3835faa4ec711b754c93df211eb68abdca613a126cd0f0c2"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/edge-arithmetic.json",
-        "sha256": "7ed70e0e6fa1998ff643a592bf2907e2a04b9fca6ed590516354b5abc3699659"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/gradient.json",
-        "sha256": "4c5ff69db580f33ca261d4e93e5f28ca0eaedfabba962562c8dd32f76c078dd7"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/inputs.json",
-        "sha256": "8a2ba5a07318cf65e317498ee0cb4a0cb120c0aac3abc9ac3f43d96b35fe59a0"
-      },
-      {
-        "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/witness.json",
-        "sha256": "56bb92c9d6031aedff03c38ab2f592691e7a3175cfd81d1294e527fbe8cb1951"
-      }
-    ],
-    "decision": "只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
-    "complete": false,
     "no_automatic_followup": true,
-    "verified_facts": [
-      {
-        "stage": 69,
-        "experiment": "20261218_disjoint_clock_gpu_v3",
-        "commit": "fbed3ea2da0a40dff53eb49a7d9cde79b4515195",
-        "release": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330",
-        "real_updates": 0,
-        "real_model_executed": false,
-        "tests_passed": 25,
-        "prior_training_unchanged": true,
-        "seeds": [
-          42,
-          43
-        ],
-        "arms": [
-          "prior",
-          "aligned",
-          "disjoint",
-          "stop"
-        ],
-        "steps_per_arm": 11952,
-        "epochs": 24,
-        "marks": [
-          0,
-          498,
-          996,
-          1992,
-          2988,
-          3984,
-          4980,
-          5976,
-          6972,
-          7968,
-          8964,
-          9960,
-          10956,
-          11952
-        ],
-        "synthetic_24_epoch_smoke_steps": 48,
-        "exact_arrays_per_rehearsal": [
-          432,
-          432
-        ],
-        "original_comparisons": [
-          82,
-          336
-        ],
-        "additional_comparisons": [
-          28,
-          252
-        ],
-        "zero_return_full": [
-          1.0,
-          1.0
-        ],
-        "controlled_zero_return": [
-          0.5,
-          0.5
-        ],
-        "within_block_pairs": 1710,
-        "unchanged_receptive_field": 440,
-        "adjacent_comparisons": 441,
-        "checked_turn_addresses": 5734656,
-        "turn_address_mismatches": 0
-      }
-    ],
-    "implementation": "experiments/20261218_disjoint_clock_gpu_v3",
-    "execution": "pending_cuda_preflight",
-    "conclusion": "两种子共用原训练流程，逐步复核输入链和合成梯度。价格变化清零后，两个初值的全窗原始分均为满分，同位置相减后均为平局。原转折题 441 次相邻比较有 440 次局部输入相同。已补两类窗口边界，并保留原题原判据。未运行真实模型。",
-    "next_task_ids": [
-      "F01",
-      "F02",
-      "F03",
-      "F05",
-      "F11"
-    ],
-    "mandate": {
-      "promotion_allowed": false,
-      "final_opened": false,
-      "opposed_protection": "unresolved"
-    }
+    "decision": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。"
   },
   "review": {
     "purpose": {
-      "status": "pass_for_scope",
-      "evidence": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
-      "remaining": "仅限机制，禁止晋升。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     },
     "architecture": {
-      "status": "pass_for_scope",
-      "evidence": "逐根结构与价格输出保持不变。用输入半径 31 根复核相邻窗口。",
-      "remaining": "同位置相减只能消除固定的加性影响。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     },
     "training": {
-      "status": "pass_for_scope",
-      "evidence": "同种子四组同初值、数据和 11,952 步预算。合成检查逐张量比对梯度，交换四组顺序后两种子各 12 步模型与优化器一致。",
-      "remaining": "目标 GPU 上的数值和耗时待核。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     },
     "validation": {
-      "status": "pass_for_scope",
-      "evidence": "两套合成演练各 432 个原数组及原判定、轨迹一致。补充空价格变化与边界验证。",
-      "remaining": "新增和原有区间分开解释，不预设会通过。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     },
     "data": {
-      "status": "pass_for_scope",
-      "evidence": "两种子全程输入链及 5,734,656 个真实报价位置已核对。",
-      "remaining": "服务器需验证缓存。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     },
     "engineering": {
-      "status": "pass_for_scope",
-      "evidence": "独立发布，25 项 CPU 测试、隔离检查通过，重放缩小版 14 点曲线。",
-      "remaining": "待用户预检、真实训练与离机回执。"
+      "status": "paused_unstarted",
+      "evidence": "用户在开训前暂停四组实验。保留封存入口和全部判据，不排队、不作为新研究前置。",
+      "remaining": "没有真实训练与模型结果。"
     }
   },
   "design_rationale": {
-    "data": "同期同品种不同月份的 512 根闭合分钟，训练尺度，绝对时点共享。",
-    "architecture": "逐根共享网络产生 512 个预测涨跌与 64×8 个结构系数。顺序测试只读结构。",
-    "training": "同初值、同视图和同预算。两项相似度在原观察、同分钟、互补和互补截断之间比较。",
-    "evaluation": "保留原 82 项末步比较与 336 项曲线比较。新增同位置相减与窗口边界的 28 项末步比较和 252 项曲线比较，分别校正。原条件和新增条件都成立才支持机制归因。"
+    "research": "时间与价格关系能否进入可保存的 K 线表示，同时保留逐根细节。仅做数学、合成网络与真实训练区算术。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -19235,6 +19029,448 @@
       },
       "current_commitment": "在四组相似度对照中，将同样的前八轮延长到二十四轮，用已冻结的学习曲线区分训练不足、能力取舍和有限收益。",
       "choices_and_limits": "第 8 轮以及完整训练输入校验已完成。四组通过 14 个测量时点的合成演练。未运行真实模型。原合约反向有效块 14.98 仍低于 16。正式代码已封存，由用户在 AutoDL 单独预检。计划核验与六小时估算通过后另行启动。只做开发机制探索，禁止模型晋升和开启最终留出。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_time_price_20261218": {
+    "current_iteration": "20261218_disjoint_clock_gpu_v3_technical_guide_9c30adb6",
+    "current_iteration_scope": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+    "current_work_mode": {
+      "mode": "released_pending_user_cuda_preflight",
+      "training_code": "experiments/20261218_disjoint_clock_gpu_v3",
+      "formal_training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "active_phase": "released_pending_user_cuda_preflight",
+    "active_order": [
+      "user_offline_import",
+      "user_cuda_preflight",
+      "separate_user_run_after_receipt",
+      "review_last_step_and_offsite_receipts"
+    ],
+    "active_training_budget": {
+      "active_cuda": false,
+      "formal_scheduled": false,
+      "real_updates": 0,
+      "seeds": [
+        42,
+        43
+      ],
+      "arms": [
+        "prior",
+        "aligned",
+        "disjoint",
+        "stop"
+      ],
+      "steps_per_arm": 11952,
+      "epochs": 24,
+      "curve_marks": [
+        0,
+        498,
+        996,
+        1992,
+        2988,
+        3984,
+        4980,
+        5976,
+        6972,
+        7968,
+        8964,
+        9960,
+        10956,
+        11952
+      ],
+      "batch": 8,
+      "total_planned_model_updates": 95616,
+      "preflight_steps": 16,
+      "preflight_cold_next": 17,
+      "forecast_cap_hours": 6,
+      "wall_deadline": false,
+      "allocator_cap_gib": 20
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
+      "commit": "fbed3ea2da0a40dff53eb49a7d9cde79b4515195",
+      "release": {
+        "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
+        "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
+      },
+      "scope": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
+      "review": {
+        "path": "experiments/20261218_disjoint_clock_gpu_v3/AUDIT.md",
+        "sha256": "eaed475886baf992485ed7ce27792ecdc1ca8591f406ded80a5cb3b35820162a"
+      },
+      "curve_schedule": [
+        0,
+        498,
+        996,
+        1992,
+        2988,
+        3984,
+        4980,
+        5976,
+        6972,
+        7968,
+        8964,
+        9960,
+        10956,
+        11952
+      ],
+      "decision": {
+        "path": "experiments/20261218_disjoint_clock_gpu_v3/DECISION.md",
+        "sha256": "502193c756db76dbc5d4b6cd089ca2150b061a7dab358288a9b5ced544e5d53d"
+      },
+      "predecessor": "experiments/20261218_disjoint_clock_gpu_v2",
+      "no_real_model_result": true,
+      "technical_guide": {
+        "title": "K 线向量怎样记住先后",
+        "artifacts": [
+          {
+            "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_technical_guide/technical-report.pdf",
+            "sha256": "9c30adb6655ac782c5567ec894808e102e1d58845bcf72e4d25406fe4fb7fcf3"
+          },
+          {
+            "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_technical_guide/technical-report.html",
+            "sha256": "656b9248b2392c57baa1b2614223076f99e69b491634fb4cba1cb022b522ddc4"
+          }
+        ],
+        "training_bundle_commit": "e101c0a8a3a032e9dec9b27c4868c3e675c8c3f8",
+        "status": "documentation_only"
+      }
+    },
+    "execution_gates": "只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+    "current_plan": {
+      "status": "released_pending_user_cuda_preflight",
+      "roadmap_anchor": "clock-gpu",
+      "formal_implementation": true,
+      "plan_locked": false,
+      "protocol_locked": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "outputs": [
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
+          "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/experiment.json",
+          "sha256": "ced5280a5a882fff56e06b058b53d36cf578acc93dfa4b615daee183fb0ef889"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/README.md",
+          "sha256": "9a3ea9ba968a534ce172099ff82ff9f78a5de8960ac0b366d0e6e8f4017ce93e"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/DECISION.md",
+          "sha256": "502193c756db76dbc5d4b6cd089ca2150b061a7dab358288a9b5ced544e5d53d"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/AUDIT.md",
+          "sha256": "eaed475886baf992485ed7ce27792ecdc1ca8591f406ded80a5cb3b35820162a"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/origin.json",
+          "sha256": "482849e307b29456ea1fcb02a1b45769c9b3cfca1b7f07763d22cf65712e0a63"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/protocol.json",
+          "sha256": "623b37e5d4ee79f4b9cab556ce44a30b2ac55987443682c73453d9af548902da"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/configs/challenge.json",
+          "sha256": "e6d5835ccf7a67936815d07ba5958743f715ee0c143cae1047b9e861fd6510d2"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/compare.json",
+          "sha256": "8cba90fa5d7a14ee3835faa4ec711b754c93df211eb68abdca613a126cd0f0c2"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/edge-arithmetic.json",
+          "sha256": "7ed70e0e6fa1998ff643a592bf2907e2a04b9fca6ed590516354b5abc3699659"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/gradient.json",
+          "sha256": "4c5ff69db580f33ca261d4e93e5f28ca0eaedfabba962562c8dd32f76c078dd7"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/inputs.json",
+          "sha256": "8a2ba5a07318cf65e317498ee0cb4a0cb120c0aac3abc9ac3f43d96b35fe59a0"
+        },
+        {
+          "path": "experiments/20261218_disjoint_clock_gpu_v3/reports/20261218_readiness/witness.json",
+          "sha256": "56bb92c9d6031aedff03c38ab2f592691e7a3175cfd81d1294e527fbe8cb1951"
+        }
+      ],
+      "decision": "只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
+      "complete": false,
+      "no_automatic_followup": true,
+      "verified_facts": [
+        {
+          "stage": 69,
+          "experiment": "20261218_disjoint_clock_gpu_v3",
+          "commit": "fbed3ea2da0a40dff53eb49a7d9cde79b4515195",
+          "release": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330",
+          "real_updates": 0,
+          "real_model_executed": false,
+          "tests_passed": 25,
+          "prior_training_unchanged": true,
+          "seeds": [
+            42,
+            43
+          ],
+          "arms": [
+            "prior",
+            "aligned",
+            "disjoint",
+            "stop"
+          ],
+          "steps_per_arm": 11952,
+          "epochs": 24,
+          "marks": [
+            0,
+            498,
+            996,
+            1992,
+            2988,
+            3984,
+            4980,
+            5976,
+            6972,
+            7968,
+            8964,
+            9960,
+            10956,
+            11952
+          ],
+          "synthetic_24_epoch_smoke_steps": 48,
+          "exact_arrays_per_rehearsal": [
+            432,
+            432
+          ],
+          "original_comparisons": [
+            82,
+            336
+          ],
+          "additional_comparisons": [
+            28,
+            252
+          ],
+          "zero_return_full": [
+            1.0,
+            1.0
+          ],
+          "controlled_zero_return": [
+            0.5,
+            0.5
+          ],
+          "within_block_pairs": 1710,
+          "unchanged_receptive_field": 440,
+          "adjacent_comparisons": 441,
+          "checked_turn_addresses": 5734656,
+          "turn_address_mismatches": 0
+        }
+      ],
+      "implementation": "experiments/20261218_disjoint_clock_gpu_v3",
+      "execution": "pending_cuda_preflight",
+      "conclusion": "两种子共用原训练流程，逐步复核输入链和合成梯度。价格变化清零后，两个初值的全窗原始分均为满分，同位置相减后均为平局。原转折题 441 次相邻比较有 440 次局部输入相同。已补两类窗口边界，并保留原题原判据。未运行真实模型。",
+      "next_task_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F11"
+      ],
+      "mandate": {
+        "promotion_allowed": false,
+        "final_opened": false,
+        "opposed_protection": "unresolved"
+      }
+    },
+    "next_after_active": {
+      "action": "按第 24 轮原判据结案，另列同位置相减和窗口边界结果，核对完整包离机回执。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "排除固定位置模式后，结构收益是否保留，窗口两端的转折代价是否一致。",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261218_disjoint_clock_v1/reports/20261218_cpu/gpu.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
+        "remaining": "仅限机制，禁止晋升。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "逐根结构与价格输出保持不变。用输入半径 31 根复核相邻窗口。",
+        "remaining": "同位置相减只能消除固定的加性影响。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "同种子四组同初值、数据和 11,952 步预算。合成检查逐张量比对梯度，交换四组顺序后两种子各 12 步模型与优化器一致。",
+        "remaining": "目标 GPU 上的数值和耗时待核。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "两套合成演练各 432 个原数组及原判定、轨迹一致。补充空价格变化与边界验证。",
+        "remaining": "新增和原有区间分开解释，不预设会通过。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "两种子全程输入链及 5,734,656 个真实报价位置已核对。",
+        "remaining": "服务器需验证缓存。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "独立发布，25 项 CPU 测试、隔离检查通过，重放缩小版 14 点曲线。",
+        "remaining": "待用户预检、真实训练与离机回执。"
+      }
+    },
+    "design_rationale": {
+      "data": "同期同品种不同月份的 512 根闭合分钟，训练尺度，绝对时点共享。",
+      "architecture": "逐根共享网络产生 512 个预测涨跌与 64×8 个结构系数。顺序测试只读结构。",
+      "training": "同初值、同视图和同预算。两项相似度在原观察、同分钟、互补和互补截断之间比较。",
+      "evaluation": "保留原 82 项末步比较与 336 项曲线比较。新增同位置相减与窗口边界的 28 项末步比较和 252 项曲线比较，分别校正。原条件和新增条件都成立才支持机制归因。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "保留四组同预算的 24 轮训练，检验去掉固定位置影响后是否还认得先后，以及上下文改变时能否读准转折并控制误报。",
+      "choices_and_limits": "两种子共用原训练流程，逐步复核输入链和合成梯度。价格变化清零后，两个初值的全窗原始分均为满分，同位置相减后均为平局。原转折题 441 次相邻比较有 440 次局部输入相同。已补两类窗口边界，并保留原题原判据。未运行真实模型。只从独立 v3 目录由用户在 AutoDL 预检，核验计划与六小时估算通过后另行启动。合约反向有效块 14.98 仍低于 16，仅作机制探索，禁止晋升与开启最终留出。",
       "research_and_delivery": {
         "ids": [
           "N07",
