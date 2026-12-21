@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[滑窗差值和背景](#sliding-innovation) · [价格与语义](#price-emergence) · [价格精度约束](#precision-contract) · [单向量与相似度](#single-vector-geometry) · [逐根与整窗](#stable-patch-context) · [时间与价格](#time-price-research) · [暂停的四组对照](#clock-gpu) · [上机依据](#disjoint-clock) · [上次机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[可逆价格与行情关系](#price-relation) · [滑窗差值和背景](#sliding-innovation) · [价格与语义](#price-emergence) · [价格精度约束](#precision-contract) · [单向量与相似度](#single-vector-geometry) · [逐根与整窗](#stable-patch-context) · [时间与价格](#time-price-research) · [暂停的四组对照](#clock-gpu) · [上机依据](#disjoint-clock) · [上次机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。模型在定好的保存和读取方式下学习如何表达行情。每轮都要说明哪些含义由设计者指定。
 
@@ -20,11 +20,25 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="price-relation"></a>
+
+## 当前研究｜同一根阳线放在不同的历史里，模型能读懂什么
+
+**2026 年 12 月 21 日。建议一次真实市场关系迁移验证。须另行授权、发布并通过满窗资格与 CUDA 预检，现无可启动入口。此前训练方案暂停。** 同一份可逆记录既要保价格，也要让简单读法认出历史与当根的关系。分开检验顺序、常见搭配、单条描述和孤立证据。 本次只在人工行情上运行模型，真实行情仅限训练区固定算术。无晋升，不打开最终留出。
+
+[切换历史和当根看答案](../../experiments/20261221_crossed_identity_v1/reports/20261221_screen/compare.html) · [结构、张量与数学](../../experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md) · [四组同题成绩](../../experiments/20261221_relational_attention_v1/reports/20261221_screen/review.md) · [冻结后再查交互](../../experiments/20261221_crossed_identity_v1/reports/20261221_screen/review.md) · [下一次 GPU 该解决什么](../../experiments/20261221_crossed_identity_v1/reports/20261221_screen/gpu.md)
+
+|研究问题|这次学到了什么|下一决定|
+|---|---|---|
+|一份记录如何保留逐根价格与先后　F02、F03|512 根同周期行情。历史的高低收相对末收有多远、相隔几根，一起交给八头注意力。学习结果可逆地加进过去开盘差。首开锚另存。差值以同背景平收为参照，遮住能抄价的末行。|价格格误差上界 0.005 对数基点。逆算和固定投影的弱读取分别验证。孤立影线能保存，学习读取仍弱。|
+|如何让训练摆脱波动强弱配对的捷径　F01、F05|同一步价格快读、写入差值、遮挡、连续价格关系和自然配对。交换组合也各有正确价格关系。人工同高低顺序题从约 50% 升至 72%，固定分段价格约 80%。|关系梯度在二维架构内有收益。二维加权没有通过独立优势条件。下一次固定架构，检验关系和自然配对各自的梯度。|
+|训练后学会了多少语义　F11|冻结后，两段历史和两根新线构成四条记录。波段题的组合总分胜出 91% 至 94%，四条都答对只有 23% 至 30%。单改远端影线接近猜测。|主考单条自然行情、顺序和罕见变化，不能按组合胜率交付。真实训练区有 4478 对可出交叉题，完整历史与开发覆盖必须另查。|
+
 <a name="sliding-innovation"></a>
 
-## 当前研究｜新价格进入旧历史，什么必须一致，什么应当改变
+## 前次研究｜新价格进入旧历史，什么必须一致，什么应当改变
 
-**2026 年 12 月 21 日。建议一次真实市场机制验证。独立实现、开发覆盖和 CUDA 逐位预检通过后，仍由用户启动。目前没有新训练入口。旧方案暂停。** 保持每次收盘一份 512 根同周期向量。将移出和新写入分开，检验同一价格变化在不同背景中能否留下可迁移的含义。 本批没有真实神经训练，不晋升，不开最终留出。相邻两窗的原始差保留为诊断，训练使用同一背景下的差值。
+**2026 年 12 月 21 日。当时的自然配对提案已由上面的价格关系问题取代。** 保持每次收盘一份 512 根同周期向量。将移出和新写入分开，检验同一价格变化在不同背景中能否留下可迁移的含义。 本批没有真实神经训练，不晋升，不开最终留出。相邻两窗的原始差保留为诊断，训练使用同一背景下的差值。
 
 [先动手交换两根 K 线](../../experiments/20261221_sliding_innovation_v1/reports/20261221_screen/compare.html) · [结论与代价](../../experiments/20261221_sliding_innovation_v1/reports/20261221_screen/review.md) · [张量和推导](../../experiments/20261221_sliding_innovation_v1/reports/20261221_screen/math.md) · [唯一一次定位](../../experiments/20261221_window_resolution_v1/reports/20261221_screen/review.md) · [上机研究建议](../../experiments/20261221_window_resolution_v1/reports/20261221_screen/gpu.md)
 
