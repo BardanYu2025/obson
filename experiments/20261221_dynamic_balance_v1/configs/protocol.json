@@ -1,0 +1,99 @@
+{
+  "arms": {
+    "A": [
+      false,
+      false
+    ],
+    "B": [
+      true,
+      false
+    ],
+    "C": [
+      false,
+      true
+    ],
+    "D": [
+      true,
+      true
+    ]
+  },
+  "seeds": [
+    103,
+    104
+  ],
+  "steps": 4096,
+  "pairs": 16,
+  "lr": 0.003,
+  "weights": [
+    0.25,
+    0.2,
+    0.1,
+    0.4,
+    0.05
+  ],
+  "ridge": 0.03,
+  "clip": 1,
+  "monitor_every": 256,
+  "checkpoint": 256,
+  "eval_pairs": 2,
+  "cap_gib": 20,
+  "wall_estimate_max": 7200,
+  "bootstrap": 10000,
+  "pilot": 32,
+  "holdout_opened": false,
+  "promotion": false,
+  "gradient_every": 1,
+  "summary_every": 64,
+  "curve_stride": 8,
+  "train_probe_steps": 128,
+  "context_horizons": [
+    1,
+    8,
+    32,
+    128,
+    511
+  ],
+  "delta_mix": [
+    0.5,
+    0.5
+  ],
+  "context_min_skill": 0.0,
+  "calibration": {
+    "warmup": 8,
+    "measure_steps": 32,
+    "min_multiplier": 0.5,
+    "max_multiplier": 2.0,
+    "policy": "bounded_sqrt_dual_seed_tv_v1"
+  },
+  "screen": {
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "seeds": [
+      103,
+      104
+    ],
+    "shadow": 7291,
+    "epochs": 6,
+    "interval": 64,
+    "batch_pairs": 8,
+    "fit_pairs": 256,
+    "test_pairs": 512,
+    "scenes": [
+      "clean",
+      "weak",
+      "noise"
+    ],
+    "policies": [
+      "fixed",
+      "pace",
+      "skill",
+      "mean",
+      "pace_mean"
+    ],
+    "bootstrap": 4000
+  }
+}
