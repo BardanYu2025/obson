@@ -43,7 +43,7 @@
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
     "current_commitment": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
-    "choices_and_limits": "原 A 和价格记录保持不动。四种配对读法，遮挡走势与形态同一步。主结论限制在历史读取机制，未打开最终留出。",
+    "choices_and_limits": "上轮 A 冻结。分开报告整体读数、主动回看和独立复用的证据。联合训练只记作假设，先按原卡完成复核。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261221_active_history_gpu_v1_release_a8faf8b",
+  "current_iteration": "20261221_active_history_gpu_v1_user_start",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -836,7 +836,7 @@
   },
   "current_iteration_scope": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
   "current_work_mode": {
-    "mode": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "mode": "user_reported_started_awaiting_review",
     "training_code": "experiments/20261221_active_history_gpu_v1",
     "formal_training_code": true,
     "remote_operation": false,
@@ -844,11 +844,10 @@
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+  "active_phase": "user_reported_started_awaiting_review",
   "active_order": [
-    "user_parent_verification",
-    "user_preflight_only",
-    "user_run_after_receipt_and_budget_check"
+    "await_existing_run_results",
+    "check_receipts_and_review_against_original_decision"
   ],
   "active_training_budget": {
     "arms": [
@@ -881,10 +880,11 @@
     "wall_kill": false,
     "paired_reader": true,
     "formal_runs": 2,
-    "formal_training_started": false
+    "formal_training_started": true,
+    "start_source": "user_report"
   },
   "next_after_active": {
-    "action": "用户先核对上轮 A 组两个完整包，再单独预检。计划回执通过并接受预算后才可手动启动。若预检失败，保留目录和日志，不调整门槛。",
+    "action": "保持原协议运行，撤回此前暂缓启动的建议。收到结果后连同开训记录按原卡复核。联合训练只作讨论，未立项、不排队。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -961,7 +961,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
+    "research_question_if_reopened": "若以后联合训练，移除选择器与原读头后，新 G 在未教过的问题上能否胜过旧 G，且保持历史能力？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -990,7 +990,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md"
+    "review_companion": "experiments/20261221_active_history_gpu_v1/reports/20261221_user_start/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1005,7 +1005,7 @@
       "sha256": "41401aba8bb33b521d0731a2ed78db6aca2400fc268fef4f9db32f0a3ed82837"
     },
     "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
-    "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "status": "user_reported_started_awaiting_review",
     "current_experiment": "experiments/20261221_active_history_gpu_v1",
     "review": {
       "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md",
@@ -1014,6 +1014,14 @@
     "prior_gpu": {
       "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/receipt.json",
       "sha256": "ab0eb708fadf2e68ab119e44469726619e4bc6c6f36cb3e8269822ea0f2f73da"
+    },
+    "start_note": {
+      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_user_start/review.md",
+      "sha256": "4e5c79131a4d7b2d79d09242c0e58b16607ccad5bd03f0530e439c53a1661ee0"
+    },
+    "start_record": {
+      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_user_start/execution.json",
+      "sha256": "7d67224f99954d30c8c8f188ca4854dca8220c8c6d9f2e7ad2faa4fc0eb12593"
     }
   },
   "document_policy": {
@@ -1744,9 +1752,10 @@
     {
       "stage": 98,
       "deliverable": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
-      "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+      "status": "user_reported_started_awaiting_review",
       "review": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md",
-      "implementation": "experiments/20261221_active_history_gpu_v1"
+      "implementation": "experiments/20261221_active_history_gpu_v1",
+      "start_note": "experiments/20261221_active_history_gpu_v1/reports/20261221_user_start/review.md"
     }
   ],
   "execution_gates": {
@@ -1771,10 +1780,10 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "status": "user_reported_started_awaiting_review",
     "roadmap_anchor": "active-history-gpu",
     "formal_implementation": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
     "decision": {
@@ -1830,14 +1839,24 @@
       "wall_kill": false,
       "paired_reader": true,
       "formal_runs": 2,
-      "formal_training_started": false
+      "formal_training_started": true,
+      "start_source": "user_report"
     },
     "outputs": [
       "active-history-review.tar.gz",
       "active-history-103.tar.gz",
       "active-history-104.tar.gz"
     ],
-    "verified_facts": {
+    "conclusion": "用户确认正式训练已正常启动。尚未收到日志、计划回执和结果包。本轮只验证冻结表示的选址与利用，无法证明编码器自身进步。",
+    "operator": "user_AutoDL_CUDA_only",
+    "mandate": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
+    "preflight_review": "尚未收到计划回执。用户已报告启动，复核时再核对，不要求重新预检。",
+    "start_record": {
+      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_user_start/execution.json",
+      "sha256": "7d67224f99954d30c8c8f188ca4854dca8220c8c6d9f2e7ad2faa4fc0eb12593"
+    },
+    "future_joint_training": "hypothesis_only_no_queue",
+    "release_facts": {
       "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
       "release": {
         "path": "experiments/20261221_active_history_gpu_v1/release.json",
@@ -1916,31 +1935,34 @@
       "remote_preflight": false,
       "full_weights_seen_here": false
     },
-    "conclusion": "四种读法已发布，本机合成恢复和行情算术通过。两份真实权重尚待在 AutoDL 核对，未预检、未开训，尚无模型能力结论。",
-    "operator": "user_AutoDL_CUDA_only",
-    "mandate": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
-    "preflight_review": "用户先核对上轮 A 组两个完整包，再单独预检。计划回执通过并接受预算后才可手动启动。若预检失败，保留目录和日志，不调整门槛。"
+    "verified_facts": {
+      "formal_started": true,
+      "source": "user_report",
+      "independent_execution_verification": false,
+      "results_received": false,
+      "protocol_changed": false
+    }
   },
   "review": {
     "purpose": {
-      "status": "mechanism_only",
+      "status": "frozen_readout_only",
       "evidence": "同一份记录只细读一处，检验全局表示能否帮助选址并迁移。",
-      "remaining": "没有宣布语义、检索或交易能力。"
+      "remaining": "仅能说明原表示能否帮助回看，编码器自身增益不在本轮识别范围。"
     },
     "architecture": {
       "status": "frozen_contract",
       "evidence": "仅取旧 A 组的 103 与 104 两个种子。全局 G、价格记录和对齐差值冻结。回答端不接选址概率、分数或行号。",
-      "remaining": "真实完整包与样例由用户在 CUDA 复核。"
+      "remaining": "区分 G 单独读出、选址及局部内容的贡献。未来联合学习仅作假设。"
     },
     "training": {
-      "status": "paired",
+      "status": "user_reported_started_awaiting_review",
       "evidence": "两种子各 4096 步，路径和形态同一步。空输入和均匀候选各半，共用回答网络。选择器同初值、样本、效用和裁剪，各自更新。",
-      "remaining": "16 个候选训练，正式评分在全范围只选一处或放弃。"
+      "remaining": "未收到真实步数、曲线及两种子完成凭据。"
     },
     "validation": {
       "status": "protocol_locked",
       "evidence": "地址、中心、最近匹配、随机匹配、保留中心换邻域、错背景、同价异序、镜像末根及重复极值分别检查。",
-      "remaining": "两种子均须通过，远端只作诊断。迁移依赖校准读头，不能排除全部间接线索。"
+      "remaining": "按原卡分种子判定，区分机制和向量能力。未收到成绩。"
     },
     "data": {
       "status": "arithmetic_only",
@@ -1948,9 +1970,9 @@
       "remaining": "同一开发区反复研究，仅用于判断机制。"
     },
     "engineering": {
-      "status": "sealed_local",
+      "status": "sealed_user_reported_start",
       "evidence": "冻结 42 个文件，15 项合成测试与隔离守卫通过，含独立进程重放和再更新。",
-      "remaining": "尚无 CUDA 时长、显存、真实复现或本轮模型离机回执。"
+      "remaining": "CUDA 核验、完整导出和离机备份尚未见回执。"
     }
   },
   "design_rationale": {

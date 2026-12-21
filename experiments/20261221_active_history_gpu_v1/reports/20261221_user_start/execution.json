@@ -1,0 +1,64 @@
+{
+  "event_id": "20261221_active_history_gpu_v1_user_start",
+  "date": "2026-12-21",
+  "implementation": {
+    "path": "experiments/20261221_active_history_gpu_v1/release.json",
+    "sha256": "41401aba8bb33b521d0731a2ed78db6aca2400fc268fef4f9db32f0a3ed82837"
+  },
+  "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
+  "decision": {
+    "path": "experiments/20261221_active_history_gpu_v1/DECISION.md",
+    "sha256": "86f0f283717db0133adf79beceafb0152bbfe34675da4f8ff2f7b7f75d089be5"
+  },
+  "status": "user_reported_started_awaiting_review",
+  "source": "user_report",
+  "operator": "user_AutoDL_CUDA_only",
+  "run_id": null,
+  "reported_started": true,
+  "preflight_receipt_seen": false,
+  "log_seen": false,
+  "results_received": false,
+  "steps_verified": null,
+  "protocol_changed": false,
+  "original_encoder_frozen": true,
+  "embedding_improvement_tested": false,
+  "additional_training_queued": false,
+  "expected_review_files": [
+    "active-history-review.tar.gz",
+    "active-history-review.tar.gz.json"
+  ],
+  "conclusion": "用户确认正式训练已正常启动。尚未收到日志、计划回执和结果包。本轮只验证冻结表示的选址与利用，无法证明编码器自身进步。",
+  "decision_impact": "保持原协议运行，撤回此前暂缓启动的建议。收到结果后连同开训记录按原卡复核。联合训练只作讨论，未立项、不排队。",
+  "review": {
+    "purpose": {
+      "status": "frozen_readout_only",
+      "evidence": "同一份记录只细读一处，检验全局表示能否帮助选址并迁移。",
+      "remaining": "仅能说明原表示能否帮助回看，编码器自身增益不在本轮识别范围。"
+    },
+    "architecture": {
+      "status": "frozen_contract",
+      "evidence": "仅取旧 A 组的 103 与 104 两个种子。全局 G、价格记录和对齐差值冻结。回答端不接选址概率、分数或行号。",
+      "remaining": "区分 G 单独读出、选址及局部内容的贡献。未来联合学习仅作假设。"
+    },
+    "training": {
+      "status": "user_reported_started_awaiting_review",
+      "evidence": "两种子各 4096 步，路径和形态同一步。空输入和均匀候选各半，共用回答网络。选择器同初值、样本、效用和裁剪，各自更新。",
+      "remaining": "未收到真实步数、曲线及两种子完成凭据。"
+    },
+    "validation": {
+      "status": "protocol_locked",
+      "evidence": "地址、中心、最近匹配、随机匹配、保留中心换邻域、错背景、同价异序、镜像末根及重复极值分别检查。",
+      "remaining": "按原卡分种子判定，区分机制和向量能力。未收到成绩。"
+    },
+    "data": {
+      "status": "arithmetic_only",
+      "evidence": "两次复算一致。开发高低各 2536、2564 个母对，39 个品种，27 个时间块，最终留出未开。",
+      "remaining": "同一开发区反复研究，仅用于判断机制。"
+    },
+    "engineering": {
+      "status": "sealed_user_reported_start",
+      "evidence": "冻结 42 个文件，15 项合成测试与隔离守卫通过，含独立进程重放和再更新。",
+      "remaining": "CUDA 核验、完整导出和离机备份尚未见回执。"
+    }
+  }
+}
