@@ -1,0 +1,34 @@
+{
+  "cache": {
+    "catalog.json": "46cadebbaa3c73bf40a69e356c22746d57e566cba9b6c31c2a362f2fb4759539",
+    "bars.bin": "a1e53d74ebd36d685c738f98249fe5c8de997e62968d3f34d97825b3ebab11c1"
+  },
+  "base": "experiments/20261215_event_memory_v3/runs/pre_gpu/cache",
+  "inputs": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+  "design": "f4dfdcc88408973f5ded1ca6781e875d8aec61ebcd6b18f9093f512e2b8e8c67",
+  "dataset": "tqdata_2015/month_contracts, closed 1m, only train, held symbols excluded",
+  "source_document": "experiments/20261218_disjoint_clock_gpu_v3/configs/binding.json",
+  "sha": "5224cdc30fdfbc414980509e9dc2f367d2b390614fe0b25bd8f4962aa5bd858b",
+  "address_policy": "520 instead of 512 built anew. Same 1/2/3 week twins, both within one month contract training run, no reuse per product. 9 windows from each.",
+  "reused": {
+    "experiments/20261221_sliding_innovation_v1/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/20261221_sliding_innovation_v1/src/grid.py": "8ca288852bd9590f5eb8c1b145de900aa51daf185b7f5b1946ded6e5fa5b7f05",
+    "experiments/20261221_sliding_innovation_v1/src/source.py": "6de94b82aeade0bb1be36e3be9e03dbc7e84a524c5dfe1077dc52c48827fc24f",
+    "experiments/20261221_sliding_innovation_v1/src/blocks.py": "c3997f489555474b2219a4e8787ddb9cd65c0e431d28a940339cf8cd0cc4ac6d",
+    "experiments/20261221_sliding_innovation_v1/src/artificial.py": "72457ed4e04f47e05d1897bc3b5f91e8af84753932390fc7b527beaa63451b8c",
+    "experiments/20261221_sliding_innovation_v1/src/market.py": "b7a8910d589a373aef20bad657aa8b744938ad39589f46add68d919009903493",
+    "experiments/20261221_sliding_innovation_v1/src/audit.py": "4fac851f676e2d29a3238cb132c54d53eaa1ee2c71559bea77fa128f507fb2d0",
+    "experiments/20261221_sliding_innovation_v1/src/batch.py": "a62df285047e419a6c5f079e64fb9545718cca767cced177d44bc97e90027b81",
+    "experiments/20261221_sliding_innovation_v1/src/task.py": "d273e065e8bc11f17a17e0cdac7815777b1c68853cfa48756482c554bc4575a0",
+    "experiments/20261221_sliding_innovation_v1/src/screen.py": "1afd3fd71f89019710628142dafe221fe7228ce44bcf10ac36929c08b6873dd4",
+    "experiments/20261221_sliding_innovation_v1/src/evaluate.py": "c35c0a476d8c4162e3124ff623a6312ff6c84a3fa3c4b1b883eef4a3c69c9b67",
+    "experiments/20261221_sliding_innovation_v1/requirements.lock": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+    "experiments/20261221_window_resolution_v1/src/transport.py": "1e20bc1962ecde69c8689a903b11d6ba71d536f0e746a536538d272e6f4018ee"
+  },
+  "change": "Training-pair addresses from sealed arithmetic, first 512 only, no outside returns. New H-C and C-L instead of wicks. No weights on market.",
+  "adapted": "Exact copies source, grid, blocks, artificial, __init__, requirements and transport. New relative attention, losses, checks, run loop and metrics using listed prior sources for provenance.",
+  "frozen_addresses": {
+    "path": "experiments/20261221_sliding_innovation_v1/runs/market/evidence.npz",
+    "sha": "97e870fd8aa94d316237415aa9f3a049ae376ff8017a5d59892d6ffd155ac1d7"
+  }
+}
