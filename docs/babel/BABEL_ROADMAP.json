@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "用同一个 3072 字节向量守住逐根价格，并在互补观察下学习波动与方向顺序。",
-    "choices_and_limits": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+    "current_commitment": "在价格精度受保护的同一份 z 上，区分从价格学习后能读出的结构与显式相似度带来的额外收益。",
+    "choices_and_limits": "建议一次同钟点、同合约的真实机制验证。只在独立发布、开发覆盖和 CUDA 逐位预检通过后，由用户启动。当前没有新训练入口，旧方案暂停。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261218_precision_transfer_v1_local_92907514",
+  "current_iteration": "20261221_clock_twins_v1_local_9ec0f6e0",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,9 +834,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "用同一个 3072 字节向量守住逐根价格，并在互补观察下学习波动与方向顺序。建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+  "current_iteration_scope": "在价格精度受保护的同一份 z 上，区分从价格学习后能读出的结构与显式相似度带来的额外收益。建议一次同钟点、同合约的真实机制验证。只在独立发布、开发覆盖和 CUDA 逐位预检通过后，由用户启动。当前没有新训练入口，旧方案暂停。",
   "current_work_mode": {
-    "mode": "ready_to_design_real_mechanism_trial",
+    "mode": "ready_to_design_clock_matched_trial",
     "training_code": null,
     "formal_training_code": false,
     "remote_operation": false,
@@ -844,9 +844,9 @@
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "ready_to_design_real_mechanism_trial",
+  "active_phase": "ready_to_design_clock_matched_trial",
   "active_order": [
-    "prepare_new_cuda_protocol_only_if_requested"
+    "prepare_new_clock_matched_protocol_only_if_requested"
   ],
   "active_training_budget": {
     "real_updates": 0,
@@ -854,7 +854,7 @@
     "formal_scheduled": false
   },
   "next_after_active": {
-    "action": "只有另行实施才建立一套新 GPU 目录，先冻结真实题目、功效与预算。不得把精确回放当作语义或恢复旧实验。",
+    "action": "建议一次同钟点、同合约的真实机制验证。只在独立发布、开发覆盖和 CUDA 逐位预检通过后，由用户启动。当前没有新训练入口，旧方案暂停。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -913,7 +913,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同容量同预算下，互补和重叠配对哪种能在真实行情上提升波动顺序检索，并守住方向与价格？",
+    "research_question_if_reopened": "在价格精度受保护的同一份 z 上，区分从价格学习后能读出的结构与显式相似度带来的额外收益。",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -942,7 +942,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md"
+    "review_companion": "experiments/20261221_clock_twins_v1/reports/20261221_screen/gpu.md"
   },
   "current_task_ids": [
     "F01",
@@ -954,35 +954,43 @@
   "current_reference": {
     "paused_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
     "release": {
-      "path": "experiments/20261218_precision_transfer_v1/release.json",
-      "sha256": "000961d55e0891bf9f6dff35d20abd84c331a86badaf3fb9edd6bd6998b700c5"
+      "path": "experiments/20261221_clock_twins_v1/release.json",
+      "sha256": "16712673ab972f1c4e39a800f4ae1ca3cfc8ed6e1ecc616f9d9a75b6004104f6"
     },
-    "status": "ready_to_design_real_mechanism_trial",
-    "current_experiment": "experiments/20261218_precision_transfer_v1",
-    "commit": "afd378eee6797c6dec2803e16e34c8bc04b0dc86",
+    "status": "ready_to_design_clock_matched_trial",
+    "current_experiment": "experiments/20261221_clock_twins_v1",
+    "commit": "4feb6a5ee99633ab4b71bec24e85efbadaa2c62e",
     "review": {
-      "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/review.md",
-      "sha256": "92907514781273cafab0e8a1e073b34b043d418130c9d055c4305660895d52e9"
+      "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/review.md",
+      "sha256": "9ec0f6e0c3e37ee102625c72cd3d10ac7e49c0d920564114d9dffac0c5e65d15"
     },
     "math": {
-      "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/architecture.md",
-      "sha256": "a871afa71503f36a0c5d57286fb48aa99cd91a1a416c3970ce829ee28289acce"
+      "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/mechanism.md",
+      "sha256": "7235a62050c1d677240998905ff313bc3c9bcd101bc06799a68d65f8746dd089"
     },
     "paused_release": {
       "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
       "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
     },
     "interactive": {
-      "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/compare.html",
-      "sha256": "f132613764b6d70c49481a5f8abffc484da192a137bf5e9687289dee7261549e"
+      "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/compare.html",
+      "sha256": "91a5582863bd1986a1746da07ab6bc371a565ebe1c06610190823bd789bdeb8a"
     },
     "proposal": {
-      "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md",
-      "sha256": "f8562ecb7daf61c5c9079612c28896c6943d2a7e79b1060f051820440b6b7352"
+      "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/gpu.md",
+      "sha256": "90a6fc1fe8baad3ee0cba28b6bb03ea02ac2af2583d46a379ddd1c2f3242e468"
     },
     "primary": {
-      "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/review.md",
-      "sha256": "f880b4333913306b6eeb211d620377f76cf121474cb3b89a9efc721763ee4bd9"
+      "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/review.md",
+      "sha256": "2c46566a5797efc02bcdc9ba02bea97d9ed2c64a6ec87aa7a19b21dfb38e8c5a"
+    },
+    "confound": {
+      "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+      "sha256": "9b3f651c476542b7234526a759f7c1fde49d677090f09f5bd8d47ecbfe17ba7b"
+    },
+    "coverage_repair": {
+      "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+      "sha256": "8217e3e860078299e64549f123656ab3ed2e065a3703597c71898d500aaebaaa"
     }
   },
   "document_policy": {
@@ -1588,295 +1596,279 @@
       "status": "ready_to_design_real_mechanism_trial",
       "review": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/review.md",
       "implementation": "experiments/20261218_precision_transfer_v1"
+    },
+    {
+      "stage": 81,
+      "deliverable": "无配对已可读取部分结构，显式配对仅在专项有稳定增益。",
+      "status": "partial_market_pre_score_stop",
+      "review": "experiments/20261221_price_emergence_v1/reports/20261221_screen/review.md",
+      "implementation": "experiments/20261221_price_emergence_v1"
+    },
+    {
+      "stage": 82,
+      "deliverable": "原题未排除纯钟点解释，交给冻结定位判定。",
+      "status": "repaired_then_superseded",
+      "review": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+      "implementation": "experiments/20261221_price_emergence_v2"
+    },
+    {
+      "stage": 83,
+      "deliverable": "本批唯一补验完成，关闭段内均值读法和原三窗评测，不再追加。",
+      "status": "closed",
+      "review": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+      "implementation": "experiments/20261221_order_witness_v1"
+    },
+    {
+      "stage": 84,
+      "deliverable": "真实信号通过新机制题资格，仅支持下一次独立试验。",
+      "status": "ready_to_design_clock_matched_trial",
+      "review": "experiments/20261221_clock_twins_v1/reports/20261221_screen/review.md",
+      "implementation": "experiments/20261221_clock_twins_v1"
     }
   ],
-  "execution_gates": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+  "execution_gates": "建议一次同钟点、同合约的真实机制验证。只在独立发布、开发覆盖和 CUDA 逐位预检通过后，由用户启动。当前没有新训练入口，旧方案暂停。",
   "current_plan": {
-    "status": "ready_to_design_real_mechanism_trial",
-    "roadmap_anchor": "precision-contract",
+    "status": "ready_to_design_clock_matched_trial",
+    "roadmap_anchor": "price-emergence",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
-    "implementation": "experiments/20261218_precision_transfer_v1",
+    "decision": "建议一次同钟点、同合约的真实机制验证。只在独立发布、开发覆盖和 CUDA 逐位预检通过后，由用户启动。当前没有新训练入口，旧方案暂停。",
+    "implementation": "experiments/20261221_clock_twins_v1",
     "execution": "synthetic_cpu_and_training_market_arithmetic",
     "outputs": [
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/architecture.md",
-        "sha256": "a871afa71503f36a0c5d57286fb48aa99cd91a1a416c3970ce829ee28289acce"
+        "path": "experiments/20261221_price_emergence_v1/release.json",
+        "sha256": "b5ed24f683e5658f653e412c4a43d774caaee92b95e366fa25fbd542cb8c8fed"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/arithmetic.json",
-        "sha256": "0b637e6ecc3d3099f5543f736d4e0ed8b982970a3aaeac6ebd3e42f9ae04d536"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/compare.html",
+        "sha256": "91a5582863bd1986a1746da07ab6bc371a565ebe1c06610190823bd789bdeb8a"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/arithmetic.npz",
-        "sha256": "36de984358516696025abee026033d3e9c2215bb512aca10dca7c0a7b521db62"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/decision.json",
+        "sha256": "e40e2e36a6c6d1de0f6890c45acc9dccefa89115fc4646fe0d211ba9e358debf"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/decision.json",
-        "sha256": "23e21ed940eb3bc7d77cb6de0a66db709fbad64951fde2d85e96f860bcde5710"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/intervals.json",
+        "sha256": "2617f1eccbc7ac55912e2d70da368fd0f935b183d8e2ade68d04b95c65346d3c"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/review.md",
-        "sha256": "f880b4333913306b6eeb211d620377f76cf121474cb3b89a9efc721763ee4bd9"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/mechanism.md",
+        "sha256": "7235a62050c1d677240998905ff313bc3c9bcd101bc06799a68d65f8746dd089"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-103.json",
-        "sha256": "46d61c6d1160b35703ed3739b446c81180cb4ed1b546dc2032c572ca2d88f5f0"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/review.md",
+        "sha256": "2c46566a5797efc02bcdc9ba02bea97d9ed2c64a6ec87aa7a19b21dfb38e8c5a"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-103.npz",
-        "sha256": "9489162e48c7f182631057971ecc3b0b215c5cb6c5ccad500c0f7fe1f08880d4"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/seed-103.json",
+        "sha256": "7d3c0852b3bb24902696015c64beeef52f0208ec2d90b4adee9d7eb9ac1e78e3"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-104.json",
-        "sha256": "6920b823ab0c4aac1b46b1e8876a71ccdc2f223397feea8fb04139ee31ccf224"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/seed-103.npz",
+        "sha256": "fb5bec840e49ca5c689edcd7dc47e4a202306444eaa4cd5b35d274ae0a80fde0"
       },
       {
-        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-104.npz",
-        "sha256": "c603a10d3b3985bc3dcd7398bd81235e107f93272a700d74f6cbd4ab8cf8a233"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/seed-104.json",
+        "sha256": "f1ce22f3dbd2f905abafee542498d839e814fedafbcdcdcb70a5f978c1398738"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/audit.json",
-        "sha256": "2b83e9ea6d418984edc0472f43a8c6b3f1d3e63003bc2a77d627c57e004bd57d"
+        "path": "experiments/20261221_price_emergence_v1/reports/20261221_screen/seed-104.npz",
+        "sha256": "4a224269a17e9cc3f241310cba1716f8c289ab01e8767242ef30a18f2cea5ca7"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/compare.html",
-        "sha256": "f132613764b6d70c49481a5f8abffc484da192a137bf5e9687289dee7261549e"
+        "path": "experiments/20261221_price_emergence_v2/release.json",
+        "sha256": "a5c568722f805c479212d692d484d93deed07a4d4f27d69a1ccb38d3bc46f79c"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/decision.json",
-        "sha256": "43a024354930efb9e195b17d94883d1dd86960aab752e827f18aeb59c0ea5e2a"
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/decision.json",
+        "sha256": "90783a518f8c079d4fce9a1102d04081bf6988c1f81ba283b013231ff3aff2ee"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md",
-        "sha256": "f8562ecb7daf61c5c9079612c28896c6943d2a7e79b1060f051820440b6b7352"
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/groups.npz",
+        "sha256": "6bb9d9d21d4fe6b86b176219358bd326db0ad4c296eb5a9c39e284f0ef9c5753"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/margins.npz",
-        "sha256": "b8d84ae360041ab925453bded40c4dbe12de9d88b558c2e24272ed2d51e64570"
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+        "sha256": "8217e3e860078299e64549f123656ab3ed2e065a3703597c71898d500aaebaaa"
       },
       {
-        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/review.md",
-        "sha256": "92907514781273cafab0e8a1e073b34b043d418130c9d055c4305660895d52e9"
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/summary.json",
+        "sha256": "2eb6a0f576513ca8242dfb5b481f99417f04add3ba64e0c5241070a28a4cbc83"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/release.json",
+        "sha256": "d341c80b55f912c963ede9f1e46cde8d6f68a370e250a0ffdd0a1a87addcfbd2"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/clock.json",
+        "sha256": "c4f6f09bd77f2e6889817e1a34365ee7df5c51a0084bb200e269ff8480ac9565"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/decision.json",
+        "sha256": "7c7a4d3e34d61975651769a5c3ab89fc6058cd2d8e3c5605c72c864e4b066daf"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/order.json",
+        "sha256": "ed33f228baa4fe12b71a7333bbb2ee84a2f3371e3e0cd1f10efb6bad54dc395d"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/pairs.npz",
+        "sha256": "753cc0eb8b2110abfbb7f01fe5f887146cee80246bb993f59d04fb963bc3a7c2"
+      },
+      {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+        "sha256": "9b3f651c476542b7234526a759f7c1fde49d677090f09f5bd8d47ecbfe17ba7b"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/release.json",
+        "sha256": "16712673ab972f1c4e39a800f4ae1ca3cfc8ed6e1ecc616f9d9a75b6004104f6"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/audit.json",
+        "sha256": "c34996f7b96d70fbd47f5220f66069c9a0fe269b211c77eb998b508751f025bb"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/counts.json",
+        "sha256": "9323462bfc0baad47ee0866a191fb9f3a87a0bb1acc3826681f50fdb837a16b6"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/decision.json",
+        "sha256": "fe7a50ef9938fcb34c9b1af2c53682b671b9da188a949558ae0695990ffea1e5"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/gpu.md",
+        "sha256": "90a6fc1fe8baad3ee0cba28b6bb03ea02ac2af2583d46a379ddd1c2f3242e468"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/pairs.npz",
+        "sha256": "0d1b5995f6858837cda800eb371292387d6bb26c31b04239065d0e774d68c09a"
+      },
+      {
+        "path": "experiments/20261221_clock_twins_v1/reports/20261221_screen/review.md",
+        "sha256": "9ec0f6e0c3e37ee102625c72cd3d10ac7e49c0d920564114d9dffac0c5e65d15"
       }
     ],
     "verified_facts": [
       {
-        "stage": 79,
-        "experiment": "20261218_precision_contract_v1",
-        "code_commit": "87f6b6d78af653245d9cfca56c89a2ce5e5aee64",
-        "synthetic_updates": 2560,
+        "stage": 81,
+        "experiment": "20261221_price_emergence_v1",
+        "code_commit": "8e228bc196a0aafab81e994bde03d5ceafe26658",
+        "synthetic_updates": 6144,
         "market_network_updates": 0,
         "market_weights_executed": false,
         "holdout_opened": false,
         "details": {
-          "market": {
-            "coverage": true,
-            "price": true,
-            "turn": true,
-            "reuse": true
-          },
-          "price": {
-            "estimate": [
-              0.007296042679722979,
-              0.010036304250761225,
-              0.004485887359252453,
-              0.0,
-              0.9998252979221474,
-              0.0005565502231808123,
-              0.9991295448547494,
-              1.0,
-              0.9997095030971853
-            ],
-            "interval": [
-              [
-                0.006847111345292633,
-                0.009263723629073102,
-                0.004210039938302055,
-                0.0,
-                0.9997143122081842,
-                0.0001691413265879633,
-                0.998303893227885,
-                1.0,
-                0.9995076792252355
-              ],
-              [
-                0.0077979431467065765,
-                0.01088582716018756,
-                0.004795429538106767,
-                0.0,
-                0.9999195884133094,
-                0.001078734952035556,
-                0.9997372263253785,
-                1.0,
-                0.9998737985521802
-              ]
-            ],
-            "count": 12322,
-            "blocks": 30,
-            "effective": 28.641013597303854
-          },
-          "ohlc": [
-            0.001844146233009981,
-            0.00867460215931869,
-            0.008650733093798367,
-            0.01001468923276484
+          "arms": [
+            "rebuild",
+            "edge",
+            "context",
+            "contrast"
           ],
-          "questions": {
-            "estimate": [
-              0.49801008224993365,
-              0.5741576014858053,
-              0.5744229238524807,
-              0.5038471743167949,
-              0.07614751923587165
-            ],
-            "interval": [
-              [
-                0.4718464165993236,
-                0.5568862119916012,
-                0.5568829390247995,
-                0.4770563015961515,
-                0.04706703919130126
-              ],
-              [
-                0.5225205401111614,
-                0.5926024972573347,
-                0.5933370239933908,
-                0.5280337392546809,
-                0.10709509512408602
-              ]
-            ],
-            "count": 3769,
-            "blocks": 29,
-            "effective": 28.471708399391495
+          "by_seed": {
+            "103": {
+              "context_readable": true,
+              "specific_to_mask": false,
+              "pairing_gain": true,
+              "full_extra_protected": false,
+              "auxiliary_targets": true,
+              "turns": true
+            },
+            "104": {
+              "context_readable": true,
+              "specific_to_mask": false,
+              "pairing_gain": true,
+              "full_extra_protected": false,
+              "auxiliary_targets": true,
+              "turns": true
+            }
           },
-          "artificial_average_deltas": [
-            [
-              0.1220703125,
-              0.0898388671875,
-              0.154296875
-            ],
-            [
-              0.068359375,
-              0.033198242187500004,
-              0.10547363281249922
-            ]
-          ]
+          "original_market_status": "stopped before scoring on missing IM and nr in early split",
+          "repaired_market": "20261221_price_emergence_v2",
+          "frozen_diagnostic": "20261221_order_witness_v1",
+          "real_weights_executed": false
         }
       },
       {
-        "stage": 80,
-        "experiment": "20261218_precision_transfer_v1",
-        "code_commit": "afd378eee6797c6dec2803e16e34c8bc04b0dc86",
+        "stage": 82,
+        "experiment": "20261221_price_emergence_v2",
+        "code_commit": "394c0331e784c97c81576065fe54523177509dc8",
         "synthetic_updates": 0,
         "market_network_updates": 0,
         "market_weights_executed": false,
         "holdout_opened": false,
         "details": {
-          "frozen": {
-            "wick": {
-              "count": 512,
-              "accuracy": [
-                0.494140625,
-                1.0,
-                0.826171875,
-                1.0,
-                0.87890625,
-                1.0
-              ],
-              "to_initial": [
-                [
-                  0.505859375,
-                  0.44921875,
-                  0.5625
-                ],
-                [
-                  0.505859375,
-                  0.44921875,
-                  0.5625
-                ]
-              ],
-              "to_overlap": [
-                [
-                  0.173828125,
-                  0.1328125,
-                  0.21875
-                ],
-                [
-                  0.12109375,
-                  0.0859375,
-                  0.162109375
-                ]
-              ],
-              "rule_to_initial": [
-                0.505859375,
-                0.44921875,
-                0.5625
-              ]
-            },
-            "history": {
-              "count": 2048,
-              "accuracy": [
-                0.494140625,
-                0.73583984375,
-                0.5234375,
-                0.7685546875,
-                0.53857421875,
-                0.77099609375
-              ],
-              "to_initial": [
-                [
-                  0.2744140625,
-                  0.236328125,
-                  0.31103515625
-                ],
-                [
-                  0.27685546875,
-                  0.23974365234375,
-                  0.31298828125
-                ]
-              ],
-              "to_overlap": [
-                [
-                  0.2451171875,
-                  0.2080078125,
-                  0.28125
-                ],
-                [
-                  0.232421875,
-                  0.19482177734375,
-                  0.26904296875
-                ]
-              ],
-              "rule_to_initial": [
-                0.24169921875,
-                0.2041015625,
-                0.27978515625
-              ]
-            },
-            "order": [
-              "initial",
-              "rule",
-              "seed-103-0",
-              "seed-103-1",
-              "seed-104-0",
-              "seed-104-1"
-            ],
-            "integer_match": true
+          "failure": "8e228bc early coverage assertion prior to market scoring",
+          "impact": "market scoring only, no change to synthetic training",
+          "missing": {
+            "IM": 5,
+            "nr": 29
           },
-          "checks": {
-            "primary": true,
-            "integer": true,
-            "wick": true,
-            "history": true
-          }
+          "gate": true,
+          "superseded_by": "20261221_order_witness_v1"
+        }
+      },
+      {
+        "stage": 83,
+        "experiment": "20261221_order_witness_v1",
+        "code_commit": "7614502d850263ca81e0a898853c10faf5ae3c73",
+        "synthetic_updates": 0,
+        "market_network_updates": 0,
+        "market_weights_executed": false,
+        "holdout_opened": false,
+        "details": {
+          "order": [
+            "signed",
+            "vol"
+          ],
+          "paired_order": {
+            "rebuild": [
+              false,
+              false
+            ],
+            "edge": [
+              false,
+              false
+            ],
+            "context": [
+              false,
+              false
+            ],
+            "contrast": [
+              false,
+              false
+            ]
+          },
+          "same_answer_clock_gate": false,
+          "status": "close_clock_confounded_triplets_and_unordered_pooling"
+        }
+      },
+      {
+        "stage": 84,
+        "experiment": "20261221_clock_twins_v1",
+        "code_commit": "4feb6a5ee99633ab4b71bec24e85efbadaa2c62e",
+        "synthetic_updates": 0,
+        "market_network_updates": 0,
+        "market_weights_executed": false,
+        "holdout_opened": false,
+        "details": {
+          "conditions": {
+            "coverage": true,
+            "signal": true,
+            "phase": true,
+            "clock": true,
+            "address": true
+          },
+          "status": "new_mechanism_study_warranted",
+          "real_weights_executed": false,
+          "authorized_launch": false,
+          "automatic_followup": false
         }
       }
     ],
-    "conclusion": "真实训练期 12322 窗价格算术通过。人工模型在独立三窗题上为 76.86% 与 77.10%，方向顺序相对重叠组下降 6.25 与 12.11 点。真实市场的学习收益尚未知。",
+    "conclusion": "合成双种子只用重建已可线性读波动，显式匹配改善互补检索但损伤原生方向。旧三窗题受时段影响关闭。新同钟点资格共 11708 对，固定波动统计 82.17%，真实神经收益待验。",
     "operator": "user_AutoDL_CUDA_only",
     "mandate": {
       "promotion_allowed": false,
@@ -1887,40 +1879,40 @@
   "review": {
     "purpose": {
       "status": "reviewed",
-      "evidence": "冻结四个合成模型，核对影线捷径、三窗迁移和整数恢复",
-      "remaining": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。"
+      "evidence": "同钟点的两段历史是否留有可分辨的同源信息",
+      "remaining": "真实泛化待验。"
     },
     "architecture": {
       "status": "reviewed",
-      "evidence": "两层可逆整数平移，2048 个 12 位坐标，外部只存一个向量与元信息。",
-      "remaining": "格点化有损。回放须绑定权重。"
+      "evidence": "512 个位置相隔整周，按两种配对总分之差判断。全窗问顺序时保留前后半的位置。",
+      "remaining": "格点化有损，模型权重与锚点仍需保留。"
     },
     "training": {
       "status": "reviewed",
-      "evidence": "两组合计 2560 次人工训练更新及一次冻结复核，真实网络执行次数为零。",
-      "remaining": "没有真实网络训练。"
+      "evidence": "只执行市场数据算术，无训练，不重新评分旧模型。",
+      "remaining": "无真实网络训练。"
     },
     "validation": {
       "status": "reviewed",
-      "evidence": "两项复核通过，保留方向损失，不晋升。",
-      "remaining": "真实方向和波动待验，不开最终留出。"
+      "evidence": "波动强度 82.17%，错位 41.70%，方向 44.26%，钟点必为 50%。",
+      "remaining": "未达到独立验收，反向合约资格未解决。"
     },
     "data": {
       "status": "reviewed",
-      "evidence": "512 个独立影线题、2048 组三窗题，人工数据。",
-      "remaining": "不能代替实际市场独立验收。"
+      "evidence": "月份合约训练区 11708 对，39 品种，998 合约，88 个时间块。",
+      "remaining": "开发和最终留出未使用。"
     },
     "engineering": {
       "status": "reviewed",
-      "evidence": "发布和源码摘要复核，工作目录和独立副本各 4 项测试通过。",
-      "remaining": "未验证 CUDA，合成权重仅本机。"
+      "evidence": "4 项测试，独立矩阵算法全量复算排序一致。",
+      "remaining": "没有 CUDA 运行回执，原备份要求不变。"
     }
   },
   "design_rationale": {
-    "data": "合格月份训练段只用来核验价格及检索题的可辨别性。",
-    "architecture": "两层可逆整数平移，2048 个 12 位坐标，外部只存一个向量与元信息。",
-    "training": "两组合计 2560 次人工训练更新及一次冻结复核，真实网络执行次数为零。",
-    "evaluation": "真实训练期 12322 窗价格算术通过。人工模型在独立三窗题上为 76.86% 与 77.10%，方向顺序相对重叠组下降 6.25 与 12.11 点。真实市场的学习收益尚未知。"
+    "data": "月份合约训练区 11708 对，39 品种，998 合约，88 个时间块。",
+    "architecture": "两次可逆平移，左右各看 8/32/128，单份 3072 字节状态。",
+    "training": "四种梯度开关、两颗种子共 6144 步，更新起点和样本流一致。",
+    "evaluation": "合成双种子只用重建已可线性读波动，显式匹配改善互补检索但损伤原生方向。旧三窗题受时段影响关闭。新同钟点资格共 11708 对，固定波动统计 82.17%，真实神经收益待验。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -21060,6 +21052,539 @@
       },
       "current_commitment": "在唯一存储向量上区分价格可读、跨窗稳定和直接检索。",
       "choices_and_limits": "保留单向量目标。相似度线性变换与正负响应两份配方结案，等容量价格参照与组内定位均有未通过项。原四组保持暂停，无 CUDA 计划，不租卡。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_price_emergence_20261221": {
+    "current_iteration": "20261218_precision_transfer_v1_local_92907514",
+    "current_iteration_scope": "用同一个 3072 字节向量守住逐根价格，并在互补观察下学习波动与方向顺序。建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+    "current_work_mode": {
+      "mode": "ready_to_design_real_mechanism_trial",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "active_phase": "ready_to_design_real_mechanism_trial",
+    "active_order": [
+      "prepare_new_cuda_protocol_only_if_requested"
+    ],
+    "active_training_budget": {
+      "real_updates": 0,
+      "active_cuda": false,
+      "formal_scheduled": false
+    },
+    "current_reference": {
+      "paused_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
+      "release": {
+        "path": "experiments/20261218_precision_transfer_v1/release.json",
+        "sha256": "000961d55e0891bf9f6dff35d20abd84c331a86badaf3fb9edd6bd6998b700c5"
+      },
+      "status": "ready_to_design_real_mechanism_trial",
+      "current_experiment": "experiments/20261218_precision_transfer_v1",
+      "commit": "afd378eee6797c6dec2803e16e34c8bc04b0dc86",
+      "review": {
+        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/review.md",
+        "sha256": "92907514781273cafab0e8a1e073b34b043d418130c9d055c4305660895d52e9"
+      },
+      "math": {
+        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/architecture.md",
+        "sha256": "a871afa71503f36a0c5d57286fb48aa99cd91a1a416c3970ce829ee28289acce"
+      },
+      "paused_release": {
+        "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
+        "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
+      },
+      "interactive": {
+        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/compare.html",
+        "sha256": "f132613764b6d70c49481a5f8abffc484da192a137bf5e9687289dee7261549e"
+      },
+      "proposal": {
+        "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md",
+        "sha256": "f8562ecb7daf61c5c9079612c28896c6943d2a7e79b1060f051820440b6b7352"
+      },
+      "primary": {
+        "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/review.md",
+        "sha256": "f880b4333913306b6eeb211d620377f76cf121474cb3b89a9efc721763ee4bd9"
+      }
+    },
+    "execution_gates": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+    "current_plan": {
+      "status": "ready_to_design_real_mechanism_trial",
+      "roadmap_anchor": "precision-contract",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
+      "implementation": "experiments/20261218_precision_transfer_v1",
+      "execution": "synthetic_cpu_and_training_market_arithmetic",
+      "outputs": [
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/architecture.md",
+          "sha256": "a871afa71503f36a0c5d57286fb48aa99cd91a1a416c3970ce829ee28289acce"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/arithmetic.json",
+          "sha256": "0b637e6ecc3d3099f5543f736d4e0ed8b982970a3aaeac6ebd3e42f9ae04d536"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/arithmetic.npz",
+          "sha256": "36de984358516696025abee026033d3e9c2215bb512aca10dca7c0a7b521db62"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/decision.json",
+          "sha256": "23e21ed940eb3bc7d77cb6de0a66db709fbad64951fde2d85e96f860bcde5710"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/review.md",
+          "sha256": "f880b4333913306b6eeb211d620377f76cf121474cb3b89a9efc721763ee4bd9"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-103.json",
+          "sha256": "46d61c6d1160b35703ed3739b446c81180cb4ed1b546dc2032c572ca2d88f5f0"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-103.npz",
+          "sha256": "9489162e48c7f182631057971ecc3b0b215c5cb6c5ccad500c0f7fe1f08880d4"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-104.json",
+          "sha256": "6920b823ab0c4aac1b46b1e8876a71ccdc2f223397feea8fb04139ee31ccf224"
+        },
+        {
+          "path": "experiments/20261218_precision_contract_v1/reports/20261218_screen/seed-104.npz",
+          "sha256": "c603a10d3b3985bc3dcd7398bd81235e107f93272a700d74f6cbd4ab8cf8a233"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/audit.json",
+          "sha256": "2b83e9ea6d418984edc0472f43a8c6b3f1d3e63003bc2a77d627c57e004bd57d"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/compare.html",
+          "sha256": "f132613764b6d70c49481a5f8abffc484da192a137bf5e9687289dee7261549e"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/decision.json",
+          "sha256": "43a024354930efb9e195b17d94883d1dd86960aab752e827f18aeb59c0ea5e2a"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md",
+          "sha256": "f8562ecb7daf61c5c9079612c28896c6943d2a7e79b1060f051820440b6b7352"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/margins.npz",
+          "sha256": "b8d84ae360041ab925453bded40c4dbe12de9d88b558c2e24272ed2d51e64570"
+        },
+        {
+          "path": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/review.md",
+          "sha256": "92907514781273cafab0e8a1e073b34b043d418130c9d055c4305660895d52e9"
+        }
+      ],
+      "verified_facts": [
+        {
+          "stage": 79,
+          "experiment": "20261218_precision_contract_v1",
+          "code_commit": "87f6b6d78af653245d9cfca56c89a2ce5e5aee64",
+          "synthetic_updates": 2560,
+          "market_network_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "details": {
+            "market": {
+              "coverage": true,
+              "price": true,
+              "turn": true,
+              "reuse": true
+            },
+            "price": {
+              "estimate": [
+                0.007296042679722979,
+                0.010036304250761225,
+                0.004485887359252453,
+                0.0,
+                0.9998252979221474,
+                0.0005565502231808123,
+                0.9991295448547494,
+                1.0,
+                0.9997095030971853
+              ],
+              "interval": [
+                [
+                  0.006847111345292633,
+                  0.009263723629073102,
+                  0.004210039938302055,
+                  0.0,
+                  0.9997143122081842,
+                  0.0001691413265879633,
+                  0.998303893227885,
+                  1.0,
+                  0.9995076792252355
+                ],
+                [
+                  0.0077979431467065765,
+                  0.01088582716018756,
+                  0.004795429538106767,
+                  0.0,
+                  0.9999195884133094,
+                  0.001078734952035556,
+                  0.9997372263253785,
+                  1.0,
+                  0.9998737985521802
+                ]
+              ],
+              "count": 12322,
+              "blocks": 30,
+              "effective": 28.641013597303854
+            },
+            "ohlc": [
+              0.001844146233009981,
+              0.00867460215931869,
+              0.008650733093798367,
+              0.01001468923276484
+            ],
+            "questions": {
+              "estimate": [
+                0.49801008224993365,
+                0.5741576014858053,
+                0.5744229238524807,
+                0.5038471743167949,
+                0.07614751923587165
+              ],
+              "interval": [
+                [
+                  0.4718464165993236,
+                  0.5568862119916012,
+                  0.5568829390247995,
+                  0.4770563015961515,
+                  0.04706703919130126
+                ],
+                [
+                  0.5225205401111614,
+                  0.5926024972573347,
+                  0.5933370239933908,
+                  0.5280337392546809,
+                  0.10709509512408602
+                ]
+              ],
+              "count": 3769,
+              "blocks": 29,
+              "effective": 28.471708399391495
+            },
+            "artificial_average_deltas": [
+              [
+                0.1220703125,
+                0.0898388671875,
+                0.154296875
+              ],
+              [
+                0.068359375,
+                0.033198242187500004,
+                0.10547363281249922
+              ]
+            ]
+          }
+        },
+        {
+          "stage": 80,
+          "experiment": "20261218_precision_transfer_v1",
+          "code_commit": "afd378eee6797c6dec2803e16e34c8bc04b0dc86",
+          "synthetic_updates": 0,
+          "market_network_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "details": {
+            "frozen": {
+              "wick": {
+                "count": 512,
+                "accuracy": [
+                  0.494140625,
+                  1.0,
+                  0.826171875,
+                  1.0,
+                  0.87890625,
+                  1.0
+                ],
+                "to_initial": [
+                  [
+                    0.505859375,
+                    0.44921875,
+                    0.5625
+                  ],
+                  [
+                    0.505859375,
+                    0.44921875,
+                    0.5625
+                  ]
+                ],
+                "to_overlap": [
+                  [
+                    0.173828125,
+                    0.1328125,
+                    0.21875
+                  ],
+                  [
+                    0.12109375,
+                    0.0859375,
+                    0.162109375
+                  ]
+                ],
+                "rule_to_initial": [
+                  0.505859375,
+                  0.44921875,
+                  0.5625
+                ]
+              },
+              "history": {
+                "count": 2048,
+                "accuracy": [
+                  0.494140625,
+                  0.73583984375,
+                  0.5234375,
+                  0.7685546875,
+                  0.53857421875,
+                  0.77099609375
+                ],
+                "to_initial": [
+                  [
+                    0.2744140625,
+                    0.236328125,
+                    0.31103515625
+                  ],
+                  [
+                    0.27685546875,
+                    0.23974365234375,
+                    0.31298828125
+                  ]
+                ],
+                "to_overlap": [
+                  [
+                    0.2451171875,
+                    0.2080078125,
+                    0.28125
+                  ],
+                  [
+                    0.232421875,
+                    0.19482177734375,
+                    0.26904296875
+                  ]
+                ],
+                "rule_to_initial": [
+                  0.24169921875,
+                  0.2041015625,
+                  0.27978515625
+                ]
+              },
+              "order": [
+                "initial",
+                "rule",
+                "seed-103-0",
+                "seed-103-1",
+                "seed-104-0",
+                "seed-104-1"
+              ],
+              "integer_match": true
+            },
+            "checks": {
+              "primary": true,
+              "integer": true,
+              "wick": true,
+              "history": true
+            }
+          }
+        }
+      ],
+      "conclusion": "真实训练期 12322 窗价格算术通过。人工模型在独立三窗题上为 76.86% 与 77.10%，方向顺序相对重叠组下降 6.25 与 12.11 点。真实市场的学习收益尚未知。",
+      "operator": "user_AutoDL_CUDA_only",
+      "mandate": {
+        "promotion_allowed": false,
+        "final_opened": false,
+        "opposed_protection": "unresolved"
+      }
+    },
+    "next_after_active": {
+      "action": "只有另行实施才建立一套新 GPU 目录，先冻结真实题目、功效与预算。不得把精确回放当作语义或恢复旧实验。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "同容量同预算下，互补和重叠配对哪种能在真实行情上提升波动顺序检索，并守住方向与价格？",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261218_precision_transfer_v1/reports/20261218_screen/gpu.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "reviewed",
+        "evidence": "冻结四个合成模型，核对影线捷径、三窗迁移和整数恢复",
+        "remaining": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。"
+      },
+      "architecture": {
+        "status": "reviewed",
+        "evidence": "两层可逆整数平移，2048 个 12 位坐标，外部只存一个向量与元信息。",
+        "remaining": "格点化有损。回放须绑定权重。"
+      },
+      "training": {
+        "status": "reviewed",
+        "evidence": "两组合计 2560 次人工训练更新及一次冻结复核，真实网络执行次数为零。",
+        "remaining": "没有真实网络训练。"
+      },
+      "validation": {
+        "status": "reviewed",
+        "evidence": "两项复核通过，保留方向损失，不晋升。",
+        "remaining": "真实方向和波动待验，不开最终留出。"
+      },
+      "data": {
+        "status": "reviewed",
+        "evidence": "512 个独立影线题、2048 组三窗题，人工数据。",
+        "remaining": "不能代替实际市场独立验收。"
+      },
+      "engineering": {
+        "status": "reviewed",
+        "evidence": "发布和源码摘要复核，工作目录和独立副本各 4 项测试通过。",
+        "remaining": "未验证 CUDA，合成权重仅本机。"
+      }
+    },
+    "design_rationale": {
+      "data": "合格月份训练段只用来核验价格及检索题的可辨别性。",
+      "architecture": "两层可逆整数平移，2048 个 12 位坐标，外部只存一个向量与元信息。",
+      "training": "两组合计 2560 次人工训练更新及一次冻结复核，真实网络执行次数为零。",
+      "evaluation": "真实训练期 12322 窗价格算术通过。人工模型在独立三窗题上为 76.86% 与 77.10%，方向顺序相对重叠组下降 6.25 与 12.11 点。真实市场的学习收益尚未知。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "用同一个 3072 字节向量守住逐根价格，并在互补观察下学习波动与方向顺序。",
+      "choices_and_limits": "建议单独准备一次真实 GPU 机制试验。原四组与旧配方保持关闭，不启动。真实执行须独立发布、通过 CUDA 逐位预检并由用户启动。",
       "research_and_delivery": {
         "ids": [
           "N07",
