@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "只调整预检费用上限，固定原算法、四组预算、校准和评测。",
-    "choices_and_limits": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+    "current_commitment": "核验同一状态能否保留过去并描述当下，区分可逆价格、背景响应和单根证据。",
+    "choices_and_limits": "结束本轮配方，保留完整价格、差值分评与基础对照。若重开，先分开检查寻找关键位置和从汇总中读出该位置的能力。不晋升、不开留出、不追加训练。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261221_price_relation_gpu_v4_release_31d42841",
+  "current_iteration": "20261221_price_relation_gpu_v4_development_e7bfb8a8",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,9 +834,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "只调整预检费用上限，固定原算法、四组预算、校准和评测。用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+  "current_iteration_scope": "基础三项已能使冻结状态更易回答前高低问题。有配对时再加关系，主分增加 1.84 / 2.32 个百分点，两个 99% 区间均低于原定 3 点。两种子近端上影都仅 16/5199 对同时答对。",
   "current_work_mode": {
-    "mode": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+    "mode": "price_relation_development_closed_below_threshold",
     "training_code": "experiments/20261221_price_relation_gpu_v4",
     "formal_training_code": true,
     "remote_operation": false,
@@ -844,11 +844,8 @@
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
-  "active_order": [
-    "user_preflight_only",
-    "user_run_after_receipt_and_budget_check"
-  ],
+  "active_phase": "price_relation_development_closed_below_threshold",
+  "active_order": [],
   "active_training_budget": {
     "seeds": [
       103,
@@ -891,7 +888,13 @@
       0.4,
       0.05
     ],
-    "locked_weights": null,
+    "locked_weights": [
+      0.18270526774513882,
+      0.3161345612885706,
+      0.05,
+      0.3921968798120306,
+      0.05896329115425983
+    ],
     "policy": {
       "warmup": 8,
       "measure_steps": 32,
@@ -901,10 +904,13 @@
     },
     "checkpoint_every": 256,
     "guarded_estimate_limit_seconds": 9000,
-    "operator": "user_AutoDL_CUDA_only"
+    "operator": "user_AutoDL_CUDA_only",
+    "status": "completed",
+    "remaining_updates": 0,
+    "estimated_seconds": 7597.797522626136
   },
   "next_after_active": {
-    "action": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+    "action": "结束本轮配方，保留完整价格、差值分评与基础对照。若重开，先分开检查寻找关键位置和从汇总中读出该位置的能力。不晋升、不开留出、不追加训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -957,13 +963,31 @@
         "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
         "clean_restore": "inferred_from_sealed_export_path",
         "off_instance_verified": false
+      },
+      {
+        "bytes": 15659530,
+        "name": "relation-v4-103.tar.gz",
+        "sha256": "595128611397141984dcf852e05b7d720f8fd7ea25329694006dc312cb670864",
+        "seed": 103,
+        "clean_restore": "inferred_from_sealed_export_path",
+        "off_instance_verified": false,
+        "experiment": "experiments/20261221_price_relation_gpu_v4"
+      },
+      {
+        "bytes": 15676276,
+        "name": "relation-v4-104.tar.gz",
+        "sha256": "dcb3b791db0ac1aa33b95266688db3683813244a4d828d6dfa8fd6d19f8081c8",
+        "seed": 104,
+        "clean_restore": "inferred_from_sealed_export_path",
+        "off_instance_verified": false,
+        "experiment": "experiments/20261221_price_relation_gpu_v4"
       }
     ],
     "parent_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "固定配比下关系回传是否改善当前相对高低点位置，同时保住换背景的差值能力。",
+    "research_question_if_reopened": "提供同样的时间地址、相同的读取预算，极值证据在什么环节失去可读性？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -992,7 +1016,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261221_price_relation_gpu_v4/DECISION.md"
+    "review_companion": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1007,12 +1031,12 @@
       "path": "experiments/20261221_price_relation_gpu_v4/release.json",
       "sha256": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae"
     },
-    "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+    "status": "price_relation_development_closed_below_threshold",
     "current_experiment": "experiments/20261221_price_relation_gpu_v4",
     "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
     "review": {
-      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
-      "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md",
+      "sha256": "d0f8cfdc994737cf3290b3457b9cdc8bd88e4a326480a6e3ba154bc28dfae418"
     },
     "math": {
       "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
@@ -1057,6 +1081,14 @@
     "preflight_review": {
       "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
       "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+    },
+    "verification": {
+      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/verification.json",
+      "sha256": "88b13e4bc887f72bce6c6e37521945be4118aa9c27bf8b924ebc49bd55456b74"
+    },
+    "curves": {
+      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/curves.svg",
+      "sha256": "3ff21c5e1b37bdb5324255f06d42b8272b037cb133763ee0916c8e5a251ae65b"
     }
   },
   "document_policy": {
@@ -1758,22 +1790,29 @@
     {
       "stage": 94,
       "deliverable": "只调整预检费用上限，固定原算法、四组预算、校准和评测。",
-      "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+      "status": "preflight_complete_locked_weights",
       "review": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
+      "implementation": "experiments/20261221_price_relation_gpu_v4"
+    },
+    {
+      "stage": 95,
+      "deliverable": "核验同一状态能否保留过去并描述当下，区分可逆价格、背景响应和单根证据。",
+      "status": "price_relation_development_closed_below_threshold",
+      "review": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md",
       "implementation": "experiments/20261221_price_relation_gpu_v4"
     }
   ],
-  "execution_gates": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+  "execution_gates": "结束本轮配方，保留完整价格、差值分评与基础对照。若重开，先分开检查寻找关键位置和从汇总中读出该位置的能力。不晋升、不开留出、不追加训练。",
   "current_plan": {
-    "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
-    "roadmap_anchor": "budget-150",
+    "status": "price_relation_development_closed_below_threshold",
+    "roadmap_anchor": "price-relation-result",
     "formal_implementation": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+    "decision": "结束本轮配方，保留完整价格、差值分评与基础对照。若重开，先分开检查寻找关键位置和从汇总中读出该位置的能力。不晋升、不开留出、不追加训练。",
     "implementation": "experiments/20261221_price_relation_gpu_v4",
-    "execution": "user_CUDA_after_preflight_receipt_only",
+    "execution": "user_cuda_completed_server_restore_recorded",
     "outputs": [
       {
         "path": "experiments/20261221_price_relation_gpu_v4/release.json",
@@ -1818,99 +1857,38 @@
       {
         "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
         "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md",
+        "sha256": "d0f8cfdc994737cf3290b3457b9cdc8bd88e4a326480a6e3ba154bc28dfae418"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/verification.json",
+        "sha256": "88b13e4bc887f72bce6c6e37521945be4118aa9c27bf8b924ebc49bd55456b74"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/decision.json",
+        "sha256": "57e1cf468fa1f07d5acad484a7e79871963b5609a0cd8ecdeae082a2e54c54e3"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/receipt.json",
+        "sha256": "ab0eb708fadf2e68ab119e44469726619e4bc6c6f36cb3e8269822ea0f2f73da"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/curves.svg",
+        "sha256": "3ff21c5e1b37bdb5324255f06d42b8272b037cb133763ee0916c8e5a251ae65b"
       }
     ],
     "verified_facts": [
-      {
-        "stage": 94,
-        "experiment": "20261221_price_relation_gpu_v4",
-        "code_commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
-        "market_network_updates": 0,
-        "market_weights_executed": false,
-        "holdout_opened": false,
-        "decision": {
-          "release": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae",
-          "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
-          "protocol": {
-            "path": "experiments/20261221_price_relation_gpu_v4/DECISION.md",
-            "sha256": "898f686a27972b8da02713e27a3ad0ab899cfd9f01b14ffc800d9d03d15e6a21"
-          },
-          "support": {
-            "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/diff.json",
-            "sha256": "c7d4e345bfad8c09c52e826134a9ba147e67218e12b1f4b7899cf44aee0beda8"
-          },
-          "prior": {
-            "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_cuda_budget/execution.json",
-            "sha256": "1ef0fcd228ce19077cb6044c356d74fc74df19580626b929ac14925d1b54e8f3"
-          },
-          "tests": "21 tests passed",
-          "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
-          "market_weights_executed": false,
-          "updates": 0,
-          "preflight_complete": false,
-          "holdout_opened": false,
-          "promotion": false,
-          "budget": {
-            "seeds": [
-              103,
-              104
-            ],
-            "arms": {
-              "A": [
-                false,
-                false
-              ],
-              "B": [
-                true,
-                false
-              ],
-              "C": [
-                false,
-                true
-              ],
-              "D": [
-                true,
-                true
-              ]
-            },
-            "steps_per_arm_per_seed": 4096,
-            "updates": 32768,
-            "pairs_per_step": 16,
-            "natural_window_exposures": 1048576,
-            "monitor_every": 256,
-            "monitor_points": 17,
-            "gradient_every": 1,
-            "summary_every": 64,
-            "delta_mix": [
-              0.5,
-              0.5
-            ],
-            "reference_weights": [
-              0.25,
-              0.2,
-              0.1,
-              0.4,
-              0.05
-            ],
-            "locked_weights": null,
-            "policy": {
-              "warmup": 8,
-              "measure_steps": 32,
-              "min_multiplier": 0.5,
-              "max_multiplier": 2.0,
-              "policy": "bounded_sqrt_dual_seed_tv_v1"
-            },
-            "checkpoint_every": 256,
-            "guarded_estimate_limit_seconds": 9000,
-            "operator": "user_AutoDL_CUDA_only"
-          },
-          "cross_diagnostic_only": true
-        }
-      }
+      "两个种子四组同批，每路 4096 步，17 个监测点，复核后固定的系数全程一致。",
+      "开发 2641 对、39 品种、27 块。按母对和时间块独立复算主要评分及区间。",
+      "D 保护通过，关系主门槛未过。新增特征和背景交互相对零输出误差分别下降约 98% 与 58%。",
+      "近上影汇总取整前未见完全碰撞，末端 91 / 314 对相同。大量不同向量仍未改变读头输出类别。",
+      "服务器双种子恢复回执在包内。complete.json、两份完整包离机核验仍待补。"
     ],
-    "conclusion": "前版预计 127.6 分钟，超过原上限 7.6 分钟，未发计划、正式更新零次。新版模拟计时通过，真实设备待预检。",
+    "conclusion": "基础三项已能使冻结状态更易回答前高低问题。有配对时再加关系，主分增加 1.84 / 2.32 个百分点，两个 99% 区间均低于原定 3 点。两种子近端上影都仅 16/5199 对同时答对。",
     "operator": "user_AutoDL_CUDA_only",
-    "mandate": "只调整预检费用上限，固定原算法、四组预算、校准和评测。",
+    "mandate": "核验同一状态能否保留过去并描述当下，区分可逆价格、背景响应和单根证据。",
     "preflight_review": {
       "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
       "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
@@ -1918,41 +1896,41 @@
   },
   "review": {
     "purpose": {
-      "status": "reviewed",
-      "evidence": "前版按原线未过，用户明确批准预估上限改为 150 分钟。",
-      "remaining": "仅机制验证。"
+      "status": "closed",
+      "evidence": "基础三项已能使冻结状态更易回答前高低问题。有配对时再加关系，主分增加 1.84 / 2.32 个百分点，两个 99% 区间均低于原定 3 点。两种子近端上影都仅 16/5199 对同时答对。",
+      "remaining": "只支持有限的状态读取能力。"
     },
     "architecture": {
-      "status": "reviewed",
-      "evidence": "架构与参数量原样保留。",
-      "remaining": "不代表能力通过。"
+      "status": "tradeoff",
+      "evidence": "完整价格保留。近端上影有 5108 / 4885 对最终读数不同。",
+      "remaining": "局部读头给地址，整窗不给，不能把读数失败全部归因于编码器。"
     },
     "training": {
-      "status": "reviewed",
-      "evidence": "五项校准、双种子四组、每路 4096 步一致。",
-      "remaining": "未启动正式训练。"
+      "status": "verified_logs",
+      "evidence": "两个种子四组同批，每路 4096 步，17 个监测点，复核后固定的系数全程一致。",
+      "remaining": "曲线末段有改善，不能断言收敛。不能由此确认预检校准的因果收益。"
     },
     "validation": {
-      "status": "reviewed",
-      "evidence": "计时公式、17 点曲线和所有科学门槛未改。",
-      "remaining": "未开启最终留出。"
+      "status": "verified_statistics",
+      "evidence": "开发 2641 对、39 品种、27 块。按母对和时间块独立复算主要评分及区间。D 保护通过，关系主门槛未过。新增特征和背景交互相对零输出误差分别下降约 98% 与 58%。",
+      "remaining": "主任务无逐窗原始预测。交叉仅附录，旧反向合约资格不足。"
     },
     "data": {
-      "status": "reviewed",
-      "evidence": "地址、数据与缓存身份不变。",
-      "remaining": "交叉仅附录。"
+      "status": "recomputed",
+      "evidence": "核对缓存和冻结发布，复建训练、校准、开发地址和标签、影线干预及价格精度。",
+      "remaining": "限当前一分钟合约。"
     },
     "engineering": {
-      "status": "reviewed",
-      "evidence": "配置差异仅 wall_estimate_max，21 项测试通过。",
-      "remaining": "新版本 CUDA 预检待用户执行。"
+      "status": "server_replay_reported",
+      "evidence": "服务器双种子恢复回执在包内。complete.json、两份完整包离机核验仍待补。",
+      "remaining": "未在本机重放模型。正式峰值和实耗不在包内。"
     }
   },
   "design_rationale": {
-    "data": "地址、数据与缓存身份不变。",
-    "architecture": "架构与参数量原样保留。",
-    "training": "五项校准、双种子四组、每路 4096 步一致。",
-    "evaluation": "计时公式、17 点曲线和所有科学门槛未改。"
+    "data": "核对缓存和冻结发布，复建训练、校准、开发地址和标签、影线干预及价格精度。",
+    "training": "两个种子四组同批，每路 4096 步，17 个监测点，复核后固定的系数全程一致。",
+    "architecture": "完整价格保留。近端上影有 5108 / 4885 对最终读数不同。",
+    "evaluation": "开发 2641 对、39 品种、27 块。按母对和时间块独立复算主要评分及区间。D 保护通过，关系主门槛未过。新增特征和背景交互相对零输出误差分别下降约 98% 与 58%。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -25296,6 +25274,472 @@
       },
       "current_commitment": "复核新增一根与换背景能否分开评分，以及四组除连续关系和自然配对回传开关外是否一致。",
       "choices_and_limits": "由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_price_relation_result_20261221": {
+    "current_iteration": "20261221_price_relation_gpu_v4_release_31d42841",
+    "current_iteration_scope": "只调整预检费用上限，固定原算法、四组预算、校准和评测。用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+    "current_work_mode": {
+      "mode": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+      "training_code": "experiments/20261221_price_relation_gpu_v4",
+      "formal_training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "active_phase": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+    "active_order": [
+      "user_preflight_only",
+      "user_run_after_receipt_and_budget_check"
+    ],
+    "active_training_budget": {
+      "seeds": [
+        103,
+        104
+      ],
+      "arms": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "steps_per_arm_per_seed": 4096,
+      "updates": 32768,
+      "pairs_per_step": 16,
+      "natural_window_exposures": 1048576,
+      "monitor_every": 256,
+      "monitor_points": 17,
+      "gradient_every": 1,
+      "summary_every": 64,
+      "delta_mix": [
+        0.5,
+        0.5
+      ],
+      "reference_weights": [
+        0.25,
+        0.2,
+        0.1,
+        0.4,
+        0.05
+      ],
+      "locked_weights": null,
+      "policy": {
+        "warmup": 8,
+        "measure_steps": 32,
+        "min_multiplier": 0.5,
+        "max_multiplier": 2.0,
+        "policy": "bounded_sqrt_dual_seed_tv_v1"
+      },
+      "checkpoint_every": 256,
+      "guarded_estimate_limit_seconds": 9000,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "current_reference": {
+      "paused_experiment": "experiments/20261221_price_relation_gpu_v3",
+      "release": {
+        "path": "experiments/20261221_price_relation_gpu_v4/release.json",
+        "sha256": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae"
+      },
+      "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+      "current_experiment": "experiments/20261221_price_relation_gpu_v4",
+      "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+      "review": {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
+        "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+      },
+      "math": {
+        "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
+        "sha256": "3629d248957680a31649da7dc11004aa0a2f15d1cdb10189eb578788e7bed53c"
+      },
+      "paused_release": {
+        "path": "experiments/20261221_price_relation_gpu_v3/release.json",
+        "sha256": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457"
+      },
+      "interactive": {
+        "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/compare.html",
+        "sha256": "0230aaf2ee1dca30a94bd140ae67c7cd11855d578285fbf8e0f6193c57f27385"
+      },
+      "proposal": {
+        "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/gpu.md",
+        "sha256": "19640f4220c777699096e7fe6c0e58f62343d0a77fd3193ca006ac806e62084e"
+      },
+      "primary": {
+        "path": "experiments/20261221_price_relation_gpu_v4/README.md",
+        "sha256": "c0ad403fd42739626914965d3cdbbc24e80925e3c92d0aa6b0fe73e7f2b28558"
+      },
+      "confound": {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+        "sha256": "9b3f651c476542b7234526a759f7c1fde49d677090f09f5bd8d47ecbfe17ba7b"
+      },
+      "coverage_repair": {
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+        "sha256": "8217e3e860078299e64549f123656ab3ed2e065a3703597c71898d500aaebaaa"
+      },
+      "mechanism_release": {
+        "path": "experiments/20261221_relational_attention_v1/release.json",
+        "sha256": "c2cd2e801b68fe7e26a1e974977ca0656c8c7f51919c3d8e0cb4b238079691ee"
+      },
+      "criteria": {
+        "path": "experiments/20261221_price_relation_gpu_v4/DECISION.md",
+        "sha256": "898f686a27972b8da02713e27a3ad0ab899cfd9f01b14ffc800d9d03d15e6a21"
+      },
+      "audit": {
+        "path": "experiments/20261221_price_relation_gpu_v4/AUDIT.md",
+        "sha256": "bac009174ae2e12f5895c9278280943e758a7e2c1c814529a6551aff99d5a181"
+      },
+      "preflight_review": {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
+        "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+      }
+    },
+    "execution_gates": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+    "current_plan": {
+      "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+      "roadmap_anchor": "budget-150",
+      "formal_implementation": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+      "implementation": "experiments/20261221_price_relation_gpu_v4",
+      "execution": "user_CUDA_after_preflight_receipt_only",
+      "outputs": [
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/release.json",
+          "sha256": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/README.md",
+          "sha256": "c0ad403fd42739626914965d3cdbbc24e80925e3c92d0aa6b0fe73e7f2b28558"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/DECISION.md",
+          "sha256": "898f686a27972b8da02713e27a3ad0ab899cfd9f01b14ffc800d9d03d15e6a21"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/AUDIT.md",
+          "sha256": "bac009174ae2e12f5895c9278280943e758a7e2c1c814529a6551aff99d5a181"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/configs/protocol.json",
+          "sha256": "713379daf138e15372b534c26ec4a7557c0a42b496e677112c0d6026b2f7bd3e"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/configs/addresses.json",
+          "sha256": "4177a8b35760a1ba993207774bed70d1a66379f56b7a13a27d247d246a56f0a3"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/configs/monitor.json",
+          "sha256": "06b5f4836e62a2b0b041b81dbee5ffbfa186e7ee9d5c16d0485495378ae4990d"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_cuda_budget/execution.json",
+          "sha256": "1ef0fcd228ce19077cb6044c356d74fc74df19580626b929ac14925d1b54e8f3"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/decision.json",
+          "sha256": "67282e317f29c1bdd4e0ea6bcb4451640b91eb302f0a4c7873d1ef6679ffedb8"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/diff.json",
+          "sha256": "c7d4e345bfad8c09c52e826134a9ba147e67218e12b1f4b7899cf44aee0beda8"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
+          "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+        }
+      ],
+      "verified_facts": [
+        {
+          "stage": 94,
+          "experiment": "20261221_price_relation_gpu_v4",
+          "code_commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+          "market_network_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "decision": {
+            "release": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae",
+            "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+            "protocol": {
+              "path": "experiments/20261221_price_relation_gpu_v4/DECISION.md",
+              "sha256": "898f686a27972b8da02713e27a3ad0ab899cfd9f01b14ffc800d9d03d15e6a21"
+            },
+            "support": {
+              "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/diff.json",
+              "sha256": "c7d4e345bfad8c09c52e826134a9ba147e67218e12b1f4b7899cf44aee0beda8"
+            },
+            "prior": {
+              "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_cuda_budget/execution.json",
+              "sha256": "1ef0fcd228ce19077cb6044c356d74fc74df19580626b929ac14925d1b54e8f3"
+            },
+            "tests": "21 tests passed",
+            "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+            "market_weights_executed": false,
+            "updates": 0,
+            "preflight_complete": false,
+            "holdout_opened": false,
+            "promotion": false,
+            "budget": {
+              "seeds": [
+                103,
+                104
+              ],
+              "arms": {
+                "A": [
+                  false,
+                  false
+                ],
+                "B": [
+                  true,
+                  false
+                ],
+                "C": [
+                  false,
+                  true
+                ],
+                "D": [
+                  true,
+                  true
+                ]
+              },
+              "steps_per_arm_per_seed": 4096,
+              "updates": 32768,
+              "pairs_per_step": 16,
+              "natural_window_exposures": 1048576,
+              "monitor_every": 256,
+              "monitor_points": 17,
+              "gradient_every": 1,
+              "summary_every": 64,
+              "delta_mix": [
+                0.5,
+                0.5
+              ],
+              "reference_weights": [
+                0.25,
+                0.2,
+                0.1,
+                0.4,
+                0.05
+              ],
+              "locked_weights": null,
+              "policy": {
+                "warmup": 8,
+                "measure_steps": 32,
+                "min_multiplier": 0.5,
+                "max_multiplier": 2.0,
+                "policy": "bounded_sqrt_dual_seed_tv_v1"
+              },
+              "checkpoint_every": 256,
+              "guarded_estimate_limit_seconds": 9000,
+              "operator": "user_AutoDL_CUDA_only"
+            },
+            "cross_diagnostic_only": true
+          }
+        }
+      ],
+      "conclusion": "前版预计 127.6 分钟，超过原上限 7.6 分钟，未发计划、正式更新零次。新版模拟计时通过，真实设备待预检。",
+      "operator": "user_AutoDL_CUDA_only",
+      "mandate": "只调整预检费用上限，固定原算法、四组预算、校准和评测。",
+      "preflight_review": {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/review.md",
+        "sha256": "31d4284103310aae14e267fd091e88351d9709583e7e44318b2a2f4032c9ce7c"
+      }
+    },
+    "next_after_active": {
+      "action": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "固定配比下关系回传是否改善当前相对高低点位置，同时保住换背景的差值能力。",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261221_price_relation_gpu_v4/DECISION.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "reviewed",
+        "evidence": "前版按原线未过，用户明确批准预估上限改为 150 分钟。",
+        "remaining": "仅机制验证。"
+      },
+      "architecture": {
+        "status": "reviewed",
+        "evidence": "架构与参数量原样保留。",
+        "remaining": "不代表能力通过。"
+      },
+      "training": {
+        "status": "reviewed",
+        "evidence": "五项校准、双种子四组、每路 4096 步一致。",
+        "remaining": "未启动正式训练。"
+      },
+      "validation": {
+        "status": "reviewed",
+        "evidence": "计时公式、17 点曲线和所有科学门槛未改。",
+        "remaining": "未开启最终留出。"
+      },
+      "data": {
+        "status": "reviewed",
+        "evidence": "地址、数据与缓存身份不变。",
+        "remaining": "交叉仅附录。"
+      },
+      "engineering": {
+        "status": "reviewed",
+        "evidence": "配置差异仅 wall_estimate_max，21 项测试通过。",
+        "remaining": "新版本 CUDA 预检待用户执行。"
+      }
+    },
+    "design_rationale": {
+      "data": "地址、数据与缓存身份不变。",
+      "architecture": "架构与参数量原样保留。",
+      "training": "五项校准、双种子四组、每路 4096 步一致。",
+      "evaluation": "计时公式、17 点曲线和所有科学门槛未改。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "只调整预检费用上限，固定原算法、四组预算、校准和评测。",
+      "choices_and_limits": "用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。",
       "research_and_delivery": {
         "ids": [
           "N07",

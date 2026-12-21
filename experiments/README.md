@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-21　[150 分钟预检](../docs/babel/BABEL_ROADMAP.md#budget-150)。用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。 算法和判据不变。
+2026-12-21　[价格关系四组开发复核](../docs/babel/BABEL_ROADMAP.md#price-relation-result)。双种子各组均完成 4,096 步。价格和背景检查通过，关系增量未达线。停止本配方，不晋升，不开留出。完整包离机核验待补。
+
+此前[150 分钟预检](../docs/babel/BABEL_ROADMAP.md#budget-150)已通过。算法和原判据不变。
 
 前版[正式预检前复查](../docs/babel/BABEL_ROADMAP.md#fixed-preflight-review)。该版因超出原预检估算上限已停止。 两种差值能力分开验。
 
