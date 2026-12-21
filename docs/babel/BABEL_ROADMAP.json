@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。",
-    "choices_and_limits": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+    "current_commitment": "修复历史开盘读取和差值捷径，追踪五项梯度、背景交互和冻结后的行情描述，验证连续关系与自然配对回传的作用。",
+    "choices_and_limits": "首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261221_price_relation_gpu_v1_preflight_audit_9fcdff33",
+  "current_iteration": "20261221_price_relation_gpu_v2_release_9d93d644",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,17 +834,17 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+  "current_iteration_scope": "修复历史开盘读取和差值捷径，追踪五项梯度、背景交互和冻结后的行情描述，验证连续关系与自然配对回传的作用。首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。",
   "current_work_mode": {
-    "mode": "price_relation_gpu_awaiting_user_preflight",
-    "training_code": "experiments/20261221_price_relation_gpu_v1",
+    "mode": "price_relation_curves_awaiting_user_preflight",
+    "training_code": "experiments/20261221_price_relation_gpu_v2",
     "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "price_relation_gpu_awaiting_user_preflight",
+  "active_phase": "price_relation_curves_awaiting_user_preflight",
   "active_order": [
     "user_preflight_only",
     "user_run_after_receipt_and_budget_check"
@@ -876,13 +876,27 @@
     "updates": 32768,
     "pairs_per_step": 16,
     "natural_window_exposures": 1048576,
-    "monitor_every": 1024,
+    "monitor_every": 256,
+    "monitor_points": 17,
+    "gradient_every": 1,
+    "summary_every": 64,
+    "delta_mix": [
+      0.5,
+      0.5
+    ],
+    "weights": [
+      0.25,
+      0.2,
+      0.1,
+      0.4,
+      0.05
+    ],
     "checkpoint_every": 256,
     "guarded_estimate_limit_seconds": 7200,
     "operator": "user_AutoDL_CUDA_only"
   },
   "next_after_active": {
-    "action": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+    "action": "首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -941,7 +955,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。",
+    "research_question_if_reopened": "修复历史开盘读取和差值捷径，追踪五项梯度、背景交互和冻结后的行情描述，验证连续关系与自然配对回传的作用。",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -970,7 +984,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261221_price_relation_gpu_v1/DECISION.md"
+    "review_companion": "experiments/20261221_price_relation_gpu_v2/DECISION.md"
   },
   "current_task_ids": [
     "F01",
@@ -980,25 +994,25 @@
     "F11"
   ],
   "current_reference": {
-    "paused_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
+    "paused_experiment": "experiments/20261221_price_relation_gpu_v1",
     "release": {
-      "path": "experiments/20261221_price_relation_gpu_v1/release.json",
-      "sha256": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2"
+      "path": "experiments/20261221_price_relation_gpu_v2/release.json",
+      "sha256": "14b6de2de1e27c9da80fe8ba6a0cccab36fd828d3d8db71ef6cfa286cad18765"
     },
-    "status": "price_relation_gpu_awaiting_user_preflight",
-    "current_experiment": "experiments/20261221_price_relation_gpu_v1",
-    "commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+    "status": "price_relation_curves_awaiting_user_preflight",
+    "current_experiment": "experiments/20261221_price_relation_gpu_v2",
+    "commit": "495b9484254f4f93cc6c480ca8377c1945724d44",
     "review": {
-      "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md",
-      "sha256": "ca265ce9e7f16b7441541d2553605bc18a211e589fb3867c3113a86967411e54"
+      "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/review.md",
+      "sha256": "9d93d6446168b276743f5e1bbf135ba5680b19096acb8b2523629d3f473f98ea"
     },
     "math": {
       "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
       "sha256": "3629d248957680a31649da7dc11004aa0a2f15d1cdb10189eb578788e7bed53c"
     },
     "paused_release": {
-      "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
-      "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
+      "path": "experiments/20261221_price_relation_gpu_v1/release.json",
+      "sha256": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2"
     },
     "interactive": {
       "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/compare.html",
@@ -1009,8 +1023,8 @@
       "sha256": "19640f4220c777699096e7fe6c0e58f62343d0a77fd3193ca006ac806e62084e"
     },
     "primary": {
-      "path": "experiments/20261221_price_relation_gpu_v1/README.md",
-      "sha256": "23f28abb4e47c87a9f54992ca0f285cba91e54703bc9fa3e175ba1b585d81d91"
+      "path": "experiments/20261221_price_relation_gpu_v2/README.md",
+      "sha256": "26a80cb7c3e77b939f92fdf9e30bf5694d716091413009cf69d0babd6c65df01"
     },
     "confound": {
       "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
@@ -1025,16 +1039,16 @@
       "sha256": "c2cd2e801b68fe7e26a1e974977ca0656c8c7f51919c3d8e0cb4b238079691ee"
     },
     "criteria": {
-      "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
-      "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+      "path": "experiments/20261221_price_relation_gpu_v2/DECISION.md",
+      "sha256": "995460a53e77001c35a35f8a93e81ff9d07883ac74578b41b451cc00643ae1ac"
     },
     "audit": {
-      "path": "experiments/20261221_price_relation_gpu_v1/AUDIT.md",
-      "sha256": "70f635b77db54d36f2699b4f9530fa52c163cb1041674a9219dfc046a35db9d9"
+      "path": "experiments/20261221_price_relation_gpu_v2/AUDIT.md",
+      "sha256": "99c58a442c11666e82672efaa66b7ea80adc9dd9d64583f0b28258db90669d4c"
     },
     "preflight_review": {
-      "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md",
-      "sha256": "9fcdff33ab702d41d941d7781f5934876b933e183f4f40e7b1071d636fcd3e17"
+      "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/review.md",
+      "sha256": "9d93d6446168b276743f5e1bbf135ba5680b19096acb8b2523629d3f473f98ea"
     }
   },
   "document_policy": {
@@ -1704,86 +1718,97 @@
       "review": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md",
       "implementation": "experiments/20261221_price_relation_gpu_v1",
       "preflight_review": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md"
+    },
+    {
+      "stage": 90,
+      "deliverable": "修复历史开盘读取和差值捷径，追踪五项梯度、背景交互和冻结后的行情描述，验证连续关系与自然配对回传的作用。",
+      "status": "price_relation_curves_awaiting_user_preflight",
+      "review": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/review.md",
+      "implementation": "experiments/20261221_price_relation_gpu_v2"
     }
   ],
-  "execution_gates": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+  "execution_gates": "首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。",
   "current_plan": {
-    "status": "price_relation_gpu_awaiting_user_preflight",
-    "roadmap_anchor": "price-relation-gpu",
+    "status": "price_relation_curves_awaiting_user_preflight",
+    "roadmap_anchor": "price-relation-curves",
     "formal_implementation": true,
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
-    "implementation": "experiments/20261221_price_relation_gpu_v1",
+    "decision": "首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。",
+    "implementation": "experiments/20261221_price_relation_gpu_v2",
     "execution": "user_CUDA_after_preflight_receipt_only",
     "outputs": [
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/release.json",
-        "sha256": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2"
+        "path": "experiments/20261221_price_relation_gpu_v2/release.json",
+        "sha256": "14b6de2de1e27c9da80fe8ba6a0cccab36fd828d3d8db71ef6cfa286cad18765"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/README.md",
-        "sha256": "23f28abb4e47c87a9f54992ca0f285cba91e54703bc9fa3e175ba1b585d81d91"
+        "path": "experiments/20261221_price_relation_gpu_v2/README.md",
+        "sha256": "26a80cb7c3e77b939f92fdf9e30bf5694d716091413009cf69d0babd6c65df01"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
-        "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+        "path": "experiments/20261221_price_relation_gpu_v2/DECISION.md",
+        "sha256": "995460a53e77001c35a35f8a93e81ff9d07883ac74578b41b451cc00643ae1ac"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/AUDIT.md",
-        "sha256": "70f635b77db54d36f2699b4f9530fa52c163cb1041674a9219dfc046a35db9d9"
+        "path": "experiments/20261221_price_relation_gpu_v2/AUDIT.md",
+        "sha256": "99c58a442c11666e82672efaa66b7ea80adc9dd9d64583f0b28258db90669d4c"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/configs/protocol.json",
-        "sha256": "7fe9b22683c69ab864909cbb6ac48533d3423e872da70a6d0e3df03a73a81a88"
+        "path": "experiments/20261221_price_relation_gpu_v2/configs/protocol.json",
+        "sha256": "491072bf2eb5c7f5b006dea92aefbd1df2f98ac8a88f00b12abe0cc184e1023a"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/configs/addresses.json",
+        "path": "experiments/20261221_price_relation_gpu_v2/configs/addresses.json",
         "sha256": "4177a8b35760a1ba993207774bed70d1a66379f56b7a13a27d247d246a56f0a3"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/decision.json",
-        "sha256": "411baea6c58c68489325f85f61d4f77b2e524a7aac77db96b6ed6965020a14a9"
+        "path": "experiments/20261221_price_relation_gpu_v2/configs/monitor.json",
+        "sha256": "06b5f4836e62a2b0b041b81dbee5ffbfa186e7ee9d5c16d0485495378ae4990d"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md",
-        "sha256": "ca265ce9e7f16b7441541d2553605bc18a211e589fb3867c3113a86967411e54"
+        "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/decision.json",
+        "sha256": "83d4df80da628516ab2c0eeb6b000ad77aaf0eaeb9935869cd0d2d05700100e0"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/support.json",
-        "sha256": "b23a00815588cde6f9638dc7058235527bbf83fbf7bac9022071e208244effec"
+        "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/review.md",
+        "sha256": "9d93d6446168b276743f5e1bbf135ba5680b19096acb8b2523629d3f473f98ea"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md",
-        "sha256": "9fcdff33ab702d41d941d7781f5934876b933e183f4f40e7b1071d636fcd3e17"
+        "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/sanity.json",
+        "sha256": "8c07bcba29812939e5b0a1cde57404063e04d637b76a3ea874f4bc379ad7db1f"
       },
       {
-        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/checks.json",
-        "sha256": "8851be0569e5dcaea4cb93bd74d5db4a7ec332ba5afd6ab96ceac6aa0618ad62"
+        "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/support.json",
+        "sha256": "d897f155eaa3b2bdfdc2a83d58b2a26db82bf07862b64ddb9a1e235cf307912c"
+      },
+      {
+        "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/synthetic.json",
+        "sha256": "9d0a33942494314ba4ec0eb84b805bba1b574a3c98b4e7450acd02b857abd7ac"
       }
     ],
     "verified_facts": [
       {
-        "stage": 89,
-        "experiment": "20261221_price_relation_gpu_v1",
-        "code_commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+        "stage": 90,
+        "experiment": "20261221_price_relation_gpu_v2",
+        "code_commit": "495b9484254f4f93cc6c480ca8377c1945724d44",
         "market_network_updates": 0,
         "market_weights_executed": false,
         "holdout_opened": false,
         "decision": {
-          "release": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2",
-          "commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+          "release": "14b6de2de1e27c9da80fe8ba6a0cccab36fd828d3d8db71ef6cfa286cad18765",
+          "commit": "495b9484254f4f93cc6c480ca8377c1945724d44",
           "protocol": {
-            "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
-            "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+            "path": "experiments/20261221_price_relation_gpu_v2/DECISION.md",
+            "sha256": "995460a53e77001c35a35f8a93e81ff9d07883ac74578b41b451cc00643ae1ac"
           },
           "support": {
-            "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/support.json",
-            "sha256": "b23a00815588cde6f9638dc7058235527bbf83fbf7bac9022071e208244effec"
+            "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/support.json",
+            "sha256": "d897f155eaa3b2bdfdc2a83d58b2a26db82bf07862b64ddb9a1e235cf307912c"
           },
-          "tests": "9 isolated synthetic tests passed",
-          "status": "price_relation_gpu_awaiting_user_preflight",
+          "tests": "14 isolated synthetic tests passed",
+          "status": "price_relation_curves_awaiting_user_preflight",
           "market_weights_executed": false,
           "updates": 0,
           "preflight_complete": false,
@@ -1816,77 +1841,74 @@
             "updates": 32768,
             "pairs_per_step": 16,
             "natural_window_exposures": 1048576,
-            "monitor_every": 1024,
+            "monitor_every": 256,
+            "monitor_points": 17,
+            "gradient_every": 1,
+            "summary_every": 64,
+            "delta_mix": [
+              0.5,
+              0.5
+            ],
+            "weights": [
+              0.25,
+              0.2,
+              0.1,
+              0.4,
+              0.05
+            ],
             "checkpoint_every": 256,
             "guarded_estimate_limit_seconds": 7200,
             "operator": "user_AutoDL_CUDA_only"
           },
           "cross_diagnostic_only": true
         }
-      },
-      {
-        "stage": 89,
-        "experiment": "20261221_price_relation_gpu_v1",
-        "code_commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
-        "release": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2",
-        "formal_training_updates": 0,
-        "market_weights_executed": false,
-        "holdout_opened": false,
-        "exposures_per_arm_seed": 131072,
-        "params": 11868,
-        "encoder": 7348,
-        "calibration_and_development_roles_changed": 0,
-        "dev_quiet_members_changed": 144,
-        "synthetic_checks_passed": true,
-        "training_code_changed": false
       }
     ],
     "conclusion": "主问题覆盖 2641 个母对。交叉题 1098 对只作诊断。12,075 个上影和下影案例分近远逐层核对。只完成真实数据算术与人工行情测试。",
     "operator": "user_AutoDL_CUDA_only",
-    "mandate": {
-      "promotion_allowed": false,
-      "final_opened": false,
-      "opposed_protection": "unresolved"
-    },
-    "preflight_review": "保留本次固定配方的机制验证资格。32 维投影不能定位所有开盘差，单看差值误差不能证明模型用了背景。"
+    "mandate": "修复历史开盘读取和差值捷径，追踪五项梯度、背景交互和冻结后的行情描述，验证连续关系与自然配对回传的作用。",
+    "preflight_review": {
+      "path": "experiments/20261221_price_relation_gpu_v2/reports/20261221_release/review.md",
+      "sha256": "9d93d6446168b276743f5e1bbf135ba5680b19096acb8b2523629d3f473f98ea"
+    }
   },
   "review": {
     "purpose": {
       "status": "reviewed",
-      "evidence": "四组能检验关系与配对回传对单条描述的作用。",
-      "remaining": "不认定模型晋升或普遍语义。"
+      "evidence": "主判单条上下关系，保留原合约反向覆盖缺口。",
+      "remaining": "不晋升，不外推。"
     },
     "architecture": {
       "status": "reviewed",
-      "evidence": "相距 64 根的历史开盘孤立改动可使投影相同，完整记录可逆。",
-      "remaining": "弱读无法定位任意独立开盘变化。"
+      "evidence": "历史开盘参与键值，30 个学习坐标和两个固定矩。移除当根直通，差值同时考同根换背景。",
+      "remaining": "实际逐层碰撞和弱读结果待测。"
     },
     "training": {
       "status": "reviewed",
-      "evidence": "每种子每路 4096 步，合成对照验证损失及梯度，配对开关有数值作用。",
-      "remaining": "真实梯度强弱与收敛未经验证。"
+      "evidence": "每个种子内同初值四组，各 4096 步。五项同训，只切换关系与自然配对回传。",
+      "remaining": "未启动用户 CUDA。"
     },
     "validation": {
       "status": "reviewed",
-      "evidence": "主分类、方向、顺序原始对数价与格价一致。仅靠末根有差值过线反例。",
-      "remaining": "真实交互证据须和单条结果区分。"
+      "evidence": "D 对 C 及初值，增益、时间块区间、方向顺序与低波动越界均锁定，另加 D 组背景交互门槛。",
+      "remaining": "交叉仅作诊断，独立验收未开。"
     },
     "data": {
       "status": "reviewed",
-      "evidence": "低波动越界子集格化前后成员变化 144 条。",
-      "remaining": "维持既定格价口径，保护线附近谨慎解读。"
+      "evidence": "同月份同合约 735 根配对，逐考点满 512。训练 5726 对，校准 293 对，开发 2641 对。",
+      "remaining": "单周期限定，分辨率依赖噪声假设。"
     },
     "engineering": {
       "status": "reviewed",
-      "evidence": "39 个条目、离线副本 9 项合成测试通过，额外合成正式布局独立恢复。",
-      "remaining": "真机预检、权重回执待用户执行。"
+      "evidence": "合成十四项、归档隔离、断点复算、长度上界和完整性守卫通过。",
+      "remaining": "真机确定性、速度与实际归档待核对。"
     }
   },
   "design_rationale": {
     "data": "同月份同合约 735 根配对，逐考点满 512。训练 5726 对，校准 293 对，开发 2641 对。",
-    "architecture": "八头时间价格注意力与可逆开盘差，固定投影挡住末根。",
-    "training": "两种子同初值四组，各 4096 步。五项同训，只切换关系与自然配对回传。",
-    "evaluation": "D 对 C 及初值，增益、时间块区间、方向顺序与低波动越界均锁定。"
+    "architecture": "历史开盘参与键值，30 个学习坐标和两个固定矩。移除当根直通，差值同时考同根换背景。",
+    "training": "每个种子内同初值四组，各 4096 步。五项同训，只切换关系与自然配对回传。",
+    "evaluation": "D 对 C 及初值，增益、时间块区间、方向顺序与低波动越界均锁定，另加 D 组背景交互门槛。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -22940,6 +22962,441 @@
       },
       "current_commitment": "同一份可逆记录既要保价格，也要让简单读法认出历史与当根的关系。分开检验顺序、常见搭配、单条描述和孤立证据。",
       "choices_and_limits": "建议一次真实市场关系迁移验证。须另行授权、发布并通过满窗资格与 CUDA 预检，现无可启动入口。此前训练方案暂停。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_relation_curves_20261221": {
+    "current_iteration": "20261221_price_relation_gpu_v1_preflight_audit_9fcdff33",
+    "current_iteration_scope": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+    "current_work_mode": {
+      "mode": "price_relation_gpu_awaiting_user_preflight",
+      "training_code": "experiments/20261221_price_relation_gpu_v1",
+      "formal_training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "active_phase": "price_relation_gpu_awaiting_user_preflight",
+    "active_order": [
+      "user_preflight_only",
+      "user_run_after_receipt_and_budget_check"
+    ],
+    "active_training_budget": {
+      "seeds": [
+        103,
+        104
+      ],
+      "arms": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "steps_per_arm_per_seed": 4096,
+      "updates": 32768,
+      "pairs_per_step": 16,
+      "natural_window_exposures": 1048576,
+      "monitor_every": 1024,
+      "checkpoint_every": 256,
+      "guarded_estimate_limit_seconds": 7200,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "current_reference": {
+      "paused_experiment": "experiments/20261218_disjoint_clock_gpu_v3",
+      "release": {
+        "path": "experiments/20261221_price_relation_gpu_v1/release.json",
+        "sha256": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2"
+      },
+      "status": "price_relation_gpu_awaiting_user_preflight",
+      "current_experiment": "experiments/20261221_price_relation_gpu_v1",
+      "commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+      "review": {
+        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md",
+        "sha256": "ca265ce9e7f16b7441541d2553605bc18a211e589fb3867c3113a86967411e54"
+      },
+      "math": {
+        "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
+        "sha256": "3629d248957680a31649da7dc11004aa0a2f15d1cdb10189eb578788e7bed53c"
+      },
+      "paused_release": {
+        "path": "experiments/20261218_disjoint_clock_gpu_v3/release.json",
+        "sha256": "704b92ba5ef45b21c73cbdeeb99429787fd1504d4c90d4df812ea83279377330"
+      },
+      "interactive": {
+        "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/compare.html",
+        "sha256": "0230aaf2ee1dca30a94bd140ae67c7cd11855d578285fbf8e0f6193c57f27385"
+      },
+      "proposal": {
+        "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/gpu.md",
+        "sha256": "19640f4220c777699096e7fe6c0e58f62343d0a77fd3193ca006ac806e62084e"
+      },
+      "primary": {
+        "path": "experiments/20261221_price_relation_gpu_v1/README.md",
+        "sha256": "23f28abb4e47c87a9f54992ca0f285cba91e54703bc9fa3e175ba1b585d81d91"
+      },
+      "confound": {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+        "sha256": "9b3f651c476542b7234526a759f7c1fde49d677090f09f5bd8d47ecbfe17ba7b"
+      },
+      "coverage_repair": {
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+        "sha256": "8217e3e860078299e64549f123656ab3ed2e065a3703597c71898d500aaebaaa"
+      },
+      "mechanism_release": {
+        "path": "experiments/20261221_relational_attention_v1/release.json",
+        "sha256": "c2cd2e801b68fe7e26a1e974977ca0656c8c7f51919c3d8e0cb4b238079691ee"
+      },
+      "criteria": {
+        "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
+        "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+      },
+      "audit": {
+        "path": "experiments/20261221_price_relation_gpu_v1/AUDIT.md",
+        "sha256": "70f635b77db54d36f2699b4f9530fa52c163cb1041674a9219dfc046a35db9d9"
+      },
+      "preflight_review": {
+        "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md",
+        "sha256": "9fcdff33ab702d41d941d7781f5934876b933e183f4f40e7b1071d636fcd3e17"
+      }
+    },
+    "execution_gates": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+    "current_plan": {
+      "status": "price_relation_gpu_awaiting_user_preflight",
+      "roadmap_anchor": "price-relation-gpu",
+      "formal_implementation": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+      "implementation": "experiments/20261221_price_relation_gpu_v1",
+      "execution": "user_CUDA_after_preflight_receipt_only",
+      "outputs": [
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/release.json",
+          "sha256": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/README.md",
+          "sha256": "23f28abb4e47c87a9f54992ca0f285cba91e54703bc9fa3e175ba1b585d81d91"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
+          "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/AUDIT.md",
+          "sha256": "70f635b77db54d36f2699b4f9530fa52c163cb1041674a9219dfc046a35db9d9"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/configs/protocol.json",
+          "sha256": "7fe9b22683c69ab864909cbb6ac48533d3423e872da70a6d0e3df03a73a81a88"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/configs/addresses.json",
+          "sha256": "4177a8b35760a1ba993207774bed70d1a66379f56b7a13a27d247d246a56f0a3"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/decision.json",
+          "sha256": "411baea6c58c68489325f85f61d4f77b2e524a7aac77db96b6ed6965020a14a9"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md",
+          "sha256": "ca265ce9e7f16b7441541d2553605bc18a211e589fb3867c3113a86967411e54"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/support.json",
+          "sha256": "b23a00815588cde6f9638dc7058235527bbf83fbf7bac9022071e208244effec"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md",
+          "sha256": "9fcdff33ab702d41d941d7781f5934876b933e183f4f40e7b1071d636fcd3e17"
+        },
+        {
+          "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/checks.json",
+          "sha256": "8851be0569e5dcaea4cb93bd74d5db4a7ec332ba5afd6ab96ceac6aa0618ad62"
+        }
+      ],
+      "verified_facts": [
+        {
+          "stage": 89,
+          "experiment": "20261221_price_relation_gpu_v1",
+          "code_commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+          "market_network_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "decision": {
+            "release": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2",
+            "commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+            "protocol": {
+              "path": "experiments/20261221_price_relation_gpu_v1/DECISION.md",
+              "sha256": "52f7d704e7278215f0b7a4bb9e8a8f55a0ccc55357af9da71d313c9d18f2cbf4"
+            },
+            "support": {
+              "path": "experiments/20261221_price_relation_gpu_v1/reports/20261221_release/support.json",
+              "sha256": "b23a00815588cde6f9638dc7058235527bbf83fbf7bac9022071e208244effec"
+            },
+            "tests": "9 isolated synthetic tests passed",
+            "status": "price_relation_gpu_awaiting_user_preflight",
+            "market_weights_executed": false,
+            "updates": 0,
+            "preflight_complete": false,
+            "holdout_opened": false,
+            "promotion": false,
+            "budget": {
+              "seeds": [
+                103,
+                104
+              ],
+              "arms": {
+                "A": [
+                  false,
+                  false
+                ],
+                "B": [
+                  true,
+                  false
+                ],
+                "C": [
+                  false,
+                  true
+                ],
+                "D": [
+                  true,
+                  true
+                ]
+              },
+              "steps_per_arm_per_seed": 4096,
+              "updates": 32768,
+              "pairs_per_step": 16,
+              "natural_window_exposures": 1048576,
+              "monitor_every": 1024,
+              "checkpoint_every": 256,
+              "guarded_estimate_limit_seconds": 7200,
+              "operator": "user_AutoDL_CUDA_only"
+            },
+            "cross_diagnostic_only": true
+          }
+        },
+        {
+          "stage": 89,
+          "experiment": "20261221_price_relation_gpu_v1",
+          "code_commit": "66930164b86f1e7929caccc14f256cdb0f220bf9",
+          "release": "5bcaf15b3fb434ab282d778c7cd07e1e6e2e4b2a80a42b9aa23ab07b8f1245f2",
+          "formal_training_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "exposures_per_arm_seed": 131072,
+          "params": 11868,
+          "encoder": 7348,
+          "calibration_and_development_roles_changed": 0,
+          "dev_quiet_members_changed": 144,
+          "synthetic_checks_passed": true,
+          "training_code_changed": false
+        }
+      ],
+      "conclusion": "主问题覆盖 2641 个母对。交叉题 1098 对只作诊断。12,075 个上影和下影案例分近远逐层核对。只完成真实数据算术与人工行情测试。",
+      "operator": "user_AutoDL_CUDA_only",
+      "mandate": {
+        "promotion_allowed": false,
+        "final_opened": false,
+        "opposed_protection": "unresolved"
+      },
+      "preflight_review": "保留本次固定配方的机制验证资格。32 维投影不能定位所有开盘差，单看差值误差不能证明模型用了背景。"
+    },
+    "next_after_active": {
+      "action": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261221_price_relation_gpu_v1/DECISION.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "reviewed",
+        "evidence": "四组能检验关系与配对回传对单条描述的作用。",
+        "remaining": "不认定模型晋升或普遍语义。"
+      },
+      "architecture": {
+        "status": "reviewed",
+        "evidence": "相距 64 根的历史开盘孤立改动可使投影相同，完整记录可逆。",
+        "remaining": "弱读无法定位任意独立开盘变化。"
+      },
+      "training": {
+        "status": "reviewed",
+        "evidence": "每种子每路 4096 步，合成对照验证损失及梯度，配对开关有数值作用。",
+        "remaining": "真实梯度强弱与收敛未经验证。"
+      },
+      "validation": {
+        "status": "reviewed",
+        "evidence": "主分类、方向、顺序原始对数价与格价一致。仅靠末根有差值过线反例。",
+        "remaining": "真实交互证据须和单条结果区分。"
+      },
+      "data": {
+        "status": "reviewed",
+        "evidence": "低波动越界子集格化前后成员变化 144 条。",
+        "remaining": "维持既定格价口径，保护线附近谨慎解读。"
+      },
+      "engineering": {
+        "status": "reviewed",
+        "evidence": "39 个条目、离线副本 9 项合成测试通过，额外合成正式布局独立恢复。",
+        "remaining": "真机预检、权重回执待用户执行。"
+      }
+    },
+    "design_rationale": {
+      "data": "同月份同合约 735 根配对，逐考点满 512。训练 5726 对，校准 293 对，开发 2641 对。",
+      "architecture": "八头时间价格注意力与可逆开盘差，固定投影挡住末根。",
+      "training": "两种子同初值四组，各 4096 步。五项同训，只切换关系与自然配对回传。",
+      "evaluation": "D 对 C 及初值，增益、时间块区间、方向顺序与低波动越界均锁定。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "在同一可逆记录中检验连续关系与自然配对回传各自能否改善单条行情描述，并定位单根影线在读取链路中的损失。",
+      "choices_and_limits": "正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。",
       "research_and_delivery": {
         "ids": [
           "N07",
