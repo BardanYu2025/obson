@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。",
-    "choices_and_limits": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+    "current_commitment": "复核新增一根与换背景能否分开评分，以及四组除连续关系和自然配对回传开关外是否一致。",
+    "choices_and_limits": "由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261221_dynamic_balance_v1_screen_d478841e",
+  "current_iteration": "20261221_price_relation_gpu_v3_final_check_d0255209",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,52 +834,27 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+  "current_iteration_scope": "复核新增一根与换背景能否分开评分，以及四组除连续关系和自然配对回传开关外是否一致。由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
   "current_work_mode": {
-    "mode": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
-    "training_code": null,
-    "formal_training_code": false,
+    "mode": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
+    "training_code": "experiments/20261221_price_relation_gpu_v3",
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "synthetic_screen_complete_no_market_execution"
+    "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+  "active_phase": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
   "active_order": [
-    "screen_closed",
-    "wait_for_user_decision_before_market_preflight"
+    "user_preflight_only",
+    "user_run_after_receipt_and_budget_check"
   ],
   "active_training_budget": {
-    "arms": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
     "seeds": [
       103,
       104
     ],
-    "shadow": 7291,
-    "epochs": 6,
-    "interval": 64,
-    "batch_pairs": 8,
-    "fit_pairs": 256,
-    "test_pairs": 512,
-    "scenes": [
-      "clean",
-      "weak",
-      "noise"
-    ],
-    "policies": [
-      "fixed",
-      "pace",
-      "skill",
-      "mean",
-      "pace_mean"
-    ],
-    "bootstrap": 4000,
-    "gates": {
+    "arms": {
       "A": [
         false,
         false
@@ -897,14 +872,39 @@
         true
       ]
     },
-    "steps_per_arm_per_seed_per_policy_per_scene": 384,
-    "updates": 46080,
-    "additional_calibration": 208,
-    "additional_reference": 1152,
-    "operator": "local_synthetic_only"
+    "steps_per_arm_per_seed": 4096,
+    "updates": 32768,
+    "pairs_per_step": 16,
+    "natural_window_exposures": 1048576,
+    "monitor_every": 256,
+    "monitor_points": 17,
+    "gradient_every": 1,
+    "summary_every": 64,
+    "delta_mix": [
+      0.5,
+      0.5
+    ],
+    "reference_weights": [
+      0.25,
+      0.2,
+      0.1,
+      0.4,
+      0.05
+    ],
+    "locked_weights": null,
+    "policy": {
+      "warmup": 8,
+      "measure_steps": 32,
+      "min_multiplier": 0.5,
+      "max_multiplier": 2.0,
+      "policy": "bounded_sqrt_dual_seed_tv_v1"
+    },
+    "checkpoint_every": 256,
+    "guarded_estimate_limit_seconds": 7200,
+    "operator": "user_AutoDL_CUDA_only"
   },
   "next_after_active": {
-    "action": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+    "action": "由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1002,37 +1002,37 @@
     "F11"
   ],
   "current_reference": {
-    "paused_experiment": "experiments/20261221_price_relation_gpu_v3",
+    "paused_experiment": "experiments/20261221_price_relation_gpu_v2",
     "release": {
-      "path": "experiments/20261221_dynamic_balance_v1/release.json",
-      "sha256": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c"
+      "path": "experiments/20261221_price_relation_gpu_v3/release.json",
+      "sha256": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457"
     },
-    "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
-    "current_experiment": "experiments/20261221_dynamic_balance_v1",
-    "commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+    "status": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
+    "current_experiment": "experiments/20261221_price_relation_gpu_v3",
+    "commit": "c80e54cb670d971bf572226792fe2ba749ccab51",
     "review": {
-      "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
-      "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
+      "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+      "sha256": "d02552097ee9d58ec7a27d14b6a1df6cb9bfaa073741d31cc7c82cc7d1f6f616"
     },
     "math": {
       "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
       "sha256": "3629d248957680a31649da7dc11004aa0a2f15d1cdb10189eb578788e7bed53c"
     },
     "paused_release": {
-      "path": "experiments/20261221_price_relation_gpu_v3/release.json",
-      "sha256": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457"
+      "path": "experiments/20261221_price_relation_gpu_v2/release.json",
+      "sha256": "14b6de2de1e27c9da80fe8ba6a0cccab36fd828d3d8db71ef6cfa286cad18765"
     },
     "interactive": {
-      "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.html",
-      "sha256": "17858db74e76a4ed980e8238e4e5d0661209be134c577dbe399499994ad9983d"
+      "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/compare.html",
+      "sha256": "0230aaf2ee1dca30a94bd140ae67c7cd11855d578285fbf8e0f6193c57f27385"
     },
     "proposal": {
-      "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
-      "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
+      "path": "experiments/20261221_crossed_identity_v1/reports/20261221_screen/gpu.md",
+      "sha256": "19640f4220c777699096e7fe6c0e58f62343d0a77fd3193ca006ac806e62084e"
     },
     "primary": {
-      "path": "experiments/20261221_dynamic_balance_v1/README.md",
-      "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+      "path": "experiments/20261221_price_relation_gpu_v3/README.md",
+      "sha256": "d5b9231db062b617cd559bf4a7c74c415ba00c9b922eb05771b74998a4f2f3cf"
     },
     "confound": {
       "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
@@ -1047,16 +1047,16 @@
       "sha256": "c2cd2e801b68fe7e26a1e974977ca0656c8c7f51919c3d8e0cb4b238079691ee"
     },
     "criteria": {
-      "path": "experiments/20261221_dynamic_balance_v1/README.md",
-      "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+      "path": "experiments/20261221_price_relation_gpu_v3/DECISION.md",
+      "sha256": "3881790f71ec5293b864ad77c03f7a1f70b0b7fe06d5602656d43a9ec71bf108"
     },
     "audit": {
-      "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/audit.json",
-      "sha256": "d596beec07b1d0f7dae95a1cd58f18c7a6978b419b4f7a93befd5eb071837740"
+      "path": "experiments/20261221_price_relation_gpu_v3/AUDIT.md",
+      "sha256": "4466e9a826871bc20bf33bf62f81124afb714ca3ca217590ebf85e0073c3b184"
     },
     "preflight_review": {
-      "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_release/review.md",
-      "sha256": "45dd0719cb5ddb037ce521f7e28d2062ee9b1d4f6c4e4fd5d931aa98ce056961"
+      "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+      "sha256": "d02552097ee9d58ec7a27d14b6a1df6cb9bfaa073741d31cc7c82cc7d1f6f616"
     }
   },
   "document_policy": {
@@ -1747,130 +1747,104 @@
       "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
       "review": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
       "implementation": "experiments/20261221_dynamic_balance_v1"
+    },
+    {
+      "stage": 93,
+      "deliverable": "复核新增一根与换背景能否分开评分，以及四组除连续关系和自然配对回传开关外是否一致。",
+      "status": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
+      "review": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+      "implementation": "experiments/20261221_price_relation_gpu_v3"
     }
   ],
-  "execution_gates": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+  "execution_gates": "由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
   "current_plan": {
-    "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
-    "roadmap_anchor": "dynamic-balance",
-    "formal_implementation": false,
-    "preflight_allowed": false,
+    "status": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
+    "roadmap_anchor": "fixed-preflight-review",
+    "formal_implementation": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
-    "implementation": "experiments/20261221_dynamic_balance_v1",
-    "execution": "synthetic_only_completed",
+    "decision": "由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。",
+    "implementation": "experiments/20261221_price_relation_gpu_v3",
+    "execution": "user_CUDA_after_preflight_receipt_only",
     "outputs": [
       {
-        "path": "experiments/20261221_dynamic_balance_v1/release.json",
-        "sha256": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c"
+        "path": "experiments/20261221_price_relation_gpu_v3/release.json",
+        "sha256": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/README.md",
-        "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+        "path": "experiments/20261221_price_relation_gpu_v3/README.md",
+        "sha256": "d5b9231db062b617cd559bf4a7c74c415ba00c9b922eb05771b74998a4f2f3cf"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/configs/protocol.json",
-        "sha256": "fbd19bf4f35c5b506219894e28b8ebb257ad7bea4d8aa3947e6fc90ac1b428ee"
+        "path": "experiments/20261221_price_relation_gpu_v3/DECISION.md",
+        "sha256": "3881790f71ec5293b864ad77c03f7a1f70b0b7fe06d5602656d43a9ec71bf108"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/configs/origin.json",
-        "sha256": "cbe3ff12eaaddda55d87f0c35dfd18d7ccd5be8e3c7bca6312b90d7a5ae2a053"
+        "path": "experiments/20261221_price_relation_gpu_v3/AUDIT.md",
+        "sha256": "4466e9a826871bc20bf33bf62f81124afb714ca3ca217590ebf85e0073c3b184"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/archive.json",
-        "sha256": "334172f04be6f89a6f766ee4bcb9b870657cd46566600dfb7b8aeaa6a7d86ec1"
+        "path": "experiments/20261221_price_relation_gpu_v3/configs/protocol.json",
+        "sha256": "b1482605fe7964241ef97f398dd354d9649508e90f2ffe87e3abfc9f8294e540"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/audit.json",
-        "sha256": "d596beec07b1d0f7dae95a1cd58f18c7a6978b419b4f7a93befd5eb071837740"
+        "path": "experiments/20261221_price_relation_gpu_v3/configs/addresses.json",
+        "sha256": "4177a8b35760a1ba993207774bed70d1a66379f56b7a13a27d247d246a56f0a3"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/calibration.json",
-        "sha256": "eaa26ee3c8d90bdb0e793454387edcf6b38361ec45403c842cf35fd9a396c290"
+        "path": "experiments/20261221_price_relation_gpu_v3/configs/monitor.json",
+        "sha256": "06b5f4836e62a2b0b041b81dbee5ffbfa186e7ee9d5c16d0485495378ae4990d"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.html",
-        "sha256": "17858db74e76a4ed980e8238e4e5d0661209be134c577dbe399499994ad9983d"
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/data.json",
+        "sha256": "da4f1c41015602dcac96786fb1d924c2b4fc3787d5b198038f84eaab47f83ec4"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.json",
-        "sha256": "b475a4bdc45a67c7724833abc7e5391e109e265406e0a53f7e4fe1d012d484a6"
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/decision.json",
+        "sha256": "991a831e8d02779696f66342eb734c759eb0c0d924794e7f68bf5b516980f72e"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/decision.json",
-        "sha256": "e6b0b45e5c4ad479a02b67e3bdfabc0bf90c3eba73f1578639e434ffbef24994"
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/isolation.json",
+        "sha256": "bff2880c8934be92369ce5c26d9d8df0717d671fa8bda3cbf9247dbf9796b8aa"
       },
       {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/reproduce.md",
-        "sha256": "70ff744f704551a02e91e39d0abba1f52cdaf98e693c8d470ad006c78c8b9a89"
-      },
-      {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
-        "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
-      },
-      {
-        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/verdict.json",
-        "sha256": "1c9888fa5e0909467bb1b12b58de8f7cec14c1bbfeb27b9258234d09eeb6b78d"
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+        "sha256": "d02552097ee9d58ec7a27d14b6a1df6cb9bfaa073741d31cc7c82cc7d1f6f616"
       }
     ],
     "verified_facts": [
       {
-        "stage": 92,
-        "experiment": "20261221_dynamic_balance_v1",
-        "code_commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+        "stage": 93,
+        "experiment": "20261221_price_relation_gpu_v3",
+        "code_commit": "c80e54cb670d971bf572226792fe2ba749ccab51",
         "market_network_updates": 0,
         "market_weights_executed": false,
         "holdout_opened": false,
         "decision": {
-          "release": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c",
-          "commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+          "release": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457",
+          "commit": "c80e54cb670d971bf572226792fe2ba749ccab51",
           "protocol": {
-            "path": "experiments/20261221_dynamic_balance_v1/README.md",
-            "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+            "path": "experiments/20261221_price_relation_gpu_v3/DECISION.md",
+            "sha256": "3881790f71ec5293b864ad77c03f7a1f70b0b7fe06d5602656d43a9ec71bf108"
           },
-          "verdict": {
-            "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/verdict.json",
-            "sha256": "1c9888fa5e0909467bb1b12b58de8f7cec14c1bbfeb27b9258234d09eeb6b78d"
+          "support": {
+            "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_release/support.json",
+            "sha256": "d897f155eaa3b2bdfdc2a83d58b2a26db82bf07862b64ddb9a1e235cf307912c"
           },
-          "tests": "5 isolated synthetic tests passed, 120 final models replayed",
-          "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+          "tests": "18 isolated synthetic tests passed",
+          "status": "fixed_calibration_formal_rechecked_ready_for_operator_preflight",
           "market_weights_executed": false,
-          "updates": 46080,
+          "updates": 0,
           "preflight_complete": false,
           "holdout_opened": false,
           "promotion": false,
           "budget": {
-            "arms": [
-              "A",
-              "B",
-              "C",
-              "D"
-            ],
             "seeds": [
               103,
               104
             ],
-            "shadow": 7291,
-            "epochs": 6,
-            "interval": 64,
-            "batch_pairs": 8,
-            "fit_pairs": 256,
-            "test_pairs": 512,
-            "scenes": [
-              "clean",
-              "weak",
-              "noise"
-            ],
-            "policies": [
-              "fixed",
-              "pace",
-              "skill",
-              "mean",
-              "pace_mean"
-            ],
-            "bootstrap": 4000,
-            "gates": {
+            "arms": {
               "A": [
                 false,
                 false
@@ -1888,63 +1862,91 @@
                 true
               ]
             },
-            "steps_per_arm_per_seed_per_policy_per_scene": 384,
-            "updates": 46080,
-            "additional_calibration": 208,
-            "additional_reference": 1152,
-            "operator": "local_synthetic_only"
+            "steps_per_arm_per_seed": 4096,
+            "updates": 32768,
+            "pairs_per_step": 16,
+            "natural_window_exposures": 1048576,
+            "monitor_every": 256,
+            "monitor_points": 17,
+            "gradient_every": 1,
+            "summary_every": 64,
+            "delta_mix": [
+              0.5,
+              0.5
+            ],
+            "reference_weights": [
+              0.25,
+              0.2,
+              0.1,
+              0.4,
+              0.05
+            ],
+            "locked_weights": null,
+            "policy": {
+              "warmup": 8,
+              "measure_steps": 32,
+              "min_multiplier": 0.5,
+              "max_multiplier": 2.0,
+              "policy": "bounded_sqrt_dual_seed_tv_v1"
+            },
+            "checkpoint_every": 256,
+            "guarded_estimate_limit_seconds": 7200,
+            "operator": "user_AutoDL_CUDA_only"
           },
-          "eligible_dynamic": [],
-          "reference_control": "preflight_then_fixed",
-          "automatic_training": false
+          "cross_diagnostic_only": true,
+          "last_review": {
+            "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+            "sha256": "d02552097ee9d58ec7a27d14b6a1df6cb9bfaa073741d31cc7c82cc7d1f6f616"
+          },
+          "checks": "18 synthetic and address tests, 16 independent head interventions, reversed arm execution for both seeds"
         }
       }
     ],
-    "conclusion": "追慢任务恢复 13.0% 和 29.0%，却给随机遮挡过度加权。先验证学习信号再调权恢复 13.6% 和 23.0%，未过 25% 线，且第二个种子没有胜过自身平均配比。",
-    "operator": "none",
-    "mandate": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。",
+    "conclusion": "人工行情 16 次读头干预与逆序复算通过，真实地址和换背景分母复核通过。市场训练和 CUDA 预检尚未启动。",
+    "operator": "user_AutoDL_CUDA_only",
+    "mandate": "复核新增一根与换背景能否分开评分，以及四组除连续关系和自然配对回传开关外是否一致。",
     "preflight_review": {
-      "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_release/review.md",
-      "sha256": "45dd0719cb5ddb037ce521f7e28d2062ee9b1d4f6c4e4fd5d931aa98ce056961"
+      "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_final_check/review.md",
+      "sha256": "d02552097ee9d58ec7a27d14b6a1df6cb9bfaa073741d31cc7c82cc7d1f6f616"
     }
   },
   "review": {
     "purpose": {
       "status": "reviewed",
-      "evidence": "保留固定校准四组检验，动态法均未过两种子标准。",
-      "remaining": "不涉及市场能力晋升。"
+      "evidence": "沿用原假设、预算及验收，动态调权分支结案。",
+      "remaining": "不涉及晋升。"
     },
     "architecture": {
       "status": "reviewed",
-      "evidence": "完全沿用价格关系可逆编码器，30 个学习坐标加两个开盘统计。",
-      "remaining": "可逆不代表语义。"
+      "evidence": "11,582 参数，完整价格可逆与 32 维快读分判。",
+      "remaining": "单根影线和描述能力待真实验证。"
     },
     "training": {
       "status": "reviewed",
-      "evidence": "各组共用参考网每 64 步生成的系数表，同一情形内两种子和四组固定采样顺序。",
-      "remaining": "独立参考网并不代表受试模型本身，调权幅度有限。"
+      "evidence": "同种子同初值、同张量、同系数、同预算，逆序执行复算一致。",
+      "remaining": "真实比例由设备预检确定。"
     },
     "validation": {
       "status": "reviewed",
-      "evidence": "压制恢复、调权时机、自然走势、随机遮挡、语义和其他组保护均检查。",
-      "remaining": "区间只计人工路径抽样波动。"
+      "evidence": "分别置零两种差值头，16 次只改变对应得分。原 17 点监测与末步门槛保留。",
+      "remaining": "五跨度合并，未证明市场语义。"
     },
     "data": {
       "status": "reviewed",
-      "evidence": "三种人工行情，训练、拟合与考核地址隔离，正负镜像合并回 512 个独立母对。",
-      "remaining": "没有读取真实行情或权重。"
+      "evidence": "5,726 训练母对，试估与复核交集为零。开发 2,641 对，五个交互分母均非零。",
+      "remaining": "交叉仍为诊断。"
     },
     "engineering": {
       "status": "reviewed",
-      "evidence": "批量入口参数顺序错误，改原模块独立调用。720 个快照指纹和 120 个末步重放通过，两种遮挡评价方式结论相同。",
-      "remaining": "本机复核包无优化器续训和离机回执。"
+      "evidence": "脚本语法和 18 项测试通过，计划、恢复、导出绑定系数和地址。",
+      "remaining": "CUDA、实耗、正式导出和离机待验。"
     }
   },
   "design_rationale": {
-    "data": "三种人工行情，训练、拟合与考核地址隔离，正负镜像合并回 512 个独立母对。",
-    "architecture": "完全沿用价格关系可逆编码器，30 个学习坐标加两个开盘统计。",
-    "training": "各组共用参考网每 64 步生成的系数表，同一情形内两种子和四组固定采样顺序。",
-    "evaluation": "压制恢复、调权时机、自然走势、随机遮挡、语义和其他组保护均检查。"
+    "data": "5,726 训练母对，试估与复核交集为零。开发 2,641 对，五个交互分母均非零。",
+    "architecture": "11,582 参数，完整价格可逆与 32 维快读分判。",
+    "training": "同种子同初值、同张量、同系数、同预算，逆序执行复算一致。",
+    "evaluation": "分别置零两种差值头，16 次只改变对应得分。原 17 点监测与末步门槛保留。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -24349,6 +24351,478 @@
       },
       "current_commitment": "用同一份训练区校准权重控制梯度尺度，研究连续关系与自然配对回传对单条行情描述的作用。",
       "choices_and_limits": "使用带训练区梯度校准的独立版本。先由用户在 AutoDL 预检，两个种子复核后锁定一套系数，再单独启动正式四组。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_fixed_preflight_recheck_20261221": {
+    "current_iteration": "20261221_dynamic_balance_v1_screen_d478841e",
+    "current_iteration_scope": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+    "current_work_mode": {
+      "mode": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "synthetic_screen_complete_no_market_execution"
+    },
+    "active_phase": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+    "active_order": [
+      "screen_closed",
+      "wait_for_user_decision_before_market_preflight"
+    ],
+    "active_training_budget": {
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "seeds": [
+        103,
+        104
+      ],
+      "shadow": 7291,
+      "epochs": 6,
+      "interval": 64,
+      "batch_pairs": 8,
+      "fit_pairs": 256,
+      "test_pairs": 512,
+      "scenes": [
+        "clean",
+        "weak",
+        "noise"
+      ],
+      "policies": [
+        "fixed",
+        "pace",
+        "skill",
+        "mean",
+        "pace_mean"
+      ],
+      "bootstrap": 4000,
+      "gates": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "steps_per_arm_per_seed_per_policy_per_scene": 384,
+      "updates": 46080,
+      "additional_calibration": 208,
+      "additional_reference": 1152,
+      "operator": "local_synthetic_only"
+    },
+    "current_reference": {
+      "paused_experiment": "experiments/20261221_price_relation_gpu_v3",
+      "release": {
+        "path": "experiments/20261221_dynamic_balance_v1/release.json",
+        "sha256": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c"
+      },
+      "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+      "current_experiment": "experiments/20261221_dynamic_balance_v1",
+      "commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+      "review": {
+        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
+        "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
+      },
+      "math": {
+        "path": "experiments/20261221_relational_attention_v1/reports/20261221_screen/math.md",
+        "sha256": "3629d248957680a31649da7dc11004aa0a2f15d1cdb10189eb578788e7bed53c"
+      },
+      "paused_release": {
+        "path": "experiments/20261221_price_relation_gpu_v3/release.json",
+        "sha256": "cfbd83ce4e4b51237177edff0845d9532f73782fa76457996cced9015eddd457"
+      },
+      "interactive": {
+        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.html",
+        "sha256": "17858db74e76a4ed980e8238e4e5d0661209be134c577dbe399499994ad9983d"
+      },
+      "proposal": {
+        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
+        "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
+      },
+      "primary": {
+        "path": "experiments/20261221_dynamic_balance_v1/README.md",
+        "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+      },
+      "confound": {
+        "path": "experiments/20261221_order_witness_v1/reports/20261221_screen/review.md",
+        "sha256": "9b3f651c476542b7234526a759f7c1fde49d677090f09f5bd8d47ecbfe17ba7b"
+      },
+      "coverage_repair": {
+        "path": "experiments/20261221_price_emergence_v2/reports/20261221_screen/review.md",
+        "sha256": "8217e3e860078299e64549f123656ab3ed2e065a3703597c71898d500aaebaaa"
+      },
+      "mechanism_release": {
+        "path": "experiments/20261221_relational_attention_v1/release.json",
+        "sha256": "c2cd2e801b68fe7e26a1e974977ca0656c8c7f51919c3d8e0cb4b238079691ee"
+      },
+      "criteria": {
+        "path": "experiments/20261221_dynamic_balance_v1/README.md",
+        "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+      },
+      "audit": {
+        "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/audit.json",
+        "sha256": "d596beec07b1d0f7dae95a1cd58f18c7a6978b419b4f7a93befd5eb071837740"
+      },
+      "preflight_review": {
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_release/review.md",
+        "sha256": "45dd0719cb5ddb037ce521f7e28d2062ee9b1d4f6c4e4fd5d931aa98ce056961"
+      }
+    },
+    "execution_gates": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+    "current_plan": {
+      "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+      "roadmap_anchor": "dynamic-balance",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+      "implementation": "experiments/20261221_dynamic_balance_v1",
+      "execution": "synthetic_only_completed",
+      "outputs": [
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/release.json",
+          "sha256": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/README.md",
+          "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/configs/protocol.json",
+          "sha256": "fbd19bf4f35c5b506219894e28b8ebb257ad7bea4d8aa3947e6fc90ac1b428ee"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/configs/origin.json",
+          "sha256": "cbe3ff12eaaddda55d87f0c35dfd18d7ccd5be8e3c7bca6312b90d7a5ae2a053"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/archive.json",
+          "sha256": "334172f04be6f89a6f766ee4bcb9b870657cd46566600dfb7b8aeaa6a7d86ec1"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/audit.json",
+          "sha256": "d596beec07b1d0f7dae95a1cd58f18c7a6978b419b4f7a93befd5eb071837740"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/calibration.json",
+          "sha256": "eaa26ee3c8d90bdb0e793454387edcf6b38361ec45403c842cf35fd9a396c290"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.html",
+          "sha256": "17858db74e76a4ed980e8238e4e5d0661209be134c577dbe399499994ad9983d"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/curves.json",
+          "sha256": "b475a4bdc45a67c7724833abc7e5391e109e265406e0a53f7e4fe1d012d484a6"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/decision.json",
+          "sha256": "e6b0b45e5c4ad479a02b67e3bdfabc0bf90c3eba73f1578639e434ffbef24994"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/reproduce.md",
+          "sha256": "70ff744f704551a02e91e39d0abba1f52cdaf98e693c8d470ad006c78c8b9a89"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/review.md",
+          "sha256": "d478841e58a0372395296a6de3cbea4df2dd22066d7b9abefb5608bebffc44ba"
+        },
+        {
+          "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/verdict.json",
+          "sha256": "1c9888fa5e0909467bb1b12b58de8f7cec14c1bbfeb27b9258234d09eeb6b78d"
+        }
+      ],
+      "verified_facts": [
+        {
+          "stage": 92,
+          "experiment": "20261221_dynamic_balance_v1",
+          "code_commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+          "market_network_updates": 0,
+          "market_weights_executed": false,
+          "holdout_opened": false,
+          "decision": {
+            "release": "054c4a05f95de3e8132d39b8723d8627577c4bd420e1684233e6bad340fe631c",
+            "commit": "3722657171e3f0c6dbf91fe72ddf0c4d23b396ea",
+            "protocol": {
+              "path": "experiments/20261221_dynamic_balance_v1/README.md",
+              "sha256": "8658eccc9ce37939b7552344b60ba4b0cf4b06291d7da0b544dba56fdfa64f96"
+            },
+            "verdict": {
+              "path": "experiments/20261221_dynamic_balance_v1/reports/20261221_screen/verdict.json",
+              "sha256": "1c9888fa5e0909467bb1b12b58de8f7cec14c1bbfeb27b9258234d09eeb6b78d"
+            },
+            "tests": "5 isolated synthetic tests passed, 120 final models replayed",
+            "status": "dynamic_balance_synthetic_closed_retain_preflight_fixed_gpu_paused",
+            "market_weights_executed": false,
+            "updates": 46080,
+            "preflight_complete": false,
+            "holdout_opened": false,
+            "promotion": false,
+            "budget": {
+              "arms": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "seeds": [
+                103,
+                104
+              ],
+              "shadow": 7291,
+              "epochs": 6,
+              "interval": 64,
+              "batch_pairs": 8,
+              "fit_pairs": 256,
+              "test_pairs": 512,
+              "scenes": [
+                "clean",
+                "weak",
+                "noise"
+              ],
+              "policies": [
+                "fixed",
+                "pace",
+                "skill",
+                "mean",
+                "pace_mean"
+              ],
+              "bootstrap": 4000,
+              "gates": {
+                "A": [
+                  false,
+                  false
+                ],
+                "B": [
+                  true,
+                  false
+                ],
+                "C": [
+                  false,
+                  true
+                ],
+                "D": [
+                  true,
+                  true
+                ]
+              },
+              "steps_per_arm_per_seed_per_policy_per_scene": 384,
+              "updates": 46080,
+              "additional_calibration": 208,
+              "additional_reference": 1152,
+              "operator": "local_synthetic_only"
+            },
+            "eligible_dynamic": [],
+            "reference_control": "preflight_then_fixed",
+            "automatic_training": false
+          }
+        }
+      ],
+      "conclusion": "追慢任务恢复 13.0% 和 29.0%，却给随机遮挡过度加权。先验证学习信号再调权恢复 13.6% 和 23.0%，未过 25% 线，且第二个种子没有胜过自身平均配比。",
+      "operator": "none",
+      "mandate": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。",
+      "preflight_review": {
+        "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_release/review.md",
+        "sha256": "45dd0719cb5ddb037ce521f7e28d2062ee9b1d4f6c4e4fd5d931aa98ce056961"
+      }
+    },
+    "next_after_active": {
+      "action": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "固定配比下关系回传是否改善当前相对高低点位置，同时保住换背景的差值能力。",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261221_price_relation_gpu_v3/DECISION.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "reviewed",
+        "evidence": "保留固定校准四组检验，动态法均未过两种子标准。",
+        "remaining": "不涉及市场能力晋升。"
+      },
+      "architecture": {
+        "status": "reviewed",
+        "evidence": "完全沿用价格关系可逆编码器，30 个学习坐标加两个开盘统计。",
+        "remaining": "可逆不代表语义。"
+      },
+      "training": {
+        "status": "reviewed",
+        "evidence": "各组共用参考网每 64 步生成的系数表，同一情形内两种子和四组固定采样顺序。",
+        "remaining": "独立参考网并不代表受试模型本身，调权幅度有限。"
+      },
+      "validation": {
+        "status": "reviewed",
+        "evidence": "压制恢复、调权时机、自然走势、随机遮挡、语义和其他组保护均检查。",
+        "remaining": "区间只计人工路径抽样波动。"
+      },
+      "data": {
+        "status": "reviewed",
+        "evidence": "三种人工行情，训练、拟合与考核地址隔离，正负镜像合并回 512 个独立母对。",
+        "remaining": "没有读取真实行情或权重。"
+      },
+      "engineering": {
+        "status": "reviewed",
+        "evidence": "批量入口参数顺序错误，改原模块独立调用。720 个快照指纹和 120 个末步重放通过，两种遮挡评价方式结论相同。",
+        "remaining": "本机复核包无优化器续训和离机回执。"
+      }
+    },
+    "design_rationale": {
+      "data": "三种人工行情，训练、拟合与考核地址隔离，正负镜像合并回 512 个独立母对。",
+      "architecture": "完全沿用价格关系可逆编码器，30 个学习坐标加两个开盘统计。",
+      "training": "各组共用参考网每 64 步生成的系数表，同一情形内两种子和四组固定采样顺序。",
+      "evaluation": "压制恢复、调权时机、自然走势、随机遮挡、语义和其他组保护均检查。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "在三种人工行情上检验动态调权能否救回受压制的差值学习，同时保护已学会的走势、避免追逐随机遮挡。",
+      "choices_and_limits": "动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。",
       "research_and_delivery": {
         "ids": [
           "N07",

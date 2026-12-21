@@ -1,8 +1,10 @@
 # 每个实验独立，发布后不改
 
-2026-12-21　[人工行情动态调权对照](../docs/babel/BABEL_ROADMAP.md#dynamic-balance)。动态调权未通过双种子判据。保留预检后固定系数的四组机制验证，按用户要求暂停真实预检与训练。 真实训练未启动，人工系数不带入真实预检。
+2026-12-21　[正式预检前复查](../docs/babel/BABEL_ROADMAP.md#fixed-preflight-review)。由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。 两种差值能力分开验。
 
-暂停的[真实训练行情预检校准](../docs/babel/BABEL_ROADMAP.md#price-relation-calibrated)。固定版留待用户决定是否恢复预检。 正式步骤、曲线、主判和数据资格不变。
+此前[人工行情动态调权对照](../docs/babel/BABEL_ROADMAP.md#dynamic-balance)。动态调权未过双种子判据，结案。 真实训练未启动，人工系数不带入真实预检。
+
+[真实训练行情预检校准](../docs/babel/BABEL_ROADMAP.md#price-relation-calibrated)。已按用户决定恢复固定方案。 正式步骤、曲线、主判和数据资格不变。
 
 上一版[历史开盘、差值与四组学习曲线](../docs/babel/BABEL_ROADMAP.md#price-relation-curves)。之前固定系数版本未启动，由上方独立校准版本取代。 每步测真实梯度，17 个时间点只监测，不选模型。保持原判据并增加背景交互检查。
 
