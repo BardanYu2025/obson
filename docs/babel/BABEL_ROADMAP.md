@@ -4,7 +4,7 @@
 
 ## 我们最终要拿到什么
 
-[关键历史的定位与回看](#selective-history) · [四组开发结论](#price-relation-result) · [150 分钟预检](#budget-150) · [正式预检前复查](#fixed-preflight-review) · [人工行情调权对照](#dynamic-balance) · [预检校准与四组实验](#price-relation-calibrated) · [学习曲线](#price-relation-curves) · [首版反例](#price-relation-gpu) · [可逆价格与行情关系](#price-relation) · [滑窗差值和背景](#sliding-innovation) · [价格与语义](#price-emergence) · [价格精度约束](#precision-contract) · [单向量与相似度](#single-vector-geometry) · [逐根与整窗](#stable-patch-context) · [时间与价格](#time-price-research) · [暂停的四组对照](#clock-gpu) · [上机依据](#disjoint-clock) · [上次机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
+[主动回看正式实验](#active-history-gpu) · [关键历史的定位与回看](#selective-history) · [四组开发结论](#price-relation-result) · [150 分钟预检](#budget-150) · [正式预检前复查](#fixed-preflight-review) · [人工行情调权对照](#dynamic-balance) · [预检校准与四组实验](#price-relation-calibrated) · [学习曲线](#price-relation-curves) · [首版反例](#price-relation-gpu) · [可逆价格与行情关系](#price-relation) · [滑窗差值和背景](#sliding-innovation) · [价格与语义](#price-emergence) · [价格精度约束](#precision-contract) · [单向量与相似度](#single-vector-geometry) · [逐根与整窗](#stable-patch-context) · [时间与价格](#time-price-research) · [暂停的四组对照](#clock-gpu) · [上机依据](#disjoint-clock) · [上次机制复核](#capacity-readout) · [变长研究](#growing-history) · [前次跨窗检查](#boundary-audit) · [回看与联合振幅](#causal-revisit) · [前次跨合约研究](#market-process) · [此前逐根可逆方案](#reversible-sequence) · [已暂停的三组实验](#path-supervision-gpu) · [逐根注意力与分块影响](#temporal-attention) · [可逆向量和按示例查询](#reversible-views) · [完整相对价与单向量](#relative-embedding) · [旧小模型如何评测](#small-reader-eval) · [旧版 GPU 入口](#example-readout-gpu) · [上机依据](#price-evidence) · [冻结诊断结案](#frozen-order-gpu) · [诊断依据](#asof) · [上一批示例检索](#interval-search) · [上轮开发结论](#reference-review) · [已执行的 GPU 方案](#reference-gpu) · [上机依据](#stable-content) · [上轮路径与末端结论](#path-reading) · [上次合成检查结果](#cross-fit-result) · [本轮原提案](#cross-fit-plan) · [此前互补观察提案](#disjoint-proposal) · [上轮结论](#position-review) · [该轮方案](#position-memory) · [上机依据](#conditional-capacity) · [上轮条件检索](#conditional-memory-audit) · [上轮训练结果](#consensus-review) · [已执行方案](#price-consensus) · [已封存的上轮结果](#single-row-review) · [同题复核](#same-window-review) · [开训判断](#pre-gpu-review) · [分支复核](#route-review) · [换题与定位验证](#conditional-result) · [原始检索验证](#disjoint-result) · [时间分组验证](#anchored-result) · [容量分配](#residual-result) · [冻结诊断](#frozen-address-result) · [压缩验证](#basis-result) · [滑窗验证](#sliding-result) · [有序记忆验证](#cpu-interval-result) · [上一轮训练方案](#event-memory) · [单行能记住什么](#interval-geometry) · [怎样减少人工定义](#low-prior-research) · [上一版有序汇总](#ordered-geometry) · [为何换题](#geometry-and-order) · [此前专家对照](#queryable-memory) · [此前报告](K线行情记忆与语义向量技术报告_时间对齐与专家对照.pdf) · [可编辑 Word](K线行情记忆与语义向量技术报告_时间对齐与专家对照.docx) · [12 月 12 日提案](#structure-proposal) · [已完成实验](#single-period-sequence) · [开发结果](#current-evidence) · [早期提案与复算](#representation-design)
 
 **每当一根 K 线收盘，用当时已经发生的行情生成一个可保存、可比较、可复用的向量。** 这个向量叫 K 线 embedding。希望固定同一套编码器，既能从向量中读出行情怎样走到这里，也能换一个用途，判断当前处在怎样的行情中。模型在定好的保存和读取方式下学习如何表达行情。每轮都要说明哪些含义由设计者指定。
 
@@ -20,11 +20,25 @@
 
 **两项核心目标同等重要。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="active-history-gpu"></a>
+
+## 当前交付｜用同一份历史，验证学过的背景能否找到有用的 K 线
+
+**四种读法已发布，本机合成恢复和行情算术通过。两份真实权重尚待在 AutoDL 核对，未预检、未开训，尚无模型能力结论。** 同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？
+
+- **保留。** 上轮 A 组两个种子 103、104 在 4,096 步保存的可逆价格记录、32 维背景和对齐差值全部冻结。单独记录原能力。新训练只更新选择器和一个共用回答网络。
+- **公平比较。** 不回看、直接找极值、按固定分段统计选、按学习背景选，四种读法用相同的行情、问题和回答网络。每个种子 4,096 次更新，走势和形态同一步。每次回答最多额外取一处。选择器不能把行号或概率交给回答网络。训练时均匀抽候选，与各自的选址偏好隔离。
+- **杜绝直接泄漏。** 盖住一段后，从下一根开盘重新计价，重做可见背景。改变隐藏价格，监督应变，可见特征、选址与回答必须完全相同。冻结换题后，另查只看地址、保留中心换邻域、错背景、重复极值等捷径。
+- **决定去留。** 两种子均须让两类遮挡误差显著下降，换到高低点后的局部方向与整窗方向组合题，均须胜过必要参照至少 3 个百分点，配对 99% 区间下界为正。近处还要能读到单根影线，又不过度改口。远端样本不足，仅记录。证据不足不追加预算。不晋升，不打开最终留出。
+- **现在做什么。** 用户先核对上轮 A 组两个完整包，再单独预检。计划回执通过并接受预算后才可手动启动。若预检失败，保留目录和日志，不调整门槛。 本轮把包含预检的保守估时线独立定为 120 分钟。正式训练由用户启动。
+
+[架构、损失和命令](../../experiments/20261221_active_history_gpu_v1/README.md) · [判据](../../experiments/20261221_active_history_gpu_v1/DECISION.md) · [遮挡与选择器审查](../../experiments/20261221_active_history_gpu_v1/AUDIT.md) · [封版核验](../../experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md)
+
 <a name="selective-history"></a>
 
-## 当前判断｜保留整段背景，按问题回看少数关键 K 线
+## 上机前推演｜保留整段背景，按问题回看少数关键 K 线
 
-**值得进行一次有限的 GPU 验证。** 冻结上次两个种子的 A 组，检验模型能否根据整体背景选出真正帮助回答问题的一段历史。只训练新的选择和读取部分。尚未发布正式训练入口，没有排队，最终留出封存。
+**值得进行一次有限的 GPU 验证。** 冻结上次两个种子的 A 组，检验模型能否根据整体背景选出真正帮助回答问题的一段历史。只训练新的选择和读取部分。当时尚未发布正式训练入口，最终留出封存。
 
 1. **保留已经有证据的能力。** 512 根同周期价格用一份可逆记录保存。旧 32 维背景、分段走势、遮挡、对齐新增与换背景分评都保留。上轮四组不重跑。完整价格和 32 维独立能力继续分开报告。
 2. **关闭再次压缩邻域的办法。** 人工行情上，两种子能定位极值，但把附近 16 个价格差压成 4 个数后，改变先后顺序的两段都答对只有 34%–41%。告诉它正确位置也没解决。一次冻结补验中，按记录内地址取回邻域后，简单的人工顺序题全部答对。代价是要解开记录并读取更多价格。

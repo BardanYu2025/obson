@@ -1,0 +1,126 @@
+{
+  "facts": {
+    "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
+    "release": {
+      "path": "experiments/20261221_active_history_gpu_v1/release.json",
+      "sha256": "41401aba8bb33b521d0731a2ed78db6aca2400fc268fef4f9db32f0a3ed82837"
+    },
+    "files": 42,
+    "parent_packages": [
+      {
+        "bytes": 15659530,
+        "name": "relation-v4-103.tar.gz",
+        "sha256": "595128611397141984dcf852e05b7d720f8fd7ea25329694006dc312cb670864"
+      },
+      {
+        "bytes": 15676276,
+        "name": "relation-v4-104.tar.gz",
+        "sha256": "dcb3b791db0ac1aa33b95266688db3683813244a4d828d6dfa8fd6d19f8081c8"
+      }
+    ],
+    "parent_only": "A",
+    "parent_step": 4096,
+    "training": {
+      "arms": [
+        "none",
+        "extreme",
+        "fixed",
+        "active"
+      ],
+      "seeds": [
+        103,
+        104
+      ],
+      "steps": 4096,
+      "pairs": 16,
+      "lr": 0.001,
+      "cap_gib": 20,
+      "ridge": 0.03,
+      "bootstrap": 10000,
+      "pilot": 32,
+      "guard_seconds": 7200,
+      "checkpoint": 256,
+      "training_draws": 16,
+      "transfer_stride": 16,
+      "mask_stride": 28,
+      "holdout": false,
+      "promotion": false
+    },
+    "trainable_per_seed": 33988,
+    "training_pair_count": 5726,
+    "calibration_pairs": 293,
+    "development_pairs": 2641,
+    "high_low": [
+      {
+        "blocks": 27,
+        "effective": 24.94471379478865,
+        "parents": 2536,
+        "products": 39
+      },
+      {
+        "blocks": 27,
+        "effective": 25.039405827461437,
+        "parents": 2564,
+        "products": 39
+      }
+    ],
+    "far_wick_diagnostic": [
+      734,
+      779
+    ],
+    "arithmetic": {
+      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/arithmetic.json",
+      "sha256": "04f6e0c19dd38bd0df312d2ed3952380ab20ea49c217c5299e89d72c4cd4c239"
+    },
+    "synthetic_tests": 15,
+    "real_model_executions": 0,
+    "formal_started": false,
+    "remote_preflight": false,
+    "full_weights_seen_here": false
+  },
+  "review": {
+    "purpose": {
+      "status": "mechanism_only",
+      "evidence": "同一份记录只细读一处，检验全局表示能否帮助选址并迁移。",
+      "remaining": "没有宣布语义、检索或交易能力。"
+    },
+    "architecture": {
+      "status": "frozen_contract",
+      "evidence": "仅取旧 A 组的 103 与 104 两个种子。全局 G、价格记录和对齐差值冻结。回答端不接选址概率、分数或行号。",
+      "remaining": "真实完整包与样例由用户在 CUDA 复核。"
+    },
+    "training": {
+      "status": "paired",
+      "evidence": "两种子各 4096 步，路径和形态同一步。空输入和均匀候选各半，共用回答网络。选择器同初值、样本、效用和裁剪，各自更新。",
+      "remaining": "16 个候选训练，正式评分在全范围只选一处或放弃。"
+    },
+    "validation": {
+      "status": "protocol_locked",
+      "evidence": "地址、中心、最近匹配、随机匹配、保留中心换邻域、错背景、同价异序、镜像末根及重复极值分别检查。",
+      "remaining": "两种子均须通过，远端只作诊断。迁移依赖校准读头，不能排除全部间接线索。"
+    },
+    "data": {
+      "status": "arithmetic_only",
+      "evidence": "两次复算一致。开发高低各 2536、2564 个母对，39 个品种，27 个时间块，最终留出未开。",
+      "remaining": "同一开发区反复研究，仅用于判断机制。"
+    },
+    "engineering": {
+      "status": "sealed_local",
+      "evidence": "冻结 42 个文件，15 项合成测试与隔离守卫通过，含独立进程重放和再更新。",
+      "remaining": "尚无 CUDA 时长、显存、真实复现或本轮模型离机回执。"
+    }
+  },
+  "checks": {
+    "guard": "Experiment guard passed: 140 experiment(s); no experiment code executed.",
+    "tests": "...............                                                          [100%]\n15 passed in 10.53s",
+    "ruff": "passed",
+    "bash_syntax": "all_three_passed",
+    "prior_metrics": "both SHA256 checked against review package",
+    "arithmetic": "twice matched"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.8.0",
+    "numpy": "2.3.3"
+  }
+}

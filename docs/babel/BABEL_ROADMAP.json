@@ -42,8 +42,8 @@
       "intervals": "inclusive",
       "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
     },
-    "current_commitment": "同一份记录能否保留背景、找到特定历史并利用它回答另一道问题？",
-    "choices_and_limits": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+    "current_commitment": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
+    "choices_and_limits": "原 A 和价格记录保持不动。四种配对读法，遮挡走势与形态同一步。主结论限制在历史读取机制，未打开最终留出。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -55,7 +55,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261221_address_replay_frozen_306706d",
+  "current_iteration": "20261221_active_history_gpu_v1_release_a8faf8b",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -834,33 +834,57 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
+  "current_iteration_scope": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
   "current_work_mode": {
-    "mode": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
-    "training_code": null,
-    "formal_training_code": false,
+    "mode": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "training_code": "experiments/20261221_active_history_gpu_v1",
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only"
   },
-  "active_phase": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
-  "active_order": [],
+  "active_phase": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+  "active_order": [
+    "user_parent_verification",
+    "user_preflight_only",
+    "user_run_after_receipt_and_budget_check"
+  ],
   "active_training_budget": {
-    "status": "synthetic_and_counts_complete",
-    "seeds": [
-      301,
-      302
+    "arms": [
+      "none",
+      "extreme",
+      "fixed",
+      "active"
     ],
-    "synthetic_updates_per_seed": 1024,
-    "synthetic_windows_per_step": 16,
-    "probe_updates": 0,
-    "gpu_hours": 0,
-    "market_model_calls": 0,
-    "authorized_real_runs": 0
+    "seeds": [
+      103,
+      104
+    ],
+    "steps": 4096,
+    "pairs": 16,
+    "lr": 0.001,
+    "cap_gib": 20,
+    "ridge": 0.03,
+    "bootstrap": 10000,
+    "pilot": 32,
+    "guard_seconds": 7200,
+    "checkpoint": 256,
+    "training_draws": 16,
+    "transfer_stride": 16,
+    "mask_stride": 28,
+    "holdout": false,
+    "promotion": false,
+    "windows_per_step": 32,
+    "trainable_parameters_per_seed": 33988,
+    "estimated_minutes_limit_including_pilot": 120,
+    "wall_kill": false,
+    "paired_reader": true,
+    "formal_runs": 2,
+    "formal_training_started": false
   },
   "next_after_active": {
-    "action": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+    "action": "用户先核对上轮 A 组两个完整包，再单独预检。计划回执通过并接受预算后才可手动启动。若预检失败，保留目录和日志，不调整门槛。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -937,7 +961,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同样只读一处，训练过的全局背景能否选到更有用的片段，冻结换题后能否胜过固定统计与固定选点？",
+    "research_question_if_reopened": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -966,7 +990,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md"
+    "review_companion": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -976,76 +1000,20 @@
     "F11"
   ],
   "current_reference": {
-    "status": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
-    "current_experiment": "experiments/20261221_address_replay_v1",
-    "commit": "306706d258dc69a4ab2d2795680b1fcad865d9b8",
     "release": {
-      "path": "experiments/20261221_address_replay_v1/release.json",
-      "sha256": "f9c490b0ca775404e346aff07831f535f2305dee6a968889cd3c6212c2c5260a"
+      "path": "experiments/20261221_active_history_gpu_v1/release.json",
+      "sha256": "41401aba8bb33b521d0731a2ed78db6aca2400fc268fef4f9db32f0a3ed82837"
     },
+    "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
+    "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "current_experiment": "experiments/20261221_active_history_gpu_v1",
     "review": {
-      "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md",
-      "sha256": "345a6efdd1bf9de5f8240355f2318c4ae033365bfa7f74474357ba62b99be2ec"
+      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md",
+      "sha256": "90ab50310ba64bcfced51d3036b2111c247ad8d52b4b6b85971a17de7801ec0d"
     },
-    "sources": [
-      {
-        "code": "experiments/20261221_selective_history_v1",
-        "commit": "e31b5c7f0bb1f86721a102b8a075d70753d88aa4",
-        "release": {
-          "path": "experiments/20261221_selective_history_v1/release.json",
-          "sha256": "208eeb3a22f6b0dc387aa8ab391bc24de3a9764a9430361a64751fbd5a43ee0e"
-        },
-        "outputs": [
-          {
-            "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/301.json",
-            "sha256": "008c4d4f81e4385d88ec03077ab5d2a3da3c7648f774b953a0a16bbd02cf4a44"
-          },
-          {
-            "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/302.json",
-            "sha256": "bc451752d819daf165706c62727b439efc69a382fb0787a87c008d4f658c3129"
-          }
-        ]
-      },
-      {
-        "code": "experiments/20261221_selective_history_v2",
-        "commit": "d8001a524ce7ea9856ab5b031a68f4012c99abf6",
-        "release": {
-          "path": "experiments/20261221_selective_history_v2/release.json",
-          "sha256": "6d0e2098812e998a4451411e3ce45c9da83fd362e3770afc9df2b4e90fc80ae3"
-        },
-        "outputs": [
-          {
-            "path": "experiments/20261221_selective_history_v2/reports/20261221_support/support.json",
-            "sha256": "f469bebfb60bdfcbdecc7859b314897e75bb23d3c5a7a45967fb69579f2393d1"
-          },
-          {
-            "path": "experiments/20261221_selective_history_v2/reports/20261221_support/joint_counts.json",
-            "sha256": "307d2b2f4dca8037b490d4acf554d4d81a32d60c0c7cd9d336667e9aacd97b51"
-          }
-        ]
-      },
-      {
-        "code": "experiments/20261221_address_replay_v1",
-        "commit": "306706d258dc69a4ab2d2795680b1fcad865d9b8",
-        "release": {
-          "path": "experiments/20261221_address_replay_v1/release.json",
-          "sha256": "f9c490b0ca775404e346aff07831f535f2305dee6a968889cd3c6212c2c5260a"
-        },
-        "outputs": [
-          {
-            "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/301.json",
-            "sha256": "d44177cf2a8cfcb4cbae2f181226714fb944bab1c02301be43eedadc87030571"
-          },
-          {
-            "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/302.json",
-            "sha256": "23a447742eb2de300b91e1eaf32d1d1f59fa1d8e266a8a299d648e65a0aa7c10"
-          }
-        ]
-      }
-    ],
     "prior_gpu": {
-      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md",
-      "sha256": "d0f8cfdc994737cf3290b3457b9cdc8bd88e4a326480a6e3ba154bc28dfae418"
+      "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/receipt.json",
+      "sha256": "ab0eb708fadf2e68ab119e44469726619e4bc6c6f36cb3e8269822ea0f2f73da"
     }
   },
   "document_policy": {
@@ -1772,404 +1740,224 @@
       "status": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
       "review": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md",
       "implementation": "experiments/20261221_address_replay_v1"
+    },
+    {
+      "stage": 98,
+      "deliverable": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
+      "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+      "review": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/review.md",
+      "implementation": "experiments/20261221_active_history_gpu_v1"
     }
   ],
-  "execution_gates": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+  "execution_gates": {
+    "card": {
+      "path": "experiments/20261221_active_history_gpu_v1/DECISION.md",
+      "sha256": "86f0f283717db0133adf79beceafb0152bbfe34675da4f8ff2f7b7f75d089be5"
+    },
+    "both_seeds": true,
+    "common_28day_draws": 10000,
+    "ci": 0.99,
+    "mask_both_tasks": "positive lower bound against all required controls",
+    "transfer_each_side": "at least 3 percentage points over required baselines, positive lower bound",
+    "content": "positive lower bound against shortcuts, including address and swapping neighbors",
+    "near_wick": {
+      "paired_min": 0.5,
+      "gain_min": 0.25,
+      "stable_min": 0.7,
+      "false_flip_max": 0.1
+    },
+    "far": "diagnostic only",
+    "promotion": false,
+    "holdout": false
+  },
   "current_plan": {
-    "status": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
-    "roadmap_anchor": "selective-history",
-    "formal_implementation": false,
-    "preflight_allowed": false,
+    "status": "active_history_gpu_sealed_waiting_for_user_parent_check_and_preflight",
+    "roadmap_anchor": "active-history-gpu",
+    "formal_implementation": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
-    "implementation": [
-      "experiments/20261221_selective_history_v1",
-      "experiments/20261221_selective_history_v2",
-      "experiments/20261221_address_replay_v1"
-    ],
+    "decision": {
+      "card": {
+        "path": "experiments/20261221_active_history_gpu_v1/DECISION.md",
+        "sha256": "86f0f283717db0133adf79beceafb0152bbfe34675da4f8ff2f7b7f75d089be5"
+      },
+      "both_seeds": true,
+      "common_28day_draws": 10000,
+      "ci": 0.99,
+      "mask_both_tasks": "positive lower bound against all required controls",
+      "transfer_each_side": "at least 3 percentage points over required baselines, positive lower bound",
+      "content": "positive lower bound against shortcuts, including address and swapping neighbors",
+      "near_wick": {
+        "paired_min": 0.5,
+        "gain_min": 0.25,
+        "stable_min": 0.7,
+        "false_flip_max": 0.1
+      },
+      "far": "diagnostic only",
+      "promotion": false,
+      "holdout": false
+    },
+    "implementation": "experiments/20261221_active_history_gpu_v1",
     "execution": {
-      "status": "synthetic_and_counts_complete",
-      "seeds": [
-        301,
-        302
+      "arms": [
+        "none",
+        "extreme",
+        "fixed",
+        "active"
       ],
-      "synthetic_updates_per_seed": 1024,
-      "synthetic_windows_per_step": 16,
-      "probe_updates": 0,
-      "gpu_hours": 0,
-      "market_model_calls": 0,
-      "authorized_real_runs": 0
+      "seeds": [
+        103,
+        104
+      ],
+      "steps": 4096,
+      "pairs": 16,
+      "lr": 0.001,
+      "cap_gib": 20,
+      "ridge": 0.03,
+      "bootstrap": 10000,
+      "pilot": 32,
+      "guard_seconds": 7200,
+      "checkpoint": 256,
+      "training_draws": 16,
+      "transfer_stride": 16,
+      "mask_stride": 28,
+      "holdout": false,
+      "promotion": false,
+      "windows_per_step": 32,
+      "trainable_parameters_per_seed": 33988,
+      "estimated_minutes_limit_including_pilot": 120,
+      "wall_kill": false,
+      "paired_reader": true,
+      "formal_runs": 2,
+      "formal_training_started": false
     },
     "outputs": [
-      {
-        "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/301.json",
-        "sha256": "008c4d4f81e4385d88ec03077ab5d2a3da3c7648f774b953a0a16bbd02cf4a44"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/302.json",
-        "sha256": "bc451752d819daf165706c62727b439efc69a382fb0787a87c008d4f658c3129"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/review.md",
-        "sha256": "03500a456184e0dbda2fc3a2938b8c9815872ed3db7c677a4338dff953164f3f"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/verification.json",
-        "sha256": "5c97733cedf12b0051c2d802982262246e7c0a846452c7f84a689ee08416bdb0"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v2/reports/20261221_support/joint_counts.json",
-        "sha256": "307d2b2f4dca8037b490d4acf554d4d81a32d60c0c7cd9d336667e9aacd97b51"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v2/reports/20261221_support/review.md",
-        "sha256": "7155bcf2da39af0812c265e27bb2551f440567e26f498e8d37388e55389aa180"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v2/reports/20261221_support/support.json",
-        "sha256": "f469bebfb60bdfcbdecc7859b314897e75bb23d3c5a7a45967fb69579f2393d1"
-      },
-      {
-        "path": "experiments/20261221_selective_history_v2/reports/20261221_support/verification.json",
-        "sha256": "25b112242b6aaf1cc91f9d0470756afbb264d1f0c85ec2f9cfa6235d314551c4"
-      },
-      {
-        "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/301.json",
-        "sha256": "d44177cf2a8cfcb4cbae2f181226714fb944bab1c02301be43eedadc87030571"
-      },
-      {
-        "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/302.json",
-        "sha256": "23a447742eb2de300b91e1eaf32d1d1f59fa1d8e266a8a299d648e65a0aa7c10"
-      },
-      {
-        "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md",
-        "sha256": "345a6efdd1bf9de5f8240355f2318c4ae033365bfa7f74474357ba62b99be2ec"
-      },
-      {
-        "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/verification.json",
-        "sha256": "b4a92c691213807402cc727af46f1f11fb2cf562b956e836e02d2711f08a8676"
-      }
+      "active-history-review.tar.gz",
+      "active-history-103.tar.gz",
+      "active-history-104.tar.gz"
     ],
     "verified_facts": {
-      "artificial_ranges": {
-        "G_wick": [
-          0.0009765625,
-          0.015625
-        ],
-        "first_wick": [
-          0.7529296875,
-          0.9189453125
-        ],
-        "first_false": [
-          0.033203125,
-          0.1025390625
-        ],
-        "pointer_wick": [
-          0.9775390625,
-          0.9833984375
-        ],
-        "pointer_false": [
-          0.0,
-          0.0068359375
-        ],
-        "pointer_stable": [
-          0.9853515625,
-          0.9912109375
-        ],
-        "G_order": [
-          0.10546875,
-          0.1181640625
-        ],
-        "first_order": [
-          0.3427734375,
-          0.40625
-        ],
-        "first_oracle": [
-          0.341796875,
-          0.4072265625
-        ],
-        "dct": [
-          0.4189453125,
-          0.42578125
-        ],
-        "random": [
-          0.3505859375,
-          0.82421875
-        ],
-        "eligible": [
-          1022,
-          1024
-        ],
-        "L_order": [
-          1.0,
-          1.0
-        ],
-        "wrong": [
-          0.0,
-          0.0
-        ],
-        "address": [
-          0.0,
-          0.0
-        ],
-        "concat": [
-          0.47847358121330724,
-          0.490234375
-        ],
-        "product": [
-          0.8835616438356164,
-          0.8904109589041096
-        ],
-        "wrong_product": [
-          0.04598825831702544,
-          0.052734375
-        ],
-        "fixed_product": [
-          0.9344422700587084,
-          0.9404296875
-        ],
-        "untrained_product": [
-          0.8056640625,
-          0.8258317025440313
-        ],
-        "location": [
-          0.994140625,
-          1.0
-        ]
+      "commit": "a8faf8b501d0ddeb7ce6ebfe5fc372029ec3198c",
+      "release": {
+        "path": "experiments/20261221_active_history_gpu_v1/release.json",
+        "sha256": "41401aba8bb33b521d0731a2ed78db6aca2400fc268fef4f9db32f0a3ed82837"
       },
-      "first_pass": false,
-      "diagnostic_pass": true,
-      "advantage_against_fixed": false,
-      "real_train_only": {
-        "commit": "d8001a524ce7ea9856ab5b031a68f4012c99abf6",
-        "order": {
-          "-1": {
-            "blocks": 64,
-            "counts": [
-              1466,
-              5326
-            ],
-            "effective": 57.7217389709062,
-            "parents": 4693,
-            "products": 39
-          },
-          "1": {
-            "blocks": 64,
-            "counts": [
-              1368,
-              5167
-            ],
-            "effective": 57.69698248866743,
-            "parents": 4573,
-            "products": 39
-          }
+      "files": 42,
+      "parent_packages": [
+        {
+          "bytes": 15659530,
+          "name": "relation-v4-103.tar.gz",
+          "sha256": "595128611397141984dcf852e05b7d720f8fd7ea25329694006dc312cb670864"
         },
-        "panels": {
-          "far": {
-            "blocks": 64,
-            "bound_decoded": 1760,
-            "changed_control": 0,
-            "effective": 57.14368675007473,
-            "one_grid": 0,
-            "parents": 1636,
-            "products": 37,
-            "queries": 1760,
-            "strict": {
-              "blocks": 64,
-              "effective": 52.56482719113997,
-              "parents": 742,
-              "products": 37
-            },
-            "tie": 987
-          },
-          "far_low": {
-            "blocks": 64,
-            "bound_decoded": 1769,
-            "changed_control": 0,
-            "effective": 55.44178895011661,
-            "one_grid": 0,
-            "parents": 1639,
-            "products": 39,
-            "queries": 1769,
-            "strict": {
-              "blocks": 64,
-              "effective": 52.71368388204088,
-              "parents": 822,
-              "products": 39
-            },
-            "tie": 900
-          },
-          "near": {
-            "blocks": 64,
-            "bound_decoded": 11245,
-            "changed_control": 0,
-            "effective": 58.49910722743627,
-            "one_grid": 0,
-            "parents": 5721,
-            "products": 39,
-            "queries": 11245,
-            "strict": {
-              "blocks": 64,
-              "effective": 52.78613468105891,
-              "parents": 2557,
-              "products": 39
-            },
-            "tie": 7966
-          },
-          "near_low": {
-            "blocks": 64,
-            "bound_decoded": 11283,
-            "changed_control": 0,
-            "effective": 58.52974590219537,
-            "one_grid": 0,
-            "parents": 5726,
-            "products": 39,
-            "queries": 11283,
-            "strict": {
-              "blocks": 64,
-              "effective": 53.83264580821222,
-              "parents": 2763,
-              "products": 38
-            },
-            "tie": 7756
-          }
-        },
-        "release": "6d0e2098812e998a4451411e3ce45c9da83fd362e3770afc9df2b4e90fc80ae3",
-        "source": {
-          "addresses": "5d3b1a093e019873fb77097da094ce2200f3e47b38ba0abc2580d775dd7d1e41",
-          "grid": "1a449f6a8bc1936dc6a9f4c7fc5a060f8fdbacadad1e35d8156029ef0b36b0a3",
-          "pairs": 5726,
+        {
+          "bytes": 15676276,
+          "name": "relation-v4-104.tar.gz",
+          "sha256": "dcb3b791db0ac1aa33b95266688db3683813244a4d828d6dfa8fd6d19f8081c8"
+        }
+      ],
+      "parent_only": "A",
+      "parent_step": 4096,
+      "training": {
+        "arms": [
+          "none",
+          "extreme",
+          "fixed",
+          "active"
+        ],
+        "seeds": [
+          103,
+          104
+        ],
+        "steps": 4096,
+        "pairs": 16,
+        "lr": 0.001,
+        "cap_gib": 20,
+        "ridge": 0.03,
+        "bootstrap": 10000,
+        "pilot": 32,
+        "guard_seconds": 7200,
+        "checkpoint": 256,
+        "training_draws": 16,
+        "transfer_stride": 16,
+        "mask_stride": 28,
+        "holdout": false,
+        "promotion": false
+      },
+      "trainable_per_seed": 33988,
+      "training_pair_count": 5726,
+      "calibration_pairs": 293,
+      "development_pairs": 2641,
+      "high_low": [
+        {
+          "blocks": 27,
+          "effective": 24.94471379478865,
+          "parents": 2536,
           "products": 39
         },
-        "storage": {
-          "above": 183,
-          "count": 2565248,
-          "max": 3144,
-          "mean": 2619.3174507883837
+        {
+          "blocks": 27,
+          "effective": 25.039405827461437,
+          "parents": 2564,
+          "products": 39
         }
+      ],
+      "far_wick_diagnostic": [
+        734,
+        779
+      ],
+      "arithmetic": {
+        "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_release/arithmetic.json",
+        "sha256": "04f6e0c19dd38bd0df312d2ed3952380ab20ea49c217c5299e89d72c4cd4c239"
       },
-      "posthoc_training_counts": {
-        "1": {
-          "global_tie": 56,
-          "cells": {
-            "local-1_global-1": {
-              "parents": 2058,
-              "blocks": 64,
-              "effective": 53.80836467120643,
-              "products": 39,
-              "windows": 2292
-            },
-            "local-1_global+1": {
-              "parents": 2468,
-              "blocks": 64,
-              "effective": 57.40941393805727,
-              "products": 39,
-              "windows": 2833
-            },
-            "local+1_global-1": {
-              "parents": 550,
-              "blocks": 64,
-              "effective": 48.72744845360825,
-              "products": 38,
-              "windows": 559
-            },
-            "local+1_global+1": {
-              "parents": 764,
-              "blocks": 64,
-              "effective": 53.55991925123876,
-              "products": 38,
-              "windows": 795
-            }
-          },
-          "parents": 4549,
-          "blocks": 64,
-          "effective": 57.6525451825271,
-          "products": 39,
-          "windows": 6479
-        },
-        "-1": {
-          "global_tie": 58,
-          "cells": {
-            "local-1_global-1": {
-              "parents": 798,
-              "blocks": 64,
-              "effective": 53.95729537366548,
-              "products": 37,
-              "windows": 831
-            },
-            "local-1_global+1": {
-              "parents": 604,
-              "blocks": 64,
-              "effective": 51.585972850678736,
-              "products": 38,
-              "windows": 623
-            },
-            "local+1_global-1": {
-              "parents": 2561,
-              "blocks": 64,
-              "effective": 55.81652695629973,
-              "products": 39,
-              "windows": 2925
-            },
-            "local+1_global+1": {
-              "parents": 2110,
-              "blocks": 64,
-              "effective": 55.483412676653124,
-              "products": 39,
-              "windows": 2355
-            }
-          },
-          "parents": 4660,
-          "blocks": 64,
-          "effective": 57.656729574443226,
-          "products": 39,
-          "windows": 6734
-        }
-      }
+      "synthetic_tests": 15,
+      "real_model_executions": 0,
+      "formal_started": false,
+      "remote_preflight": false,
+      "full_weights_seen_here": false
     },
-    "conclusion": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
-    "operator": "real_training_by_user_AutoDL_CUDA_only",
-    "mandate": "同一份记录能否保留背景、找到特定历史并利用它回答另一道问题？",
-    "preflight_review": null
+    "conclusion": "四种读法已发布，本机合成恢复和行情算术通过。两份真实权重尚待在 AutoDL 核对，未预检、未开训，尚无模型能力结论。",
+    "operator": "user_AutoDL_CUDA_only",
+    "mandate": "同一段 512 根历史只允许细读一处，训练过的背景能否选出更有用的历史，换题后还能利用它？",
+    "preflight_review": "用户先核对上轮 A 组两个完整包，再单独预检。计划回执通过并接受预算后才可手动启动。若预检失败，保留目录和日志，不调整门槛。"
   },
   "review": {
     "purpose": {
-      "status": "limited",
-      "evidence": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
-      "remaining": "不认定市场语义。"
+      "status": "mechanism_only",
+      "evidence": "同一份记录只细读一处，检验全局表示能否帮助选址并迁移。",
+      "remaining": "没有宣布语义、检索或交易能力。"
     },
     "architecture": {
-      "status": "address_read_verified",
-      "evidence": "原格价与原全局读数不变。新读取能按四个九位索引取回历史。",
-      "remaining": "读取有额外信息和计算，不能归入独立 32 维能力。"
+      "status": "frozen_contract",
+      "evidence": "仅取旧 A 组的 103 与 104 两个种子。全局 G、价格记录和对齐差值冻结。回答端不接选址概率、分数或行号。",
+      "remaining": "真实完整包与样例由用户在 CUDA 复核。"
     },
     "training": {
-      "status": "synthetic_only",
-      "evidence": "人工双种子各 1024 步，原三项和独立选址及邻域学习同一步。冻结诊断零步。",
-      "remaining": "新方案按效用选点尚未训练。"
+      "status": "paired",
+      "evidence": "两种子各 4096 步，路径和形态同一步。空输入和均匀候选各半，共用回答网络。选择器同初值、样本、效用和裁剪，各自更新。",
+      "remaining": "16 个候选训练，正式评分在全范围只选一处或放弃。"
     },
     "validation": {
-      "status": "screen_failed_diagnostic_passed",
-      "evidence": "首版顺序与远上影误报失败。冻结交互 88.36%–89.04%，固定背景 93.44%–94.04%。",
-      "remaining": "不能凭公式可解题晋升。"
+      "status": "protocol_locked",
+      "evidence": "地址、中心、最近匹配、随机匹配、保留中心换邻域、错背景、同价异序、镜像末根及重复极值分别检查。",
+      "remaining": "两种子均须通过，远端只作诊断。迁移依赖校准读头，不能排除全部间接线索。"
     },
     "data": {
-      "status": "train_arithmetic_only",
-      "evidence": "真实训练区 5726 母对，组合题高低可用 4549/4660 对。",
-      "remaining": "远端不足，未读开发模型分数。"
+      "status": "arithmetic_only",
+      "evidence": "两次复算一致。开发高低各 2536、2564 个母对，39 个品种，27 个时间块，最终留出未开。",
+      "remaining": "同一开发区反复研究，仅用于判断机制。"
     },
     "engineering": {
-      "status": "verified",
-      "evidence": "三版独立发布与输出哈希已查。首次算术长度错误另版修复。8 项本地检查通过。",
-      "remaining": "前次真实模型完整包离机回执仍待核。"
+      "status": "sealed_local",
+      "evidence": "冻结 42 个文件，15 项合成测试与隔离守卫通过，含独立进程重放和再更新。",
+      "remaining": "尚无 CUDA 时长、显存、真实复现或本轮模型离机回执。"
     }
   },
   "design_rationale": {
-    "data": "真实训练区 5726 母对，组合题高低可用 4549/4660 对。",
-    "training": "人工双种子各 1024 步，原三项和独立选址及邻域学习同一步。冻结诊断零步。",
-    "architecture": "原格价与原全局读数不变。新读取能按四个九位索引取回历史。",
-    "evaluation": "首版顺序与远上影误报失败。冻结交互 88.36%–89.04%，固定背景 93.44%–94.04%。"
+    "data": "两次复算一致。开发高低各 2536、2564 个母对，39 个品种，27 个时间块，最终留出未开。",
+    "architecture": "仅取旧 A 组的 103 与 104 两个种子。全局 G、价格记录和对齐差值冻结。回答端不接选址概率、分数或行号。",
+    "training": "两种子各 4096 步，路径和形态同一步。空输入和均匀候选各半，共用回答网络。选择器同初值、样本、效用和裁剪，各自更新。",
+    "evaluation": "地址、中心、最近匹配、随机匹配、保留中心换邻域、错背景、同价异序、镜像末根及重复极值分别检查。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
@@ -26416,6 +26204,667 @@
       },
       "current_commitment": "核验同一状态能否保留过去并描述当下，区分可逆价格、背景响应和单根证据。",
       "choices_and_limits": "结束本轮配方，保留完整价格、差值分评与基础对照。若重开，先分开检查寻找关键位置和从汇总中读出该位置的能力。不晋升、不开留出、不追加训练。",
+      "research_and_delivery": {
+        "ids": [
+          "N07",
+          "N08",
+          "N09"
+        ],
+        "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
+        "architecture": "讲清张量传递的信息、数学假设和可验证的收益。"
+      },
+      "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
+    }
+  },
+  "snapshot_before_active_history_gpu_20261221": {
+    "current_iteration": "20261221_address_replay_frozen_306706d",
+    "current_iteration_scope": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
+    "current_work_mode": {
+      "mode": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only"
+    },
+    "active_phase": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
+    "active_order": [],
+    "active_training_budget": {
+      "status": "synthetic_and_counts_complete",
+      "seeds": [
+        301,
+        302
+      ],
+      "synthetic_updates_per_seed": 1024,
+      "synthetic_windows_per_step": 16,
+      "probe_updates": 0,
+      "gpu_hours": 0,
+      "market_model_calls": 0,
+      "authorized_real_runs": 0
+    },
+    "current_reference": {
+      "status": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
+      "current_experiment": "experiments/20261221_address_replay_v1",
+      "commit": "306706d258dc69a4ab2d2795680b1fcad865d9b8",
+      "release": {
+        "path": "experiments/20261221_address_replay_v1/release.json",
+        "sha256": "f9c490b0ca775404e346aff07831f535f2305dee6a968889cd3c6212c2c5260a"
+      },
+      "review": {
+        "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md",
+        "sha256": "345a6efdd1bf9de5f8240355f2318c4ae033365bfa7f74474357ba62b99be2ec"
+      },
+      "sources": [
+        {
+          "code": "experiments/20261221_selective_history_v1",
+          "commit": "e31b5c7f0bb1f86721a102b8a075d70753d88aa4",
+          "release": {
+            "path": "experiments/20261221_selective_history_v1/release.json",
+            "sha256": "208eeb3a22f6b0dc387aa8ab391bc24de3a9764a9430361a64751fbd5a43ee0e"
+          },
+          "outputs": [
+            {
+              "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/301.json",
+              "sha256": "008c4d4f81e4385d88ec03077ab5d2a3da3c7648f774b953a0a16bbd02cf4a44"
+            },
+            {
+              "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/302.json",
+              "sha256": "bc451752d819daf165706c62727b439efc69a382fb0787a87c008d4f658c3129"
+            }
+          ]
+        },
+        {
+          "code": "experiments/20261221_selective_history_v2",
+          "commit": "d8001a524ce7ea9856ab5b031a68f4012c99abf6",
+          "release": {
+            "path": "experiments/20261221_selective_history_v2/release.json",
+            "sha256": "6d0e2098812e998a4451411e3ce45c9da83fd362e3770afc9df2b4e90fc80ae3"
+          },
+          "outputs": [
+            {
+              "path": "experiments/20261221_selective_history_v2/reports/20261221_support/support.json",
+              "sha256": "f469bebfb60bdfcbdecc7859b314897e75bb23d3c5a7a45967fb69579f2393d1"
+            },
+            {
+              "path": "experiments/20261221_selective_history_v2/reports/20261221_support/joint_counts.json",
+              "sha256": "307d2b2f4dca8037b490d4acf554d4d81a32d60c0c7cd9d336667e9aacd97b51"
+            }
+          ]
+        },
+        {
+          "code": "experiments/20261221_address_replay_v1",
+          "commit": "306706d258dc69a4ab2d2795680b1fcad865d9b8",
+          "release": {
+            "path": "experiments/20261221_address_replay_v1/release.json",
+            "sha256": "f9c490b0ca775404e346aff07831f535f2305dee6a968889cd3c6212c2c5260a"
+          },
+          "outputs": [
+            {
+              "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/301.json",
+              "sha256": "d44177cf2a8cfcb4cbae2f181226714fb944bab1c02301be43eedadc87030571"
+            },
+            {
+              "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/302.json",
+              "sha256": "23a447742eb2de300b91e1eaf32d1d1f59fa1d8e266a8a299d648e65a0aa7c10"
+            }
+          ]
+        }
+      ],
+      "prior_gpu": {
+        "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_development_e7bfb8a8/review.md",
+        "sha256": "d0f8cfdc994737cf3290b3457b9cdc8bd88e4a326480a6e3ba154bc28dfae418"
+      }
+    },
+    "execution_gates": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+    "current_plan": {
+      "status": "synthetic_selective_history_closed_one_frozen_gpu_study_proposed",
+      "roadmap_anchor": "selective-history",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+      "implementation": [
+        "experiments/20261221_selective_history_v1",
+        "experiments/20261221_selective_history_v2",
+        "experiments/20261221_address_replay_v1"
+      ],
+      "execution": {
+        "status": "synthetic_and_counts_complete",
+        "seeds": [
+          301,
+          302
+        ],
+        "synthetic_updates_per_seed": 1024,
+        "synthetic_windows_per_step": 16,
+        "probe_updates": 0,
+        "gpu_hours": 0,
+        "market_model_calls": 0,
+        "authorized_real_runs": 0
+      },
+      "outputs": [
+        {
+          "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/301.json",
+          "sha256": "008c4d4f81e4385d88ec03077ab5d2a3da3c7648f774b953a0a16bbd02cf4a44"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/302.json",
+          "sha256": "bc451752d819daf165706c62727b439efc69a382fb0787a87c008d4f658c3129"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/review.md",
+          "sha256": "03500a456184e0dbda2fc3a2938b8c9815872ed3db7c677a4338dff953164f3f"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v1/reports/20261221_screen/verification.json",
+          "sha256": "5c97733cedf12b0051c2d802982262246e7c0a846452c7f84a689ee08416bdb0"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v2/reports/20261221_support/joint_counts.json",
+          "sha256": "307d2b2f4dca8037b490d4acf554d4d81a32d60c0c7cd9d336667e9aacd97b51"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v2/reports/20261221_support/review.md",
+          "sha256": "7155bcf2da39af0812c265e27bb2551f440567e26f498e8d37388e55389aa180"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v2/reports/20261221_support/support.json",
+          "sha256": "f469bebfb60bdfcbdecc7859b314897e75bb23d3c5a7a45967fb69579f2393d1"
+        },
+        {
+          "path": "experiments/20261221_selective_history_v2/reports/20261221_support/verification.json",
+          "sha256": "25b112242b6aaf1cc91f9d0470756afbb264d1f0c85ec2f9cfa6235d314551c4"
+        },
+        {
+          "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/301.json",
+          "sha256": "d44177cf2a8cfcb4cbae2f181226714fb944bab1c02301be43eedadc87030571"
+        },
+        {
+          "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/302.json",
+          "sha256": "23a447742eb2de300b91e1eaf32d1d1f59fa1d8e266a8a299d648e65a0aa7c10"
+        },
+        {
+          "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md",
+          "sha256": "345a6efdd1bf9de5f8240355f2318c4ae033365bfa7f74474357ba62b99be2ec"
+        },
+        {
+          "path": "experiments/20261221_address_replay_v1/reports/20261221_probe/verification.json",
+          "sha256": "b4a92c691213807402cc727af46f1f11fb2cf562b956e836e02d2711f08a8676"
+        }
+      ],
+      "verified_facts": {
+        "artificial_ranges": {
+          "G_wick": [
+            0.0009765625,
+            0.015625
+          ],
+          "first_wick": [
+            0.7529296875,
+            0.9189453125
+          ],
+          "first_false": [
+            0.033203125,
+            0.1025390625
+          ],
+          "pointer_wick": [
+            0.9775390625,
+            0.9833984375
+          ],
+          "pointer_false": [
+            0.0,
+            0.0068359375
+          ],
+          "pointer_stable": [
+            0.9853515625,
+            0.9912109375
+          ],
+          "G_order": [
+            0.10546875,
+            0.1181640625
+          ],
+          "first_order": [
+            0.3427734375,
+            0.40625
+          ],
+          "first_oracle": [
+            0.341796875,
+            0.4072265625
+          ],
+          "dct": [
+            0.4189453125,
+            0.42578125
+          ],
+          "random": [
+            0.3505859375,
+            0.82421875
+          ],
+          "eligible": [
+            1022,
+            1024
+          ],
+          "L_order": [
+            1.0,
+            1.0
+          ],
+          "wrong": [
+            0.0,
+            0.0
+          ],
+          "address": [
+            0.0,
+            0.0
+          ],
+          "concat": [
+            0.47847358121330724,
+            0.490234375
+          ],
+          "product": [
+            0.8835616438356164,
+            0.8904109589041096
+          ],
+          "wrong_product": [
+            0.04598825831702544,
+            0.052734375
+          ],
+          "fixed_product": [
+            0.9344422700587084,
+            0.9404296875
+          ],
+          "untrained_product": [
+            0.8056640625,
+            0.8258317025440313
+          ],
+          "location": [
+            0.994140625,
+            1.0
+          ]
+        },
+        "first_pass": false,
+        "diagnostic_pass": true,
+        "advantage_against_fixed": false,
+        "real_train_only": {
+          "commit": "d8001a524ce7ea9856ab5b031a68f4012c99abf6",
+          "order": {
+            "-1": {
+              "blocks": 64,
+              "counts": [
+                1466,
+                5326
+              ],
+              "effective": 57.7217389709062,
+              "parents": 4693,
+              "products": 39
+            },
+            "1": {
+              "blocks": 64,
+              "counts": [
+                1368,
+                5167
+              ],
+              "effective": 57.69698248866743,
+              "parents": 4573,
+              "products": 39
+            }
+          },
+          "panels": {
+            "far": {
+              "blocks": 64,
+              "bound_decoded": 1760,
+              "changed_control": 0,
+              "effective": 57.14368675007473,
+              "one_grid": 0,
+              "parents": 1636,
+              "products": 37,
+              "queries": 1760,
+              "strict": {
+                "blocks": 64,
+                "effective": 52.56482719113997,
+                "parents": 742,
+                "products": 37
+              },
+              "tie": 987
+            },
+            "far_low": {
+              "blocks": 64,
+              "bound_decoded": 1769,
+              "changed_control": 0,
+              "effective": 55.44178895011661,
+              "one_grid": 0,
+              "parents": 1639,
+              "products": 39,
+              "queries": 1769,
+              "strict": {
+                "blocks": 64,
+                "effective": 52.71368388204088,
+                "parents": 822,
+                "products": 39
+              },
+              "tie": 900
+            },
+            "near": {
+              "blocks": 64,
+              "bound_decoded": 11245,
+              "changed_control": 0,
+              "effective": 58.49910722743627,
+              "one_grid": 0,
+              "parents": 5721,
+              "products": 39,
+              "queries": 11245,
+              "strict": {
+                "blocks": 64,
+                "effective": 52.78613468105891,
+                "parents": 2557,
+                "products": 39
+              },
+              "tie": 7966
+            },
+            "near_low": {
+              "blocks": 64,
+              "bound_decoded": 11283,
+              "changed_control": 0,
+              "effective": 58.52974590219537,
+              "one_grid": 0,
+              "parents": 5726,
+              "products": 39,
+              "queries": 11283,
+              "strict": {
+                "blocks": 64,
+                "effective": 53.83264580821222,
+                "parents": 2763,
+                "products": 38
+              },
+              "tie": 7756
+            }
+          },
+          "release": "6d0e2098812e998a4451411e3ce45c9da83fd362e3770afc9df2b4e90fc80ae3",
+          "source": {
+            "addresses": "5d3b1a093e019873fb77097da094ce2200f3e47b38ba0abc2580d775dd7d1e41",
+            "grid": "1a449f6a8bc1936dc6a9f4c7fc5a060f8fdbacadad1e35d8156029ef0b36b0a3",
+            "pairs": 5726,
+            "products": 39
+          },
+          "storage": {
+            "above": 183,
+            "count": 2565248,
+            "max": 3144,
+            "mean": 2619.3174507883837
+          }
+        },
+        "posthoc_training_counts": {
+          "1": {
+            "global_tie": 56,
+            "cells": {
+              "local-1_global-1": {
+                "parents": 2058,
+                "blocks": 64,
+                "effective": 53.80836467120643,
+                "products": 39,
+                "windows": 2292
+              },
+              "local-1_global+1": {
+                "parents": 2468,
+                "blocks": 64,
+                "effective": 57.40941393805727,
+                "products": 39,
+                "windows": 2833
+              },
+              "local+1_global-1": {
+                "parents": 550,
+                "blocks": 64,
+                "effective": 48.72744845360825,
+                "products": 38,
+                "windows": 559
+              },
+              "local+1_global+1": {
+                "parents": 764,
+                "blocks": 64,
+                "effective": 53.55991925123876,
+                "products": 38,
+                "windows": 795
+              }
+            },
+            "parents": 4549,
+            "blocks": 64,
+            "effective": 57.6525451825271,
+            "products": 39,
+            "windows": 6479
+          },
+          "-1": {
+            "global_tie": 58,
+            "cells": {
+              "local-1_global-1": {
+                "parents": 798,
+                "blocks": 64,
+                "effective": 53.95729537366548,
+                "products": 37,
+                "windows": 831
+              },
+              "local-1_global+1": {
+                "parents": 604,
+                "blocks": 64,
+                "effective": 51.585972850678736,
+                "products": 38,
+                "windows": 623
+              },
+              "local+1_global-1": {
+                "parents": 2561,
+                "blocks": 64,
+                "effective": 55.81652695629973,
+                "products": 39,
+                "windows": 2925
+              },
+              "local+1_global+1": {
+                "parents": 2110,
+                "blocks": 64,
+                "effective": 55.483412676653124,
+                "products": 39,
+                "windows": 2355
+              }
+            },
+            "parents": 4660,
+            "blocks": 64,
+            "effective": 57.656729574443226,
+            "products": 39,
+            "windows": 6734
+          }
+        }
+      },
+      "conclusion": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
+      "operator": "real_training_by_user_AutoDL_CUDA_only",
+      "mandate": "同一份记录能否保留背景、找到特定历史并利用它回答另一道问题？",
+      "preflight_review": null
+    },
+    "next_after_active": {
+      "action": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
+      "pending_full_models": [
+        {
+          "bytes": 100740345,
+          "checkpoint": "2ed5e68cb75d617ff25b4c4f95a0351968ac41e843ea5d100d241c988d140de8",
+          "clean_restore": true,
+          "name": "consensus-42.tar.gz",
+          "seed": 42,
+          "sha256": "05c1694e4cf980e1b55f027fa75f22c461a99dc16cf8742269f9f81b9e8aba11"
+        },
+        {
+          "bytes": 100748289,
+          "checkpoint": "2a33644146cae74c903e04b7c00df7d86d1721a068c3213a16e529cb1d9cdb3b",
+          "clean_restore": true,
+          "name": "consensus-43.tar.gz",
+          "seed": 43,
+          "sha256": "d051f4ed236aff40a5161c31b50febe9371e8228c583308ffcded192f53a15df"
+        },
+        {
+          "name": "position-pair-42.tar.gz",
+          "seed": 42,
+          "bytes": 1645538,
+          "sha256": "a0f55411c99de0f7f40b61acecc31f2f935a9de6c2bb4b939b1c528e3054fa55",
+          "checkpoint": "2bb559e274097792bfc3dcc5736de48577dd78939b0ef1528e1c8866236bac61",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "name": "position-pair-43.tar.gz",
+          "seed": 43,
+          "bytes": 1645120,
+          "sha256": "343b4142fbc8cddd0aef01507a8a80f2b8c495d555dacbf3f3e0a2eb4dead6be",
+          "checkpoint": "b884404615466366c4af42a000609b1d33ced925eab350676bb9806cc7397531",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 42,
+          "name": "mechanism-pair-42.tar.gz",
+          "sha256": "81aec3014c9b225707ba9e317627cf3a671ad98a0de0a2cfe437b59ebdbbd85c",
+          "bytes": 1910348745,
+          "checkpoint": "844740b6084d40832fb91fb71efd8104d49e82a9e914fc60726d71d09d06f3f7",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "seed": 43,
+          "name": "mechanism-pair-43.tar.gz",
+          "sha256": "080a05a60b922d00368f7d31013de9368238869971e00dafc328f11290c657c8",
+          "bytes": 1910618689,
+          "checkpoint": "8da37422199244d41338799af4e95ea72cd861fea022fff1ec538470ac7cbb21",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false
+        },
+        {
+          "bytes": 15659530,
+          "name": "relation-v4-103.tar.gz",
+          "sha256": "595128611397141984dcf852e05b7d720f8fd7ea25329694006dc312cb670864",
+          "seed": 103,
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false,
+          "experiment": "experiments/20261221_price_relation_gpu_v4"
+        },
+        {
+          "bytes": 15676276,
+          "name": "relation-v4-104.tar.gz",
+          "sha256": "dcb3b791db0ac1aa33b95266688db3683813244a4d828d6dfa8fd6d19f8081c8",
+          "seed": 104,
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": false,
+          "experiment": "experiments/20261221_price_relation_gpu_v4"
+        }
+      ],
+      "parent_manifest": {
+        "path": "docs/babel/archives/20261215-event-memory.json",
+        "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
+      },
+      "research_question_if_reopened": "同样只读一处，训练过的全局背景能否选到更有用的片段，冻结换题后能否胜过固定统计与固定选点？",
+      "automatic_training": false,
+      "automatic_holdout": false,
+      "verified_reference_models": [
+        {
+          "bytes": 2967449,
+          "sha256": "6c82c0ab759fd94bc3ccd2514bdb758ea3a6ed4520de396dbd4f02e7b8218b50",
+          "name": "reference-pair-42.tar.gz",
+          "seed": 42,
+          "checkpoint": "068bbb862e115a7349a3753eaec81327520caff6035a02bb53b370d58f74281a",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-42.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        },
+        {
+          "bytes": 2967645,
+          "sha256": "2dc06fda4ab64619fd7108d8d34b5ba46ae6fd0cd311b0ccadf8a3ce09f63e59",
+          "name": "reference-pair-43.tar.gz",
+          "seed": 43,
+          "checkpoint": "c5f8d264825ed22308e4e2b28376906a7134bdb24eefb3a42c4aa40f37f49924",
+          "clean_restore": "inferred_from_sealed_export_path",
+          "off_instance_verified": true,
+          "via": "experiments/20261216_frozen_order_gpu_v2/runs/51238ce5/original/order-full.tar.gz",
+          "member": "parents/reference-pair-43.tar.gz",
+          "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
+        }
+      ],
+      "review_companion": "experiments/20261221_address_replay_v1/reports/20261221_probe/review.md"
+    },
+    "review": {
+      "purpose": {
+        "status": "limited",
+        "evidence": "关闭邻域四维压缩。冻结补验能按地址取回人工顺序证据，固定分段与局部交互胜过学习背景。仅支持一次有限机制验证，真实语义与主动选址优势未证实。",
+        "remaining": "不认定市场语义。"
+      },
+      "architecture": {
+        "status": "address_read_verified",
+        "evidence": "原格价与原全局读数不变。新读取能按四个九位索引取回历史。",
+        "remaining": "读取有额外信息和计算，不能归入独立 32 维能力。"
+      },
+      "training": {
+        "status": "synthetic_only",
+        "evidence": "人工双种子各 1024 步，原三项和独立选址及邻域学习同一步。冻结诊断零步。",
+        "remaining": "新方案按效用选点尚未训练。"
+      },
+      "validation": {
+        "status": "screen_failed_diagnostic_passed",
+        "evidence": "首版顺序与远上影误报失败。冻结交互 88.36%–89.04%，固定背景 93.44%–94.04%。",
+        "remaining": "不能凭公式可解题晋升。"
+      },
+      "data": {
+        "status": "train_arithmetic_only",
+        "evidence": "真实训练区 5726 母对，组合题高低可用 4549/4660 对。",
+        "remaining": "远端不足，未读开发模型分数。"
+      },
+      "engineering": {
+        "status": "verified",
+        "evidence": "三版独立发布与输出哈希已查。首次算术长度错误另版修复。8 项本地检查通过。",
+        "remaining": "前次真实模型完整包离机回执仍待核。"
+      }
+    },
+    "design_rationale": {
+      "data": "真实训练区 5726 母对，组合题高低可用 4549/4660 对。",
+      "training": "人工双种子各 1024 步，原三项和独立选址及邻域学习同一步。冻结诊断零步。",
+      "architecture": "原格价与原全局读数不变。新读取能按四个九位索引取回历史。",
+      "evaluation": "首版顺序与远上影误报失败。冻结交互 88.36%–89.04%，固定背景 93.44%–94.04%。"
+    },
+    "requirements_overview": {
+      "roadmap_anchor": "project-requirements",
+      "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
+      "core_goals": [
+        {
+          "ids": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "capability": "记住价格怎样走到这里，保留有顺序的走势与局部细节。",
+          "evidence": "按周期和距今位置逐根核对真实行情、影线和同位峰谷，报告遗漏与误报。已完成实验只正式验价格记忆。"
+        },
+        {
+          "ids": [
+            "N05"
+          ],
+          "capability": "用同一个状态描述当前趋势、波动、回撤，支持相似行情检索和技术形态解释。",
+          "evidence": "固定编码器，逐用途独立验证。检索排除简单窗口重叠，形态标明定义、关键位置、可确认时刻和反例。当前有开发集探索检索，尚未独立验证。"
+        }
+      ],
+      "conditional_goal": {
+        "ids": [
+          "N06"
+        ],
+        "capability": "将状态与当时可得的外部信息结合，估计未来的可能路径。",
+        "scope": "单独立项，当前无预测梯度、预测门槛或排队任务。"
+      },
+      "rolling_example": {
+        "state_512": [
+          1,
+          512
+        ],
+        "state_513": [
+          2,
+          513
+        ],
+        "intervals": "inclusive",
+        "readback": "在相应时点只存该时点可见的状态。精确回放允许外置价格锚并记成本。只给新向量与从固定记录重新提取区间不能混计。"
+      },
+      "current_commitment": "同一份记录能否保留背景、找到特定历史并利用它回答另一道问题？",
+      "choices_and_limits": "建议复用上一轮 A 组 103/104，只训练新的选择与读取部分。先独立锁定来源、对照、样本、保护线和预算。没有正式训练入口，不自动开训、晋升或开启留出。",
       "research_and_delivery": {
         "ids": [
           "N07",
