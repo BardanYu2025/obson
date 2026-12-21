@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-21　[历史开盘、差值与四组学习曲线](../docs/babel/BABEL_ROADMAP.md#price-relation-curves)。首版未开训，保留记录并撤回原启动建议。只用新版做 AutoDL 预检，通过预算、反例和恢复检查后由用户另行启动正式四组。 每步测真实梯度，17 个时间点只监测，不选模型。保持原判据并增加背景交互检查。
+2026-12-21　[真实训练行情预检校准](../docs/babel/BABEL_ROADMAP.md#price-relation-calibrated)。使用带训练区梯度校准的独立版本。先由用户在 AutoDL 预检，两个种子复核后锁定一套系数，再单独启动正式四组。 正式步骤、曲线、主判和数据资格不变。
+
+上一版[历史开盘、差值与四组学习曲线](../docs/babel/BABEL_ROADMAP.md#price-relation-curves)。之前固定系数版本未启动，由上方独立校准版本取代。 每步测真实梯度，17 个时间点只监测，不选模型。保持原判据并增加背景交互检查。
 
 首版[四组价格关系 GPU 实验](../docs/babel/BABEL_ROADMAP.md#price-relation-gpu)。未开训，已由上方新版取代。 五项同算，仅两处梯度开关不同。交叉题仅作诊断，单影上下分近远逐层核验。
 
