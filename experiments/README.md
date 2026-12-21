@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-21　[正式预检前复查](../docs/babel/BABEL_ROADMAP.md#fixed-preflight-review)。由用户在 AutoDL 单独预检，校准后固定同一套系数。通过回执、用时和恢复检查后再单独启动正式训练。 两种差值能力分开验。
+2026-12-21　[150 分钟预检](../docs/babel/BABEL_ROADMAP.md#budget-150)。用户已允许 150 分钟保守估算上限。新目录重新预检，拿到有效计划后由用户单独启动正式训练。 算法和判据不变。
+
+前版[正式预检前复查](../docs/babel/BABEL_ROADMAP.md#fixed-preflight-review)。该版因超出原预检估算上限已停止。 两种差值能力分开验。
 
 此前[人工行情动态调权对照](../docs/babel/BABEL_ROADMAP.md#dynamic-balance)。动态调权未过双种子判据，结案。 真实训练未启动，人工系数不带入真实预检。
 

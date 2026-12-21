@@ -1,0 +1,78 @@
+{
+  "release": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae",
+  "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+  "protocol": {
+    "path": "experiments/20261221_price_relation_gpu_v4/DECISION.md",
+    "sha256": "898f686a27972b8da02713e27a3ad0ab899cfd9f01b14ffc800d9d03d15e6a21"
+  },
+  "support": {
+    "path": "experiments/20261221_price_relation_gpu_v4/reports/20261221_release/diff.json",
+    "sha256": "c7d4e345bfad8c09c52e826134a9ba147e67218e12b1f4b7899cf44aee0beda8"
+  },
+  "prior": {
+    "path": "experiments/20261221_price_relation_gpu_v3/reports/20261221_cuda_budget/execution.json",
+    "sha256": "1ef0fcd228ce19077cb6044c356d74fc74df19580626b929ac14925d1b54e8f3"
+  },
+  "tests": "21 tests passed",
+  "status": "price_relation_fixed_calibration_150min_awaiting_user_preflight",
+  "market_weights_executed": false,
+  "updates": 0,
+  "preflight_complete": false,
+  "holdout_opened": false,
+  "promotion": false,
+  "budget": {
+    "seeds": [
+      103,
+      104
+    ],
+    "arms": {
+      "A": [
+        false,
+        false
+      ],
+      "B": [
+        true,
+        false
+      ],
+      "C": [
+        false,
+        true
+      ],
+      "D": [
+        true,
+        true
+      ]
+    },
+    "steps_per_arm_per_seed": 4096,
+    "updates": 32768,
+    "pairs_per_step": 16,
+    "natural_window_exposures": 1048576,
+    "monitor_every": 256,
+    "monitor_points": 17,
+    "gradient_every": 1,
+    "summary_every": 64,
+    "delta_mix": [
+      0.5,
+      0.5
+    ],
+    "reference_weights": [
+      0.25,
+      0.2,
+      0.1,
+      0.4,
+      0.05
+    ],
+    "locked_weights": null,
+    "policy": {
+      "warmup": 8,
+      "measure_steps": 32,
+      "min_multiplier": 0.5,
+      "max_multiplier": 2.0,
+      "policy": "bounded_sqrt_dual_seed_tv_v1"
+    },
+    "checkpoint_every": 256,
+    "guarded_estimate_limit_seconds": 9000,
+    "operator": "user_AutoDL_CUDA_only"
+  },
+  "cross_diagnostic_only": true
+}
