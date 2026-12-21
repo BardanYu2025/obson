@@ -26,7 +26,9 @@
 
 **2026 年 12 月 21 日。正式四组 GPU 代码已独立封存。下一步由用户在 AutoDL 单卡做 CUDA 预检，预算和恢复均通过后单独启动。尚无真实训练成绩。** 假设当根最高 102、收盘 101。前高为 100、101.5、103 时，这根线分别收在前高之上、越过又收回、没有越过。训练只提供连续价格与组合的来源。冻结后单独考这三个含义，并镜像考前低。
 
-[架构与混训](../../experiments/20261221_price_relation_gpu_v1/README.md) · [事前判据](../../experiments/20261221_price_relation_gpu_v1/DECISION.md) · [代码审计](../../experiments/20261221_price_relation_gpu_v1/AUDIT.md) · [资格与证据边界](../../experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md)
+[架构与混训](../../experiments/20261221_price_relation_gpu_v1/README.md) · [事前判据](../../experiments/20261221_price_relation_gpu_v1/DECISION.md) · [代码审计](../../experiments/20261221_price_relation_gpu_v1/AUDIT.md) · [资格与证据边界](../../experiments/20261221_price_relation_gpu_v1/reports/20261221_release/review.md) · [开训前复核与两个反例](../../experiments/20261221_price_relation_gpu_v1/reports/20261221_preflight_audit/review.md)
+
+**开训前复核。** 每路 131,072 个自然窗口，四组同种子共用地址。保留原训练与判定条件。完整记录可以找回历史开盘差，32 维投影无法区分某些相隔 64 根的开盘差移动。即使不读历史，差值任务也能超过零参照。判断背景作用需要结合主比较、末根参照和交叉题。
 
 |问题|本轮做法|决定|
 |---|---|---|
