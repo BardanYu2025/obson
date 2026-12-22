@@ -1,0 +1,91 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_affine_path_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 36864,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_history_address_v1",
+    "release": {
+      "path": "experiments/20261222_history_address_v1/release.json",
+      "sha256": "fc27100aedc06a174b536a98ee01c33bed9dd76496ef678bffaea716be757945"
+    },
+    "commit": "7b4ba4d8cbae86d532280279ef979a046327e45a",
+    "report": {
+      "path": "experiments/20261222_history_address_v1/reports/20261222_cpu/review.md",
+      "sha256": "52b9b29f80552918e0fc9792689139115ad06fff4fcd4f268669de019fca678d"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261222_history_address_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      },
+      {
+        "path": "experiments/20261222_history_address_v1/src/functions.py",
+        "sha256": "e84bab45f9d07d38ec96e3050aeee6dd63c73a57657a9b948ab5b3027812fd03"
+      },
+      {
+        "path": "experiments/20261222_history_address_v1/src/testbed.py",
+        "sha256": "17ecb2dfa6a542be482c0b1cc952bd582632692b4c3bdfea53cddd345995ec90"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_history_address_v1/src/model.py",
+        "sha256": "41a5003ca01e9e70a88a4dc60eee2892138e971a2d4b1a0c436b95ab60e481f7"
+      },
+      {
+        "path": "experiments/20261222_history_address_v1/src/codec.py",
+        "sha256": "9ee770d99f119e35d46f34fbc7d8d5b0a30b59d866189c2016f1ce6dd3fbc0c6"
+      },
+      {
+        "path": "experiments/20261222_history_address_v1/src/search.py",
+        "sha256": "4110d171450363e200b152f3a60659949e653beabe062305989c1d9e6ea42ada"
+      },
+      {
+        "path": "experiments/20261222_history_address_v1/src/recall.py",
+        "sha256": "36a63bb017517d5f9b23248a890f2a815b0ed5e4c5e73975c935fb9001d4c80c"
+      }
+    ],
+    "scope": "Synthetic paths, scoring, price loss, independent readout, payload and motif. New writer, paired probes, joint audit and choices. No parent imports or trained weights."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py",
+    "evaluate": "src/run.py",
+    "decision": "src/compare.py"
+  },
+  "source_files": [
+    "src/functions.py",
+    "src/model.py",
+    "src/codec.py",
+    "src/testbed.py",
+    "src/audit.py",
+    "src/probe.py",
+    "src/run.py",
+    "src/compare.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json"
+  ]
+}
