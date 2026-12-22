@@ -1,0 +1,126 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_price_assignment_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 7680,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_nested_price_v1",
+    "commit": "ce040486fe4a3da640493d39428a870fd51bf139",
+    "release": {
+      "path": "experiments/20261222_nested_price_v1/release.json",
+      "sha256": "7d165b1a29ae69adf1931abf418ae2256f711e1e0a2a88df6180ec6e77b4fee1"
+    },
+    "report": {
+      "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/decision.json",
+      "sha256": "9a4cf6bda7b63a98984e1f716522d0c6710460a64cda80aa1df3b67b0702afac"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261222_nested_price_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/model.py",
+        "sha256": "4f33753016c1b55b14774283c2042f75ba0531758b683cc8bebaa35e40dc13cd"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/functions.py",
+        "sha256": "60781412be0e8ece208ffcac9841810a9f79d603ef4e22874e46e6c780ed9ed8"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/replay.py",
+        "sha256": "f59684255863453491fbd83410529477e8bc89877dfdf520a630ea41c9198442"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/testbed.py",
+        "sha256": "17ecb2dfa6a542be482c0b1cc952bd582632692b4c3bdfea53cddd345995ec90"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/baselines.py",
+        "sha256": "cb5a2d85713f1ada6751c0f842428ba09db916fb2705ff9c9e98f10aa6a38417"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_nested_price_v1/configs/plan.json",
+        "sha256": "a32446490fa44e8dd3e93e521028a01a4a2c74237028d5b903d9f1fdff4f6606"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/audit.py",
+        "sha256": "d504a737a988b9d0f18a1ed9992fd2e9aeeb465614f41bfd1b8a6451fc28cad6"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/study.py",
+        "sha256": "198c994366a98af8b6ae6580c40810924c539ea9a3e958a283824491c3a2e5ca"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/packet.py",
+        "sha256": "72f2d9abb4267c5d03b49988aa7596d4ef97e3cfbc82ac2076eabf73f3e70d0e"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/src/decision.py",
+        "sha256": "f48f00373747f5553fd8cce56b44b29e1aed1a6030de9baf23b9183537c1eef6"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/attention-261.json",
+        "sha256": "732496a7ec1dd9a5fbbc8e1e77d2c44f66dae6d57cc62271d9171c70cd88b79f"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/attention-262.json",
+        "sha256": "42fe1b68fc95c5792cf5380f799c9a8872ec0f50b6f187017b734acee456906f"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/dictionary-261.json",
+        "sha256": "c021fae77e89beba2f5db25cfd88a68c27574d6eb8cfbac968c40a5360a2395f"
+      },
+      {
+        "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/dictionary-262.json",
+        "sha256": "eb520f96bbe6cf7b8681ff199932538ba0bb64f2ba2cddffe2a0ecc7d02f155f"
+      }
+    ],
+    "scope": "Single post-hoc diagnostic. Frozen synthetic hashes, no parameter edits, original panel co-observed."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py",
+    "study": "src/study.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/model.py",
+    "src/functions.py",
+    "src/testbed.py",
+    "src/baselines.py",
+    "src/packet.py",
+    "src/study.py",
+    "src/replay.py",
+    "src/audit.py",
+    "src/decision.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json"
+  ]
+}
