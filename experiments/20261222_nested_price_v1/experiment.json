@@ -1,0 +1,114 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_nested_price_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 7680,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_joint_price_v1",
+    "release": {
+      "path": "experiments/20261222_joint_price_v1/release.json",
+      "sha256": "4993384f0d6a9edb79634bdf319c3a6d9c3e8384059da18afe0dff5a2464444c"
+    },
+    "commit": "bcabde2255851b1e4f42ddc403da89d6fb0bc2ec",
+    "report": {
+      "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/review.md",
+      "sha256": "a1fc1b132e7ae672cf2ea995f6ff3833d806ce011091b3309d156217f550fe79"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261222_joint_price_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/model.py",
+        "sha256": "4f33753016c1b55b14774283c2042f75ba0531758b683cc8bebaa35e40dc13cd"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/functions.py",
+        "sha256": "60781412be0e8ece208ffcac9841810a9f79d603ef4e22874e46e6c780ed9ed8"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/testbed.py",
+        "sha256": "17ecb2dfa6a542be482c0b1cc952bd582632692b4c3bdfea53cddd345995ec90"
+      },
+      {
+        "path": "experiments/20261222_preview_support_v1/src/baselines.py",
+        "sha256": "cb5a2d85713f1ada6751c0f842428ba09db916fb2705ff9c9e98f10aa6a38417"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_price_geometry_v1/src/replay.py",
+        "sha256": "317a649ecb5b60751c409c0b3a2181c74a6cd00102462e1e4aa99fcbadbd8075"
+      },
+      {
+        "path": "experiments/20261222_price_geometry_v1/configs/plan.json",
+        "sha256": "6cd870ec34735f4c79830de791d5e0406a21ac9b14b25ef7b7abad3e2ff67d2d"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/configs/plan.json",
+        "sha256": "a6d3c1de9d181a520b6832fc3e2d39e9f3305a313d8c80a94ac8e6cd794f6d44"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "experiments/20261222_preview_support_v1/release.json",
+        "sha256": "d1a1cd9d2a9f2c19dc8f4e255295d7663837081c86b72ec58341ac4bc1844c88"
+      },
+      {
+        "path": "experiments/20261222_preview_support_v1/reports/20261222_cpu/market.json",
+        "sha256": "3632719552377ccc9f7a2ce3f5d5c6fd52aed9976da546951e0411076abe7bce"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/row-261.json",
+        "sha256": "f395f5213bd3ee9c4fcdd3a785e20834b4f88cc6ba476daba81fbe9e25e8f0e3"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/row-262.json",
+        "sha256": "11fa2733bd9732d01d892ba10b73987933ee939b00a4b6aac1d0999b2d29a664"
+      }
+    ],
+    "scope": "Exact synthetic row recovery. Frozen row trunk and price map, new packet encoder and reader. Market arithmetic eligibility only, no market tensors."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py",
+    "study": "src/study.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/model.py",
+    "src/functions.py",
+    "src/testbed.py",
+    "src/baselines.py",
+    "src/packet.py",
+    "src/study.py",
+    "src/replay.py",
+    "src/audit.py",
+    "src/decision.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json"
+  ]
+}
