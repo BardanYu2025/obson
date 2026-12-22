@@ -1,0 +1,66 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_observed_recall_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 18432,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_length_and_readback_v1",
+    "commit": "7af38eda4cbecc0c28193c115d034a754a143145",
+    "release": "a80d01607d1e0ae88d7aa2e6692e1b6dcc6e3a56ec3dc0598367ccc2740aadd2",
+    "copied": [
+      {
+        "path": "experiments/20261222_length_and_readback_v1/src/functions.py",
+        "sha256": "e84bab45f9d07d38ec96e3050aeee6dd63c73a57657a9b948ab5b3027812fd03"
+      },
+      {
+        "path": "experiments/20261222_length_and_readback_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_length_and_readback_v1/src/length.py",
+        "sha256": "21e846981285db1ade1f49bd0063a0ba8214b35865e6d262d87a383896f43362"
+      }
+    ],
+    "scope": "Unchanged synthetic paths, optional original scoring arithmetic, adapted CPU runner conventions. New writer, readout, tests, metrics, controls and training. No real weights."
+  },
+  "entrypoints": {
+    "train": "src/fit.py",
+    "audit": "src/check.py",
+    "evaluate": "src/compare.py"
+  },
+  "source_files": [
+    "src/functions.py",
+    "src/testbed.py",
+    "src/model.py",
+    "src/fit.py",
+    "src/check.py",
+    "src/compare.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json"
+  ]
+}
