@@ -1,0 +1,51 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_prefix_transformer_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F01",
+    "F03"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 8192,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "proposal": "20261222_direct_embedding_decoder_budget",
+    "source": {
+      "path": "experiments/20261218_single_vector_metric_v1/release.json",
+      "sha256": "dfe6d312656755202cca24a2c97ec03f260cfccaefd658a3b440388809f8960b"
+    },
+    "impact": "New full-prefix synthetic design. No old model reused."
+  },
+  "entrypoints": {
+    "evaluate": "src/screen.py",
+    "arithmetic": "src/arithmetic.py",
+    "review": "src/decide.py",
+    "proof": "src/check.py"
+  },
+  "source_files": [
+    "src/arithmetic.py",
+    "src/check.py",
+    "src/decide.py",
+    "src/net.py",
+    "src/screen.py",
+    "src/source.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/source.json"
+  ]
+}
