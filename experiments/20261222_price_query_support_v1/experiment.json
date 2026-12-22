@@ -1,0 +1,72 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_price_query_support_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 0,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_joint_price_v1",
+    "commit": "bcabde2255851b1e4f42ddc403da89d6fb0bc2ec",
+    "release": {
+      "path": "experiments/20261222_joint_price_v1/release.json",
+      "sha256": "4993384f0d6a9edb79634bdf319c3a6d9c3e8384059da18afe0dff5a2464444c"
+    },
+    "report": {
+      "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/market.json",
+      "sha256": "d290ac643c6c2156b9f04fed94d9d3eaf8ae336e2d8419fb5daeeffd058bf268"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261222_joint_price_v1/src/address.py",
+        "sha256": "09d8c04ae1d5b27116f91333d0fcbb495dbb0f65bd449d3f8b52ed0ee2224cdc"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/configs/binding.json",
+        "sha256": "380213c6f885ab34156f669a4a2ffeee10ccb53211b61f65a14c267cdb627602"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_joint_price_v1/src/market.py",
+        "sha256": "334500c212713a3a1f265d8cc9a9e3b6cee87f43ecc9c3cb3bd18530418f4aa7"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      }
+    ],
+    "scope": "Training subset arithmetic only. New questions, no execution of any model."
+  },
+  "entrypoints": {
+    "support": "src/qualification.py"
+  },
+  "source_files": [
+    "src/address.py",
+    "src/qualification.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json",
+    "configs/binding.json"
+  ]
+}
