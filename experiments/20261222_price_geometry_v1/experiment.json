@@ -1,0 +1,121 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_price_geometry_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F01",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 15360,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261222_joint_price_v1",
+    "commit": "bcabde2255851b1e4f42ddc403da89d6fb0bc2ec",
+    "release": {
+      "path": "experiments/20261222_joint_price_v1/release.json",
+      "sha256": "4993384f0d6a9edb79634bdf319c3a6d9c3e8384059da18afe0dff5a2464444c"
+    },
+    "report": {
+      "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/decision.json",
+      "sha256": "e8c6b0423c6c997ec8a491992c9e8c3663e4da847d6cde11becb6e8c12e88e1b"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261222_joint_price_v1/requirements.lock",
+        "sha256": "04db8513007485f1ca5618849a20d23c70ca86bc2a38e3482da81256d3dbc7cf"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/model.py",
+        "sha256": "4f33753016c1b55b14774283c2042f75ba0531758b683cc8bebaa35e40dc13cd"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/functions.py",
+        "sha256": "60781412be0e8ece208ffcac9841810a9f79d603ef4e22874e46e6c780ed9ed8"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261222_joint_price_v1/src/probe.py",
+        "sha256": "2cd1c321f27cecafded02c48242a9c6ec8af328fbfe12287ed8de4f4854f0960"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/src/run.py",
+        "sha256": "5b2350ae69ec540d9135834339fa4422d0d5147e65a9888ee5462eb0c203c224"
+      }
+    ],
+    "identity": [
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/row-261.json",
+        "sha256": "f395f5213bd3ee9c4fcdd3a785e20834b4f88cc6ba476daba81fbe9e25e8f0e3"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/row-262.json",
+        "sha256": "11fa2733bd9732d01d892ba10b73987933ee939b00a4b6aac1d0999b2d29a664"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/late-261.json",
+        "sha256": "140dd0f94ad4df46da1b81bf59fd156f93241ef27bd5473eba4f5d4531af22d5"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/late-262.json",
+        "sha256": "27fddf876d5995cdb17ad1a016c8815c679b7255bbc4cbe123638576d9b647e7"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/reader-261.json",
+        "sha256": "f22d15aead210d12fedd2ae59a5ceef960a24b11f25d6f46f214f6cf59ef547f"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/reader-262.json",
+        "sha256": "854be489abbd38adee15af0f669dc706610756ad7c17100c051b017f228c8f9e"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/mean-261.json",
+        "sha256": "39e1aa61c399d3f89c202e384c65eadc5b4ad40d25dcf8a97d36fa78cfce97be"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/mean-262.json",
+        "sha256": "46535c7bd49f1d905c7025af4ae9e43f7d5a9ef3d3d89df68d4faea63747848c"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/joint-261.json",
+        "sha256": "a42556efc14bd117ef29dc27f457ccdf3403a5a1d326433d7a3cab976a6e1d82"
+      },
+      {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/joint-262.json",
+        "sha256": "fc54962a07075684260cb78d1a45236dbee8f839ae33b3ebd1004d6be36984b3"
+      }
+    ],
+    "scope": "CPU deterministic recovery of artificial runs only. Exact initial, sample stream and final parameter digests. Does not change the parent decision."
+  },
+  "entrypoints": {
+    "replay": "src/replay.py",
+    "decision": "src/compare.py"
+  },
+  "source_files": [
+    "src/functions.py",
+    "src/model.py",
+    "src/geometry.py",
+    "src/replay.py",
+    "src/compare.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/sources.json"
+  ]
+}
