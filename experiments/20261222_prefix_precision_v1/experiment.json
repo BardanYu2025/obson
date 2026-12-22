@@ -1,0 +1,44 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261222_prefix_precision_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F02",
+    "F05",
+    "F01",
+    "F03"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "real_network_execution": false,
+  "synthetic_updates": 4096,
+  "real_weight_updates": 0,
+  "predecessor": {
+    "experiment": "20261222_prefix_transformer_v1",
+    "release": "c3b886de8527b183060cb44ec42962a9ee945749fae417e093ebf4e084826235",
+    "impact": "One exact replay to isolate prior errors; no change to the original training or verdict."
+  },
+  "entrypoints": {
+    "evaluate": "src/diagnose.py"
+  },
+  "source_files": [
+    "src/diagnose.py",
+    "src/inverse.py",
+    "src/net.py",
+    "src/replay.py"
+  ],
+  "data_manifests": [
+    "configs/plan.json",
+    "configs/source.json"
+  ],
+  "net_additional_updates": 0
+}
