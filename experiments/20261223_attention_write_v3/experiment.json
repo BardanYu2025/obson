@@ -1,0 +1,117 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_attention_write_v3",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261223_attention_write_v2",
+    "release": {
+      "path": "experiments/20261223_attention_write_v2/release.json",
+      "sha256": "2081fda65d2ffc6502c85c1f40f9bbb658613b7d7bafde405d5f4cb24c6fd56a"
+    },
+    "commit": "5f22bcd6a9206e3ba25b645c49ec15c58cc5cbf8",
+    "copied": [
+      {
+        "path": "experiments/20261223_attention_write_v2/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/frame.py",
+        "sha256": "ac3e3ca97a3fa2a0c7e6fe2618a2a40938de9917df3a769131974f22ac3257d5"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/configs/protocol.json",
+        "sha256": "a2c60775906ca2e36f4ee783f21b5037af35d2cf3a0e6e33fab096dc078cd5f5"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_attention_write_v2/README.md",
+        "sha256": "cee4555f1c049c3204c33ee2585b232785cd45ee074714b5ac4f6ad8d2243a58"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/tests/test_contract.py",
+        "sha256": "ca2a6e34fe2820a064358b679a4a08bf9ec9b43329326f8adb513a19bab27d28"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/interaction.py",
+        "sha256": "8f25133cf3afc745143bbffe94eb78759fcfa501e5316815af8c28e8d10ba20b"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/audit.py",
+        "sha256": "e56d184d64e7e1cb6bb34768fcdd0c244ffc4b1e6cef65cc24c519e4abb2f5b9"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/src/panels.py",
+        "sha256": "2cbb3b2ca32718df69a2ba2e75bbc9efbd7c51a6fc1e7e8ef22feb9e8bcb2dca"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+        "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+      },
+      {
+        "path": "docs/babel/KLINE_FIXED_STATE.md",
+        "sha256": "7bddf5e50aeecc44fa52e325da7b309e6bcff4f1d9677e1530615d79c8f1abec"
+      },
+      {
+        "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
+        "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/reports/20261223_cpu/decision.json",
+        "sha256": "2ce34579a91d353d403dafdb84a4756eddda7e13bac2d6e1cb77f443016a7acf"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v2/reports/20261223_cpu/details.json",
+        "sha256": "ed369328851f3d7239d194f6aca45233d283da62beeceacedecfb2f80a8e38f2"
+      }
+    ],
+    "changes": "Same signed two-sided update vs scaling only its argument per row. Check Jacobian singular values, saturating inputs and frozen linear response after FP32 serialization. Mechanism checks only."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/frame.py",
+    "src/identity.py",
+    "src/interaction.py",
+    "src/limits.py",
+    "src/panels.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json"
+  ]
+}
