@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_frozen_length_v1",
+  "current_iteration": "20261223_intrinsic_length_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "在每个历史截止时点，用单个固定维度向量对齐原价、影线和平价转折",
+  "current_iteration_scope": "4096 维单行能否自带历史长度并守住逐根价格精度",
   "current_work_mode": {
     "mode": "closed_no_real_launch",
     "training_code": null,
@@ -876,7 +876,7 @@
     }
   },
   "next_after_active": {
-    "action": "不启动原 96G 方案。保留同价共享和独立读回证据。若重新立项，先区分长度应由网络学习还是可由存储结构确定。未改变现行标准。",
+    "action": "保留结构报长和单行独立读回原则，结束两种读写配方。原 96G 训练仍暂停，不启动真实预检或训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -971,7 +971,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "真实长窗中，同一行能否保留远端、微小涨跌和单根独立响应？",
+    "research_question_if_reopened": "保持单行价格精度时，允许背景改变表示的自由度在哪里？历史条件能否带来无历史参照无法获得的增益？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1009,12 +1009,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_frozen_length_v1",
+    "current_experiment": "experiments/20261223_intrinsic_length_v1",
     "status": "closed_no_real_launch",
-    "prior_experiment": "experiments/20261223_shared_quote_v1",
+    "prior_experiment": "experiments/20261223_frozen_length_v1",
     "prior_review": {
-      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/review.md",
-      "sha256": "4ecb04ca9b622baed5a3313de8d77bfe8fd99dcbe710787c9de98ee8e75f94ca"
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
+      "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1152,6 +1152,10 @@
       "20261223_frozen_length_v1": {
         "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
         "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
+      },
+      "20261223_intrinsic_length_v1": {
+        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+        "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
       }
     },
     "training_review": {
@@ -1223,6 +1227,10 @@
     "support_review": {
       "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
       "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
+    },
+    "intrinsic_length_review": {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+      "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
     }
   },
   "document_policy": {
@@ -2238,6 +2246,13 @@
       "status": "closed_no_real_launch",
       "review": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
       "implementation": "experiments/20261223_frozen_length_v1"
+    },
+    {
+      "stage": 138,
+      "deliverable": "4096 维单行能否自带历史长度并守住逐根价格精度",
+      "status": "closed_no_real_launch",
+      "review": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+      "implementation": "experiments/20261223_intrinsic_length_v1"
     }
   ],
   "execution_gates": {
@@ -2252,174 +2267,84 @@
   },
   "current_plan": {
     "status": "closed_no_real_launch",
-    "roadmap_anchor": "price-state-evidence",
+    "roadmap_anchor": "intrinsic-length",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "不启动原 96G 方案。保留同价共享和独立读回证据。若重新立项，先区分长度应由网络学习还是可由存储结构确定。未改变现行标准。",
-    "implementation": "experiments/20261223_frozen_length_v1",
+    "decision": "保留结构报长和单行独立读回原则，结束两种读写配方。原 96G 训练仍暂停，不启动真实预检或训练。",
+    "implementation": "experiments/20261223_intrinsic_length_v1",
     "execution": "synthetic_cpu_only",
     "operator": "local_synthetic_only",
-    "conclusion": "冻结报价后的定位证实，部分细报价行情已能读回，报长仍截断历史。原压力面板一组平价缺失 18.41%，超过 15%，当前配方结案。",
+    "conclusion": "人工前缀报长全部正确。方向相除和双坐标均过绝对门槛，但最近 64 根相对原方案最多分别下降 5.37 和 8.79 个百分点，超过 2 个百分点保护。逐价还原允许绕过历史条件。",
     "verified_facts": {
-      "release_commit": "84c0d836440b379290a1137452dd2ea1353c8cd8",
+      "release_commit": "138f73d5c887ea8a440c33cb22dbad03b4df0034",
       "release": {
-        "path": "experiments/20261223_frozen_length_v1/release.json",
-        "sha256": "28cb022e3dbe4be018c07955161e9e735568aa03f70e057d3bd09e53f73d4977"
+        "path": "experiments/20261223_intrinsic_length_v1/release.json",
+        "sha256": "cc0d3fdd165e093541583f0d4cd00193dffdbcaa1c1049dd2127b2784efbc8b1"
       },
-      "scope": "固定每个报价后的报长定位",
-      "synthetic_updates": 36864,
-      "runs": 4,
-      "cpu_tests": 3,
+      "scope": "4096 维单行能否自带历史长度并守住逐根价格精度",
+      "synthetic_updates": 61440,
+      "runs": 12,
+      "cpu_tests": 15,
       "real_weight_updates": 0,
       "real_network_execution": false,
       "cuda": false,
       "decision": {
-        "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/decision.json",
-        "sha256": "8d0d8e1aaf0ce2ab5edcc2e3d058209e0060eb76265ca66480ab9dc796e7f006"
+        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/decision.json",
+        "sha256": "b5cddb030c03da5ba18edebf211407dff679110d932fd9bc31b6eb97b116e9a3"
       },
       "summary": {
-        "worth_price_diagnostic": false,
-        "price_digest_unchanged": true,
-        "parent_model_count": 4,
-        "stats": {
-          "872-Q": {
-            "bridge": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 0.98028564453125,
-              "all512": 58
-            },
-            "bridge_tiny": {
-              "before": 0.84375,
-              "after": 0.9375,
-              "joint": 0.9375,
-              "all512": 60
-            },
-            "fresh": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 0.964691162109375,
-              "all512": 60
-            },
-            "fresh_tiny": {
-              "before": 0.859375,
-              "after": 0.96875,
-              "joint": 0.96875,
-              "all512": 62
-            }
-          },
-          "871-G": {
-            "bridge": {
-              "before": 1.0,
-              "after": 1.0,
-              "joint": 1.0,
-              "all512": 64
-            },
-            "bridge_tiny": {
-              "before": 0.765625,
-              "after": 0.90625,
-              "joint": 0.90625,
-              "all512": 58
-            },
-            "fresh": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 1.0,
-              "all512": 64
-            },
-            "fresh_tiny": {
-              "before": 0.765625,
-              "after": 0.9375,
-              "joint": 0.9375,
-              "all512": 60
-            }
-          },
-          "871-Q": {
-            "bridge": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 1.0,
-              "all512": 64
-            },
-            "bridge_tiny": {
-              "before": 0.75,
-              "after": 0.921875,
-              "joint": 0.921875,
-              "all512": 59
-            },
-            "fresh": {
-              "before": 1.0,
-              "after": 1.0,
-              "joint": 0.99957275390625,
-              "all512": 63
-            },
-            "fresh_tiny": {
-              "before": 0.796875,
-              "after": 0.953125,
-              "joint": 0.953125,
-              "all512": 61
-            }
-          },
-          "872-G": {
-            "bridge": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 0.971435546875,
-              "all512": 57
-            },
-            "bridge_tiny": {
-              "before": 0.890625,
-              "after": 0.9375,
-              "joint": 0.9375,
-              "all512": 60
-            },
-            "fresh": {
-              "before": 0.984375,
-              "after": 1.0,
-              "joint": 0.962493896484375,
-              "all512": 57
-            },
-            "fresh_tiny": {
-              "before": 0.890625,
-              "after": 0.953125,
-              "joint": 0.953125,
-              "all512": 61
-            }
-          }
+        "launch": false,
+        "eligible": {
+          "direction": false,
+          "ratio": false,
+          "two": false
+        },
+        "all_prefix_readbacks": 49152,
+        "length_errors": 0,
+        "ratio_worst_change": -0.0537109375,
+        "two_worst_change": -0.087890625,
+        "min_allowed_change": -0.02,
+        "math": {
+          "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/math.md",
+          "sha256": "e9016ff6cd26377e9a91d348895dd3d8134f3db5620e57e6ab942407c1eb2a8d"
+        },
+        "figure": {
+          "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/explore.html",
+          "sha256": "cbc8c2c9f16f8a8502fc11823f8086abb8dfd60528517c72ccf975bda7f53154"
         }
       }
     },
     "review": {
       "purpose": {
         "status": "closed",
-        "evidence": "能否只改变报长而恢复原来没显示的价格。",
+        "evidence": "4096 维单行能否自带历史长度并守住逐根价格精度",
         "remaining": "只决定价格验证依据，语义和真实成绩未知。"
       },
       "architecture": {
         "status": "bounded",
-        "evidence": "复现同一人工权重，冻结编码与全部候选报价，仅原 321 个报长参数重新拟合。",
+        "evidence": "同价共享函数，G 整段条件与 Q 去条件对照。4096 维单行，有效位首坐标为正，模长带首开。方向直接读与先相除同参数，双坐标多 33 个参数。",
         "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
       },
       "training": {
         "status": "synthetic_completed",
-        "evidence": "四个父模型各原样复现 5120 步，随后报长各 4096 步，使用原训练前缀。",
+        "evidence": "12 路纯人工训练，每路 5120 步。共同初值、样本顺序、价格单位、损失与位置一致。旧配方仅作退化保护。",
         "remaining": "无真实训练结果。"
       },
       "validation": {
         "status": "candidate_failed",
-        "evidence": "冻结报价后的定位证实，部分细报价行情已能读回，报长仍截断历史。原压力面板一组平价缺失 18.41%，超过 15%，当前配方结案。",
-        "remaining": "无真实支持度、长窗分布、时间块对照或语义结论。"
+        "evidence": "人工前缀报长全部正确。方向相除和双坐标均过绝对门槛，但最近 64 根相对原方案最多分别下降 5.37 和 8.79 个百分点，超过 2 个百分点保护。逐价还原允许绕过历史条件。",
+        "remaining": "重复前缀与抬价不独立。合成价按档取值，不能由连续精确读价定理断言实测无语义。"
       },
       "data": {
         "status": "checked",
-        "evidence": "原人工面板加未见人工面板，两种相对精度，真实权重执行为零。",
+        "evidence": "两个既有面板和一个新面板，各 64 窗及其抬价 40000 版本，另选四段及抬价版逐个收盘独立读回 49152 次。",
         "remaining": "未用真实开发、测试或留出做模型推理。"
       },
       "engineering": {
         "status": "checked",
-        "evidence": "3 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+        "evidence": "15 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
         "remaining": "无真实 CUDA、恢复或离机验收。"
       }
     }

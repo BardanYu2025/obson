@@ -1,0 +1,149 @@
+{
+  "event_id": "20261223_intrinsic_length_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_intrinsic_length_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "4096 维单行能否自带历史长度并守住逐根价格精度",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "同价共享函数，G 整段条件与 Q 去条件对照。4096 维单行，有效位首坐标为正，模长带首开。方向直接读与先相除同参数，双坐标多 33 个参数。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "12 路纯人工训练，每路 5120 步。共同初值、样本顺序、价格单位、损失与位置一致。旧配方仅作退化保护。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "人工前缀报长全部正确。方向相除和双坐标均过绝对门槛，但最近 64 根相对原方案最多分别下降 5.37 和 8.79 个百分点，超过 2 个百分点保护。逐价还原允许绕过历史条件。",
+      "remaining": "重复前缀与抬价不独立。合成价按档取值，不能由连续精确读价定理断言实测无语义。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "两个既有面板和一个新面板，各 64 窗及其抬价 40000 版本，另选四段及抬价版逐个收盘独立读回 49152 次。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "15 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "138f73d5c887ea8a440c33cb22dbad03b4df0034",
+    "release": {
+      "path": "experiments/20261223_intrinsic_length_v1/release.json",
+      "sha256": "cc0d3fdd165e093541583f0d4cd00193dffdbcaa1c1049dd2127b2784efbc8b1"
+    },
+    "scope": "4096 维单行能否自带历史长度并守住逐根价格精度",
+    "synthetic_updates": 61440,
+    "runs": 12,
+    "cpu_tests": 15,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/decision.json",
+      "sha256": "b5cddb030c03da5ba18edebf211407dff679110d932fd9bc31b6eb97b116e9a3"
+    },
+    "summary": {
+      "launch": false,
+      "eligible": {
+        "direction": false,
+        "ratio": false,
+        "two": false
+      },
+      "all_prefix_readbacks": 49152,
+      "length_errors": 0,
+      "ratio_worst_change": -0.0537109375,
+      "two_worst_change": -0.087890625,
+      "min_allowed_change": -0.02,
+      "math": {
+        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/math.md",
+        "sha256": "e9016ff6cd26377e9a91d348895dd3d8134f3db5620e57e6ab942407c1eb2a8d"
+      },
+      "figure": {
+        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/explore.html",
+        "sha256": "cbc8c2c9f16f8a8502fc11823f8086abb8dfd60528517c72ccf975bda7f53154"
+      }
+    }
+  },
+  "conclusion": "人工前缀报长全部正确。方向相除和双坐标均过绝对门槛，但最近 64 根相对原方案最多分别下降 5.37 和 8.79 个百分点，超过 2 个百分点保护。逐价还原允许绕过历史条件。",
+  "decision_impact": "保留结构报长和单行独立读回原则，结束两种读写配方。原 96G 训练仍暂停，不启动真实预检或训练。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-G-direction.json",
+      "sha256": "89b8fde1555df795421b9b48c73d1da77ae15fc10cac35079b2a6f9a5c5c2db9"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-G-ratio.json",
+      "sha256": "fe5a06fed15f5b1d5f231d32f78cbdb31375b0e83d03f5545e4a10310e60a17a"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-G-two.json",
+      "sha256": "bb6d33f657cc623a55ef40adb20eca4cd1ccdb3c9ef32490ab89aa66d3d89496"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-Q-direction.json",
+      "sha256": "89a6af657290e258f57cc405cad321d63c971c828e1af87e78a2a7c80730af5f"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-Q-ratio.json",
+      "sha256": "eaccaa1f6842647c85e0573883337e94df33ec3dcd240518effd8feb0af58a97"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/871-Q-two.json",
+      "sha256": "85366a9613ebd2cbbb42fe89a8fa254ce9b3ea77e6c08a726e71f38cdf38b9e1"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-G-direction.json",
+      "sha256": "14cfa25d12ce976794d839f93f28e2593510a48dffe84a5139fe3710b71ad3ee"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-G-ratio.json",
+      "sha256": "6e18d1c638459d8db0addeccdae38648f20fe02546c4ac52e48cc5e032ba8df4"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-G-two.json",
+      "sha256": "cf2aaa75a25a147b6683a03f1b3db53967b6432265dcd9917777c1ef972078b0"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-Q-direction.json",
+      "sha256": "13619704fb8171ca6986af1ae1f07ea6139a30ae10f345181d532ef2e758a570"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-Q-ratio.json",
+      "sha256": "5c98ede4b6564a68e1692d672a9ac6a4a1f510f5f5f07db7d802f8a971681660"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/872-Q-two.json",
+      "sha256": "0e5e97cfbfc2f8192daaa5d5691504b63882ce47e8d51dde0e6cd3cad46e6443"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/decision.json",
+      "sha256": "b5cddb030c03da5ba18edebf211407dff679110d932fd9bc31b6eb97b116e9a3"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/explore.html",
+      "sha256": "cbc8c2c9f16f8a8502fc11823f8086abb8dfd60528517c72ccf975bda7f53154"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/math.md",
+      "sha256": "e9016ff6cd26377e9a91d348895dd3d8134f3db5620e57e6ab942407c1eb2a8d"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/precision.json",
+      "sha256": "e7812a3d077f95793803c6d34a7b2aa7b431fafc5f2af4be5e85da5f3552a836"
+    },
+    {
+      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+      "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
+    }
+  ]
+}
