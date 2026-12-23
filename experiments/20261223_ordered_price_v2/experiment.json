@@ -1,0 +1,103 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_ordered_price_v2",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 24576,
+  "predecessor": {
+    "parent": "experiments/20261223_ordered_price_v1",
+    "release": {
+      "path": "experiments/20261223_ordered_price_v1/release.json",
+      "sha256": "bdbd23d4fed52e6331149440db35ce41fb9654a727c1505d43b6ff340bf99076"
+    },
+    "commit": "80611220b1582f7a4cd1608634c39749cdc891d8",
+    "copied": [
+      {
+        "path": "experiments/20261223_ordered_price_v1/README.md",
+        "sha256": "44a443d8341f742f8712522ce0805e808671b7cc227fb4c2ad1942eddcb46039"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/configs/protocol.json",
+        "sha256": "f89bb24b3facc1c014817684024d2f656f9edf513feeb6832dbf1c8fa00b709e"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/audit.py",
+        "sha256": "a637d2938a7414b3b5f4c816965939d97b7ce93e920adc413e89f1bbe9b4e2f1"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/base.py",
+        "sha256": "5dbd9bb59c6c8c31dd1f77d83ad51c7dab6f8359a0b5f01121a9ac41ad200f62"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/market.py",
+        "sha256": "54fee53d0d4d97bf23913f8a938ed1febee6329e57712e8304cfe4cd3478e25e"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/model.py",
+        "sha256": "bbd36686ce7902b92e4f6358e5d0e76b304711bf337566f4876cd0aaf82e60ec"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/src/paths.py",
+        "sha256": "148382592a9688729b9ad18fba69408d67a9df2a45764bcb5afe3cb50b39dd7e"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v1/tests/test_contract.py",
+        "sha256": "6104cd787f535eb018305414122f8ab9259d6efac2ae1b4cc4eb9b02f7085974"
+      }
+    ],
+    "changes": "Supersedes unrun v1 before any scores. Convert positive quarter counts to JSON-safe integers. Measure both reference answers with the same FP32 quotes and relative units. Add serialization tests. No change to training, model, samples or thresholds."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/base.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/model.py",
+    "src/paths.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/binding.json"
+  ]
+}
