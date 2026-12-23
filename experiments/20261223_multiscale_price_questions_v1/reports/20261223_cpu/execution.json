@@ -1,0 +1,171 @@
+{
+  "event_id": "20261223_multiscale_price_questions_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_multiscale_price_questions_v1",
+  "scope": "No-fit affine interpolation, controlled interference and training-split arithmetic only",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "逐根还原之外，正常收盘向量能否直接比较两段历史的高低价，排除只盯两端的捷径",
+      "remaining": "只判代数边界，训练可行性与真实市场语义未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "一份 4096 维正常收盘向量，主干和解码不变。内容部分另作仿射提问。",
+      "remaining": "单次交互与解析构造不能证明整网能学会比较。"
+    },
+    "training": {
+      "status": "no_fitting",
+      "evidence": "零更新。对人工四点解线性方程，提出梯度开关对照。新增辅助监督尚未实施。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "逐根四价与选定区间的高低价增量在抽象维度上可以并存。人工读法能精确回答原题，晚段内部出现更高上影后六组检查全部失败。真实训练区只有 1 分钟远距离双影线题通过本次样本量筛查。",
+      "remaining": "5 分钟远距离双影线、15 分钟两类双影线都不足。人工位置变化未通过，尚无换题或语义证据。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "锁定真实月份合约训练缓存，按 1、5、15 分钟分别核对 39681、6101、1498 个不重叠满窗。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "8 项检查通过。校验发布版本、人工反例与训练缓存哈希。没有模型产物。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "df514298d0195c8ec8fcbd90c2923e9bc5aac4be",
+    "release": {
+      "path": "experiments/20261223_multiscale_price_questions_v1/release.json",
+      "sha256": "22d8cc9be7ffb7dc9488e067679e80266652c70262fe916fe82aca0faca53d45"
+    },
+    "scope": "逐根还原之外，正常收盘向量能否直接比较两段历史的高低价，排除只盯两端的捷径",
+    "synthetic_updates": 0,
+    "runs": 0,
+    "math_panels": 2,
+    "cpu_tests": 8,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/decision.json",
+      "sha256": "7951664a382479c7ccbb3bfc1561703e79926aac6919f26ec3d33091eea94687"
+    },
+    "summary": {
+      "launch": false,
+      "market": {
+        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/market.json",
+        "sha256": "1324b1930df92b90d3d6dc745f4d8a05ab28d1a63bfc814357d374560119cdf5"
+      },
+      "proof": {
+        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/algebra.json",
+        "sha256": "6595cf1a15796ecbce90e104ebe9371ea4ec7a1b3341e202e5365eb87f9cdb38"
+      },
+      "math": {
+        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/math.md",
+        "sha256": "d80ea5af42822019e92613ebe24222b22740ad3ef6a2ecb567953a611ac821a1"
+      },
+      "counts": {
+        "1": [
+          [
+            13079,
+            14255
+          ],
+          [
+            699,
+            806
+          ],
+          [
+            307,
+            345
+          ]
+        ],
+        "5": [
+          [
+            2474,
+            2758
+          ],
+          [
+            161,
+            176
+          ],
+          [
+            80,
+            75
+          ]
+        ],
+        "15": [
+          [
+            651,
+            755
+          ],
+          [
+            40,
+            36
+          ],
+          [
+            17,
+            16
+          ]
+        ]
+      },
+      "order": [
+        "older_wick_changes",
+        "both_wicks_interact",
+        "both_wicks_far"
+      ],
+      "coverage": {
+        "1": {
+          "older_wick_changes": true,
+          "both_wicks_interact": true,
+          "both_wicks_far": true
+        },
+        "5": {
+          "older_wick_changes": true,
+          "both_wicks_interact": true,
+          "both_wicks_far": false
+        },
+        "15": {
+          "older_wick_changes": true,
+          "both_wicks_interact": false,
+          "both_wicks_far": false
+        }
+      },
+      "corner_read": true,
+      "controls": false,
+      "dimensions": {
+        "n": 512,
+        "core": 2047,
+        "selected": 2026,
+        "full": 4073,
+        "all_intervals": 263679
+      }
+    }
+  },
+  "conclusion": "逐根四价与选定区间的高低价增量在抽象维度上可以并存。人工读法能精确回答原题，晚段内部出现更高上影后六组检查全部失败。真实训练区只有 1 分钟远距离双影线题通过本次样本量筛查。",
+  "decision_impact": "保留收盘架构与逐价主任务，停止使用本次人工读法判断语义。下一步只检验辅助价格问题的梯度能否帮助未教过的跨度和先后关系，保护远近价格、影线、平价及转折。没有启动 GPU。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/algebra.json",
+      "sha256": "6595cf1a15796ecbce90e104ebe9371ea4ec7a1b3341e202e5365eb87f9cdb38"
+    },
+    {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/decision.json",
+      "sha256": "7951664a382479c7ccbb3bfc1561703e79926aac6919f26ec3d33091eea94687"
+    },
+    {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/market.json",
+      "sha256": "1324b1930df92b90d3d6dc745f4d8a05ab28d1a63bfc814357d374560119cdf5"
+    },
+    {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/math.md",
+      "sha256": "d80ea5af42822019e92613ebe24222b22740ad3ef6a2ecb567953a611ac821a1"
+    },
+    {
+      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/review.md",
+      "sha256": "fdb79e0b2f37e6073c22ff1c4204e49a8013b9955fc795f262341d10cf2213c9"
+    }
+  ]
+}
