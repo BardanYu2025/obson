@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_context_detail_v1",
+  "current_iteration": "20261223_order_transfer_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "只用价格训练，向量内部能否学会跨两段历史的交互，同时保留同价与真实例外",
+  "current_iteration_scope": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
   "current_work_mode": {
     "mode": "closed_no_real_launch",
     "training_code": null,
@@ -876,7 +876,7 @@
     }
   },
   "next_after_active": {
-    "action": "保留单行及历史必要性检查，恢复同价共同映射要求，关闭本次相加和盲读配方。不启动原 96G 训练。",
+    "action": "保留同价、位置移位与干扰检查，关闭本配方。价格有简单的记录路径，不能据此宣称学会语义。不启动 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -971,7 +971,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "不牺牲同价和逐价精度，局部和波动相近时，远端顺序能否提供可迁移的条件信息？",
+    "research_question_if_reopened": "如何在不同事件间隔下，区分真实先后与无关干扰，并取得有足够样本的自然问题？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1009,12 +1009,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_context_detail_v1",
+    "current_experiment": "experiments/20261223_order_transfer_v1",
     "status": "closed_no_real_launch",
-    "prior_experiment": "experiments/20261223_intrinsic_length_v1",
+    "prior_experiment": "experiments/20261223_context_detail_v1",
     "prior_review": {
-      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
-      "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
+      "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1160,6 +1160,10 @@
       "20261223_context_detail_v1": {
         "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
         "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
+      },
+      "20261223_order_transfer_v1": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+        "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
       }
     },
     "training_review": {
@@ -1239,6 +1243,10 @@
     "context_detail_review": {
       "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
       "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
+    },
+    "order_transfer_review": {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+      "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
     }
   },
   "document_policy": {
@@ -2268,6 +2276,13 @@
       "status": "closed_no_real_launch",
       "review": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
       "implementation": "experiments/20261223_context_detail_v1"
+    },
+    {
+      "stage": 140,
+      "deliverable": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
+      "status": "closed_no_real_launch",
+      "review": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+      "implementation": "experiments/20261223_order_transfer_v1"
     }
   ],
   "execution_gates": {
@@ -2282,96 +2297,99 @@
   },
   "current_plan": {
     "status": "closed_no_real_launch",
-    "roadmap_anchor": "context-detail",
+    "roadmap_anchor": "order-transfer",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留单行及历史必要性检查，恢复同价共同映射要求，关闭本次相加和盲读配方。不启动原 96G 训练。",
-    "implementation": "experiments/20261223_context_detail_v1",
-    "execution": "synthetic_cpu_only",
-    "operator": "local_synthetic_only",
-    "conclusion": "人工内点盲读在一个种子近处 128 组全对，移远仅 1 组，另一种子未复现。40 根短窗四价可全达标，但仍出现 976 个假峰谷，至少 846 个发生在含相邻平价处。",
+    "decision": "保留同价、位置移位与干扰检查，关闭本配方。价格有简单的记录路径，不能据此宣称学会语义。不启动 GPU。",
+    "implementation": "experiments/20261223_order_transfer_v1",
+    "execution": "synthetic_cpu_and_training_split_arithmetic",
+    "operator": "local_arithmetic_and_synthetic_only",
+    "conclusion": "六路人工价格与严格转折均过。按内容汇总在一个种子上移至 144–192 根外仍 32 组全对，加干扰只有 66/128 组，另一个种子未复现。真实训练区严格非重叠匹配只剩 6 和 2 段，不能确立远端价值。",
     "verified_facts": {
-      "release_commit": "cd8269df417f26f3cfa311f339f6b63a20af6b60",
+      "release_commit": "6e300ae70e37bcf83b209405e88b253ef53bb3a5",
       "release": {
-        "path": "experiments/20261223_context_detail_v1/release.json",
-        "sha256": "4e538eafb9f7b74fff2eab02852b30beb40a4b8b3bfa89d3c8e3fb8695df9072"
+        "path": "experiments/20261223_order_transfer_v1/release.json",
+        "sha256": "5c76ec63fe3fa1e4dbf946f5321f7abc01058af0d85c4febb7151f5f2b1dc3bb"
       },
-      "scope": "只用价格训练，向量内部能否学会跨两段历史的交互，同时保留同价与真实例外",
+      "scope": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
       "synthetic_updates": 18432,
       "runs": 6,
-      "cpu_tests": 13,
+      "cpu_tests": 20,
       "real_weight_updates": 0,
       "real_network_execution": false,
       "cuda": false,
       "decision": {
-        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/decision.json",
-        "sha256": "077d02194cd08929b8f769968d29170bbe7b8bbe7e7632d7d076d71030f2a1bf"
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/decision.json",
+        "sha256": "c983a9af799e92a04704d3d41e061910ef585bdb660fb48b3f89a34b7e621ce9"
       },
       "summary": {
         "launch": false,
         "passes_mechanism": false,
-        "paired_families": 128,
-        "near_joint": [
-          0,
-          128
-        ],
-        "far_joint": [
-          0,
-          1
-        ],
-        "short_872_joint": {
-          "false": 976,
-          "tie_adjacent_false_at_least": 846
+        "market": {
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/market.json",
+          "sha256": "71371fea61f63b227bd8973e4f3e6464c1b0fb42ae9a50b4d7a160bc9ff69a84"
+        },
+        "coverage": {
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/coverage.json",
+          "sha256": "21d8be7eddb04bb54215497fe2d5e4826048e8580d5479bbba50d3172a350b71"
+        },
+        "counterexample": {
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/order_counterexamples.json",
+          "sha256": "1d0803a38500ac51d57d3260a89cc405ba4d97810af5f83152e06ee148f738f0"
         },
         "math": {
-          "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/math.md",
-          "sha256": "d9afc920776481cc6d6cb65fdb5937b5c3e057ffbc7574090e6255900acf6683"
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/math.md",
+          "sha256": "d4760e9c8cdd627c6d58a942f4482d507e9996674a531a24b8b24c9d68fb459e"
         },
         "figure": {
-          "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/explore.html",
-          "sha256": "94079a1439cc645e2b41b4fe68c45a24a3a4ef3e19feb56472717f0a27cd96bd"
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/explore.html",
+          "sha256": "0b00f830bc3f77b204bc3b9172b9779af0dbd2c6d8d8e85ab8043fb47dafdc71"
         },
-        "arithmetic": {
-          "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/arithmetic.json",
-          "sha256": "adebe6e2295f661f476e5899c47fc9ac22876aa042d6706e2fb89ba4de1cdcfb"
+        "signals": {
+          "direction": false,
+          "activity": false
         },
-        "bound": {
-          "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/tie_bound.json",
-          "sha256": "fad3efb99ea1c641e352a99a07659b2926f32b07ba5bb5a4d68e2ec48c75ea45"
-        }
+        "long_correct_of_32": [
+          0,
+          32
+        ],
+        "decoy_correct_of_128": [
+          0,
+          66
+        ]
       }
     },
     "review": {
       "purpose": {
         "status": "closed",
-        "evidence": "只用价格训练，向量内部能否学会跨两段历史的交互，同时保留同价与真实例外",
+        "evidence": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
         "remaining": "只决定价格验证依据，语义和真实成绩未知。"
       },
       "architecture": {
         "status": "bounded",
-        "evidence": "同一 4096 维行含双侧历史估计和本根修正。首开用最早位置直接保存。读头只相加，前后各一根与目标一起隔离。",
+        "evidence": "每价两个坐标共享同一分段单调读头。局部三根相对旋转与路径门、双侧汇总，一行 4096 维，末端非零首开决定长度。",
         "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
       },
       "training": {
         "status": "synthetic_completed",
-        "evidence": "三个对照两种子各 3072 步，完整与联合仅改变盲读回传。显式消去仅作诊断。逐种子同初值同批次。",
+        "evidence": "两种子各 3 路共 18432 次人工更新。长程相位与受限读价分别有对照，初值与输入顺序匹配。",
         "remaining": "无真实训练结果。"
       },
       "validation": {
         "status": "candidate_failed",
-        "evidence": "人工内点盲读在一个种子近处 128 组全对，移远仅 1 组，另一种子未复现。40 根短窗四价可全达标，但仍出现 976 个假峰谷，至少 846 个发生在含相邻平价处。",
-        "remaining": "结果依赖关系构造、位置与种子。未检验真实语义或 512 根正式训练。事后算术不参与判定。"
+        "evidence": "六路人工价格与严格转折均过。按内容汇总在一个种子上移至 144–192 根外仍 32 组全对，加干扰只有 66/128 组，另一个种子未复现。真实训练区严格非重叠匹配只剩 6 和 2 段，不能确立远端价值。",
+        "remaining": "人工四联有先验，真实样本稀疏，未能证明通用能力。完整报价误差不反传至历史注意力。"
       },
       "data": {
         "status": "checked",
-        "evidence": "只用人工价格和相同底稿移位的四联样本各 128 组。普通游走两种长度各 64 窗。",
+        "evidence": "仅人工神经网络。真实为已绑定的月份合约训练区一分钟 39681 母窗条件计数。无重叠两种信号及重叠加强口径样本不足。",
         "remaining": "未用真实开发、测试或留出做模型推理。"
       },
       "engineering": {
         "status": "checked",
-        "evidence": "13 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+        "evidence": "20 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
         "remaining": "无真实 CUDA、恢复或离机验收。"
       }
     }

@@ -1,0 +1,152 @@
+{
+  "event_id": "20261223_order_transfer_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_order_transfer_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "每价两个坐标共享同一分段单调读头。局部三根相对旋转与路径门、双侧汇总，一行 4096 维，末端非零首开决定长度。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "两种子各 3 路共 18432 次人工更新。长程相位与受限读价分别有对照，初值与输入顺序匹配。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "六路人工价格与严格转折均过。按内容汇总在一个种子上移至 144–192 根外仍 32 组全对，加干扰只有 66/128 组，另一个种子未复现。真实训练区严格非重叠匹配只剩 6 和 2 段，不能确立远端价值。",
+      "remaining": "人工四联有先验，真实样本稀疏，未能证明通用能力。完整报价误差不反传至历史注意力。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "仅人工神经网络。真实为已绑定的月份合约训练区一分钟 39681 母窗条件计数。无重叠两种信号及重叠加强口径样本不足。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "20 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "6e300ae70e37bcf83b209405e88b253ef53bb3a5",
+    "release": {
+      "path": "experiments/20261223_order_transfer_v1/release.json",
+      "sha256": "5c76ec63fe3fa1e4dbf946f5321f7abc01058af0d85c4febb7151f5f2b1dc3bb"
+    },
+    "scope": "共同单调读写守住同价时，历史关系能否换距离复用并抵抗干扰",
+    "synthetic_updates": 18432,
+    "runs": 6,
+    "cpu_tests": 20,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/decision.json",
+      "sha256": "c983a9af799e92a04704d3d41e061910ef585bdb660fb48b3f89a34b7e621ce9"
+    },
+    "summary": {
+      "launch": false,
+      "passes_mechanism": false,
+      "market": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/market.json",
+        "sha256": "71371fea61f63b227bd8973e4f3e6464c1b0fb42ae9a50b4d7a160bc9ff69a84"
+      },
+      "coverage": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/coverage.json",
+        "sha256": "21d8be7eddb04bb54215497fe2d5e4826048e8580d5479bbba50d3172a350b71"
+      },
+      "counterexample": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/order_counterexamples.json",
+        "sha256": "1d0803a38500ac51d57d3260a89cc405ba4d97810af5f83152e06ee148f738f0"
+      },
+      "math": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/math.md",
+        "sha256": "d4760e9c8cdd627c6d58a942f4482d507e9996674a531a24b8b24c9d68fb459e"
+      },
+      "figure": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/explore.html",
+        "sha256": "0b00f830bc3f77b204bc3b9172b9779af0dbd2c6d8d8e85ab8043fb47dafdc71"
+      },
+      "signals": {
+        "direction": false,
+        "activity": false
+      },
+      "long_correct_of_32": [
+        0,
+        32
+      ],
+      "decoy_correct_of_128": [
+        0,
+        66
+      ]
+    }
+  },
+  "conclusion": "六路人工价格与严格转折均过。按内容汇总在一个种子上移至 144–192 根外仍 32 组全对，加干扰只有 66/128 组，另一个种子未复现。真实训练区严格非重叠匹配只剩 6 和 2 段，不能确立远端价值。",
+  "decision_impact": "保留同价、位置移位与干扰检查，关闭本配方。价格有简单的记录路径，不能据此宣称学会语义。不启动 GPU。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/871-address.json",
+      "sha256": "e3c41ba3cc34a94bd38e792564a69633fbdb394cb4513e293546f603eb71dd14"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/871-content.json",
+      "sha256": "e02d6db8b5bcd5bfab9e30dc98a65f8f6c1276c956ac92f6da6091f5b6ea633a"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/871-plain.json",
+      "sha256": "7a8f2e19fda2dccf0aa983e37c1ab007ba1857e43fe1466c83b48c4b24d250f1"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/872-address.json",
+      "sha256": "4367fdf2cb42079f8e90c30a43ca63c076c6ddbbcdcda5d57745cea1e3771d13"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/872-content.json",
+      "sha256": "999ce5812b5e331926137f6f1082a677a48e35f96a775589473d606aef743ba4"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/872-plain.json",
+      "sha256": "2f608337df4201a992f85e622c6a3cf3b1d6bfcde428f44f2f82c331b2daabbc"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/collision.json",
+      "sha256": "ec487371260b8cf7bc25fa721b55ca545993c1724768c7094246fbf623ea6ed0"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/coverage.json",
+      "sha256": "21d8be7eddb04bb54215497fe2d5e4826048e8580d5479bbba50d3172a350b71"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/decision.json",
+      "sha256": "c983a9af799e92a04704d3d41e061910ef585bdb660fb48b3f89a34b7e621ce9"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/explore.html",
+      "sha256": "0b00f830bc3f77b204bc3b9172b9779af0dbd2c6d8d8e85ab8043fb47dafdc71"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/market.json",
+      "sha256": "71371fea61f63b227bd8973e4f3e6464c1b0fb42ae9a50b4d7a160bc9ff69a84"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/math.md",
+      "sha256": "d4760e9c8cdd627c6d58a942f4482d507e9996674a531a24b8b24c9d68fb459e"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/order_counterexamples.json",
+      "sha256": "1d0803a38500ac51d57d3260a89cc405ba4d97810af5f83152e06ee148f738f0"
+    },
+    {
+      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+      "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
+    }
+  ]
+}
