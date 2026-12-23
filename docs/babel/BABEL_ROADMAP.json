@@ -58,7 +58,7 @@
         100
       ]
     },
-    "current_commitment": "真实一分钟价格记忆的 GPU 实现已发布。只用各收盘的一行独立读价，分别验距离、单根影线、同位峰谷和误报。待用户在 AutoDL 预检。",
+    "current_commitment": "开训前复核发现同一输入跨批槽浮点差会误触发未来泄漏报警，原分项通过也无法推出整段全对。已独立修正并补全 512 个截止时点的逐根普查。网络、损失、样本、预算档位和原判据保留。 未进行真实训练。",
     "choices_and_limits": "每次保存一行 4096 维 FP32，模长保存首开，方向学习历史。长度自行判断。相同字节可以直接存原始价格，价格成绩不代表语义或压缩收益。",
     "research_and_delivery": {
       "ids": [
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_prefix_price_gpu_v1",
+  "current_iteration": "20261223_prefix_price_gpu_v2",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,10 +851,10 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "一分钟逐根独立读价，远端、影线和转折能否同时保留",
+  "current_iteration_scope": "每次收盘能否仅用一行向量，独立读回从起点到当前的全部四价",
   "current_work_mode": {
     "mode": "published_user_preflight_pending",
-    "training_code": "experiments/20261223_prefix_price_gpu_v1",
+    "training_code": "experiments/20261223_prefix_price_gpu_v2",
     "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
@@ -864,7 +864,7 @@
   },
   "active_phase": "published_user_preflight_pending",
   "active_order": [
-    "20261223_prefix_price_gpu_v1"
+    "20261223_prefix_price_gpu_v2"
   ],
   "active_training_budget": {
     "status": "conditional_on_user_preflight",
@@ -886,7 +886,7 @@
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "用户在 AutoDL 先核对离线包和预检估时，再单独启动两个种子。末步只判断读价与具体失效位置，禁用自动晋升、独立留出和追加试验。",
+    "action": "仅使用新包在 AutoDL 预检，核对两种子步数与耗时后由用户另行启动。分项通过和整段全对独立报告，不自动晋升、开留出或追加试验。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1019,7 +1019,7 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_prefix_price_gpu_v1",
+    "current_experiment": "experiments/20261223_prefix_price_gpu_v2",
     "status": "published_user_preflight_pending",
     "prior_experiment": "experiments/20261221_active_history_gpu_v1",
     "prior_review": {
@@ -1153,21 +1153,22 @@
       "sha256": "3ab4a6ebdd3ba12f99cc2e4cedb14f4cb24a2171fa71d89bc9f87d56c5c02e4e"
     },
     "prefix_gpu": {
-      "commit": "9a698e326f3cf376b61596a7d50eb5f5bbc57290",
+      "commit": "6d35308ce4700fd1df6e803714a5a5cbef8eb600",
       "release": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/release.json",
-        "sha256": "5b4b703e1767fe6ff83033d1411dc5c357194b19bd394f6ccf8ad2cb703b5775"
+        "path": "experiments/20261223_prefix_price_gpu_v2/release.json",
+        "sha256": "8f734de244100e5ada09fb6175147fc379ad7ab3a594b685a6dbed1944688d73"
       },
       "archive": {
-        "name": "babel-prefix-price-v1.tar.gz",
-        "sha256": "c0598df84fd90c8daac3acf0f1d3d783c4f60922342f0dbae1c2e6697657595f",
-        "bytes": 255717
+        "name": "babel-prefix-price-v2.tar.gz",
+        "sha256": "61385262edd6d23bc7d0029da14a727f87c2c4ab1ef4ae60cce654f49638ee6f",
+        "bytes": 267205
       },
       "local_checks": {
-        "tests": 12,
-        "full_synthetic_row_gradients": 512,
-        "split_gradient_relative": 0.000443,
-        "objective_relative": 1.61e-06,
+        "tests": 16,
+        "local_replay_tests": 16,
+        "real_model_run": false,
+        "cuda": false,
+        "unpacked_offline_verified": true,
         "address_only": {
           "training": 39681,
           "calibration": 1724,
@@ -1177,18 +1178,37 @@
           "one_tick_each_side_full": 24381,
           "min_per_position": 40
         },
-        "unpacked_offline_verified": true,
-        "real_model_run": false,
-        "cuda": false
+        "synthetic_seed_cuts": 1024,
+        "synthetic_max_relative_vector_l2": 3.7e-07,
+        "old_trace_false_positive_seeds": [
+          381,
+          382
+        ],
+        "corrected_trace_passed_seeds": [
+          381,
+          382
+        ],
+        "census_questions_per_seed": 85100544,
+        "artificial_two_wick_lengths": {
+          "correct": 131328,
+          "total": 131328,
+          "constructed": true,
+          "trained": false
+        }
       },
       "protocol": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/DECISION.md",
-        "sha256": "4ffb60b179119837f2ce991264089532edc981ba89701bb75346d1758f17bbc2"
+        "path": "experiments/20261223_prefix_price_gpu_v2/DECISION.md",
+        "sha256": "022b1ae27a5788813bdf68174145f1f8bcf9ba161da1a054097af9d61291a27c"
       },
       "inspection": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/AUDIT.md",
-        "sha256": "0a93d89b2ab912eb40cd10165f1fa764ade40e986deeb56661dc9f9a307f68cf"
-      }
+        "path": "experiments/20261223_prefix_price_gpu_v2/AUDIT.md",
+        "sha256": "c9e86dbe60c04c561c590efea58f7c5c77a44835dbd1272e66ec9c0b08b04352"
+      },
+      "synthetic_probes": {
+        "path": "experiments/20261223_prefix_price_gpu_v2/CHECKS.md",
+        "sha256": "f3ae90c9a6b0243baf95f2078b1d110475a1f6a064c033e6c93321a674df4589"
+      },
+      "supersedes_for_launch": "20261223_prefix_price_gpu_v1"
     }
   },
   "document_policy": {
@@ -2155,6 +2175,13 @@
       "status": "published_user_preflight_pending",
       "review": "experiments/20261223_prefix_price_gpu_v1/AUDIT.md",
       "implementation": "experiments/20261223_prefix_price_gpu_v1"
+    },
+    {
+      "stage": 131,
+      "deliverable": "每次收盘能否仅用一行向量，独立读回从起点到当前的全部四价",
+      "status": "published_user_preflight_pending",
+      "review": "experiments/20261223_prefix_price_gpu_v2/AUDIT.md",
+      "implementation": "experiments/20261223_prefix_price_gpu_v2"
     }
   ],
   "execution_gates": {
@@ -2177,27 +2204,28 @@
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "用户在 AutoDL 先核对离线包和预检估时，再单独启动两个种子。末步只判断读价与具体失效位置，禁用自动晋升、独立留出和追加试验。",
-    "implementation": "experiments/20261223_prefix_price_gpu_v1",
+    "decision": "仅使用新包在 AutoDL 预检，核对两种子步数与耗时后由用户另行启动。分项通过和整段全对独立报告，不自动晋升、开留出或追加试验。",
+    "implementation": "experiments/20261223_prefix_price_gpu_v2",
     "execution": "synthetic_and_market_arithmetic_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "单一价格方案正式实现并单独发布。通过本地合成与数据算术检查，真实 CUDA 预检和训练均未执行。",
+    "conclusion": "开训前复核发现同一输入跨批槽浮点差会误触发未来泄漏报警，原分项通过也无法推出整段全对。已独立修正并补全 512 个截止时点的逐根普查。网络、损失、样本、预算档位和原判据保留。",
     "verified_facts": {
-      "commit": "9a698e326f3cf376b61596a7d50eb5f5bbc57290",
+      "commit": "6d35308ce4700fd1df6e803714a5a5cbef8eb600",
       "release": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/release.json",
-        "sha256": "5b4b703e1767fe6ff83033d1411dc5c357194b19bd394f6ccf8ad2cb703b5775"
+        "path": "experiments/20261223_prefix_price_gpu_v2/release.json",
+        "sha256": "8f734de244100e5ada09fb6175147fc379ad7ab3a594b685a6dbed1944688d73"
       },
       "archive": {
-        "name": "babel-prefix-price-v1.tar.gz",
-        "sha256": "c0598df84fd90c8daac3acf0f1d3d783c4f60922342f0dbae1c2e6697657595f",
-        "bytes": 255717
+        "name": "babel-prefix-price-v2.tar.gz",
+        "sha256": "61385262edd6d23bc7d0029da14a727f87c2c4ab1ef4ae60cce654f49638ee6f",
+        "bytes": 267205
       },
       "local_checks": {
-        "tests": 12,
-        "full_synthetic_row_gradients": 512,
-        "split_gradient_relative": 0.000443,
-        "objective_relative": 1.61e-06,
+        "tests": 16,
+        "local_replay_tests": 16,
+        "real_model_run": false,
+        "cuda": false,
+        "unpacked_offline_verified": true,
         "address_only": {
           "training": 39681,
           "calibration": 1724,
@@ -2207,49 +2235,68 @@
           "one_tick_each_side_full": 24381,
           "min_per_position": 40
         },
-        "unpacked_offline_verified": true,
-        "real_model_run": false,
-        "cuda": false
+        "synthetic_seed_cuts": 1024,
+        "synthetic_max_relative_vector_l2": 3.7e-07,
+        "old_trace_false_positive_seeds": [
+          381,
+          382
+        ],
+        "corrected_trace_passed_seeds": [
+          381,
+          382
+        ],
+        "census_questions_per_seed": 85100544,
+        "artificial_two_wick_lengths": {
+          "correct": 131328,
+          "total": 131328,
+          "constructed": true,
+          "trained": false
+        }
       },
       "protocol": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/DECISION.md",
-        "sha256": "4ffb60b179119837f2ce991264089532edc981ba89701bb75346d1758f17bbc2"
+        "path": "experiments/20261223_prefix_price_gpu_v2/DECISION.md",
+        "sha256": "022b1ae27a5788813bdf68174145f1f8bcf9ba161da1a054097af9d61291a27c"
       },
       "inspection": {
-        "path": "experiments/20261223_prefix_price_gpu_v1/AUDIT.md",
-        "sha256": "0a93d89b2ab912eb40cd10165f1fa764ade40e986deeb56661dc9f9a307f68cf"
-      }
+        "path": "experiments/20261223_prefix_price_gpu_v2/AUDIT.md",
+        "sha256": "c9e86dbe60c04c561c590efea58f7c5c77a44835dbd1272e66ec9c0b08b04352"
+      },
+      "synthetic_probes": {
+        "path": "experiments/20261223_prefix_price_gpu_v2/CHECKS.md",
+        "sha256": "f3ae90c9a6b0243baf95f2078b1d110475a1f6a064c033e6c93321a674df4589"
+      },
+      "supersedes_for_launch": "20261223_prefix_price_gpu_v1"
     },
     "review": {
       "purpose": {
         "status": "scoped",
-        "evidence": "一分钟逐根独立读价，远端、影线和转折能否同时保留",
-        "remaining": "不对原生语义和预测作结论。"
+        "evidence": "每次收盘能否仅用一行向量，独立读回从起点到当前的全部四价",
+        "remaining": "尚无真实记忆结论。"
       },
       "architecture": {
         "status": "implementation_checked",
-        "evidence": "时间价格旋转、路径注意力、4096 维单行写入与独立读端。首开由模长保存。",
-        "remaining": "仅合成输入通过，无损与压缩均未声称。"
+        "evidence": "时间价格旋转、路径注意力、4096 个 FP32 单行。首开显式保留，位置写入可用于直接记价。",
+        "remaining": "可记价格不能证明语义。"
       },
       "training": {
         "status": "synthetic_verified",
-        "evidence": "4 个母窗全前缀，四价和同次解码相邻收盘差，长度项按共享编码梯度校准。",
-        "remaining": "正式训练须实测锁定共同预算。"
+        "evidence": "价格与同次读回的收盘变化，长度梯度校准。每步 4 窗、每窗全前缀。两种子共用 8192、6144 或 4608 中同一档。",
+        "remaining": "最大档每种子也未跑完一轮，远端权重少。"
       },
       "validation": {
         "status": "diagnostic_only",
-        "evidence": "九视角，逐距离、逐位置改一档、原位跨时、峰谷倒置、平价误报和错长。",
-        "remaining": "未测真实模型。"
+        "evidence": "保留九视角和逐根影线、峰谷与误报。新增 648 个母窗逐时截断、同槽干预和单独回读。",
+        "remaining": "完整率和 CUDA 同槽检查待实测。"
       },
       "data": {
         "status": "arithmetic_verified",
-        "evidence": "一分钟月份合约。开发 27 块、39 个品种、648 窗。",
-        "remaining": "静态档位不证明历史制度。"
+        "evidence": "真实一分钟月份合约，训练 39681、校准 1724、开发 648。",
+        "remaining": "合格满窗的短历史不能外推到任意时点。"
       },
       "engineering": {
         "status": "published",
-        "evidence": "隔离目录、清单、推送、离线回读、12 项合成测试。",
-        "remaining": "待 CUDA 对照和完整资产离机校验。"
+        "evidence": "独立修订，16 项合成检查及解包复查，故意读未来可被识别。真实模型未运行。",
+        "remaining": "GPU 预检、正式训练和离机权重回执均待用户执行。"
       }
     },
     "operator_guide": "docs/babel/PREFIX_PRICE_AUTODL.md"
@@ -2287,12 +2334,12 @@
     }
   },
   "design_rationale": {
-    "purpose": "一分钟逐根独立读价，远端、影线和转折能否同时保留",
-    "architecture": "时间价格旋转、路径注意力、4096 维单行写入与独立读端。首开由模长保存。",
-    "training": "4 个母窗全前缀，四价和同次解码相邻收盘差，长度项按共享编码梯度校准。",
-    "validation": "九视角，逐距离、逐位置改一档、原位跨时、峰谷倒置、平价误报和错长。",
-    "data": "一分钟月份合约。开发 27 块、39 个品种、648 窗。",
-    "engineering": "隔离目录、清单、推送、离线回读、12 项合成测试。"
+    "purpose": "每次收盘能否仅用一行向量，独立读回从起点到当前的全部四价",
+    "architecture": "时间价格旋转、路径注意力、4096 个 FP32 单行。首开显式保留，位置写入可用于直接记价。",
+    "training": "价格与同次读回的收盘变化，长度梯度校准。每步 4 窗、每窗全前缀。两种子共用 8192、6144 或 4608 中同一档。",
+    "validation": "保留九视角和逐根影线、峰谷与误报。新增 648 个母窗逐时截断、同槽干预和单独回读。",
+    "data": "真实一分钟月份合约，训练 39681、校准 1724、开发 648。",
+    "engineering": "独立修订，16 项合成检查及解包复查，故意读未来可被识别。真实模型未运行。"
   },
   "geometry_and_order_review": {
     "date": "2026-12-14",
