@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-2026-12-23　[逐根独立价格记忆复核](./20261223_prefix_price_gpu_v2/README.md)。同槽干预、512 个收盘的独立还原普查。[判据](./20261223_prefix_price_gpu_v2/DECISION.md)。[初版](./20261223_prefix_price_gpu_v1/README.md) 保留，待用户用修订版预检，未开训。
+2026-12-23　[四轮远端价格记忆对照](./20261223_prefix_distance_gpu_v1/README.md)。原权重与距离补偿各两个种子，用户指定 96G 单卡、预检估时、不设时限。[事前判据](./20261223_prefix_distance_gpu_v1/DECISION.md)。[原单行普查版](./20261223_prefix_price_gpu_v2/README.md) 和更早发布均保留，待新版预检。
 
 2026-12-21　[主动回看开发复核](../docs/babel/BABEL_ROADMAP.md#active-history-result)。两种子完成，主动选择未过线。保留原 A 和固定极值读法作参照，关闭本次选择配方。编码器保持冻结。无自动后续，不晋升，不开留出。
 
