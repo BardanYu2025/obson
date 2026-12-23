@@ -1,0 +1,91 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_ordered_price_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 24576,
+  "predecessor": {
+    "parent": "experiments/20261223_order_transfer_v1",
+    "release": {
+      "path": "experiments/20261223_order_transfer_v1/release.json",
+      "sha256": "5c76ec63fe3fa1e4dbf946f5321f7abc01058af0d85c4febb7151f5f2b1dc3bb"
+    },
+    "commit": "6e300ae70e37bcf83b209405e88b253ef53bb3a5",
+    "copied": [
+      {
+        "path": "experiments/20261223_order_transfer_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/model.py",
+        "sha256": "532f864adf427e9dd56ec4bcc3b3cac15a926010bf69080e614e292edfb2d097"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/base.py",
+        "sha256": "bfc8c84e35a0bc429416b356ddd7aeaedab03b490c703221cb260ce7b6d23369"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/paths.py",
+        "sha256": "51f6425a75618401bf7e6c9c28d0e109c494ada7024ad83f136d3d7eb47be8bb"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/market.py",
+        "sha256": "d931106d06e88b7dfa96636cecb6bc6ad874b9fab8b3420f8ab0ed86e193f7a6"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/audit.py",
+        "sha256": "cbb780f0ff9938f48195bee4345debb8691279519a5aacbb59fe986d6535c697"
+      }
+    ],
+    "changes": "Copy lock, binding, identity and init. Extract local triple stem, price frame, artificial walks, hash and verified training-window index. New ordered attention, reconstruction path, generator, evaluation, arithmetic and tests."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/base.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/model.py",
+    "src/paths.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/binding.json"
+  ]
+}
