@@ -1,0 +1,141 @@
+{
+  "event_id": "20261223_context_detail_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_context_detail_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "只用价格训练，向量内部能否学会跨两段历史的交互，同时保留同价与真实例外",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "同一 4096 维行含双侧历史估计和本根修正。首开用最早位置直接保存。读头只相加，前后各一根与目标一起隔离。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "三个对照两种子各 3072 步，完整与联合仅改变盲读回传。显式消去仅作诊断。逐种子同初值同批次。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "人工内点盲读在一个种子近处 128 组全对，移远仅 1 组，另一种子未复现。40 根短窗四价可全达标，但仍出现 976 个假峰谷，至少 846 个发生在含相邻平价处。",
+      "remaining": "结果依赖关系构造、位置与种子。未检验真实语义或 512 根正式训练。事后算术不参与判定。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "只用人工价格和相同底稿移位的四联样本各 128 组。普通游走两种长度各 64 窗。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "13 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "cd8269df417f26f3cfa311f339f6b63a20af6b60",
+    "release": {
+      "path": "experiments/20261223_context_detail_v1/release.json",
+      "sha256": "4e538eafb9f7b74fff2eab02852b30beb40a4b8b3bfa89d3c8e3fb8695df9072"
+    },
+    "scope": "只用价格训练，向量内部能否学会跨两段历史的交互，同时保留同价与真实例外",
+    "synthetic_updates": 18432,
+    "runs": 6,
+    "cpu_tests": 13,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/decision.json",
+      "sha256": "077d02194cd08929b8f769968d29170bbe7b8bbe7e7632d7d076d71030f2a1bf"
+    },
+    "summary": {
+      "launch": false,
+      "passes_mechanism": false,
+      "paired_families": 128,
+      "near_joint": [
+        0,
+        128
+      ],
+      "far_joint": [
+        0,
+        1
+      ],
+      "short_872_joint": {
+        "false": 976,
+        "tie_adjacent_false_at_least": 846
+      },
+      "math": {
+        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/math.md",
+        "sha256": "d9afc920776481cc6d6cb65fdb5937b5c3e057ffbc7574090e6255900acf6683"
+      },
+      "figure": {
+        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/explore.html",
+        "sha256": "94079a1439cc645e2b41b4fe68c45a24a3a4ef3e19feb56472717f0a27cd96bd"
+      },
+      "arithmetic": {
+        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/arithmetic.json",
+        "sha256": "adebe6e2295f661f476e5899c47fc9ac22876aa042d6706e2fb89ba4de1cdcfb"
+      },
+      "bound": {
+        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/tie_bound.json",
+        "sha256": "fad3efb99ea1c641e352a99a07659b2926f32b07ba5bb5a4d68e2ec48c75ea45"
+      }
+    }
+  },
+  "conclusion": "人工内点盲读在一个种子近处 128 组全对，移远仅 1 组，另一种子未复现。40 根短窗四价可全达标，但仍出现 976 个假峰谷，至少 846 个发生在含相邻平价处。",
+  "decision_impact": "保留单行及历史必要性检查，恢复同价共同映射要求，关闭本次相加和盲读配方。不启动原 96G 训练。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/871-full.json",
+      "sha256": "4da763b90c3360a1e2577293ffbb9069557c47d21672fa3e28ce58cbaa7d1166"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/871-joint.json",
+      "sha256": "dd6b99f3f32ecb99f885ee839b858857f547e47b78bb5801e2e7159cbef4f92a"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/871-separate.json",
+      "sha256": "e496b274fece377a55e22a3c262ad85c93ec2b9c1a691c0462ce7f4da3e71e05"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/872-full.json",
+      "sha256": "b1816450b7d724255d51849ba5d9380c8da83cc91e1e865d2fb444e0526576e0"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/872-joint.json",
+      "sha256": "cb5afd91a9a3246c474b7dfd0ad7d1f91fca43c7c1d17c1d5cb1bf969c7bea4c"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/872-separate.json",
+      "sha256": "da165b594cde68a8d76e20e41147d9d78007c636b2e939e4e9f42430f8176a8e"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/arithmetic.json",
+      "sha256": "adebe6e2295f661f476e5899c47fc9ac22876aa042d6706e2fb89ba4de1cdcfb"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/decision.json",
+      "sha256": "077d02194cd08929b8f769968d29170bbe7b8bbe7e7632d7d076d71030f2a1bf"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/explore.html",
+      "sha256": "94079a1439cc645e2b41b4fe68c45a24a3a4ef3e19feb56472717f0a27cd96bd"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/math.md",
+      "sha256": "d9afc920776481cc6d6cb65fdb5937b5c3e057ffbc7574090e6255900acf6683"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
+      "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
+    },
+    {
+      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/tie_bound.json",
+      "sha256": "fad3efb99ea1c641e352a99a07659b2926f32b07ba5bb5a4d68e2ec48c75ea45"
+    }
+  ]
+}
