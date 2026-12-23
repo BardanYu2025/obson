@@ -1,0 +1,84 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_attention_write_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261223_window_contract_v1",
+    "release": {
+      "path": "experiments/20261223_window_contract_v1/release.json",
+      "sha256": "6916445cda58a515ed4c15e4b9337cd3c8dc07d750d98fa0c8e828efab9ed479"
+    },
+    "commit": "d61a2d8ddee84f78655f1a917d9801c1688d9b1c",
+    "copied": [
+      {
+        "path": "experiments/20261223_window_contract_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_window_contract_v1/src/witness.py",
+        "sha256": "8e7c6f6e98b3c52b7cfd5308596ed1ce919fd54d632755f0c790bf5e7c137ad5"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+        "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+      },
+      {
+        "path": "docs/babel/KLINE_FIXED_STATE.md",
+        "sha256": "7bddf5e50aeecc44fa52e325da7b309e6bcff4f1d9677e1530615d79c8f1abec"
+      },
+      {
+        "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
+        "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
+      }
+    ],
+    "changes": "New two-sided terminal attention algebra. Same synthetic path, position frame and four-price conversion as in window_contract. No market, updates, trained models or stored weights."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/frame.py",
+    "src/identity.py",
+    "src/interaction.py",
+    "src/panels.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json"
+  ]
+}
