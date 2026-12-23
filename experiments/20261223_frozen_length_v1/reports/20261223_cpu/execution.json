@@ -1,0 +1,195 @@
+{
+  "event_id": "20261223_frozen_length_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_frozen_length_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "能否只改变报长而恢复原来没显示的价格。",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "复现同一人工权重，冻结编码与全部候选报价，仅原 321 个报长参数重新拟合。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "四个父模型各原样复现 5120 步，随后报长各 4096 步，使用原训练前缀。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "冻结报价后的定位证实，部分细报价行情已能读回，报长仍截断历史。原压力面板一组平价缺失 18.41%，超过 15%，当前配方结案。",
+      "remaining": "无真实支持度、长窗分布、时间块对照或语义结论。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "原人工面板加未见人工面板，两种相对精度，真实权重执行为零。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "3 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "84c0d836440b379290a1137452dd2ea1353c8cd8",
+    "release": {
+      "path": "experiments/20261223_frozen_length_v1/release.json",
+      "sha256": "28cb022e3dbe4be018c07955161e9e735568aa03f70e057d3bd09e53f73d4977"
+    },
+    "scope": "固定每个报价后的报长定位",
+    "synthetic_updates": 36864,
+    "runs": 4,
+    "cpu_tests": 3,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/decision.json",
+      "sha256": "8d0d8e1aaf0ce2ab5edcc2e3d058209e0060eb76265ca66480ab9dc796e7f006"
+    },
+    "summary": {
+      "worth_price_diagnostic": false,
+      "price_digest_unchanged": true,
+      "parent_model_count": 4,
+      "stats": {
+        "872-Q": {
+          "bridge": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 0.98028564453125,
+            "all512": 58
+          },
+          "bridge_tiny": {
+            "before": 0.84375,
+            "after": 0.9375,
+            "joint": 0.9375,
+            "all512": 60
+          },
+          "fresh": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 0.964691162109375,
+            "all512": 60
+          },
+          "fresh_tiny": {
+            "before": 0.859375,
+            "after": 0.96875,
+            "joint": 0.96875,
+            "all512": 62
+          }
+        },
+        "871-G": {
+          "bridge": {
+            "before": 1.0,
+            "after": 1.0,
+            "joint": 1.0,
+            "all512": 64
+          },
+          "bridge_tiny": {
+            "before": 0.765625,
+            "after": 0.90625,
+            "joint": 0.90625,
+            "all512": 58
+          },
+          "fresh": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 1.0,
+            "all512": 64
+          },
+          "fresh_tiny": {
+            "before": 0.765625,
+            "after": 0.9375,
+            "joint": 0.9375,
+            "all512": 60
+          }
+        },
+        "871-Q": {
+          "bridge": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 1.0,
+            "all512": 64
+          },
+          "bridge_tiny": {
+            "before": 0.75,
+            "after": 0.921875,
+            "joint": 0.921875,
+            "all512": 59
+          },
+          "fresh": {
+            "before": 1.0,
+            "after": 1.0,
+            "joint": 0.99957275390625,
+            "all512": 63
+          },
+          "fresh_tiny": {
+            "before": 0.796875,
+            "after": 0.953125,
+            "joint": 0.953125,
+            "all512": 61
+          }
+        },
+        "872-G": {
+          "bridge": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 0.971435546875,
+            "all512": 57
+          },
+          "bridge_tiny": {
+            "before": 0.890625,
+            "after": 0.9375,
+            "joint": 0.9375,
+            "all512": 60
+          },
+          "fresh": {
+            "before": 0.984375,
+            "after": 1.0,
+            "joint": 0.962493896484375,
+            "all512": 57
+          },
+          "fresh_tiny": {
+            "before": 0.890625,
+            "after": 0.953125,
+            "joint": 0.953125,
+            "all512": 61
+          }
+        }
+      }
+    }
+  },
+  "conclusion": "冻结报价后的定位证实，部分细报价行情已能读回，报长仍截断历史。原压力面板一组平价缺失 18.41%，超过 15%，当前配方结案。",
+  "decision_impact": "不启动原 96G 方案。保留同价共享和独立读回证据。若重新立项，先区分长度应由网络学习还是可由存储结构确定。未改变现行标准。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/871-G.json",
+      "sha256": "e2e52bbcb158c7c2c8ed3c5d22a2ee4618c0130e89ae826bcd3a6bb11a3e1c98"
+    },
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/871-Q.json",
+      "sha256": "e6058ac88ab9be4210f6786abd01d9bc3b80afeb947cb39a17f1f1c01418d612"
+    },
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/872-G.json",
+      "sha256": "6b5687efc99e5d5c4328420fe428c117b69f442d5554c51ae97d5f179ea37604"
+    },
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/872-Q.json",
+      "sha256": "edc4a43f096daaedf4ba41f7716deccb8264a9b3c68db8c79692f0d1f9a7e92c"
+    },
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/decision.json",
+      "sha256": "8d0d8e1aaf0ce2ab5edcc2e3d058209e0060eb76265ca66480ab9dc796e7f006"
+    },
+    {
+      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
+      "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "event_id": "20261223_stable_history_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_stable_history_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "位置更新与注意力各自如何影响长窗读价。",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "同一位置初始化交叉开关矩阵更新和注意力。额外冻结门槛只作用于读出。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "两种子四组各 5120 步，每个收盘询问十次，每次两个人工窗。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "F 合并后 31.59% / 99.83%，P 两次通过，但细档压力下首种子 P 一档召回为零。",
+      "remaining": "无稳定主效应，逐根组不可补选。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "网络只用独立人工数据。另从 39681 个真实训练窗做算术，21.55% 相邻同价。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "8 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "cc7ae5d5dc1e8de9d96b1660bc6c3c8af5c1ea00",
+    "release": {
+      "path": "experiments/20261223_stable_history_v1/release.json",
+      "sha256": "1e4876b1ca0b6a7bbbba4d0d2ec43986074009baeac4e8a2867a057df674dd6d"
+    },
+    "scope": "固定时间位置与平价读取的交叉定位",
+    "synthetic_updates": 40960,
+    "runs": 8,
+    "cpu_tests": 8,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/decision.json",
+      "sha256": "e9ee021064a79ba6a0b001e3a1fa53414ff5fc159c628c61d7a0e4723ba92d39"
+    },
+    "summary": {
+      "decision": false,
+      "arithmetic": {
+        "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/market.json",
+        "sha256": "da50db53f5ed2d1406ca915458f1f66e6f10d1a37f7efc4cded39cae4a579241"
+      }
+    }
+  },
+  "conclusion": "主组不稳定，关闭该时间配方和固定基点的平价合并。",
+  "decision_impact": "独立检验同一前缀内同价共享函数的假设，不复用原面板或原门槛。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/663-F.json",
+      "sha256": "791fd69870401795f96190644f780edf9cf5297460c46ed8fd3d2eb6770f510d"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/663-J.json",
+      "sha256": "6c8ac1b2cf788d383ee1509476e62890ded86b6d5d547fdff5949bc83d9a6f70"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/663-M.json",
+      "sha256": "7e77bf8c97ec84a7142aaabffd23682df325f5349797431a6cdc4bb0df6faa7b"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/663-P.json",
+      "sha256": "fe04572806fdf1dda552491382fed12cb4ddb00cb5b35c790ecea4345d1b0ba7"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/664-F.json",
+      "sha256": "706a4bca30ef55edfc257c0fee9694e6d770eb7316a3494c3d056d61c745b757"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/664-J.json",
+      "sha256": "b52082bf6316ecfe797cda261d4870103eae9b2e6a3303854a892a1e19c73a48"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/664-M.json",
+      "sha256": "ac285c07f4c21d17dd6f595846f78b67168485fb593e36b95fd2c0b677642984"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/664-P.json",
+      "sha256": "c14c7844828ec04f96c449e9ab2f39725fc3709120c48a938065f04dd03ada44"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/curves.html",
+      "sha256": "b045872295b249083b3e27f46b867b2f6995b83e6b527b2dd285c8847171abb7"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/decision.json",
+      "sha256": "e9ee021064a79ba6a0b001e3a1fa53414ff5fc159c628c61d7a0e4723ba92d39"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/market.json",
+      "sha256": "da50db53f5ed2d1406ca915458f1f66e6f10d1a37f7efc4cded39cae4a579241"
+    },
+    {
+      "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/review.md",
+      "sha256": "5a3bcc4477f825904d90a1b375548274bf35cd2360d310165540dd7e35c28b5a"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "event_id": "20261223_shared_quote_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_shared_quote_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "所有价格共用同一个报价函数，能否避免同价分叉。",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "G 共享全局背景，L 逐位置背景，Q 无条件。比较同价和异价。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "两个种子各三组，5120 次更新。宽 32，每前缀 4096 维，仍是显式价格位置。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "G 普通窗全段四价 100% / 95.58%，细档报长 76.56% / 89.06%。报对长度后没有打破任何平价。",
+      "remaining": "未过原判。不能把已读取样本的正确率当作整体成绩。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "纯人工，普通和细档为相同价格轨迹的变换。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "7 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "730d7153fa9d9a5cfd7a2097dcbf00a9201d810b",
+    "release": {
+      "path": "experiments/20261223_shared_quote_v1/release.json",
+      "sha256": "6c5fa3e6edec2d481ea97c9143915e7997e87e9d3192ae243a04d89e6204c105"
+    },
+    "scope": "同价共享函数的跨幅度检验",
+    "synthetic_updates": 30720,
+    "runs": 6,
+    "cpu_tests": 7,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/decision.json",
+      "sha256": "66d505ca8521ac5c6b2096ca948783062cc2047cd15a82178664ab645ffee3a8"
+    },
+    "summary": {
+      "decision": false,
+      "strict_shared_quote": true,
+      "unknown_unread_prices": true
+    }
+  },
+  "conclusion": "共享函数保留同价，细档时原报长头漏掉部分历史。",
+  "decision_impact": "只允许一次冻结定位，保留原判。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/871-G.json",
+      "sha256": "d6c2ebcd400f6b8c59205b3372e21072f50fcc1bc277e53e6b5dc882b817ea0c"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/871-L.json",
+      "sha256": "da8d0a5d005d15660d4de326b05731fb2c7469af40bfc4bcd6545f56f53f4a9a"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/871-Q.json",
+      "sha256": "254620df36de9dfeee2b675be9bd3bf4dabf1c381fb4b01f5827cec73d4e953b"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/872-G.json",
+      "sha256": "5b3ae7bfecfe28356a1ffef50bc6a4f4a8f0eef441cb467611d803e0367a250a"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/872-L.json",
+      "sha256": "02d85df27b256aa35dcbcff425d8e062d4afb2936e630b3c10dad403c5920149"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/872-Q.json",
+      "sha256": "0d89fd9df33067ee49190ae3bb7540bb26fd42d73a9447aeacd2e0668cf57206"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/curves.html",
+      "sha256": "43b6bfe73732a910ab9f78d6f8b47b544c28bc295f98bb7aad59f922b685780e"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/decision.json",
+      "sha256": "66d505ca8521ac5c6b2096ca948783062cc2047cd15a82178664ab645ffee3a8"
+    },
+    {
+      "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/review.md",
+      "sha256": "4ecb04ca9b622baed5a3313de8d77bfe8fd99dcbe710787c9de98ee8e75f94ca"
+    }
+  ]
+}

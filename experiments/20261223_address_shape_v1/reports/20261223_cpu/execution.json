@@ -1,0 +1,136 @@
+{
+  "event_id": "20261223_address_shape_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_address_shape_v1",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "误差分解和历史地址能否分别解释读价失败。",
+      "remaining": "只决定价格验证依据，语义和真实成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "双种子 32 根写读对准、独立和纯逐根对照。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "每种子六组 4096 步，另两组 512 根 2048 步，旧基线六个监测点权重完全复现。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "短窗 J 全段 99.79% / 99.96%，长窗 J 0.52% / 1.56%，两个种子未过。",
+      "remaining": "长窗对照合并两个变量，不能分开解释。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "纯人工，短窗复用同一诊断基准，长窗另取。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "11 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "e251dd21b7fbafd5c743dd83f6d80e781ade22b1",
+    "release": {
+      "path": "experiments/20261223_address_shape_v1/release.json",
+      "sha256": "2fab277f71ce8bcf454711cb2fb1519cbfcec42a828ebcb0aca63532eaadcd95"
+    },
+    "scope": "读写对准能否保住四价与单根影线",
+    "synthetic_updates": 57344,
+    "runs": 16,
+    "cpu_tests": 11,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/decision.json",
+      "sha256": "5933b4407ede48c20eb85fd11fa1500951e26602c3ff363c661d5ec7a88bfdf1"
+    },
+    "summary": {
+      "decision": false,
+      "protected": false
+    }
+  },
+  "conclusion": "短窗能读对，长窗主组失败。分解损失解释不了主要差异。",
+  "decision_impact": "不启动，限一次分离时间位置与注意力的交叉定位。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-B.json",
+      "sha256": "4c13a915d94cba4e2e3d9fa5820c366843cb813b9a3de8ee9cd14ed6c0086f62"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-J.json",
+      "sha256": "6d068ede49df4b6f454bb02faae3e8b79d0dad7f767c15862ddafecacf2807f7"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-P.json",
+      "sha256": "d49bfadd528a044baeffcb9615a1745c33a38731441f6e9b457d88e771fc5509"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-R.json",
+      "sha256": "0d46d18e6aa4847faa752b4c8211bb868a183370179b2a79e3c113bf308ffd38"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-S.json",
+      "sha256": "a559cef1a111c4b3afda0ad8f916f9983de683acded8cfc2c431f9a74b3e08c1"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/381-U.json",
+      "sha256": "d5c82d23ef2f5522e85b528ba5890ad8cf56c4d757d2f66ea7a6d4f45f0d28ab"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-B.json",
+      "sha256": "532e73cbbd1f6ad571b25e14d08804fda582cb6ee706d108b0dee8f2374f2709"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-J.json",
+      "sha256": "76410f0db6b7df3ad20f6e21fd7db600e7bc9433fd94fede91b0b1e798aaae0a"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-P.json",
+      "sha256": "a4148087abc752872d3fd9993afe2494e49f30e0d24f4433d1019fabf5a2e405"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-R.json",
+      "sha256": "b21ceaedee211d3d79cb1132076298aefc898ada6ddfda0a8225ac349295bf10"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-S.json",
+      "sha256": "8749c88c50d6840d66bde6fe96997b6b44d849374b413ea518e15acf8c565183"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/382-U.json",
+      "sha256": "4516a2b42fab0fad7c9805e24ad34d4c520e5f9e83b740a5a1654cfc47ed8eee"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/decision.json",
+      "sha256": "5933b4407ede48c20eb85fd11fa1500951e26602c3ff363c661d5ec7a88bfdf1"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/long-381-J.json",
+      "sha256": "7410c671352b0080b5851d5355a1c11e839b9a93e71765674dd5a73557addc7e"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/long-381-P.json",
+      "sha256": "cc679058d11e087ec62ae262a67f102c6283cc20f4e3babd9fd2345c69d51795"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/long-382-J.json",
+      "sha256": "16eb225af183aec00845d3209d8f56a4e276329add31dc0bd11e320b5aa6fc2e"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/long-382-P.json",
+      "sha256": "8ce0b1d218d032992a4f8787f25ca5b7fac98dba47cfb1c229c749c77819db56"
+    },
+    {
+      "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/review.md",
+      "sha256": "f722e019187faa631cb791e188021425eb89e74bee6b5214372adc6e4ead61f3"
+    }
+  ]
+}
