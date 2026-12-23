@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_long_window_readiness_v2",
+  "current_iteration": "20261224_price_geometry_gpu_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,11 +851,11 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
+  "current_iteration_scope": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
   "current_work_mode": {
-    "mode": "design_ready_no_real_launch",
-    "training_code": null,
-    "formal_training_code": false,
+    "mode": "released_awaiting_user_preflight",
+    "training_code": "experiments/20261224_price_geometry_gpu_v1",
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
@@ -863,10 +863,14 @@
     "artificial_only": false,
     "market_arithmetic_only": true
   },
-  "active_phase": "design_ready_no_real_launch",
-  "active_order": [],
+  "active_phase": "released_awaiting_user_preflight",
+  "active_order": [
+    "user_cuda_preflight",
+    "user_review_estimate_and_launch",
+    "two_seed_development_review"
+  ],
   "active_training_budget": {
-    "status": "paused_no_training",
+    "status": "released_awaiting_user_preflight",
     "automatic_runs": 0,
     "limit_hours": null,
     "previous_unrun": {
@@ -874,10 +878,17 @@
       "steps_per_run": 39681,
       "total_updates": 158724,
       "limit_hours": null
-    }
+    },
+    "seeds": [
+      873,
+      874
+    ],
+    "epochs": 8,
+    "steps_per_seed": 17661,
+    "total_updates": 35322
   },
   "next_after_active": {
-    "action": "结束人工短窗推演，建议一次真实长窗双种子验证。逐价学习和末层关系训练隔离，比较同一主干的直接内容、初始变换、学习变换。未发布正式训练入口，用户未启动 GPU，旧配方保持暂停。",
+    "action": "独立发布正式代码和离线包。由用户在 96 GB 单卡上预检，核对计划和时间后自行启动。主问题限 1 分钟，5 和 15 分钟只作迁移描述。没有自动续训、模型晋升或最终留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -972,7 +983,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "逐价训练能记住多远，容许对同一份内容进行可撤销的非线性变换后，未训练的极值先后和背景反转能否更好地直接读取？",
+    "research_question_if_reopened": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1001,21 +1012,22 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261221_active_history_gpu_v1/reports/20261221_development_78034fbc/review.md"
+    "review_companion": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md"
   },
   "current_task_ids": [
     "F01",
     "F02",
+    "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_long_window_readiness_v2",
-    "status": "design_ready_no_real_launch",
-    "prior_experiment": "experiments/20261223_order_resolution_v1",
+    "current_experiment": "experiments/20261224_price_geometry_gpu_v1",
+    "status": "released_awaiting_user_preflight",
+    "prior_experiment": "experiments/20261223_long_window_readiness_v2",
     "prior_review": {
-      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
-      "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
+      "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1193,6 +1205,10 @@
       "20261223_long_window_readiness_v2": {
         "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
         "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
+      },
+      "20261224_price_geometry_gpu_v1": {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+        "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
       }
     },
     "training_review": {
@@ -1304,6 +1320,14 @@
     "long_window_readiness_review": {
       "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
       "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
+    },
+    "price_geometry_gpu_review": {
+      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+      "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
+    },
+    "operator_guide": {
+      "path": "docs/babel/PRICE_GEOMETRY_AUTODL.md",
+      "sha256": "c36148089590b106c0b2e850188fcac9dab8d26fc14ef3b25953337df05e98e0"
     }
   },
   "document_policy": {
@@ -2389,176 +2413,139 @@
       "status": "design_ready_no_real_launch",
       "review": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
       "implementation": "experiments/20261223_long_window_readiness_v2"
+    },
+    {
+      "stage": 148,
+      "deliverable": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
+      "status": "released_awaiting_user_preflight",
+      "review": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+      "implementation": "experiments/20261224_price_geometry_gpu_v1"
     }
   ],
   "execution_gates": {
-    "implementation": false,
-    "preflight": false,
+    "implementation": true,
+    "preflight": true,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "new_evidence_independent_of_closed_recipe",
-      "separate_frozen_gpu_release",
       "verified_preflight",
       "user_AutoDL_CUDA_only"
     ]
   },
   "current_plan": {
-    "status": "design_ready_no_real_launch",
-    "roadmap_anchor": "long-window-readiness",
-    "formal_implementation": false,
-    "preflight_allowed": false,
+    "status": "released_awaiting_user_preflight",
+    "roadmap_anchor": "price-geometry-gpu",
+    "formal_implementation": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "结束人工短窗推演，建议一次真实长窗双种子验证。逐价学习和末层关系训练隔离，比较同一主干的直接内容、初始变换、学习变换。未发布正式训练入口，用户未启动 GPU，旧配方保持暂停。",
-    "implementation": "experiments/20261223_long_window_readiness_v2",
-    "execution": "market_arithmetic_and_synthetic_shapes",
-    "operator": "local_arithmetic_and_synthetic_only",
-    "conclusion": "1 分钟主问题通过事前数据和人工通路资格。开发区只看前半段净涨跌就能猜对 89.04% 的极值顺序，四格等权后仅 50%。5 和 15 分钟校准不够，不能合并认定。",
+    "decision": "独立发布正式代码和离线包。由用户在 96 GB 单卡上预检，核对计划和时间后自行启动。主问题限 1 分钟，5 和 15 分钟只作迁移描述。没有自动续训、模型晋升或最终留出。",
+    "implementation": "experiments/20261224_price_geometry_gpu_v1",
+    "execution": "user_AutoDL_CUDA_only",
+    "operator": "docs/babel/PRICE_GEOMETRY_AUTODL.md",
+    "conclusion": "两种子分别共用一套价格网络，同时比较直接内容、初始冻结变换和学习变换。人工输入的纯价格对照与同一步关系训练有相同的价格参数和 AdamW 状态。离线包复验通过，CUDA 实测和真实效果未知。",
     "verified_facts": {
-      "release_commit": "c31b613893a71fb8b9d055f2b918c8a24ab860d3",
+      "commit": "50060a9e1c57fff5c36f5b022f43a87479b83e54",
       "release": {
-        "path": "experiments/20261223_long_window_readiness_v2/release.json",
-        "sha256": "7eb0ca47546b4bedd3479e484a05ee8d44f16fb39f0941cb13f0499975d38b17"
+        "path": "experiments/20261224_price_geometry_gpu_v1/release.json",
+        "sha256": "36967e317853bb6728490f389c2200fd4bb9e6f79e755545016035a60b27f094"
       },
-      "scope": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
-      "synthetic_updates": 0,
-      "runs": 0,
-      "real_runs": 0,
-      "cpu_tests": 4,
-      "real_weight_updates": 0,
-      "real_network_execution": false,
-      "cuda": false,
-      "decision": {
-        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/decision.json",
-        "sha256": "7a186c21d4b08636a53a820911df69a9db121a1a8a825ebb5781b9311da8ec99"
+      "files": 45,
+      "code_package": {
+        "name": "babel-price-geometry-v1.tar.gz",
+        "bytes": 277104,
+        "sha256": "0f03796ed6f0badea7c0c918a9ef6a2cdc37f2877077b0e9e6c4917fe1a63243"
       },
-      "execution": {
-        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/execution.json",
-        "sha256": "7ea67ad9c259dd4982d14039b6cb50db660eae9d51d9fd4be8b78792fa02670b"
+      "private_inputs": {
+        "name": "babel-history-inputs.tar.gz",
+        "bytes": 309367688,
+        "sha256": "7d2e66d151690c288acd5b2dadbbb0b9c4f040c46d9327f11e3651dc15676364"
       },
-      "interrupted": {
-        "path": "experiments/20261223_long_window_readiness_v1/reports/20261223_cpu/execution.json",
-        "sha256": "2be873f0a6790ad4c5660adeed26e72a81d606346b115ae053f4e4775dda2075"
+      "ticks": 974,
+      "study_orders": "b41ba2c243264e71f86e9d44d55cdf5bf4b39c052515a389e77e1f3fa108d36f",
+      "seeds": [
+        873,
+        874
+      ],
+      "epochs": 8,
+      "steps_per_seed": 17661,
+      "parameter_counts": {
+        "price": 8674308,
+        "change": 2096128,
+        "each_head": 515970
       },
-      "summary": {
-        "qualification": {
-          "shape": true,
-          "linear_component": true,
-          "fp32": true,
-          "primary": true
-        },
-        "support": {
-          "1": {
-            "calibration": true,
-            "development": true,
-            "supervision": true
-          },
-          "5": {
-            "calibration": false,
-            "development": true,
-            "supervision": true
-          },
-          "15": {
-            "calibration": false,
-            "development": false,
-            "supervision": true
-          }
-        },
-        "training_budget_proposed": {
-          "full": 454196,
-          "cold": 1474000,
-          "valid": 276056440,
-          "padded": 289280477,
-          "at_least_16": 812234,
-          "price_targets": 1102297564,
-          "first_64_of_full": 115819980,
-          "steps": 17661
-        },
-        "test_cells": [
-          713,
-          6257,
-          6304,
-          833
-        ],
-        "direction_only": 0.8904090168001701,
-        "linear_component": {
-          "rows": 4094,
-          "cols": 2047,
-          "min": 0.115208861377303,
-          "max": 1.019236570957467,
-          "rank": 2047
-        },
-        "proposal": {
-          "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/protocol.md",
-          "sha256": "ce25652e1b2f0724a36168385338ba55ab7caee2f640443ddb546816b3b1a770"
-        }
-      }
+      "primary_windows": 14110,
+      "matched_panel": 648,
+      "artificial_tests_passed": 11,
+      "offline_artificial_tests_passed": 11,
+      "cuda_preflight": null,
+      "formal_training": false,
+      "holdout": false
     },
     "review": {
       "purpose": {
-        "status": "closed",
-        "evidence": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
-        "remaining": "仅决定是否值得做真实验证。"
+        "status": "scoped",
+        "evidence": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
+        "remaining": "新题迁移不能替代真实价格验收，不能据此宣称通用语义。"
       },
       "architecture": {
-        "status": "bounded",
-        "evidence": "人工输入六种长度通过，线性写入成分满列秩 2047。",
-        "remaining": "整体编解码能力及训练后数值待查。"
+        "status": "reviewed",
+        "evidence": "一份 4096 维 FP32 状态含长度、首开和 4094 个内容数。恢复时可移除价格编码器。",
+        "remaining": "真实长窗的历史细节、首开舍入及变换漂移待核。"
       },
       "training": {
-        "status": "no_fitting",
-        "evidence": "人工辅助通路梯度隔离。拟每种子 8 轮、17661 步。",
-        "remaining": "没有更新任何权重，正式目标和混长实现未执行。"
+        "status": "reviewed",
+        "evidence": "关系读取停止价格梯度。三套头同初始化，固定和学习变换同起点，五个优化器分开裁剪。",
+        "remaining": "待真实 CUDA 梯度、微批与恢复预检。"
       },
       "validation": {
-        "status": "eligibility_only",
-        "evidence": "1 分钟主问题通过事前数据和人工通路资格。开发区只看前半段净涨跌就能猜对 89.04% 的极值顺序，四格等权后仅 50%。5 和 15 分钟校准不够，不能合并认定。",
-        "remaining": "样本支持不保证统计功效，人工反转未作为真实成绩。"
+        "status": "preregistered",
+        "evidence": "末步双种子逐个判断，四格等权，28 日块配对重抽，反例与逐价保护独立判定。",
+        "remaining": "没有使用真实开发成绩，未判定方法。"
       },
       "data": {
-        "status": "checked",
-        "evidence": "39 个研究品种重算长短段。36026370 个长段栏与缓存时刻四价相同。",
-        "remaining": "最终区未选样，档位静态信息不覆盖全历史。"
+        "status": "verified_arithmetic",
+        "evidence": "从原始行情与配套私有包得到相同输入文件，两种子八轮的顺序、档位和原 648 窗核对一致。",
+        "remaining": "AutoDL 重新核验输入身份。"
       },
       "engineering": {
-        "status": "checked",
-        "evidence": "初版参数统计中断，独立修订版本 4 项测试通过，配置一致。",
-        "remaining": "正式训练、CUDA 预检、净进程复原和离机验收均未进行。"
+        "status": "local_pass",
+        "evidence": "本地 11 项人工测试通过。已推送版本的独立解压件重测通过。",
+        "remaining": "待用户 CUDA 预检、完整包恢复及离机回执。"
       }
     }
   },
   "review": {
     "purpose": {
       "status": "scoped",
-      "evidence": "一分钟逐根独立读价，远端、影线和转折能否同时保留",
-      "remaining": "不对原生语义和预测作结论。"
+      "evidence": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
+      "remaining": "新题迁移不能替代真实价格验收，不能据此宣称通用语义。"
     },
     "architecture": {
-      "status": "implementation_checked",
-      "evidence": "时间价格旋转、路径注意力、4096 维单行写入与独立读端。首开由模长保存。",
-      "remaining": "仅合成输入通过，无损与压缩均未声称。"
+      "status": "reviewed",
+      "evidence": "一份 4096 维 FP32 状态含长度、首开和 4094 个内容数。恢复时可移除价格编码器。",
+      "remaining": "真实长窗的历史细节、首开舍入及变换漂移待核。"
     },
     "training": {
-      "status": "synthetic_verified",
-      "evidence": "4 个母窗全前缀，四价和同次解码相邻收盘差，长度项按共享编码梯度校准。",
-      "remaining": "正式训练须实测锁定共同预算。"
+      "status": "reviewed",
+      "evidence": "关系读取停止价格梯度。三套头同初始化，固定和学习变换同起点，五个优化器分开裁剪。",
+      "remaining": "待真实 CUDA 梯度、微批与恢复预检。"
     },
     "validation": {
-      "status": "diagnostic_only",
-      "evidence": "九视角，逐距离、逐位置改一档、原位跨时、峰谷倒置、平价误报和错长。",
-      "remaining": "未测真实模型。"
+      "status": "preregistered",
+      "evidence": "末步双种子逐个判断，四格等权，28 日块配对重抽，反例与逐价保护独立判定。",
+      "remaining": "没有使用真实开发成绩，未判定方法。"
     },
     "data": {
-      "status": "arithmetic_verified",
-      "evidence": "一分钟月份合约。开发 27 块、39 个品种、648 窗。",
-      "remaining": "静态档位不证明历史制度。"
+      "status": "verified_arithmetic",
+      "evidence": "从原始行情与配套私有包得到相同输入文件，两种子八轮的顺序、档位和原 648 窗核对一致。",
+      "remaining": "AutoDL 重新核验输入身份。"
     },
     "engineering": {
-      "status": "published",
-      "evidence": "隔离目录、清单、推送、离线回读、12 项合成测试。",
-      "remaining": "待 CUDA 对照和完整资产离机校验。"
+      "status": "local_pass",
+      "evidence": "本地 11 项人工测试通过。已推送版本的独立解压件重测通过。",
+      "remaining": "待用户 CUDA 预检、完整包恢复及离机回执。"
     }
   },
   "design_rationale": {
