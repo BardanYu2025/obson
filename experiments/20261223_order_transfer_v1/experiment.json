@@ -1,0 +1,95 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_order_transfer_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 18432,
+  "predecessor": {
+    "parent": "experiments/20261223_context_detail_v1",
+    "release": {
+      "path": "experiments/20261223_context_detail_v1/release.json",
+      "sha256": "4e538eafb9f7b74fff2eab02852b30beb40a4b8b3bfa89d3c8e3fb8695df9072"
+    },
+    "commit": "cd8269df417f26f3cfa311f339f6b63a20af6b60",
+    "copied": [
+      {
+        "path": "experiments/20261223_context_detail_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/base.py",
+        "sha256": "f438ce4c52b07c1277a120a03dfbb52a17d2acb4767e939405a6e3422122fda9"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/model.py",
+        "sha256": "cbb6e81731541f748ed908877fd3fc8ad7f00a34152d1176676229f4877010fe"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/paths.py",
+        "sha256": "9c4c181a84f5740fb1be8bebe7321c2cbf9a495943aee579f619e92ce818d94e"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/src/audit.py",
+        "sha256": "436269a4228fbfa8dacc1b1efd2e184189641aea2fa03b94c5514721c0462285"
+      },
+      {
+        "path": "experiments/20261223_context_detail_v1/tests/test_contract.py",
+        "sha256": "e831046f5bb41c0aaef9a54ed4875f35ea06b62a224a93fb73394075056ac30e"
+      },
+      {
+        "path": "experiments/20261223_stable_history_v1/src/market.py",
+        "sha256": "d2f10d6be4d31e6d5bef97ed555dbeccbe657b89bf3cd88827aa9257bbd7e751"
+      },
+      {
+        "path": "experiments/20261223_stable_history_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      }
+    ],
+    "changes": "Same synthetic budget, AdamW inputs and scoring fundamentals. New shared price chart, overlapping local paths, long-phase control and matched arithmetic only. New evaluation seeds and harder tests."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/base.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/model.py",
+    "src/paths.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/binding.json"
+  ]
+}
