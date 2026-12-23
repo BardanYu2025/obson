@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K 线 · 一次收盘，一份记忆</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152d35;font:16px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1020px;margin:auto;padding:42px 22px}h1{font-size:clamp(29px,5vw,48px);line-height:1.25;letter-spacing:-1px;margin:.4em 0}h2{font-size:22px;line-height:1.4;margin:0 0 12px}p{margin:.5em 0}header{margin:0 0 28px}small{color:#476269;font-size:14px}section{margin-bottom:18px;padding:26px;border-radius:18px;background:#fff;border:1px solid #dedfd7}.line,.chain,.control,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.line{justify-content:space-between}.chain{margin:20px 0;align-items:stretch}.chain div{flex:1;min-width:132px;background:#f0f3f1;padding:15px;border-radius:12px}.chain b,.chain small{display:block}.chain div.em{color:white;background:#136954}.em small{color:#d9f6ec}.legend{font-size:14px;gap:20px}.track{display:flex;height:27px;overflow:hidden;border-radius:5px;background:#d9ded9;margin-top:7px}.track i{transition:width .12s}.muted{background:#d9ded9}.seen{background:#228366}.old{background:#bd551d}.first{background:#3875b2}.second{background:#c68432}.control{margin:18px 0}input{width:100%;accent-color:#136954}button{padding:7px 14px;border:1px solid #b8cac6;background:white;cursor:pointer;border-radius:20px;color:#25433c;font:inherit;font-size:14px}button[aria-pressed=true]{background:#154c46;color:white;border-color:#154c46}.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#136954}strong{color:#136954}.mono,output{font-variant-numeric:tabular-nums}table{width:100%;text-align:left;border-collapse:collapse;font-size:15px;margin-top:14px}td,th{padding:9px 5px;border-bottom:1px solid #e4e7e4}a{color:#175f54}code{background:#eef4f1;padding:2px 5px}#msg{background:#f3f6f2;padding:14px;border-radius:9px}i{display:inline-block}.legend i{width:10px;height:10px;margin-right:5px;border-radius:2px}#data{margin:14px 0;font-size:15px}.bar{min-width:1px}@media(max-width:580px){section{padding:18px}main{padding:24px 12px}.chain div{min-width:45%}table{font-size:13px}.legend{gap:9px}}
+</style>
+<main>
+<header><span class="tag">BABEL　 /　 2026.12.23　 /　 数学复审</span><h1>一次收盘，一份记忆</h1><p>逐根保存可以保留。每次只用截至当时的行情，单独算出这一刻的向量。</p><small>下面展示接口、训练区计数与人工反例。没有在真实行情上运行模型。</small></header>
+<section>
+<div class="line"><h2>01　移动收盘时点</h2><output id="moment"></output></div>
+<div class="track" role="img" aria-label="以收盘时点为界的有效历史"><i id="old" class="old"></i><i id="seen" class="seen"></i></div>
+<input type="range" min="1" max="600" value="200" id="time" aria-label="第几根收盘">
+<div class="legend"><span><i class="old"></i>已移出</span><span><i class="seen"></i>本次可见</span><span><i class="muted"></i>未来不可见</span></div>
+<div class="control" id="moments"><button>1</button><button>200</button><button>512</button><button>513</button><button>600</button></div>
+<div class="chain">
+<div><small>① 相对四价</small><b id="inp"></b><small>各行保留价格幅度</small></div>
+<div><small>② 全窗交互</small><b id="ctx"></b><small>末根改变历史解释</small></div>
+<div class="em"><small>③ 仅保存此项</small><b>4096 个数</b><small>长度、首开、4094 个内容数</small></div>
+<div><small>④ 独立解码</small><b id="out"></b><small>解码器无原价缓存</small></div>
+</div><p id="range"></p><small>此图假设 600 根属于同一有效段。界面中的 d 是待定隐藏宽度。4096 个 FP32 占 16 KiB，满窗四价原表占 8 KiB。</small>
+</section>
+<section>
+<h2>02　短历史到底占多少</h2>
+<p>按真实月份合约训练区的每个合格收盘端点计数。切换周期，查看固定满窗会遗漏哪些端点。</p>
+<div class="control" id="periods"><button data-p="1">1 分钟</button><button data-p="5">5 分钟</button><button data-p="15">15 分钟</button></div>
+<div class="track"><i class="seen" id="full"></i><i class="first" id="cold"></i><i class="second" id="missing"></i></div>
+<div id="data" class="legend mono"></div><p id="tot"></p><small>后两部分合起来才是冷启动。短段只有原始计数，恢复这些样本需要回到分钟源数据。端点互相重叠，不能当成独立样本。</small>
+</section>
+<section>
+<h2>03　同样能还原，能否直接读出关系</h2>
+<p>在八根人工行情中，变动第四和第八根相对首开的收盘位置。把第六根藏起来，设它的相对收盘在同侧时为 +1，异侧时为 −1。这里用人为例子检验逻辑。</p>
+<div class="control" id="view"><button data-t="0">遮住第六根</button><button data-t="1">正常收盘输入</button></div>
+<table><thead><tr><th>第四、八根</th><th>正确答案</th><th>只在遮挡时交互</th><th>始终交互</th></tr></thead><tbody id="choices"></tbody></table>
+<p id="msg"></p><small>两套构造都能从正常输入精确读价。表中用同一个固定线性函数读背景，显示理论值。改变读法可能改变结果。该例不能证明模型已学会市场语义。</small>
+</section>
+<section><h2>04　价格差得极小，也可能多报峰谷</h2>
+<p>一条人工 512 根路径有 170 个严格峰谷。两套构造只把保存向量转成 FP32，仍都命中 170 个。可在其余 340 个位置上，又分别报出了 <b>81 和 95 个假转折</b>。</p>
+<p>96 对平价都被极小的浮点差拆开。真实报价、同价保持、峰谷命中和误报必须一起看。</p></section>
+<small><a href="review.md">完整复审</a>　 /　 <a href="math.md">数学推导</a>　 /　 <a href="market.json">覆盖数据</a>　 /　 <a href="witness.json">反例数据</a></small>
+</main>
+<script>
+const get=id=>document.getElementById(id),txt=(id,s)=>get(id).textContent=s,bar=(id,n)=>get(id).style.width=(100*n)+'%',btns=id=>Array.from(get(id).querySelectorAll('button')),mark=(b,on)=>b.setAttribute('aria-pressed',String(on));
+function draw(t){let n=Math.min(512,t),a=t-n+1;get('time').value=t;txt('moment','第 '+t+' 根收盘');bar('old',(a-1)/600);bar('seen',n/600);txt('inp',n+' × 4');txt('ctx',n+' × d');txt('out',n+' × 4');txt('range','本次保存第 '+a+' 至 '+t+' 根。'+(t<=512?'不足满窗时只处理已有的真实行情。':'第 '+(a-1)+' 根刚移出本窗，之前保存的向量保持原样。'));btns('moments').forEach(b=>mark(b,+b.textContent===t))}
+get('time').oninput=e=>draw(+e.target.value);btns('moments').forEach(b=>b.onclick=()=>draw(+b.textContent));draw(200);
+const pops={"1": {"native": 24016260, "full": 18931586, "starts_kept_in_cache": 2416519, "omitted_bars": 2668155, "omitted_runs": 113903, "fraction_full": 0.78828202226325}, "5": {"native": 4740612, "full": 2731087, "starts_kept_in_cache": 746571, "omitted_bars": 1262954, "omitted_runs": 41425, "fraction_full": 0.5761043088951384}, "15": {"native": 1558079, "full": 557639, "starts_kept_in_cache": 371497, "omitted_bars": 628943, "omitted_runs": 22005, "fraction_full": 0.3579016211629834}};
+function period(id){let p=pops[id],keys=['full','starts_kept_in_cache','omitted_bars'];let fmt=n=>n.toLocaleString('zh-CN');['full','cold','missing'].forEach((key,i)=>bar(key,p[keys[i]]/p.native));get('data').innerHTML=['满窗','长段开头','整段不足'].map((label,i)=>'<span><i class="'+['seen','first','second'][i]+'"></i>'+label+' '+fmt(p[keys[i]])+'</span>').join('');txt('tot','共 '+fmt(p.native)+' 个端点，只有 '+(p.fraction_full*100).toFixed(1)+'% 有完整的 512 根历史。');btns('periods').forEach(b=>mark(b,b.dataset.p===id))}
+btns('periods').forEach(b=>b.onclick=()=>period(b.dataset.p));period('1');
+function show(t){let format=n=>n>0?'+1':n<0?'−1':'0';get('choices').innerHTML=[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>'<tr><td>'+format(a)+'，'+format(b)+'</td><td>'+format(a*b)+'</td><td>'+format(t?0:a*b)+'</td><td>'+format(a*b)+'</td></tr>').join('');txt('msg',t?'正常收盘时，左边的固定读法退回常数 0，右边仍可区分四种组合。':'遮挡情况下，两种读法都答对全部组合。请切回正常收盘输入看差别。');btns('view').forEach(b=>mark(b,+b.dataset.t===t))}
+btns('view').forEach(b=>b.onclick=()=>show(+b.dataset.t));show(1)
+</script></html>

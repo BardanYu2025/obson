@@ -1,0 +1,151 @@
+{
+  "event_id": "20261223_window_contract_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_window_contract_v1",
+  "scope": "CPU algebra, train catalog counts and opening price precision",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
+      "remaining": "只判代数边界，训练可行性与真实市场语义未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "固定总长4096，长度与首开明存，全窗按位置写入、同一位置表展开。代数证明只覆盖一组显式参数。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "no_fitting",
+      "evidence": "零更新。完整还原、内部盲读与正常输入复用为研究建议。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "mechanism_only",
+      "evidence": "连续价格的精确恢复受最窄环节限制。按位置写入的单向量有同时保价和表达关系的数学解，但两套完整读价和遮挡都成功的构造，对正常输入的同一背景读法仍能给出不同答案。",
+      "remaining": "FP32 保存拆开人工满窗全部96对平价。同价误报、正常读法与远端信息需要独立确认。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "真实月份训练区。1、5、15分钟完整端点占比78.8%、57.6%、35.8%。短段仅有过滤前汇总。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "9 项检查通过。校验发布版本、人工反例与训练缓存哈希。没有模型产物。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "d61a2d8ddee84f78655f1a917d9801c1688d9b1c",
+    "release": {
+      "path": "experiments/20261223_window_contract_v1/release.json",
+      "sha256": "6916445cda58a515ed4c15e4b9337cd3c8dc07d750d98fa0c8e828efab9ed479"
+    },
+    "scope": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
+    "synthetic_updates": 0,
+    "runs": 0,
+    "math_panels": 2,
+    "cpu_tests": 9,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/decision.json",
+      "sha256": "9d597b0e20abddd02066eabeca72f18f2f64953c83ecc73ecb373887527c8ba5"
+    },
+    "summary": {
+      "launch": false,
+      "algebra_verified": true,
+      "market": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/market.json",
+        "sha256": "e90e7f7ff0f006b18d48bdf9dd282a4fe5714b33073a5f780e7a4e901a7a7973"
+      },
+      "proof": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/witness.json",
+        "sha256": "ee5ed3bcafa77c42db8ba8c060cfdd2e17fe977d05fa9429fe7f8476f552a3f5"
+      },
+      "math": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+        "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+      },
+      "figure": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/explore.html",
+        "sha256": "86c3af532da9fbd855a07b8f77fb4bc40cec70cc0bd69ae9289598259d448280"
+      },
+      "counts": {
+        "1": {
+          "native": 24016260,
+          "full": 18931586,
+          "starts_kept_in_cache": 2416519,
+          "omitted_bars": 2668155,
+          "omitted_runs": 113903,
+          "fraction_full": 0.78828202226325
+        },
+        "5": {
+          "native": 4740612,
+          "full": 2731087,
+          "starts_kept_in_cache": 746571,
+          "omitted_bars": 1262954,
+          "omitted_runs": 41425,
+          "fraction_full": 0.5761043088951384
+        },
+        "15": {
+          "native": 1558079,
+          "full": 557639,
+          "starts_kept_in_cache": 371497,
+          "omitted_bars": 628943,
+          "omitted_runs": 22005,
+          "fraction_full": 0.3579016211629834
+        }
+      },
+      "storage_stress": [
+        {
+          "true": 170,
+          "matched": 170,
+          "nonturn": 340,
+          "false": 81,
+          "ties": 96,
+          "split": 96,
+          "grid_error": 0.000977462982518773
+        },
+        {
+          "true": 170,
+          "matched": 170,
+          "nonturn": 340,
+          "false": 95,
+          "ties": 96,
+          "split": 96,
+          "grid_error": 0.0009776961633178871
+        }
+      ]
+    }
+  },
+  "conclusion": "连续价格的精确恢复受最窄环节限制。按位置写入的单向量有同时保价和表达关系的数学解，但两套完整读价和遮挡都成功的构造，对正常输入的同一背景读法仍能给出不同答案。",
+  "decision_impact": "建议采用变长收盘窗口，保留逐根四价和独立读回。停止以扩维或还原成绩推断语义。下次只核验正常向量能否利用远处背景且不损失同价、影线与峰谷。未开训。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/decision.json",
+      "sha256": "9d597b0e20abddd02066eabeca72f18f2f64953c83ecc73ecb373887527c8ba5"
+    },
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/explore.html",
+      "sha256": "86c3af532da9fbd855a07b8f77fb4bc40cec70cc0bd69ae9289598259d448280"
+    },
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/market.json",
+      "sha256": "e90e7f7ff0f006b18d48bdf9dd282a4fe5714b33073a5f780e7a4e901a7a7973"
+    },
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+      "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+    },
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+      "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
+    },
+    {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/witness.json",
+      "sha256": "ee5ed3bcafa77c42db8ba8c060cfdd2e17fe977d05fa9429fe7f8476f552a3f5"
+    }
+  ]
+}

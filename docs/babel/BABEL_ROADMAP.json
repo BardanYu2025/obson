@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_ordered_price_v2",
+  "current_iteration": "20261223_window_contract_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "只给价格监督时，有序注意力能否跨距离辨认先后、排除单根干扰，并用同一行比较两段变化",
+  "current_iteration_scope": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
   "current_work_mode": {
     "mode": "closed_no_real_launch",
     "training_code": null,
@@ -876,7 +876,7 @@
     }
   },
   "next_after_active": {
-    "action": "保留有序与无序的碰撞对照、价格保护及独立读回要求。停止本题扩宽和固定远近权重优化，不启动 GPU。",
+    "action": "建议采用变长收盘窗口，保留逐根四价和独立读回。停止以扩维或还原成绩推断语义。下次只核验正常向量能否利用远处背景且不损失同价、影线与峰谷。未开训。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -971,7 +971,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在局部端点和无序信息都充分时，已发生的自然历史能否稳定改变内部报价分布，且能排除无关单根冲击？",
+    "research_question_if_reopened": "正常输入的同一向量和简单读法能否利用远处背景，排除局部替代与孤立冲击，同时保留逐价细节？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1009,12 +1009,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_ordered_price_v2",
+    "current_experiment": "experiments/20261223_window_contract_v1",
     "status": "closed_no_real_launch",
-    "prior_experiment": "experiments/20261223_order_transfer_v1",
+    "prior_experiment": "experiments/20261223_ordered_price_v2",
     "prior_review": {
-      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
-      "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
+      "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1168,6 +1168,10 @@
       "20261223_ordered_price_v2": {
         "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
         "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
+      },
+      "20261223_window_contract_v1": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+        "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
       }
     },
     "training_review": {
@@ -1255,6 +1259,10 @@
     "ordered_price_review": {
       "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
       "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
+    },
+    "window_contract_review": {
+      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+      "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
     }
   },
   "document_policy": {
@@ -2298,6 +2306,13 @@
       "status": "closed_no_real_launch",
       "review": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
       "implementation": "experiments/20261223_ordered_price_v2"
+    },
+    {
+      "stage": 142,
+      "deliverable": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
+      "status": "closed_no_real_launch",
+      "review": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+      "implementation": "experiments/20261223_window_contract_v1"
     }
   ],
   "execution_gates": {
@@ -2312,93 +2327,130 @@
   },
   "current_plan": {
     "status": "closed_no_real_launch",
-    "roadmap_anchor": "ordered-price",
+    "roadmap_anchor": "window-contract",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留有序与无序的碰撞对照、价格保护及独立读回要求。停止本题扩宽和固定远近权重优化，不启动 GPU。",
-    "implementation": "experiments/20261223_ordered_price_v2",
-    "execution": "synthetic_cpu_and_training_split_arithmetic",
+    "decision": "建议采用变长收盘窗口，保留逐根四价和独立读回。停止以扩维或还原成绩推断语义。下次只核验正常向量能否利用远处背景且不损失同价、影线与峰谷。未开训。",
+    "implementation": "experiments/20261223_window_contract_v1",
+    "execution": "mathematical_controls_and_training_split_arithmetic",
     "operator": "local_arithmetic_and_synthetic_only",
-    "conclusion": "有序读取在24维两种子无干扰长窗各32/32组全对，加孤立大波动后各0/128组全对，逐条仍有75%。主比较96维两种子长窗32/32和14/32。完整价由显式差额保住，不能算作学得的语义。",
+    "conclusion": "连续价格的精确恢复受最窄环节限制。按位置写入的单向量有同时保价和表达关系的数学解，但两套完整读价和遮挡都成功的构造，对正常输入的同一背景读法仍能给出不同答案。",
     "verified_facts": {
-      "release_commit": "82e885b7944776810202b8bac20e97062b97f7ce",
+      "release_commit": "d61a2d8ddee84f78655f1a917d9801c1688d9b1c",
       "release": {
-        "path": "experiments/20261223_ordered_price_v2/release.json",
-        "sha256": "c94e143161b395dc753a3ce3190967a553b85b659e3dd43a18f9f54968e0d157"
+        "path": "experiments/20261223_window_contract_v1/release.json",
+        "sha256": "6916445cda58a515ed4c15e4b9337cd3c8dc07d750d98fa0c8e828efab9ed479"
       },
-      "scope": "只给价格监督时，有序注意力能否跨距离辨认先后、排除单根干扰，并用同一行比较两段变化",
-      "synthetic_updates": 24576,
-      "runs": 12,
-      "cpu_tests": 24,
+      "scope": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
+      "synthetic_updates": 0,
+      "runs": 0,
+      "math_panels": 2,
+      "cpu_tests": 9,
       "real_weight_updates": 0,
       "real_network_execution": false,
       "cuda": false,
       "decision": {
-        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/decision.json",
-        "sha256": "8c1de3b6cfb0cbd18057e5734f8235e48eab99ab70cbfb5077a02aa115006fbe"
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/decision.json",
+        "sha256": "9d597b0e20abddd02066eabeca72f18f2f64953c83ecc73ecb373887527c8ba5"
       },
       "summary": {
         "launch": false,
-        "passes_mechanism": false,
+        "algebra_verified": true,
         "market": {
-          "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/market.json",
-          "sha256": "d688cdbc61a7c2740328ee27c9dd87668f3c681f17524f6e2293c34e36e0c9dd"
+          "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/market.json",
+          "sha256": "e90e7f7ff0f006b18d48bdf9dd282a4fe5714b33073a5f780e7a4e901a7a7973"
+        },
+        "proof": {
+          "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/witness.json",
+          "sha256": "ee5ed3bcafa77c42db8ba8c060cfdd2e17fe977d05fa9429fe7f8476f552a3f5"
         },
         "math": {
-          "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/math.md",
-          "sha256": "1fcc2490abfd6311cda9721ee9d62f9d1017838bede2043b6467ad3d467db28a"
+          "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+          "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
         },
         "figure": {
-          "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/explore.html",
-          "sha256": "c36a677ac4e6ada3717027532825983e90464eb4d448037d4d25c2a7b27554cb"
+          "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/explore.html",
+          "sha256": "86c3af532da9fbd855a07b8f77fb4bc40cec70cc0bd69ae9289598259d448280"
         },
-        "signals": {
-          "span": false,
-          "close": false
+        "counts": {
+          "1": {
+            "native": 24016260,
+            "full": 18931586,
+            "starts_kept_in_cache": 2416519,
+            "omitted_bars": 2668155,
+            "omitted_runs": 113903,
+            "fraction_full": 0.78828202226325
+          },
+          "5": {
+            "native": 4740612,
+            "full": 2731087,
+            "starts_kept_in_cache": 746571,
+            "omitted_bars": 1262954,
+            "omitted_runs": 41425,
+            "fraction_full": 0.5761043088951384
+          },
+          "15": {
+            "native": 1558079,
+            "full": 557639,
+            "starts_kept_in_cache": 371497,
+            "omitted_bars": 628943,
+            "omitted_runs": 22005,
+            "fraction_full": 0.3579016211629834
+          }
         },
-        "fixed_span_weight_empirical_upper_bound": 0.0025095930588872337,
-        "primary_width": 96,
-        "primary_correct_of_32": [
-          32,
-          14
-        ],
-        "superseded_before_run": {
-          "path": "experiments/20261223_ordered_price_v1/release.json",
-          "sha256": "bdbd23d4fed52e6331149440db35ce41fb9654a727c1505d43b6ff340bf99076"
-        }
+        "storage_stress": [
+          {
+            "true": 170,
+            "matched": 170,
+            "nonturn": 340,
+            "false": 81,
+            "ties": 96,
+            "split": 96,
+            "grid_error": 0.000977462982518773
+          },
+          {
+            "true": 170,
+            "matched": 170,
+            "nonturn": 340,
+            "false": 95,
+            "ties": 96,
+            "split": 96,
+            "grid_error": 0.0009776961633178871
+          }
+        ]
       }
     },
     "review": {
       "purpose": {
         "status": "closed",
-        "evidence": "只给价格监督时，有序注意力能否跨距离辨认先后、排除单根干扰，并用同一行比较两段变化",
-        "remaining": "判定价格还原如何提供顺序信号，通用语义和真实网络成绩未知。"
+        "evidence": "每次收盘保存最近至多512根的一份记忆，怎样既能独立读价，又能在正常输入上直接读出历史关系",
+        "remaining": "只判代数边界，训练可行性与真实市场语义未知。"
       },
       "architecture": {
         "status": "bounded",
-        "evidence": "局部二维旋转、路径门和内容查询，按序更新与无序加权成对对照。单行4096维显式估价与差额，固定加法读头。",
+        "evidence": "固定总长4096，长度与首开明存，全窗按位置写入、同一位置表展开。代数证明只覆盖一组显式参数。",
         "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
       },
       "training": {
-        "status": "synthetic_completed",
-        "evidence": "十二路人工CPU，每路2048次更新，共24576次。同宽同种子初始化一致，各宽同种子输入一致。完整重建梯度抵消，差额部分读取积分等价于盲读价格。",
+        "status": "no_fitting",
+        "evidence": "零更新。完整还原、内部盲读与正常输入复用为研究建议。",
         "remaining": "无真实训练结果。"
       },
       "validation": {
-        "status": "candidate_failed",
-        "evidence": "有序读取在24维两种子无干扰长窗各32/32组全对，加孤立大波动后各0/128组全对，逐条仍有75%。主比较96维两种子长窗32/32和14/32。完整价由显式差额保住，不能算作学得的语义。",
-        "remaining": "人工关系有设计先验，单根干扰与普通游走未稳定通过。首尾各四根没有学得的估价。无真实模型结论。"
+        "status": "mechanism_only",
+        "evidence": "连续价格的精确恢复受最窄环节限制。按位置写入的单向量有同时保价和表达关系的数学解，但两套完整读价和遮挡都成功的构造，对正常输入的同一背景读法仍能给出不同答案。",
+        "remaining": "FP32 保存拆开人工满窗全部96对平价。同价误报、正常读法与远端信息需要独立确认。"
       },
       "data": {
         "status": "checked",
-        "evidence": "tqdata_2015 月份合约一分钟训练区89739个连续不重叠片段。给定外围换权族对振幅的经验改善上限约0.251%，收盘和振幅判据均未过。",
+        "evidence": "真实月份训练区。1、5、15分钟完整端点占比78.8%、57.6%、35.8%。短段仅有过滤前汇总。",
         "remaining": "未用真实开发、测试或留出做模型推理。"
       },
       "engineering": {
         "status": "checked",
-        "evidence": "24 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+        "evidence": "9 项检查通过。校验发布版本、人工反例与训练缓存哈希。没有模型产物。",
         "remaining": "无真实 CUDA、恢复或离机验收。"
       }
     }
