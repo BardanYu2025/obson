@@ -1,0 +1,176 @@
+{
+  "event_id": "20261223_order_resolution_v1_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_order_resolution_v1",
+  "scope": "Exact CPU replay and frozen synthetic order diagnosis",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "逐根价格还原本身能否让同一对事件在不同背景下的先后直接可读，关系弱是否始于最终写入",
+      "remaining": "只检查人工学习机制，真实市场语义未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "原短窗模型不变，比较回看前、回看后、单向量与独立解码。",
+      "remaining": "32 根不能外推为 512 根或换月后的冷启动。"
+    },
+    "training": {
+      "status": "synthetic_only",
+      "evidence": "逐组按原始参数摘要和输入序列恢复，原配方和预算不变，无新增候选。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "两个逐价模型都能从同一向量解码找对 384 组人工行情的两处极值位置。要求随背景反转先后时，线性读取四题全对均为 0 组。末根回看前已经很弱，不能将差距只归因于最后写入。",
+      "remaining": "仅定位到直接读取与解码有差距，不排除其他读法或真实分布差异。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "每类分别 384 组人工校准、384 组测试。题组内的变体不充当独立证据。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "8 项检查通过。核对发布版本、输入、校准和末步参数摘要。无部署模型。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "466d44b815cca73a59b0afc47b4de99adce0c29d",
+    "release": {
+      "path": "experiments/20261223_order_resolution_v1/release.json",
+      "sha256": "e5b77c5f0dd68468b43470d826ebcc4d640bc2246f75e67d615bbaced97ccd2e"
+    },
+    "scope": "逐根价格还原本身能否让同一对事件在不同背景下的先后直接可读，关系弱是否始于最终写入",
+    "synthetic_updates": 8192,
+    "runs": 4,
+    "real_runs": 0,
+    "cpu_tests": 8,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/decision.json",
+      "sha256": "821a28a72bb0b2e18e645d6df65a3fdb18d3b02a79fdc987b12e74bd72880a37"
+    },
+    "summary": {
+      "launch": false,
+      "eligible": false,
+      "source": "f9fdff194b08d4f79d5cdb9e69511115b7eddf6d",
+      "checks": {
+        "873": {
+          "complete": false,
+          "improvement": false,
+          "single": false,
+          "recover": true
+        },
+        "874": {
+          "complete": false,
+          "improvement": false,
+          "single": false,
+          "recover": true
+        }
+      },
+      "figure": {
+        "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/explore.html",
+        "sha256": "7217285fce9716d89efc164b146bf313f0d75c7ed81d1a3cd25c6d5b32ba00b3"
+      },
+      "math": {
+        "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/math.md",
+        "sha256": "ae7790eb3ba04ce8a0189742b924cf9499f079db3e8effbd85b6a249d29161ab"
+      },
+      "seeds": {
+        "873": {
+          "initial": {
+            "swap": 358,
+            "linear": 2,
+            "quadratic": 101,
+            "recover": 0,
+            "first": 0,
+            "after": 1
+          },
+          "stop": {
+            "swap": 365,
+            "linear": 0,
+            "quadratic": 18,
+            "recover": 384,
+            "first": 1,
+            "after": 0
+          },
+          "send": {
+            "swap": 376,
+            "linear": 52,
+            "quadratic": 176,
+            "recover": 382,
+            "first": 44,
+            "after": 41
+          }
+        },
+        "874": {
+          "initial": {
+            "swap": 339,
+            "linear": 0,
+            "quadratic": 91,
+            "recover": 0,
+            "first": 1,
+            "after": 0
+          },
+          "stop": {
+            "swap": 372,
+            "linear": 0,
+            "quadratic": 34,
+            "recover": 384,
+            "first": 0,
+            "after": 0
+          },
+          "send": {
+            "swap": 368,
+            "linear": 27,
+            "quadratic": 197,
+            "recover": 364,
+            "first": 28,
+            "after": 32
+          }
+        }
+      },
+      "synthetic_replays": 4,
+      "new_training_candidates": 0
+    }
+  },
+  "conclusion": "两个逐价模型都能从同一向量解码找对 384 组人工行情的两处极值位置。要求随背景反转先后时，线性读取四题全对均为 0 组。末根回看前已经很弱，不能将差距只归因于最后写入。",
+  "decision_impact": "结束本次人工分支，保留逐价主任务与独立解码。停止把直接可读语义视作逐价学习的必然结果。下一项决策回到最长 512 根真实历史的价格记忆与独立复用边界，未启动 GPU。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/decision.json",
+      "sha256": "821a28a72bb0b2e18e645d6df65a3fdb18d3b02a79fdc987b12e74bd72880a37"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/explore.html",
+      "sha256": "7217285fce9716d89efc164b146bf313f0d75c7ed81d1a3cd25c6d5b32ba00b3"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/math.md",
+      "sha256": "ae7790eb3ba04ce8a0189742b924cf9499f079db3e8effbd85b6a249d29161ab"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
+      "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/send-873.json",
+      "sha256": "fd0a40ea6030f094e2e885f980f0c619d8351474a6ee52d34f5ab6bac896addb"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/send-874.json",
+      "sha256": "564693e46161dd27dd178a60057cac3cb3efd92e1ae6cf3dbd6eae7ffa22d19e"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/stop-873.json",
+      "sha256": "ffc8b8129860b232a987e234fd6b5d239d5a305da0ac9e9de463a86d6f8e5fca"
+    },
+    {
+      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/stop-874.json",
+      "sha256": "b87fc00f1c35367fbe378d87e0b5a0ba8bda5c5287f9335bfa50134958bdd94a"
+    }
+  ]
+}
