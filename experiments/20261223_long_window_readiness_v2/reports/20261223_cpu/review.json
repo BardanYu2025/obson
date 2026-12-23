@@ -1,0 +1,158 @@
+{
+  "event_id": "20261223_long_window_readiness_v2_review",
+  "date": "2026-12-24",
+  "experiment": "20261223_long_window_readiness_v2",
+  "scope": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
+      "remaining": "仅决定是否值得做真实验证。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "人工输入六种长度通过，线性写入成分满列秩 2047。",
+      "remaining": "整体编解码能力及训练后数值待查。"
+    },
+    "training": {
+      "status": "no_fitting",
+      "evidence": "人工辅助通路梯度隔离。拟每种子 8 轮、17661 步。",
+      "remaining": "没有更新任何权重，正式目标和混长实现未执行。"
+    },
+    "validation": {
+      "status": "eligibility_only",
+      "evidence": "1 分钟主问题通过事前数据和人工通路资格。开发区只看前半段净涨跌就能猜对 89.04% 的极值顺序，四格等权后仅 50%。5 和 15 分钟校准不够，不能合并认定。",
+      "remaining": "样本支持不保证统计功效，人工反转未作为真实成绩。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "39 个研究品种重算长短段。36026370 个长段栏与缓存时刻四价相同。",
+      "remaining": "最终区未选样，档位静态信息不覆盖全历史。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "初版参数统计中断，独立修订版本 4 项测试通过，配置一致。",
+      "remaining": "正式训练、CUDA 预检、净进程复原和离机验收均未进行。"
+    }
+  },
+  "facts": {
+    "release_commit": "c31b613893a71fb8b9d055f2b918c8a24ab860d3",
+    "release": {
+      "path": "experiments/20261223_long_window_readiness_v2/release.json",
+      "sha256": "7eb0ca47546b4bedd3479e484a05ee8d44f16fb39f0941cb13f0499975d38b17"
+    },
+    "scope": "最长 512 根同周期行情逐价记忆与单向量跨位置关系能否在保护价格梯度的条件下独立验证",
+    "synthetic_updates": 0,
+    "runs": 0,
+    "real_runs": 0,
+    "cpu_tests": 4,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/decision.json",
+      "sha256": "7a186c21d4b08636a53a820911df69a9db121a1a8a825ebb5781b9311da8ec99"
+    },
+    "execution": {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/execution.json",
+      "sha256": "7ea67ad9c259dd4982d14039b6cb50db660eae9d51d9fd4be8b78792fa02670b"
+    },
+    "interrupted": {
+      "path": "experiments/20261223_long_window_readiness_v1/reports/20261223_cpu/execution.json",
+      "sha256": "2be873f0a6790ad4c5660adeed26e72a81d606346b115ae053f4e4775dda2075"
+    },
+    "summary": {
+      "qualification": {
+        "shape": true,
+        "linear_component": true,
+        "fp32": true,
+        "primary": true
+      },
+      "support": {
+        "1": {
+          "calibration": true,
+          "development": true,
+          "supervision": true
+        },
+        "5": {
+          "calibration": false,
+          "development": true,
+          "supervision": true
+        },
+        "15": {
+          "calibration": false,
+          "development": false,
+          "supervision": true
+        }
+      },
+      "training_budget_proposed": {
+        "full": 454196,
+        "cold": 1474000,
+        "valid": 276056440,
+        "padded": 289280477,
+        "at_least_16": 812234,
+        "price_targets": 1102297564,
+        "first_64_of_full": 115819980,
+        "steps": 17661
+      },
+      "test_cells": [
+        713,
+        6257,
+        6304,
+        833
+      ],
+      "direction_only": 0.8904090168001701,
+      "linear_component": {
+        "rows": 4094,
+        "cols": 2047,
+        "min": 0.115208861377303,
+        "max": 1.019236570957467,
+        "rank": 2047
+      },
+      "proposal": {
+        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/protocol.md",
+        "sha256": "ce25652e1b2f0724a36168385338ba55ab7caee2f640443ddb546816b3b1a770"
+      }
+    }
+  },
+  "conclusion": "1 分钟主问题通过事前数据和人工通路资格。开发区只看前半段净涨跌就能猜对 89.04% 的极值顺序，四格等权后仅 50%。5 和 15 分钟校准不够，不能合并认定。",
+  "decision_impact": "结束人工短窗推演，建议一次真实长窗双种子验证。逐价学习和末层关系训练隔离，比较同一主干的直接内容、初始变换、学习变换。未发布正式训练入口，用户未启动 GPU，旧配方保持暂停。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/decision.json",
+      "sha256": "7a186c21d4b08636a53a820911df69a9db121a1a8a825ebb5781b9311da8ec99"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/execution.json",
+      "sha256": "7ea67ad9c259dd4982d14039b6cb50db660eae9d51d9fd4be8b78792fa02670b"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/market.json",
+      "sha256": "14503a377d7f7616a00c606de57dcd5ddc3638e9cacd50fd1dbf50d3b0007ea0"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/math.md",
+      "sha256": "2dc086ec53c3343083f2b478f516128b7473597126194f7d3ee1ed24d6b640a7"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/protocol.md",
+      "sha256": "ce25652e1b2f0724a36168385338ba55ab7caee2f640443ddb546816b3b1a770"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/questions.json",
+      "sha256": "38d4bb46fdceb825f2409af6b0418e3acdd3e23d1315be278b515fcc404e69ea"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
+      "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/shape.json",
+      "sha256": "97c50cb1f8843e3a1ba8fcb49ce799c1f8ee47d8347e1241981136cc9a2850c9"
+    },
+    {
+      "path": "experiments/20261223_long_window_readiness_v1/reports/20261223_cpu/execution.json",
+      "sha256": "2be873f0a6790ad4c5660adeed26e72a81d606346b115ae053f4e4775dda2075"
+    }
+  ]
+}

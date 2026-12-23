@@ -1,0 +1,24 @@
+{
+  "event_id": "20261223_long_window_readiness_v1_interrupted",
+  "date": "2026-12-23",
+  "commit": "4e64ae957f9774aaf0ea6df231759fea64ce015d",
+  "release": "8cefaaa5e72c51a39e4c4232bed42eea3b47531ecb00cc9ed8e7326e3f342a03",
+  "status": "interrupted",
+  "step": "src/checks.py:28",
+  "error": "AttributeError: 'Parameter' object has no attribute 'parameters'",
+  "cause": "单独的位置表是一个参数，不能递归遍历模块。",
+  "real_weight_updates": 0,
+  "real_network_execution": false,
+  "synthetic_updates": 0,
+  "market_read": false,
+  "tests": 3,
+  "decision": "停止原版，不产生科学结果。已在独立目录修复计数，补上人工完整通路测试。",
+  "replacement": {
+    "path": "experiments/20261223_long_window_readiness_v2/release.json",
+    "sha256": "7eb0ca47546b4bedd3479e484a05ee8d44f16fb39f0941cb13f0499975d38b17"
+  },
+  "unchanged_protocol": {
+    "path": "experiments/20261223_long_window_readiness_v1/configs/protocol.json",
+    "sha256": "6677f56176748ae654c5d368063e4de8962fd254ff647f22ab10c2ca2a819e68"
+  }
+}
