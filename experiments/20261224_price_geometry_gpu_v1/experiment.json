@@ -1,0 +1,243 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "ready_for_execution": true,
+  "id": "20261224_price_geometry_gpu_v1",
+  "kind": "neural",
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "operator": "scripts/session.sh",
+    "preflight": "src/preflight.py",
+    "evaluate": "src/evaluate.py",
+    "verify_restore": "src/replay.py",
+    "export": "src/storage.py",
+    "inference": "src/public.py",
+    "offline": "scripts/offline.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/install.sh",
+    "scripts/offline.py",
+    "scripts/prepare.sh",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/batches.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/legacy.py",
+    "src/metrics.py",
+    "src/net.py",
+    "src/preflight.py",
+    "src/price.py",
+    "src/public.py",
+    "src/questions.py",
+    "src/raw.py",
+    "src/readout.py",
+    "src/replay.py",
+    "src/runtime.py",
+    "src/storage.py",
+    "src/tape.py",
+    "src/train.py",
+    "src/transport.py",
+    "tests/test_delivery.py",
+    "tests/test_score.py",
+    "tests/test_training.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/coverage.json",
+    "configs/legacy.json",
+    "configs/market-source.json",
+    "configs/orders.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz",
+    "configs/support.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "parent": "experiments/20261223_long_window_readiness_v2",
+    "basis": [
+      {
+        "release": {
+          "path": "experiments/20261223_long_window_readiness_v2/release.json",
+          "sha256": "7eb0ca47546b4bedd3479e484a05ee8d44f16fb39f0941cb13f0499975d38b17"
+        },
+        "commit": "c31b613893a71fb8b9d055f2b918c8a24ab860d3"
+      },
+      {
+        "release": {
+          "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
+          "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
+        },
+        "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5"
+      }
+    ],
+    "copied": [
+      {
+        "local": "scripts/install.sh",
+        "path": "experiments/20261223_prefix_distance_gpu_v1/scripts/install.sh",
+        "sha256": "0c6e7291969b46e53c0d23b3b692b9dc46b0f0b1e35792a5b7580ecbdefd122f"
+      },
+      {
+        "local": "scripts/offline.py",
+        "path": "experiments/20261223_prefix_distance_gpu_v1/scripts/offline.py",
+        "sha256": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887"
+      },
+      {
+        "local": "src/__init__.py",
+        "path": "experiments/20261223_long_window_readiness_v2/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "local": "src/calendar.py",
+        "path": "experiments/20261223_long_window_readiness_v2/src/calendar.py",
+        "sha256": "3dcc3213adfa198f0c5b36c4067dbf39f57e051d7d0c2c7bd7bdf2b02ea4716c"
+      },
+      {
+        "local": "src/metrics.py",
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/metrics.py",
+        "sha256": "98dbc8f4271ee091df5390a6fb60198d2964a668c36a933c7a32397e03e25663"
+      },
+      {
+        "local": "src/runtime.py",
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/runtime.py",
+        "sha256": "4ce35e3b06772ac94309ec360abdbfaac1418f0a91b871091a94bc19b37df5b5"
+      },
+      {
+        "local": "src/transport.py",
+        "path": "experiments/20261223_long_window_readiness_v2/src/transport.py",
+        "sha256": "4231881a9cbee513c69848d0cd32d9c6a83f252da52afe0b9e23d6b09180a9ac"
+      },
+      {
+        "local": "configs/binding.json",
+        "path": "experiments/20261223_long_window_readiness_v2/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      },
+      {
+        "local": "configs/coverage.json",
+        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/market.json",
+        "sha256": "14503a377d7f7616a00c606de57dcd5ddc3638e9cacd50fd1dbf50d3b0007ea0"
+      },
+      {
+        "local": "configs/market-source.json",
+        "path": "experiments/20261223_long_window_readiness_v2/configs/market-source.json",
+        "sha256": "f4dfdcc88408973f5ded1ca6781e875d8aec61ebcd6b18f9093f512e2b8e8c67"
+      },
+      {
+        "local": "configs/sources.json.gz",
+        "path": "experiments/20261223_long_window_readiness_v2/configs/sources.json.gz",
+        "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568"
+      },
+      {
+        "local": "configs/support.json",
+        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/questions.json",
+        "sha256": "38d4bb46fdceb825f2409af6b0418e3acdd3e23d1315be278b515fcc404e69ea"
+      },
+      {
+        "local": "requirements.lock",
+        "path": "experiments/20261223_prefix_distance_gpu_v1/requirements.lock",
+        "sha256": "984d617f9faa12993ce04739f55e5448a996cd4c4648acf29b97d4d6175ed828"
+      }
+    ],
+    "adapted_or_reviewed": [
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/src/shape.py",
+        "sha256": "0395601af0079eaeeb51c48059002ddaf0d938699568df6415e6ac9510516be6"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/src/market.py",
+        "sha256": "5820035ccba81a8bc2ae5cee24d0dd99e4aab1a514c0f05779a2a3b1173d9b41"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/src/questions.py",
+        "sha256": "f34bf65c103e794eefbacfdf59abb0f2c6a54f39ce5aee738fa9e637b06eace3"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/src/checks.py",
+        "sha256": "ebb236299d3199a3e2b93a4435a34734b0679554170a27a4f6aff638cabf94ff"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/configs/protocol.json",
+        "sha256": "6677f56176748ae654c5d368063e4de8962fd254ff647f22ab10c2ca2a819e68"
+      },
+      {
+        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/protocol.md",
+        "sha256": "ce25652e1b2f0724a36168385338ba55ab7caee2f640443ddb546816b3b1a770"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/identity.py",
+        "sha256": "899b460514db7ee91bc7a95f380451fecad206691924de1dd069550491d8bca9"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/data.py",
+        "sha256": "cf0824d5bb43c8f07607eb4ad1221d3c2abccef0e4fd638c60d7b78953df3330"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/evaluate.py",
+        "sha256": "f1342f471fc5a835cdc37c182cd4364e7295efac1bccff99de1606c019737376"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/delivery.py",
+        "sha256": "4532dff1bcc8fb81f04bc10293d98a8a698ba68b1a231ae6d95854a3e7e17465"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/inference.py",
+        "sha256": "ae7fb41533df7278f890586329a272795073a8e906690d253226f9d45e0a5f2a"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/cli.py",
+        "sha256": "c8edd28e4a8d635f0ddf3d5fdf1c95431816fef199029040e0c37716edfbb1c3"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/prepare.py",
+        "sha256": "358c72c46eb28d508a64341e987ba1ee473c94935614105edfb6511c5fc7790d"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/scripts/autodl.sh",
+        "sha256": "52572c6b70a4f8f75ebcdcb630e1b7d92fe87ebfe54fab2e83858715ec715c11"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/scripts/session.sh",
+        "sha256": "b25061109696493b095c12a3b1c7543af687595ef8a478729a254f160d541822"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/configs/protocol.json",
+        "sha256": "996ba8a60e5c9d1acb9570f3ec8c5d6ab36640a470ea91c532c11e48f7b62079"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/DECISION.md",
+        "sha256": "299ee7229a12fe6e0c929c71fcc052cc22b204ee4d334fb1c62fab7f9dc8c867"
+      }
+    ]
+  },
+  "execution": "user_only_AutoDL_CUDA_96GB",
+  "question": "同一份价格内容的可逆重排能否在逐价保护下改善未教过的高低先后读法",
+  "data_identity": "configs/tape.json",
+  "decision": "DECISION.md",
+  "holdout": false,
+  "automatic_launch": false
+}
