@@ -1,0 +1,158 @@
+{
+  "event_id": "20261223_ordered_price_v2_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_ordered_price_v2",
+  "scope": "CPU synthetic, market arithmetic only where specified",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "只给价格监督时，有序注意力能否跨距离辨认先后、排除单根干扰，并用同一行比较两段变化",
+      "remaining": "判定价格还原如何提供顺序信号，通用语义和真实网络成绩未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "局部二维旋转、路径门和内容查询，按序更新与无序加权成对对照。单行4096维显式估价与差额，固定加法读头。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "十二路人工CPU，每路2048次更新，共24576次。同宽同种子初始化一致，各宽同种子输入一致。完整重建梯度抵消，差额部分读取积分等价于盲读价格。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "有序读取在24维两种子无干扰长窗各32/32组全对，加孤立大波动后各0/128组全对，逐条仍有75%。主比较96维两种子长窗32/32和14/32。完整价由显式差额保住，不能算作学得的语义。",
+      "remaining": "人工关系有设计先验，单根干扰与普通游走未稳定通过。首尾各四根没有学得的估价。无真实模型结论。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "tqdata_2015 月份合约一分钟训练区89739个连续不重叠片段。给定外围换权族对振幅的经验改善上限约0.251%，收盘和振幅判据均未过。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "24 项检查通过。独立发布和数据、末步与初始参数一致性复核完成。只留人工模型哈希，未导出权重。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "82e885b7944776810202b8bac20e97062b97f7ce",
+    "release": {
+      "path": "experiments/20261223_ordered_price_v2/release.json",
+      "sha256": "c94e143161b395dc753a3ce3190967a553b85b659e3dd43a18f9f54968e0d157"
+    },
+    "scope": "只给价格监督时，有序注意力能否跨距离辨认先后、排除单根干扰，并用同一行比较两段变化",
+    "synthetic_updates": 24576,
+    "runs": 12,
+    "cpu_tests": 24,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/decision.json",
+      "sha256": "8c1de3b6cfb0cbd18057e5734f8235e48eab99ab70cbfb5077a02aa115006fbe"
+    },
+    "summary": {
+      "launch": false,
+      "passes_mechanism": false,
+      "market": {
+        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/market.json",
+        "sha256": "d688cdbc61a7c2740328ee27c9dd87668f3c681f17524f6e2293c34e36e0c9dd"
+      },
+      "math": {
+        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/math.md",
+        "sha256": "1fcc2490abfd6311cda9721ee9d62f9d1017838bede2043b6467ad3d467db28a"
+      },
+      "figure": {
+        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/explore.html",
+        "sha256": "c36a677ac4e6ada3717027532825983e90464eb4d448037d4d25c2a7b27554cb"
+      },
+      "signals": {
+        "span": false,
+        "close": false
+      },
+      "fixed_span_weight_empirical_upper_bound": 0.0025095930588872337,
+      "primary_width": 96,
+      "primary_correct_of_32": [
+        32,
+        14
+      ],
+      "superseded_before_run": {
+        "path": "experiments/20261223_ordered_price_v1/release.json",
+        "sha256": "bdbd23d4fed52e6331149440db35ce41fb9654a727c1505d43b6ff340bf99076"
+      }
+    }
+  },
+  "conclusion": "有序读取在24维两种子无干扰长窗各32/32组全对，加孤立大波动后各0/128组全对，逐条仍有75%。主比较96维两种子长窗32/32和14/32。完整价由显式差额保住，不能算作学得的语义。",
+  "decision_impact": "保留有序与无序的碰撞对照、价格保护及独立读回要求。停止本题扩宽和固定远近权重优化，不启动 GPU。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-24-bag.json",
+      "sha256": "3d4571138fa064511c0ffe3dd272b479a2139b3012d511cf00679b70cf514d6a"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-24-order.json",
+      "sha256": "fdab26f4f39ff0bdf087e7afeb85ef47c09d57415e840e9062b8d024750b2134"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-256-bag.json",
+      "sha256": "5c90b7fc47ac89f6633d1fcb31ddbfa3116696e3b99816072a129df9726f0cdf"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-256-order.json",
+      "sha256": "004adef034290d209e6ad327df86804341ee00417002216462f011cfcb014415"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-96-bag.json",
+      "sha256": "986fbe07101b662bc44951ee0678c92138621158b1235a3bd4a5d58ddc81e739"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/871-96-order.json",
+      "sha256": "548aa8d237bd3f65f8a5aff4d0d0f65eef421b54edd8576c77e00585e5b4f341"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-24-bag.json",
+      "sha256": "3c8d4243218b5b5cd5eb0ba842a059384b7fdcef820c24f4fd45ac0eaa011f99"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-24-order.json",
+      "sha256": "3c5d83d74a822d7e3804e1cffbf0f0fdf9850e2643a1100590e239fc8d396a9b"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-256-bag.json",
+      "sha256": "e914292b9e5ebd7b0af7b6ad3d09ea70aefa06e2832e244331f0365c0730a51d"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-256-order.json",
+      "sha256": "703a5739b4efbc5517fa6cbbd77a790abbaf7ef1ed74d062bba315ac2d3d5226"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-96-bag.json",
+      "sha256": "01fe29ecddf21e35cf961e7c2d3939b9b87b19f70d6a2a0871d34899ab7685ca"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/872-96-order.json",
+      "sha256": "f1f1c12c326ece9585d9cf20237868b98006a8a32493697e364a535e8ad1f6ba"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/decision.json",
+      "sha256": "8c1de3b6cfb0cbd18057e5734f8235e48eab99ab70cbfb5077a02aa115006fbe"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/explore.html",
+      "sha256": "c36a677ac4e6ada3717027532825983e90464eb4d448037d4d25c2a7b27554cb"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/market.json",
+      "sha256": "d688cdbc61a7c2740328ee27c9dd87668f3c681f17524f6e2293c34e36e0c9dd"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/math.md",
+      "sha256": "1fcc2490abfd6311cda9721ee9d62f9d1017838bede2043b6467ad3d467db28a"
+    },
+    {
+      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
+      "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
+    }
+  ]
+}
