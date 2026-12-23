@@ -1,0 +1,102 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_prefix_loss_audit_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 32768,
+  "predecessor": {
+    "parent": "experiments/20261223_prefix_distance_gpu_v1",
+    "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
+    "release": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
+      "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
+    },
+    "report": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/configs/protocol.json",
+        "sha256": "996ba8a60e5c9d1acb9570f3ec8c5d6ab36640a470ea91c532c11e48f7b62079"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/data.py",
+        "sha256": "cf0824d5bb43c8f07607eb4ad1221d3c2abccef0e4fd638c60d7b78953df3330"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/net.py",
+        "sha256": "1de8c53011c4f6c15f564204b4588eee67d66aaa6d519896f441646790d7e451"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/metrics.py",
+        "sha256": "98dbc8f4271ee091df5390a6fb60198d2964a668c36a933c7a32397e03e25663"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/identity.py",
+        "sha256": "899b460514db7ee91bc7a95f380451fecad206691924de1dd069550491d8bca9"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/evaluate.py",
+        "sha256": "f1342f471fc5a835cdc37c182cd4364e7295efac1bccff99de1606c019737376"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/train.py",
+        "sha256": "ee4fbe3a4aa60e895f47d55a5a5fcca58f1fd978fcc12a013acbfe2d5c86654d"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/requirements.lock",
+        "sha256": "984d617f9faa12993ce04739f55e5448a996cd4c4648acf29b97d4d6175ed828"
+      }
+    ],
+    "scope": "Frozen 512 network, loss-only modifications. Synthetic tiny screening and read-only scale arithmetic only."
+  },
+  "entrypoints": {
+    "arithmetic": "src/market.py",
+    "synthetic": "src/screen.py",
+    "gradient": "src/full.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/full.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/metrics.py",
+    "src/net.py",
+    "src/screen.py",
+    "tests/test_math.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/protocol.json"
+  ]
+}
