@@ -1,0 +1,60 @@
+import numpy as np
+import torch
+
+from .delivery import audit_recovery, compare
+from .identity import ROOT, check, read, release, revision
+from .inference import read as decode
+from .inference import restore
+from .runtime import setup
+
+
+def main():
+    for k, v in read(ROOT / "manifest.json").items():
+        check(ROOT / k, v)
+    plan = read(ROOT / "plan.json")
+    if release() != plan["source"]["release"] or revision() != plan["source"]["commit"]:
+        raise RuntimeError("Code mismatch")
+    if plan["synthetic"]:
+        device = torch.device("cpu")
+        torch.set_num_threads(1)
+    else:
+        device, source = setup()
+        if source != plan["source"]:
+            raise RuntimeError("Unmatched runtime")
+    case = torch.load(ROOT / "fixture.pt", weights_only=True, map_location="cpu")
+    expected = case["expected"]
+    actual = audit_recovery(ROOT, plan, case["x"], expected["pilot"], device)
+    compare(expected, actual)
+    if not expected["pilot"]:
+        net, unit = restore(ROOT / read(ROOT / "latest.json")["name"], device)
+        # Reprice exported states alone. No re-encoding of the OHLC examples.
+        with np.load(ROOT / "examples.npz", allow_pickle=False) as examples:
+            for key in examples.files:
+                if not key.endswith("-z"):
+                    continue
+                name = key[:-2]
+                price, length = decode(
+                    net, torch.tensor(examples[key], device=device), unit
+                )
+                truth = torch.from_numpy(examples[name + "-quote"])
+                torch.testing.assert_close(
+                    length.cpu(),
+                    torch.from_numpy(examples[name + "-length"]),
+                    rtol=0,
+                    atol=0,
+                )
+                torch.testing.assert_close(
+                    price[:, : truth.shape[1]].flip(1).cpu(),
+                    truth,
+                    atol=1e-7,
+                    rtol=1e-7,
+                    equal_nan=True,
+                )
+    print(
+        "Clean restore verified state, lengths, OHLC and AdamW. Next update checked:",
+        expected["pilot"],
+    )
+
+
+if __name__ == "__main__":
+    main()

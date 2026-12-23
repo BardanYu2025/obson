@@ -1,0 +1,112 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261223_prefix_price_gpu_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "train": "scripts/autodl.sh",
+    "operator": "scripts/session.sh",
+    "evaluate": "src/evaluate.py",
+    "verify_restore": "src/replay.py",
+    "export": "src/delivery.py",
+    "inference": "src/inference.py",
+    "history_trace": "src/trace.py",
+    "offline": "scripts/offline.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/install.sh",
+    "scripts/offline.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/calendar.py",
+    "src/cli.py",
+    "src/common.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/evaluate.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/metrics.py",
+    "src/net.py",
+    "src/prepare.py",
+    "src/replay.py",
+    "src/runtime.py",
+    "src/trace.py",
+    "src/train.py",
+    "tests/test_diagnostics.py",
+    "tests/test_persistence.py",
+    "tests/test_prefix.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/market-source.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz"
+  ],
+  "origins": [
+    {
+      "source": "20261221_price_relation_gpu_v4",
+      "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+      "release_sha256": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae",
+      "files": {
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/calendar.py": "3dcc3213adfa198f0c5b36c4067dbf39f57e051d7d0c2c7bd7bdf2b02ea4716c",
+        "src/prepare.py": "358c72c46eb28d508a64341e987ba1ee473c94935614105edfb6511c5fc7790d",
+        "src/common.py": "3e324293cdb1a2ca580fd63b7593ce8fad3894c8749486eea98237e6d02eb92a",
+        "scripts/install.sh": "0c6e7291969b46e53c0d23b3b692b9dc46b0f0b1e35792a5b7580ecbdefd122f",
+        "configs/market-source.json": "f4dfdcc88408973f5ded1ca6781e875d8aec61ebcd6b18f9093f512e2b8e8c67",
+        "configs/sources.json.gz": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+        "requirements.lock": "984d617f9faa12993ce04739f55e5448a996cd4c4648acf29b97d4d6175ed828"
+      },
+      "scope": "unchanged compatibility loader, source identity and installation"
+    },
+    {
+      "source": "20261221_price_relation_gpu_v4",
+      "commit": "9753d5c64daf1204c213ab62b313f406689fd7c0",
+      "release_sha256": "e84f9010ba0da7b0c27b6f33e1bcd356723cdfe451fc64566fa68f2c836114ae",
+      "files": {
+        "src/identity.py": "2f70d357a24510fa330f592e6f9006fd7859032689b9c0a90a2c8e3bda4c5fed",
+        "configs/binding.json": "5224cdc30fdfbc414980509e9dc2f367d2b390614fe0b25bd8f4962aa5bd858b",
+        "scripts/autodl.sh": "1710747deb9ea92f6b36862aca73cbcb474dff7e8a84e470689a8479371faa1c",
+        "scripts/session.sh": "62c72bbd34f2515531cae43676221cdfb1e19913353d0397f9b6d29823a67f74"
+      },
+      "scope": "adapted immutable identity, pinned ticks, independent launch and receipt paths"
+    },
+    {
+      "source": "20261223_turn_margin_v1",
+      "commit": "4e4ad4ac1bac4f89db41c5ce7cb045819589bf4e",
+      "release_sha256": "93f5b8fd6b0975c7ad36a64c37cf9a32bc14ca216d956511e20839362862a22e",
+      "files": {
+        "src/net.py": "91647a73fec1ca35efa0469861837d3e6dc35ce4bdfb7e609cbd32e5fe799d8d"
+      },
+      "scope": "preserve attention and readout equations, scale dimensions, FP64 phase and chunk the prefix axis"
+    },
+    {
+      "source": "20261223_wick_scale_v2",
+      "commit": "271bbf77236ea002acb7311136d2acac99d6e18c",
+      "release_sha256": "3a939252b00469d4f594489bfec1bd753a33290c645695cdd6dc264eb7744f9e",
+      "files": {
+        "src/scale.py": "24dbee5852fc041eeb8e283dabc0916bf73dc5c9049facbdf7b057ef7caa7420"
+      },
+      "scope": "adapt canonical contract year and month and require an unambiguous static tick"
+    }
+  ]
+}
