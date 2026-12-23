@@ -1205,6 +1205,10 @@
         "381": "f9e6bbf04d28247b3e5fdcd77fcd068ad6507fa75207e63e60ffdea93338582e",
         "382": "3108be38950bc1149919199105f97d0fc7179a4353e7d79ad27d5a2c6e584da6"
       }
+    },
+    "prefix_distance_prelaunch_review": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
     }
   },
   "document_policy": {
@@ -2269,36 +2273,41 @@
     "review": {
       "purpose": {
         "status": "scoped",
-        "evidence": "四轮训练能否让单个收盘向量既记住远端，又保留近期和转折",
-        "remaining": "未证明真实记忆。"
+        "evidence": "只比较相同预算下改变价格题权重对远端可用读价的影响。",
+        "remaining": "独立读取、完整还原和语义复用需分开。"
       },
       "architecture": {
-        "status": "implementation_checked",
-        "evidence": "时间价格旋转、路径注意力、4096 维、单行解码。首开显式保留。",
-        "remaining": "可记原价不等于语义或压缩。"
+        "status": "synthetic_verified",
+        "evidence": "复数旋转和路径分数独立复算。正式尺寸人工逐行读取，固定位置未来扰动无变化。",
+        "remaining": "首开显式写入，单行有足够字节直接记价。真实精度未知。"
       },
       "training": {
         "status": "synthetic_verified",
-        "evidence": "配对初值、价格与长度共同校准、共享采样。两臂仅改变价格损失的位置权重，每路四轮。",
-        "remaining": "四轮不能证明收敛或短预算反事实。"
+        "evidence": "四轮地址逐项核对，手算两种损失与梯度，分解硬报长和备用价格分支。",
+        "remaining": "最远权重有边缘集中，预检估时无法保证收敛。"
       },
       "validation": {
-        "status": "diagnostic_only",
-        "evidence": "末行最早 64 根按四周块配对，全部收盘远端同向，保留近端、峰谷和影线保护及原绝对诊断。",
-        "remaining": "相对效果与整段可用性待实测。"
+        "status": "counterexamples_verified",
+        "evidence": "原判据能检出端到端受益。反例表明报长或头两根即可改变相对结论。收包先拆分再解释。",
+        "remaining": "原四路未运行。共同报长子集有选择效应，不归因给单独编码器。"
       },
       "data": {
-        "status": "arithmetic_verified",
-        "evidence": "真实月份合约一分钟训练 39681、校准 1724、开发 648 窗。两种子无遗漏。",
-        "remaining": "时间块存在跨市场相关。"
+        "status": "market_arithmetic_verified",
+        "evidence": "21,531,136 根与原始月份合约核对。保留官方换月边界和静态档位。",
+        "remaining": "只覆盖能组成 512 根整窗的历史。"
       },
       "engineering": {
-        "status": "published",
-        "evidence": "23 项合成检查及解包复查。无硬性时限，用户启动，恢复按组别、种子和计划核对。",
-        "remaining": "GPU 预检、训练与离机核验待执行。"
+        "status": "synthetic_verified",
+        "evidence": "原包逐项核对文件摘要，23 项测试、12 组复算及四路人工恢复。",
+        "remaining": "AutoDL 显存、速度、校准、干净恢复、训练和离机回执待实测。"
       }
     },
-    "operator_guide": "docs/babel/PREFIX_PRICE_AUTODL.md"
+    "operator_guide": "docs/babel/PREFIX_PRICE_AUTODL.md",
+    "prelaunch_review": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/execution.json",
+      "sha256": "9225df45e59ff88d74f5ed0f7124eb45ec5a66080756409e355b685309d0067b"
+    },
+    "prelaunch_interpretation": "原包可进入 96G 预检。相对主分数同时受报长和价格影响，且可能只改善开头几根。真实结果需同时拆分报长贡献和受益位置。"
   },
   "review": {
     "purpose": {

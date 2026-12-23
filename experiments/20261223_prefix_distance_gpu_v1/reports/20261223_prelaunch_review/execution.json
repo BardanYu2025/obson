@@ -1,0 +1,121 @@
+{
+  "event_id": "20261223_prefix_distance_prelaunch_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_prefix_distance_gpu_v1",
+  "type": "prelaunch_review",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "facts": {
+    "code_commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
+    "release": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
+      "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
+    },
+    "package": {
+      "name": "babel-prefix-distance-v1.tar.gz",
+      "sha256": "c2ee7f7c039366e92b72a2c3312c636c4343278db0309a4139d68befb533e14f",
+      "bytes": 269366
+    },
+    "protocol": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/configs/protocol.json",
+      "sha256": "996ba8a60e5c9d1acb9570f3ec8c5d6ab36640a470ea91c532c11e48f7b62079"
+    },
+    "changed_runtime_files": 0,
+    "changed_decision_thresholds": 0,
+    "training_windows": 39681,
+    "calibration_windows": 1724,
+    "development_windows": 648,
+    "raw_aligned_1min": 21531136,
+    "files_read": 1515,
+    "contracts": 1514,
+    "blocks": 27,
+    "products_dev": 39,
+    "upward_half_bp_more_than_half_tick_dev_closes": 39936,
+    "dev_close_count": 331776,
+    "strict_turns_512": 120847,
+    "one_tick_turns_512": 67343,
+    "turns_smaller_leg_lt_half_bp": 1984,
+    "last_row_first64_fraction_A_B": [
+      0.03305717795826058,
+      0.34184866914218764
+    ],
+    "first8_within_last_row_first64_fraction_B": 0.5495920707,
+    "synthetic_examples_pp": [
+      {
+        "change": "length_only",
+        "total": 8.3333333333,
+        "both_length_correct": 0
+      },
+      {
+        "change": "length_and_worse_common_prices",
+        "total": 6.9010416667,
+        "both_length_correct": -1.5625
+      },
+      {
+        "change": "first_two_only",
+        "total": 3.125,
+        "unchanged_bars_3_to_64": true
+      }
+    ],
+    "synthetic_full_prefixes": 1024,
+    "synthetic_full_length_disagreements": 0,
+    "synthetic_four_resume_exact": true,
+    "original_tests_passed": 23,
+    "appendix_replays": 12,
+    "real_model_evaluated": false,
+    "cuda_run": false,
+    "off_instance_verified": false
+  },
+  "review": {
+    "purpose": {
+      "status": "scoped",
+      "evidence": "只比较相同预算下改变价格题权重对远端可用读价的影响。",
+      "remaining": "独立读取、完整还原和语义复用需分开。"
+    },
+    "architecture": {
+      "status": "synthetic_verified",
+      "evidence": "复数旋转和路径分数独立复算。正式尺寸人工逐行读取，固定位置未来扰动无变化。",
+      "remaining": "首开显式写入，单行有足够字节直接记价。真实精度未知。"
+    },
+    "training": {
+      "status": "synthetic_verified",
+      "evidence": "四轮地址逐项核对，手算两种损失与梯度，分解硬报长和备用价格分支。",
+      "remaining": "最远权重有边缘集中，预检估时无法保证收敛。"
+    },
+    "validation": {
+      "status": "counterexamples_verified",
+      "evidence": "原判据能检出端到端受益。反例表明报长或头两根即可改变相对结论。收包先拆分再解释。",
+      "remaining": "原四路未运行。共同报长子集有选择效应，不归因给单独编码器。"
+    },
+    "data": {
+      "status": "market_arithmetic_verified",
+      "evidence": "21,531,136 根与原始月份合约核对。保留官方换月边界和静态档位。",
+      "remaining": "只覆盖能组成 512 根整窗的历史。"
+    },
+    "engineering": {
+      "status": "synthetic_verified",
+      "evidence": "原包逐项核对文件摘要，23 项测试、12 组复算及四路人工恢复。",
+      "remaining": "AutoDL 显存、速度、校准、干净恢复、训练和离机回执待实测。"
+    }
+  },
+  "conclusion": "原包可进入 96G 预检。相对主分数同时受报长和价格影响，且可能只改善开头几根。真实结果需同时拆分报长贡献和受益位置。",
+  "decision_impact": "保留四路、原预算、原判据和末步。收到轻包后逐种子核对同报对长度的贡献、只一方报对的贡献与最早 64 根分段变化。不换包，不自动开训或晋升。",
+  "evidence": [
+    {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
+    },
+    {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/attribution.md",
+      "sha256": "1a23fe332ff6f361606fdb2017432e55a8c19a057d3a5003c36f9521a314b69b"
+    },
+    {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/checks.md",
+      "sha256": "c33c2a023ec96328de1de6440d60acbd38c9c13dba7eaab8a52800757e4e81bd"
+    }
+  ]
+}
