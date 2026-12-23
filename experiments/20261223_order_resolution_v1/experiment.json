@@ -1,0 +1,115 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_order_resolution_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 8192,
+  "predecessor": {
+    "parent": "experiments/20261223_interval_gradient_v1",
+    "release": {
+      "path": "experiments/20261223_interval_gradient_v1/release.json",
+      "sha256": "0e928295da6516ccf27ee84903e7a27a1fa7301223570424778e710f251e2a87"
+    },
+    "commit": "f9fdff194b08d4f79d5cdb9e69511115b7eddf6d",
+    "copied": [
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/net.py",
+        "sha256": "8bca887137ca4d26fc9f27f8e8eacd9e5eb9d9e93249160391ff93631ef2bbb8"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/audit.py",
+        "sha256": "b86ed38541f207179b9d217aaf77aa57d4aa8ed1ea840ddb9bc8f96cd4e39555"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/series.py",
+        "sha256": "8e927de0db143c40cdc1f357272027057185c421f5900a10ad04d708e2f8eebf"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/src/metrics.py",
+        "sha256": "42af60f7480fb5f76e7ebb69720f370a6e6f8031115f5470ce44b19ca98cb5a1"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/configs/protocol.json",
+        "sha256": "af35ea3e3e77078e144d50dbe3885dd643d0289913f40703c0a5e97b044cb49b"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/review.md",
+        "sha256": "d103757fd9b2eb42bf6590751bd51467e2d56863ddc413045fe3e24e35ec1651"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/math.md",
+        "sha256": "43125bcf9c9add191851b788da5c121b3773845b73782497f53745a046323fd2"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/stop-873.json",
+        "sha256": "ebc21f1b34404374f7a3121fa6415607137e5dd80034eea85b5aad3a83e40167"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/send-873.json",
+        "sha256": "b8dfac5648c951d41a1814b9f4b74526b690dd5eec8e5ec471201ccbd7141e2f"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/stop-874.json",
+        "sha256": "a5f71a60300cb1ac9c74380f4dce8aeea3ab90ac559295774f06f190162108c5"
+      },
+      {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/send-874.json",
+        "sha256": "2eaf698072d5b8a251aadd33ea1de13745129a9a834641341a342db88d0c4be7"
+      }
+    ],
+    "changes": "Reproduce previous synthetic weights exactly. Diagnose order with swapped events, matched opposite contexts and frozen readouts. No new training candidate or market use."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/exchange.py",
+    "src/identity.py",
+    "src/net.py",
+    "src/probes.py",
+    "src/replay.py",
+    "src/series.py",
+    "tests/test_order.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/parents.json"
+  ]
+}
