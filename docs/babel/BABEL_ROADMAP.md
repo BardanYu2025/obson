@@ -24,7 +24,7 @@
 
 ## 当前阶段｜一分钟逐根独立读价，远端、影线和转折能否同时保留
 
-2026-12-23　训练 F01、逐根价格 F02、独立读取 F05、复用边界 F11。[操作入口](../../experiments/20261223_prefix_price_gpu_v1/README.md) · [架构、损失和判据](../../experiments/20261223_prefix_price_gpu_v1/DECISION.md) · [逐项复查](../../experiments/20261223_prefix_price_gpu_v1/AUDIT.md)
+2026-12-23　训练 F01、逐根价格 F02、独立读取 F05、复用边界 F11。[AutoDL 操作单](PREFIX_PRICE_AUTODL.md) · [实验入口](../../experiments/20261223_prefix_price_gpu_v1/README.md) · [架构、损失和判据](../../experiments/20261223_prefix_price_gpu_v1/DECISION.md) · [逐项复查](../../experiments/20261223_prefix_price_gpu_v1/AUDIT.md)
 
 **单一价格方案正式实现并单独发布。通过本地合成与数据算术检查，真实 CUDA 预检和训练均未执行。** 发布提交 9a698e326f3c，离线包 babel-prefix-price-v1.tar.gz，SHA256 为 c0598df84fd90c8daac3acf0f1d3d783c4f60922342f0dbae1c2e6697657595f。每步取 4 个 512 根母窗，对每个时点只用它自己的一行向量读回此前全部价格。向量的模长给首开，其余按时间与价格的旋转注意力、路径注意力和独立读端学习。每行 4096 个 FP32，和存原始 512 根四价的 FP64 同占 16 KiB。
 
