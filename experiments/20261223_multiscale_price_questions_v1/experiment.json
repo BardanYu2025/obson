@@ -1,0 +1,102 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_multiscale_price_questions_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 0,
+  "predecessor": {
+    "parent": "experiments/20261223_attention_write_v3",
+    "release": {
+      "path": "experiments/20261223_attention_write_v3/release.json",
+      "sha256": "48cb5bcbd0c445284823b261fbad5d2a49b868d78aae8cae98d7c9088b5dcfc1"
+    },
+    "commit": "10f88267639c82ef7800dfb16acebfb0b7f03da5",
+    "copied": [
+      {
+        "path": "experiments/20261223_attention_write_v3/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v3/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v3/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_attention_write_v3/src/interaction.py",
+        "sha256": "1ce2f5db2ddf42c9af4933e3fb5c50fc5696a35552b2e968c8cb25962cd59661"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v3/src/frame.py",
+        "sha256": "ac3e3ca97a3fa2a0c7e6fe2618a2a40938de9917df3a769131974f22ac3257d5"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/src/coverage.py",
+        "sha256": "264eb0f4c6a4470c4da804d0ee7a675b055fcfa69a709349d063734c2f67a053"
+      },
+      {
+        "path": "experiments/20261223_order_transfer_v1/src/market.py",
+        "sha256": "d931106d06e88b7dfa96636cecb6bc6ad874b9fab8b3420f8ab0ed86e193f7a6"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/math.md",
+        "sha256": "9a94e7d91b118e99d3dfef0f1fdd01cd53b4fc553186fb7226e46541a437911a"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+        "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+      },
+      {
+        "path": "experiments/20261215_event_memory_v3/src/prepare.py",
+        "sha256": "092c68ceb9b7bfec4e3454fdb23afc63743fbbe2fd8bbee06370d7652e030c15"
+      }
+    ],
+    "changes": "Retain bounded operator and orthogonal witness solely on constructed corners. Measure eligibility for history-dependent price comparisons with fixed-point arithmetic. No market model or training."
+  },
+  "entrypoints": {
+    "audit": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/operator_check.py",
+    "src/queries.py",
+    "tests/test_audit.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/protocol.json"
+  ]
+}
