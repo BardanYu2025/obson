@@ -1,0 +1,213 @@
+{
+  "event_id": "20261223_prefix_loss_audit_v2_review",
+  "experiment": "20261223_prefix_loss_audit_v2",
+  "scope": "CPU synthetic and arithmetic only",
+  "date": "2026-12-23",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "核对远端监督集中与大误差饱和。预先主判为合改 C 对原距离组 B。",
+      "remaining": "真实 512 根记忆未知，暂停原长训。"
+    },
+    "architecture": {
+      "status": "controlled",
+      "evidence": "保持时间价格旋转、路径注意力、独立向量和硬解码。512 根正式尺寸仅用人工样本复算梯度。",
+      "remaining": "人工训练限 32 根，不能推断真实容量。"
+    },
+    "training": {
+      "status": "synthetic_completed",
+      "evidence": "两种子四组各 4096 步，训练流、初值和共同长度系数均已核对，真实权重更新 0 次。",
+      "remaining": "大误差梯度修正未带来一致价格增益。"
+    },
+    "validation": {
+      "status": "candidate_failed",
+      "evidence": "两次远端严格命中分别从 3 降至 1、从 10 降至 3，均为 1024 题。转折改善，影线均未通过。",
+      "remaining": "只改梯度组不补选。公共价位与内部形状分解只完成反例验证。"
+    },
+    "data": {
+      "status": "train_arithmetic_only",
+      "evidence": "39,681 个真实训练窗仅算价格单位、跨度与横线参照。所有网络调用只用人工行情。",
+      "remaining": "未执行开发评分或独立留出。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "第一版边界检查失败即停止。修正版 13 项检查通过。长向量余弦与范数改用双精度归约复核。",
+      "remaining": "无 GPU 发布、无真实训练、无资产交付。"
+    }
+  },
+  "facts": {
+    "release_commit": "c917b313d0ec14c0d166c9450e58b3ae90d63b10",
+    "release": {
+      "path": "experiments/20261223_prefix_loss_audit_v2/release.json",
+      "sha256": "4df370396fdfae4b9eeaecb29dc612952ae7979bc44f5ae8bd53620df2f621cf"
+    },
+    "failed_boundary": {
+      "path": "experiments/20261223_prefix_loss_audit_v1/reports/20261223_boundary/review.md",
+      "sha256": "749801cf23bb48f7df2225ac4f61d98bb9cdc69fbb2184887c414c6bbf83846a"
+    },
+    "market_train_windows": 39681,
+    "scale_bp": 5.237521724513499,
+    "span_median_bp": 241.98093500098912,
+    "synthetic_updates": 32768,
+    "trained_prefix": 32,
+    "full_shape_synthetic_forward_backward_only": 512,
+    "seeds": [
+      381,
+      382
+    ],
+    "arms": [
+      "B",
+      "F",
+      "T",
+      "C"
+    ],
+    "gates": {
+      "381": {
+        "gain": -0.001953125,
+        "common_n": 256,
+        "common_gain": -0.001953125,
+        "signed_changes": {
+          "length": 0.0,
+          "joint": -0.000244140625,
+          "recent": -0.0009765625,
+          "recall": 0.2229758372191607,
+          "one": 0.21071752951861944,
+          "false": 0.028566059011463973,
+          "flat": -0.025333947489636077,
+          "half_tick": 0.0150146484375,
+          "other_early": 0.0013020833333333333
+        },
+        "wick_changes": {
+          "upper1": 0.0,
+          "upper2": 0.0,
+          "upper3": 0.0,
+          "upper16": 0.0,
+          "upper32": 0.0,
+          "lower1": 0.0,
+          "lower2": 0.0,
+          "lower3": 0.0,
+          "lower16": 0.0,
+          "lower32": 0.0
+        },
+        "candidate_pass": false
+      },
+      "382": {
+        "gain": -0.0068359375,
+        "common_n": 256,
+        "common_gain": -0.0068359375,
+        "signed_changes": {
+          "length": 0.0,
+          "joint": 0.0001220703125,
+          "recent": 0.0009765625,
+          "recall": 0.26239932174650277,
+          "one": 0.22797456857402362,
+          "false": 0.19376057132118024,
+          "flat": 0.007369875633348677,
+          "half_tick": 0.0322265625,
+          "other_early": 0.0013020833333333335
+        },
+        "wick_changes": {
+          "upper1": 0.0,
+          "upper2": 0.0,
+          "upper3": 0.0,
+          "upper16": 0.0,
+          "upper32": 0.0,
+          "lower1": 0.0,
+          "lower2": 0.0,
+          "lower3": 0.0,
+          "lower16": 0.0,
+          "lower32": 0.0
+        },
+        "candidate_pass": false
+      }
+    },
+    "reduction": {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/fp64.json",
+      "sha256": "7682a100903410d2515c325726c4f21007b656fd17f07599847c4621c706c48d"
+    },
+    "primary": {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/decision.json",
+      "sha256": "b43fd03f4bd0adf393be807b044b01f2382a0e165be7a0bbac5096b9a061aa5f"
+    },
+    "orthogonal_example_only": {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/label-geometry.json",
+      "sha256": "19de7e1e0e34fd55d50559ddd2c8537218ab05bb2af28fceeb889308674954d2"
+    },
+    "cpu_tests": 13,
+    "real_network_execution": false,
+    "real_weight_updates": 0,
+    "cuda": false
+  },
+  "conclusion": "远端单题权重和大误差梯度得到纠正，但人工短窗四价主判失败。暂停原包长训，当前组合结案。",
+  "decision_impact": "保留原始判据和全部四组结果。先区分同根四价共同偏移与形状误差，验证绝对价、单影与转折能否共同恢复。无自动训练或 GPU 预检。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/381-B.json",
+      "sha256": "e8080f8592385026db7afbb9c2fa32389f01e0627d60e80f7138f366add465a8"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/381-C.json",
+      "sha256": "8c1022d7e1a723ceab99894489dcf2f21d3f830e1fc3b05e9f5193d8ba7ed823"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/381-F.json",
+      "sha256": "5b77c379fa377b6eb5a846285a4489eeea57d5450560f9b7abd03e5c43ced0ed"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/381-T.json",
+      "sha256": "627cc87ac82744fcd38680a65ad73d8f526cfb1b7b85dc5969b9c2af4233cbbb"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/382-B.json",
+      "sha256": "9967fb5c8d5865a849bab32e4fbe5a41c57920be4848d30301d1a9600c6e21d3"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/382-C.json",
+      "sha256": "e67f43b00ccf459b8e74f2b084e53484fe634e53e17998ac59e5554eb552c1d3"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/382-F.json",
+      "sha256": "624192eb2a6f2daafe6b38463c8d12b98c46804421b7842db29aef1b081efabe"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/382-T.json",
+      "sha256": "7934f2e27a811652fb98448d9456d1838f887593d43ad8f34c85f07ae0c5bc00"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/arithmetic.json",
+      "sha256": "31c5d788634151e99a05ff2f228a30002c67b5243643c75b5cbb2c3b55dfad4a"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/checks.md",
+      "sha256": "788ac7f9da3dc8cd22b32e24ab422bbc9b817171bb48c08e392e806fbf723e49"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/common.json",
+      "sha256": "550d372c1c49cf52dd8a3c928489a8eaa15bdfb7102a5f78568f32c9c6f95295"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/curves.html",
+      "sha256": "17987f3f2b421c51395d346d78b2ce4d54524d1fe7d1a14d47323fcb796a8717"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/decision.json",
+      "sha256": "b43fd03f4bd0adf393be807b044b01f2382a0e165be7a0bbac5096b9a061aa5f"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/fp64.json",
+      "sha256": "7682a100903410d2515c325726c4f21007b656fd17f07599847c4621c706c48d"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/full.json",
+      "sha256": "f859a33ec6892952357d4e2e877eb004491a354b13e0d5d57036131ae5a0c40a"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/label-geometry.json",
+      "sha256": "19de7e1e0e34fd55d50559ddd2c8537218ab05bb2af28fceeb889308674954d2"
+    },
+    {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md",
+      "sha256": "8bbb64c888b2427b2c8f03facc269de3147bfe083a9f461066f08c2a342905f1"
+    }
+  ]
+}

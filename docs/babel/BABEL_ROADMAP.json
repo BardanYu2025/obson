@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261223_prefix_distance_gpu_v1",
+  "current_iteration": "20261223_prefix_loss_audit_v2",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,42 +851,32 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "四轮训练能否让单个收盘向量既记住远端，又保留近期和转折",
+  "current_iteration_scope": "远端权重、误差梯度与四价内部形状能否同时保住",
   "current_work_mode": {
-    "mode": "published_user_preflight_pending",
-    "training_code": "experiments/20261223_prefix_distance_gpu_v1",
-    "formal_training_code": true,
+    "mode": "synthetic_candidate_closed_gpu_paused",
+    "training_code": null,
+    "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "artificial_only": false
+    "artificial_only": true
   },
-  "active_phase": "published_user_preflight_pending",
-  "active_order": [
-    "20261223_prefix_distance_gpu_v1"
-  ],
+  "active_phase": "synthetic_candidate_closed_gpu_paused",
+  "active_order": [],
   "active_training_budget": {
-    "status": "conditional_on_user_preflight",
-    "seeds": [
-      381,
-      382
-    ],
-    "candidate_steps_each": [
-      8192,
-      6144,
-      4608
-    ],
-    "max_updates": 16384,
-    "batch": 4,
-    "all_prefixes": 512,
-    "preflight_minutes": 60,
-    "admission_hours": 12,
-    "one_invocation_hours": 12,
-    "automatic_runs": 0
+    "status": "paused_no_training",
+    "automatic_runs": 0,
+    "limit_hours": null,
+    "previous_unrun": {
+      "experiment": "20261223_prefix_distance_gpu_v1",
+      "steps_per_run": 39681,
+      "total_updates": 158724,
+      "limit_hours": null
+    }
   },
   "next_after_active": {
-    "action": "使用新离线包在 AutoDL 96G 单卡预检，查看四路总估时，再由用户单独启动。只比较末步，不自动加步、晋升或开留出。",
+    "action": "保留原始判据和全部四组结果。先区分同根四价共同偏移与形状误差，验证绝对价、单影与转折能否共同恢复。无自动训练或 GPU 预检。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1019,12 +1009,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261223_prefix_distance_gpu_v1",
-    "status": "published_user_preflight_pending",
-    "prior_experiment": "experiments/20261221_active_history_gpu_v1",
+    "current_experiment": "experiments/20261223_prefix_loss_audit_v2",
+    "status": "synthetic_candidate_closed_gpu_paused",
+    "prior_experiment": "experiments/20261223_prefix_distance_gpu_v1",
     "prior_review": {
-      "path": "experiments/20261221_active_history_gpu_v1/reports/20261221_development_78034fbc/review.md",
-      "sha256": "65007d2e6dcf6d15a028ee796d34194d0d1ad51928bc9c820cd35aea460ccdcd"
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1152,7 +1142,15 @@
       "path": "docs/babel/KLINE_PRICE_GRADIENT_REVIEW.md",
       "sha256": "3ab4a6ebdd3ba12f99cc2e4cedb14f4cb24a2171fa71d89bc9f87d56c5c02e4e"
     },
-    "prefix_gpu": {
+    "prefix_distance_prelaunch_review": {
+      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
+    },
+    "loss_review": {
+      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md",
+      "sha256": "8bbb64c888b2427b2c8f03facc269de3147bfe083a9f461066f08c2a342905f1"
+    },
+    "paused_prefix_gpu": {
       "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
       "release": {
         "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
@@ -1205,10 +1203,6 @@
         "381": "f9e6bbf04d28247b3e5fdcd77fcd068ad6507fa75207e63e60ffdea93338582e",
         "382": "3108be38950bc1149919199105f97d0fc7179a4353e7d79ad27d5a2c6e584da6"
       }
-    },
-    "prefix_distance_prelaunch_review": {
-      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
-      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
     }
   },
   "document_policy": {
@@ -2172,142 +2166,190 @@
     {
       "stage": 130,
       "deliverable": "一分钟逐根独立读价，远端、影线和转折能否同时保留",
-      "status": "published_user_preflight_pending",
+      "status": "unrun_superseded",
       "review": "experiments/20261223_prefix_price_gpu_v1/AUDIT.md",
       "implementation": "experiments/20261223_prefix_price_gpu_v1"
     },
     {
       "stage": 131,
       "deliverable": "每次收盘能否仅用一行向量，独立读回从起点到当前的全部四价",
-      "status": "published_user_preflight_pending",
+      "status": "unrun_superseded",
       "review": "experiments/20261223_prefix_price_gpu_v2/AUDIT.md",
       "implementation": "experiments/20261223_prefix_price_gpu_v2"
     },
     {
       "stage": 132,
       "deliverable": "四轮训练能否让单个收盘向量既记住远端，又保留近期和转折",
-      "status": "published_user_preflight_pending",
+      "status": "unrun_paused",
       "review": "experiments/20261223_prefix_distance_gpu_v1/AUDIT.md",
       "implementation": "experiments/20261223_prefix_distance_gpu_v1"
+    },
+    {
+      "stage": 133,
+      "deliverable": "远端权重与单项损失的交叉复核",
+      "status": "synthetic_candidate_closed_gpu_paused",
+      "review": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md",
+      "implementation": "experiments/20261223_prefix_loss_audit_v2"
     }
   ],
   "execution_gates": {
-    "implementation": true,
-    "preflight": true,
+    "implementation": false,
+    "preflight": false,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "matching_release_data_and_ticks",
-      "autodl_cuda_preflight",
-      "locked_plan_and_receipt",
-      "explicit_user_run"
+      "credible_price_and_shape_evidence",
+      "independent_new_gpu_protocol_if_authorized"
     ]
   },
   "current_plan": {
-    "status": "published_user_preflight_pending",
-    "roadmap_anchor": "prefix-price-gpu",
-    "formal_implementation": true,
-    "preflight_allowed": true,
+    "status": "synthetic_candidate_closed_gpu_paused",
+    "roadmap_anchor": "prefix-loss-audit",
+    "formal_implementation": false,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "使用新离线包在 AutoDL 96G 单卡预检，查看四路总估时，再由用户单独启动。只比较末步，不自动加步、晋升或开留出。",
-    "implementation": "experiments/20261223_prefix_distance_gpu_v1",
+    "decision": "保留原始判据和全部四组结果。先区分同根四价共同偏移与形状误差，验证绝对价、单影与转折能否共同恢复。无自动训练或 GPU 预检。",
+    "implementation": "experiments/20261223_prefix_loss_audit_v2",
     "execution": "synthetic_and_market_arithmetic_only",
-    "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "开训前调整。原版最多只见训练池的 82.6%，距今 448 至 511 根仅分得 0.828% 价格权重。独立发布四轮对照，保留原权重，新增对称的距离平均。无硬性时限。尚无 CUDA 预检或真实训练结果。",
+    "operator": "local_synthetic_only",
+    "conclusion": "远端单题权重和大误差梯度得到纠正，但人工短窗四价主判失败。暂停原包长训，当前组合结案。",
     "verified_facts": {
-      "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
+      "release_commit": "c917b313d0ec14c0d166c9450e58b3ae90d63b10",
       "release": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
-        "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
+        "path": "experiments/20261223_prefix_loss_audit_v2/release.json",
+        "sha256": "4df370396fdfae4b9eeaecb29dc612952ae7979bc44f5ae8bd53620df2f621cf"
       },
-      "archive": {
-        "name": "babel-prefix-distance-v1.tar.gz",
-        "sha256": "c2ee7f7c039366e92b72a2c3312c636c4343278db0309a4139d68befb533e14f",
-        "bytes": 269366
+      "failed_boundary": {
+        "path": "experiments/20261223_prefix_loss_audit_v1/reports/20261223_boundary/review.md",
+        "sha256": "749801cf23bb48f7df2225ac4f61d98bb9cdc69fbb2184887c414c6bbf83846a"
       },
-      "protocol": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/DECISION.md",
-        "sha256": "299ee7229a12fe6e0c929c71fcc052cc22b204ee4d334fb1c62fab7f9dc8c867"
-      },
-      "inspection": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/AUDIT.md",
-        "sha256": "9b39c1c9ed0541b4a990f634060ad50f691c53eaf3605a54c0803885572318c5"
-      },
-      "supersedes_for_launch": "20261223_prefix_price_gpu_v2",
-      "local_checks": {
-        "tests": 23,
-        "unpacked_offline_verified": true,
-        "synthetic_full_size": true,
-        "real_model_run": false,
-        "cuda": false,
-        "train": 39681,
-        "calibration": 1724,
-        "dev": 648,
-        "products": 39,
-        "blocks": 27
-      },
-      "epochs": 4,
+      "market_train_windows": 39681,
+      "scale_bp": 5.237521724513499,
+      "span_median_bp": 241.98093500098912,
+      "synthetic_updates": 32768,
+      "trained_prefix": 32,
+      "full_shape_synthetic_forward_backward_only": 512,
       "seeds": [
         381,
         382
       ],
       "arms": [
-        "original",
-        "distance"
+        "B",
+        "F",
+        "T",
+        "C"
       ],
-      "steps_per_run": 39681,
-      "total_updates": 158724,
-      "limit_hours": null,
-      "estimated_by": "CUDA preflight",
-      "weight_448_to_511": [
-        0.008282016616625075,
-        0.047188011077750044
-      ],
-      "schedule": {
-        "381": "f9e6bbf04d28247b3e5fdcd77fcd068ad6507fa75207e63e60ffdea93338582e",
-        "382": "3108be38950bc1149919199105f97d0fc7179a4353e7d79ad27d5a2c6e584da6"
-      }
+      "gates": {
+        "381": {
+          "gain": -0.001953125,
+          "common_n": 256,
+          "common_gain": -0.001953125,
+          "signed_changes": {
+            "length": 0.0,
+            "joint": -0.000244140625,
+            "recent": -0.0009765625,
+            "recall": 0.2229758372191607,
+            "one": 0.21071752951861944,
+            "false": 0.028566059011463973,
+            "flat": -0.025333947489636077,
+            "half_tick": 0.0150146484375,
+            "other_early": 0.0013020833333333333
+          },
+          "wick_changes": {
+            "upper1": 0.0,
+            "upper2": 0.0,
+            "upper3": 0.0,
+            "upper16": 0.0,
+            "upper32": 0.0,
+            "lower1": 0.0,
+            "lower2": 0.0,
+            "lower3": 0.0,
+            "lower16": 0.0,
+            "lower32": 0.0
+          },
+          "candidate_pass": false
+        },
+        "382": {
+          "gain": -0.0068359375,
+          "common_n": 256,
+          "common_gain": -0.0068359375,
+          "signed_changes": {
+            "length": 0.0,
+            "joint": 0.0001220703125,
+            "recent": 0.0009765625,
+            "recall": 0.26239932174650277,
+            "one": 0.22797456857402362,
+            "false": 0.19376057132118024,
+            "flat": 0.007369875633348677,
+            "half_tick": 0.0322265625,
+            "other_early": 0.0013020833333333335
+          },
+          "wick_changes": {
+            "upper1": 0.0,
+            "upper2": 0.0,
+            "upper3": 0.0,
+            "upper16": 0.0,
+            "upper32": 0.0,
+            "lower1": 0.0,
+            "lower2": 0.0,
+            "lower3": 0.0,
+            "lower16": 0.0,
+            "lower32": 0.0
+          },
+          "candidate_pass": false
+        }
+      },
+      "reduction": {
+        "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/fp64.json",
+        "sha256": "7682a100903410d2515c325726c4f21007b656fd17f07599847c4621c706c48d"
+      },
+      "primary": {
+        "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/decision.json",
+        "sha256": "b43fd03f4bd0adf393be807b044b01f2382a0e165be7a0bbac5096b9a061aa5f"
+      },
+      "orthogonal_example_only": {
+        "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/label-geometry.json",
+        "sha256": "19de7e1e0e34fd55d50559ddd2c8537218ab05bb2af28fceeb889308674954d2"
+      },
+      "cpu_tests": 13,
+      "real_network_execution": false,
+      "real_weight_updates": 0,
+      "cuda": false
     },
     "review": {
       "purpose": {
-        "status": "scoped",
-        "evidence": "只比较相同预算下改变价格题权重对远端可用读价的影响。",
-        "remaining": "独立读取、完整还原和语义复用需分开。"
+        "status": "closed",
+        "evidence": "核对远端监督集中与大误差饱和。预先主判为合改 C 对原距离组 B。",
+        "remaining": "真实 512 根记忆未知，暂停原长训。"
       },
       "architecture": {
-        "status": "synthetic_verified",
-        "evidence": "复数旋转和路径分数独立复算。正式尺寸人工逐行读取，固定位置未来扰动无变化。",
-        "remaining": "首开显式写入，单行有足够字节直接记价。真实精度未知。"
+        "status": "controlled",
+        "evidence": "保持时间价格旋转、路径注意力、独立向量和硬解码。512 根正式尺寸仅用人工样本复算梯度。",
+        "remaining": "人工训练限 32 根，不能推断真实容量。"
       },
       "training": {
-        "status": "synthetic_verified",
-        "evidence": "四轮地址逐项核对，手算两种损失与梯度，分解硬报长和备用价格分支。",
-        "remaining": "最远权重有边缘集中，预检估时无法保证收敛。"
+        "status": "synthetic_completed",
+        "evidence": "两种子四组各 4096 步，训练流、初值和共同长度系数均已核对，真实权重更新 0 次。",
+        "remaining": "大误差梯度修正未带来一致价格增益。"
       },
       "validation": {
-        "status": "counterexamples_verified",
-        "evidence": "原判据能检出端到端受益。反例表明报长或头两根即可改变相对结论。收包先拆分再解释。",
-        "remaining": "原四路未运行。共同报长子集有选择效应，不归因给单独编码器。"
+        "status": "candidate_failed",
+        "evidence": "两次远端严格命中分别从 3 降至 1、从 10 降至 3，均为 1024 题。转折改善，影线均未通过。",
+        "remaining": "只改梯度组不补选。公共价位与内部形状分解只完成反例验证。"
       },
       "data": {
-        "status": "market_arithmetic_verified",
-        "evidence": "21,531,136 根与原始月份合约核对。保留官方换月边界和静态档位。",
-        "remaining": "只覆盖能组成 512 根整窗的历史。"
+        "status": "train_arithmetic_only",
+        "evidence": "39,681 个真实训练窗仅算价格单位、跨度与横线参照。所有网络调用只用人工行情。",
+        "remaining": "未执行开发评分或独立留出。"
       },
       "engineering": {
-        "status": "synthetic_verified",
-        "evidence": "原包逐项核对文件摘要，23 项测试、12 组复算及四路人工恢复。",
-        "remaining": "AutoDL 显存、速度、校准、干净恢复、训练和离机回执待实测。"
+        "status": "checked",
+        "evidence": "第一版边界检查失败即停止。修正版 13 项检查通过。长向量余弦与范数改用双精度归约复核。",
+        "remaining": "无 GPU 发布、无真实训练、无资产交付。"
       }
-    },
-    "operator_guide": "docs/babel/PREFIX_PRICE_AUTODL.md",
-    "prelaunch_review": {
-      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/execution.json",
-      "sha256": "9225df45e59ff88d74f5ed0f7124eb45ec5a66080756409e355b685309d0067b"
-    },
-    "prelaunch_interpretation": "原包可进入 96G 预检。相对主分数同时受报长和价格影响，且可能只改善开头几根。真实结果需同时拆分报长贡献和受益位置。"
+    }
   },
   "review": {
     "purpose": {

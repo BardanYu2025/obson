@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-23　[四轮远端价格记忆对照](./20261223_prefix_distance_gpu_v1/README.md)。原权重与距离补偿各两个种子，用户指定 96G 单卡、预检估时、不设时限。[事前判据](./20261223_prefix_distance_gpu_v1/DECISION.md)。[原单行普查版](./20261223_prefix_price_gpu_v2/README.md) 和更早发布均保留，待新版预检。
+2026-12-23　[损失设计复核](./20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md)。人工双种子四组完成，合改主判失败。暂停下方 96G 长训，没有新 GPU 入口。
+
+2026-12-23　已暂停的[四轮远端价格记忆对照](./20261223_prefix_distance_gpu_v1/README.md)。原权重与距离补偿各两个种子，用户指定 96G 单卡、预检估时、不设时限。[事前判据](./20261223_prefix_distance_gpu_v1/DECISION.md)。[原单行普查版](./20261223_prefix_price_gpu_v2/README.md) 和更早发布均保留，待新版预检。
 
 2026-12-21　[主动回看开发复核](../docs/babel/BABEL_ROADMAP.md#active-history-result)。两种子完成，主动选择未过线。保留原 A 和固定极值读法作参照，关闭本次选择配方。编码器保持冻结。无自动后续，不晋升，不开留出。
 

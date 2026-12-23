@@ -1,4 +1,6 @@
-# AutoDL 四轮远端记忆对照操作单
+# 已暂停｜AutoDL 四轮远端记忆对照操作单
+
+**2026-12-23 开训前暂停。请勿按下方历史命令启动。** 参见[最新损失复核](BABEL_ROADMAP.md#prefix-loss-audit)。保留原始发布和操作记录。
 
 正式代码提交 fd0a9ccd96cb9c398484000c30f9773b6cb292c5。参见[实验判据](../../experiments/20261223_prefix_distance_gpu_v1/DECISION.md)和[发布复查](../../experiments/20261223_prefix_distance_gpu_v1/AUDIT.md)。以下是仓库外部署方案，代码、行情和训练结果分开。不要同时执行 Git 目录版和离线版。
 
