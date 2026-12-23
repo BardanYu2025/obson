@@ -1,0 +1,68 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_context_detail_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 18432,
+  "predecessor": {
+    "parent": "experiments/20261223_intrinsic_length_v1",
+    "release": {
+      "path": "experiments/20261223_intrinsic_length_v1/release.json",
+      "sha256": "cc0d3fdd165e093541583f0d4cd00193dffdbcaa1c1049dd2127b2784efbc8b1"
+    },
+    "commit": "138f73d5c887ea8a440c33cb22dbad03b4df0034",
+    "copied": [
+      {
+        "path": "experiments/20261223_intrinsic_length_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261223_intrinsic_length_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_intrinsic_length_v1/src/net.py",
+        "sha256": "44a514f681f2e5f1d1f3c6df6a9108694258558f8d2cc6336f657d3926e897ca"
+      },
+      {
+        "path": "experiments/20261223_intrinsic_length_v1/src/identity.py",
+        "sha256": "be1c1c71d9d7eec694d62f8267af12650e22833de84a194fbb67c2800ad2ca21"
+      }
+    ],
+    "changes": "Retain elementary causal rotary attention, loss pieces and identity checks. Rest built independently. Synthetic controlled mechanism, embedded anchor, all parameters fresh."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/base.py",
+    "src/identity.py",
+    "src/model.py",
+    "src/paths.py",
+    "tests/test_contract.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json"
+  ]
+}
