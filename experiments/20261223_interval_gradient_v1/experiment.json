@@ -1,0 +1,97 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261223_interval_gradient_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 8192,
+  "predecessor": {
+    "parent": "experiments/20261223_multiscale_price_questions_v1",
+    "release": {
+      "path": "experiments/20261223_multiscale_price_questions_v1/release.json",
+      "sha256": "22d8cc9be7ffb7dc9488e067679e80266652c70262fe916fe82aca0faca53d45"
+    },
+    "commit": "df514298d0195c8ec8fcbd90c2923e9bc5aac4be",
+    "copied": [
+      {
+        "path": "experiments/20261223_multiscale_price_questions_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      },
+      {
+        "path": "experiments/20261223_multiscale_price_questions_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v2/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261223_multiscale_price_questions_v1/src/queries.py",
+        "sha256": "2164b0929a8d9a382422f922ab3733193ebcd12634f4e11ba5a7a3ca05e55803"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v3/src/interaction.py",
+        "sha256": "1ce2f5db2ddf42c9af4933e3fb5c50fc5696a35552b2e968c8cb25962cd59661"
+      },
+      {
+        "path": "experiments/20261223_ordered_price_v2/src/audit.py",
+        "sha256": "365ebdaed4c7c8ac393bb91a1e8fcf55b9d51c31c9e6a1fd577baa7bdbe2ee46"
+      },
+      {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/src/net.py",
+        "sha256": "1de8c53011c4f6c15f564204b4588eee67d66aaa6d519896f441646790d7e451"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/math.md",
+        "sha256": "d80ea5af42822019e92613ebe24222b22740ad3ef6a2ecb567953a611ac821a1"
+      },
+      {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/math.md",
+        "sha256": "9a94e7d91b118e99d3dfef0f1fdd01cd53b4fc553186fb7226e46541a437911a"
+      },
+      {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/math.md",
+        "sha256": "1c629912097d0ac4baa28923c045317bce917702524c7ade75a17da9299298ec"
+      }
+    ],
+    "changes": "Learned short-window synthetic instance of bounded write and independent readout. Matched gradient test on generated prices, no real data or models."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/identity.py",
+    "src/metrics.py",
+    "src/net.py",
+    "src/series.py",
+    "tests/test_screen.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json"
+  ]
+}
