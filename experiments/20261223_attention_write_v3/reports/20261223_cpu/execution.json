@@ -1,0 +1,175 @@
+{
+  "event_id": "20261223_attention_write_v3_review",
+  "date": "2026-12-23",
+  "experiment": "20261223_attention_write_v3",
+  "scope": "Synthetic CPU mathematics only, no market, no fitting",
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "末根查询能否同时更新历史，保住局部价格并让同一向量直接表达有序关系",
+      "remaining": "只判代数边界，训练可行性与真实市场语义未知。"
+    },
+    "architecture": {
+      "status": "bounded",
+      "evidence": "同周期变长收盘。主干后一次正负响应、双端交互、位置读写。仅交互输入限幅，原幅度仍由残差传递。",
+      "remaining": "位置及首开尺度是显式设计，非压缩率或语义证明。"
+    },
+    "training": {
+      "status": "no_fitting",
+      "evidence": "无训练或真实权重。两套坐标只用于显式证明。",
+      "remaining": "无真实训练结果。"
+    },
+    "validation": {
+      "status": "mechanism_only",
+      "evidence": "一次查询同时更新当前与过去的写法有稳定界。人工有序例加入中性位置后仍能读出顺序，交互输入限幅修正极端幅度响应消失。可行性不代表模型学会选择历史。",
+      "remaining": "正交可无反应，实际写入可能吞掉信息，平价拆分和严格峰谷误报仍然存在。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "纯人工隐藏向量和单条513根人工路径，同一算例不能当独立市场证据。",
+      "remaining": "未用真实开发、测试或留出做模型推理。"
+    },
+    "engineering": {
+      "status": "checked",
+      "evidence": "14 项检查通过。校验发布版本、人工反例与反例数据与引用哈希。没有模型产物。",
+      "remaining": "无真实 CUDA、恢复或离机验收。"
+    }
+  },
+  "facts": {
+    "release_commit": "10f88267639c82ef7800dfb16acebfb0b7f03da5",
+    "release": {
+      "path": "experiments/20261223_attention_write_v3/release.json",
+      "sha256": "48cb5bcbd0c445284823b261fbad5d2a49b868d78aae8cae98d7c9088b5dcfc1"
+    },
+    "scope": "末根查询能否同时更新历史，保住局部价格并让同一向量直接表达有序关系",
+    "synthetic_updates": 0,
+    "runs": 0,
+    "math_panels": 4,
+    "cpu_tests": 14,
+    "real_weight_updates": 0,
+    "real_network_execution": false,
+    "cuda": false,
+    "decision": {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/decision.json",
+      "sha256": "ff421bb6cae0c2d1495d4fe918661f5387090a610dec9b2517228b1c6077d9ed"
+    },
+    "summary": {
+      "launch": false,
+      "mechanism_only": true,
+      "proof": {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/details.json",
+        "sha256": "097f0f3a09fd365a5b7ce5719b7954ea60188370543f7c93f7f3a0abb3a03ad9"
+      },
+      "math": {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/math.md",
+        "sha256": "9a94e7d91b118e99d3dfef0f1fdd01cd53b4fc553186fb7226e46541a437911a"
+      },
+      "figure": {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/explore.html",
+        "sha256": "aa8707c03a698f05cf43f6a74f41a6fb6dc08ef0723c3c8d0d815bfbef88d557"
+      },
+      "readback": {
+        "signed": [
+          {
+            "seed": 117,
+            "min_margin": 0.13269205607726067,
+            "max_margin": 0.13269240939763183,
+            "all_manual_deactivated": 0,
+            "control_max": 4.3764589452433e-09
+          },
+          {
+            "seed": 419,
+            "min_margin": 0.13269205489757296,
+            "max_margin": 0.13269240831683754,
+            "all_manual_deactivated": 0,
+            "control_max": 6.003646333546664e-09
+          }
+        ],
+        "bounded": [
+          {
+            "seed": 117,
+            "min_margin": 0.10151208195835876,
+            "max_margin": 0.10151222366119336,
+            "all_manual_deactivated": 0,
+            "control_max": 4.3764589452433e-09
+          },
+          {
+            "seed": 419,
+            "min_margin": 0.10151208205650292,
+            "max_margin": 0.10151222396019506,
+            "all_manual_deactivated": 0,
+            "control_max": 6.003646333546664e-09
+          }
+        ]
+      },
+      "margin": {
+        "signed": [
+          0.13269240651804579,
+          0.13269240651804579,
+          0.13269240651804579,
+          0.13269240651804579,
+          0.13269240651804579
+        ],
+        "bounded": [
+          0.10151222221365754,
+          0.10151222221365754,
+          0.10151222221365754,
+          0.10151222221365754,
+          0.10151222221365754
+        ]
+      },
+      "prior": [
+        {
+          "path": "experiments/20261223_attention_write_v1/reports/20261223_cpu/execution.json",
+          "sha256": "e4374c2f528869fb0da9c9d7cac418eed2610191ac8175e6d174365dc6b80e88"
+        },
+        {
+          "path": "experiments/20261223_attention_write_v2/reports/20261223_cpu/execution.json",
+          "sha256": "a3661320bbd8546617165c92ef1c47cf5a6eb941b7fce2fd546a54cb95ee36e9"
+        }
+      ],
+      "strict": [
+        {
+          "true": 170,
+          "hit": 170,
+          "negatives": 340,
+          "false": 95,
+          "ties": 96,
+          "split": 96
+        },
+        {
+          "true": 170,
+          "hit": 170,
+          "negatives": 340,
+          "false": 91,
+          "ties": 96,
+          "split": 96
+        }
+      ]
+    }
+  },
+  "conclusion": "一次查询同时更新当前与过去的写法有稳定界。人工有序例加入中性位置后仍能读出顺序，交互输入限幅修正极端幅度响应消失。可行性不代表模型学会选择历史。",
+  "decision_impact": "保留末根回看与逐位置写入，停止架构分支。只有正常向量中远端关系的增益和逐根价格保护能支持后续取舍。未开训。",
+  "artifacts": [
+    {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/decision.json",
+      "sha256": "ff421bb6cae0c2d1495d4fe918661f5387090a610dec9b2517228b1c6077d9ed"
+    },
+    {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/details.json",
+      "sha256": "097f0f3a09fd365a5b7ce5719b7954ea60188370543f7c93f7f3a0abb3a03ad9"
+    },
+    {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/explore.html",
+      "sha256": "aa8707c03a698f05cf43f6a74f41a6fb6dc08ef0723c3c8d0d815bfbef88d557"
+    },
+    {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/math.md",
+      "sha256": "9a94e7d91b118e99d3dfef0f1fdd01cd53b4fc553186fb7226e46541a437911a"
+    },
+    {
+      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/review.md",
+      "sha256": "92b40eec298fac6bd5ab06226c50f57203d38ef6bd9864f7ad278ef70907ea4a"
+    }
+  ]
+}
