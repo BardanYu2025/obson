@@ -1,0 +1,76 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_conditional_path_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分起点作用、转角和冻结状态后的读取收益",
+      "remaining": "通用行情语义未验证"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "共用投影的四项差等价于特征中点距离。独立输入仅限状态。只改变读层",
+      "remaining": "原编码器内部各模块贡献未分离"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "24路人工读层各1536步，同源同初始化，损失按监督口径分开",
+      "remaining": "没有更新旧状态或验证正式预算"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "起点主比较和仅价格答案通过，旋转、超越直接计算、联合编码器额外优势没有通过",
+      "remaining": "未教用途和真实泛化未证实"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "独立人工校准、变开盘训练和长窗、同背景交换题，仅合成权重",
+      "remaining": "主问题人为指定，真实市场不据此验收"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "原包和单份摘要通过，7项测试，193目录检查，独立进程重放24路512根逐题结果",
+      "remaining": "本机人工归档，无离机回执，真实资产状态不变"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_conditional_path_v1/release.json",
+      "sha256": "9c88f5224c58c236c1bc7bba1100fc756694e9c0fb3c92b6d862e1f8510ebf4c"
+    },
+    "commit": "073b0eb6bdeac2fe6ccb0b36083686d442f54e53",
+    "decision": {
+      "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/decision.json",
+      "sha256": "7dddb03cf6c9adaea79ffd694b0b0d0e9d529991baad613394d98d1233ccf980"
+    },
+    "checks": {
+      "anchor_in_path": true,
+      "price_rotation": false,
+      "time_rotation": false,
+      "full_vs_no_rotation": false,
+      "without_locations": true,
+      "versus_arithmetic": false,
+      "specific_to_J": false
+    },
+    "recheck": {
+      "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/recheck.json",
+      "sha256": "dd518a8e69523dfc61156bccf12b76bd643bd1bd43725cf2ea007329a1b08068"
+    },
+    "archive": {
+      "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "061eb4423bbbe51115beedef1be48b19c73d14769e4893c5759501d2ffb8cc73"
+    },
+    "rows": 24,
+    "updates": 36864,
+    "real_updates": 0
+  },
+  "review_document": {
+    "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/review.md",
+    "sha256": "79ccbbb822a4f7343454242763ee9cc32c3dfd727f82dc9005e9f83506cc16c8"
+  },
+  "real_model_execution": false,
+  "holdout": false,
+  "off_machine": false
+}
