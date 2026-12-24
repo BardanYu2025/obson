@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-24　[价格尺度、相邻取值与换题](./20261224_price_scale_context_v1/reports/20261224_cpu/review.md)。联合训练在 512 根人工游走中达到逐价底线，桥接样本的错误全部在首根。相邻取值展现专项效果，未过双种子关系、换题和相对保护。无真实网络执行，关闭本轮配方。
+
 2026-12-24　[长窗影线、分位置写入和先后关系](./20261224_candle_resolution_v1/reports/20261224_cpu/review.md)。人工长窗分位置写入改善单档响应。逐价未达标，直接先后读取无增益。保留写入机制和无上下文对照，结束本配方。无真实训练或新 GPU 入口。
 
 2026-12-24　[单份价格记忆与三种关系读法](./20261224_price_geometry_gpu_v1/README.md)。双种子各 8 轮，逐价梯度隔离。[两种子开发完成](./20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md)，本配方未达标，关闭且不启动新训练。[AutoDL 命令](../docs/babel/PRICE_GEOMETRY_AUTODL.md)。

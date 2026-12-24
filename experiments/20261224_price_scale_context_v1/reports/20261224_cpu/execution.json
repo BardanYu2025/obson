@@ -1,0 +1,84 @@
+{
+  "experiment": "20261224_price_scale_context_v1",
+  "run_id": "20261224_cpu",
+  "date": "2026-12-24",
+  "status": "closed_cpu_no_promotion",
+  "review": {
+    "purpose": {
+      "status": "bounded_diagnostic",
+      "evidence": "人工逐价接近满分，跨背景直接回答未通过",
+      "remaining": "真实跨周期准确率未知"
+    },
+    "architecture": {
+      "status": "bounded_diagnostic",
+      "evidence": "4096 维含长度、首开、尺度，第一行 5 个学习值，其余各 8 个。桥接样本全部错价位于第一行",
+      "remaining": "第一行与边界、曝光混杂，未证明原因"
+    },
+    "training": {
+      "status": "bounded_diagnostic",
+      "evidence": "五组双种子同初始参数和数据哈希，每路3072步，97个梯度测量点，S和J只改回传",
+      "remaining": "独立事件样本只在短窗提供关系监督，不能证明已收敛"
+    },
+    "validation": {
+      "status": "bounded_diagnostic",
+      "evidence": "联合组过人工价格底线，未过相对保护、短长关系双种子、游走和换题",
+      "remaining": "不以档距取整重判，附录误报下界为事后定位"
+    },
+    "data": {
+      "status": "bounded_diagnostic",
+      "evidence": "人工独立场景和随机游走，真实数据仅核对每周期12段旧样例真值",
+      "remaining": "非全市场，不评估混周期净影响"
+    },
+    "engineering": {
+      "status": "bounded_diagnostic",
+      "evidence": "已发布后运行，测试6项，191目录冻结检查，核对全部10路摘要",
+      "remaining": "未加载真实模型，无可部署权重或新真实训练"
+    }
+  },
+  "release": {
+    "path": "experiments/20261224_price_scale_context_v1/release.json",
+    "sha256": "6e3f3c06789ecd351a07f2a8eeeaeb8baae50103684895f4ca9619620b39a7d4"
+  },
+  "commit": "4135ffe0e04bd898a38b090fef1ae28f3be8164c",
+  "decision": {
+    "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/decision.json",
+    "sha256": "a1011cd8efb11c28eda816415bf5ef82be476b62dd82268bb79667fcf58f3cf6"
+  },
+  "quotes": {
+    "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/quotes.json",
+    "sha256": "4454e39daf8342783f06708d96a44b08ade3cf0f460af73cd0016883af30d965"
+  },
+  "derived": {
+    "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/derived.json",
+    "sha256": "5d217c93c5b0f0b86361ee3f9b126bd6b06942422180cb13f3f26317007bc21e"
+  },
+  "checks": {
+    "scale_law": true,
+    "scale_gain": false,
+    "price_S": false,
+    "price_J": true,
+    "joint_protected": false,
+    "short_lookup": false,
+    "long_lookup": false,
+    "walk_guard": false,
+    "new_order": false
+  },
+  "updates": 30720,
+  "real_updates": 0,
+  "original_examples": {
+    "path": "experiments/20261224_price_scale_context_v1/configs/examples.json",
+    "sha256": "5555b1f02b01cee415891e9d858a444d1e830e91e4387d9ada32b01a312392bb"
+  },
+  "rows": 10,
+  "training_only": "CPU synthetic",
+  "real_model_execution": false,
+  "holdout": false,
+  "review_document": {
+    "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
+    "sha256": "4124eddab48eab36f973204c427afb4c7aeb1c461199cc1ec1ae9270f79dd6cf"
+  },
+  "math": {
+    "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/math.md",
+    "sha256": "b9cfa91fb2fd94a33b2ae6f333c3bfa9409d3481eb04b0ae7f7f878cf6ecf93f"
+  }
+}

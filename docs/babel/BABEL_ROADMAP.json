@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "人工长窗分位置写入改善单档响应。逐价未达标，直接先后读取无增益。保留写入机制和无上下文对照，结束本配方。",
-    "choices_and_limits": "独立状态固定 4096 个 FP32，长度和首开显式占两维，历史编码占用其余位置。分位置写入短窗未使用处置零。单独核对历史价格和结构复用，无压缩收益主张。",
+    "current_commitment": "联合训练在 512 根人工游走中达到逐价底线，桥接样本的错误全部在首根。相邻取值展现专项效果，未过双种子关系、换题和相对保护。保留分位置写入和独立解码，停止本次短窗关系配方。不改判据，不租卡，不开最终留出。",
+    "choices_and_limits": "单份状态固定 4096 个 FP32。长度、首开、尺度占三维。其余学习坐标按位置写入，首根五个，之后每根八个。没有周期标签。价格和直接语义分开核对，本次没有压缩收益主张。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_candle_resolution_v1",
+  "current_iteration": "20261224_price_scale_context_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "长窗写入与影线分辨率能否同时改善，并在普通向量里留下可直接读取的先后关系",
+  "current_iteration_scope": "逐价保持、价格尺度与按历史内容找回相邻价格",
   "current_work_mode": {
-    "mode": "closed_synthetic_mechanism_no_promotion",
+    "mode": "closed_cpu_no_promotion",
     "training_code": null,
     "formal_training_code": false,
     "remote_operation": false,
@@ -884,7 +884,7 @@
     "total_updates": 35322
   },
   "next_after_active": {
-    "action": "暂不上 GPU。不续训本配方。保留单状态价格记忆、分位置写入和独立复用检查。只将由另一段历史决定读取位置的价格问题列为数学候选。",
+    "action": "保留分位置写入和独立解码，停止本次短窗关系配方。不改判据，不租卡，不开最终留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -995,7 +995,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同一份正常状态能否在逐根保护下，由历史内容决定读取哪根已发生的价格",
+    "research_question_if_reopened": "同一份向量里，直接读取能否在同一局部变化、不同价格背景下同时找准事件并取对后继价格",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1024,21 +1024,22 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md"
+    "review_companion": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md"
   },
   "current_task_ids": [
+    "F01",
     "F02",
     "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261224_candle_resolution_v1",
-    "status": "closed_synthetic_mechanism_no_promotion",
-    "prior_experiment": "experiments/20261224_price_geometry_gpu_v1",
+    "current_experiment": "experiments/20261224_price_scale_context_v1",
+    "status": "closed_cpu_no_promotion",
+    "prior_experiment": "experiments/20261224_candle_resolution_v1",
     "prior_review": {
-      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
-      "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
+      "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
+      "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1359,6 +1360,10 @@
     "candle_resolution_review": {
       "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
       "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
+    },
+    "price_scale_context_review": {
+      "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
+      "sha256": "4124eddab48eab36f973204c427afb4c7aeb1c461199cc1ec1ae9270f79dd6cf"
     }
   },
   "document_policy": {
@@ -2465,6 +2470,13 @@
       "status": "closed_synthetic_mechanism_no_promotion",
       "review": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
       "implementation": "experiments/20261224_candle_resolution_v1"
+    },
+    {
+      "stage": 151,
+      "deliverable": "逐价保持、价格尺度与按历史内容找回相邻价格",
+      "status": "closed_cpu_no_promotion",
+      "review": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
+      "implementation": "experiments/20261224_price_scale_context_v1"
     }
   ],
   "execution_gates": {
@@ -2479,72 +2491,79 @@
     ]
   },
   "current_plan": {
-    "status": "closed_synthetic_mechanism_no_promotion",
-    "roadmap_anchor": "candle-resolution",
+    "status": "closed_cpu_no_promotion",
+    "roadmap_anchor": "price-scale-context",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "暂不上 GPU。不续训本配方。保留单状态价格记忆、分位置写入和独立复用检查。只将由另一段历史决定读取位置的价格问题列为数学候选。",
-    "implementation": "experiments/20261224_candle_resolution_v1",
-    "execution": "cpu_synthetic_and_prior_fixed_outputs",
+    "decision": "保留分位置写入和独立解码，停止本次短窗关系配方。不改判据，不租卡，不开最终留出。",
+    "implementation": "experiments/20261224_price_scale_context_v1",
+    "execution": "cpu_synthetic_and_prior_fixed_truth",
     "operator": null,
-    "conclusion": "人工长窗分位置写入改善单档响应。逐价未达标，直接先后读取无增益。保留写入机制和无上下文对照，结束本配方。",
+    "conclusion": "联合训练在 512 根人工游走中达到逐价底线，桥接样本的错误全部在首根。相邻取值展现专项效果，未过双种子关系、换题和相对保护。",
     "verified_facts": {
       "release": {
-        "path": "experiments/20261224_candle_resolution_v1/release.json",
-        "sha256": "484289ad863d7f1e2d32e7d5de769845d1176cd787956710176a40b21f587634"
+        "path": "experiments/20261224_price_scale_context_v1/release.json",
+        "sha256": "6e3f3c06789ecd351a07f2a8eeeaeb8baae50103684895f4ca9619620b39a7d4"
       },
-      "commit": "adf6e21535c3e0e817ad6c411ad76077e0f25d4e",
+      "commit": "4135ffe0e04bd898a38b090fef1ae28f3be8164c",
       "decision": {
-        "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/decision.json",
-        "sha256": "9fdb49a2e1addbb9c7838366a2e831f3839ee80c4396185bb151012e4a8b05ce"
+        "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/decision.json",
+        "sha256": "a1011cd8efb11c28eda816415bf5ef82be476b62dd82268bb79667fcf58f3cf6"
       },
-      "bounds": {
-        "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/bounds.json",
-        "sha256": "92f63c5cf344e0e53be5e182aee0c36daefac32ca2ba354da3021bb00d3bbf29"
+      "quotes": {
+        "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/quotes.json",
+        "sha256": "4454e39daf8342783f06708d96a44b08ade3cf0f460af73cd0016883af30d965"
+      },
+      "derived": {
+        "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/derived.json",
+        "sha256": "5d217c93c5b0f0b86361ee3f9b126bd6b06942422180cb13f3f26317007bc21e"
       },
       "checks": {
-        "price": false,
-        "local": true,
-        "contact": true,
-        "safety": true,
-        "edge_over_C": false,
-        "structure": false
+        "scale_law": true,
+        "scale_gain": false,
+        "price_S": false,
+        "price_J": true,
+        "joint_protected": false,
+        "short_lookup": false,
+        "long_lookup": false,
+        "walk_guard": false,
+        "new_order": false
       },
-      "updates": 18432,
+      "updates": 30720,
       "real_updates": 0
     },
     "review": {
       "purpose": {
         "status": "bounded_diagnostic",
-        "evidence": "分位置写入缓解长窗单档响应不足，主比较四价失败",
-        "remaining": "无真实模型进步结论"
+        "evidence": "人工逐价接近满分，跨背景直接回答未通过",
+        "remaining": "真实跨周期准确率未知"
       },
       "architecture": {
         "status": "bounded_diagnostic",
-        "evidence": "固定状态和前后主干，比较叠加与分位置写读，额外形态角度无优势",
-        "remaining": "写读参数量及短窗容量不同，无法单独归因于归一化"
+        "evidence": "4096 维含长度、首开、尺度，第一行 5 个学习值，其余各 8 个。桥接样本全部错价位于第一行",
+        "remaining": "第一行与边界、曝光混杂，未证明原因"
       },
       "training": {
         "status": "bounded_diagnostic",
-        "evidence": "12 路各 1536 次，分种子核对共同初始化、数据和顺序",
-        "remaining": "人工价格，仅比较末步，未证明收敛"
+        "evidence": "五组双种子同初始参数和数据哈希，每路3072步，97个梯度测量点，S和J只改回传",
+        "remaining": "独立事件样本只在短窗提供关系监督，不能证明已收敛"
       },
       "validation": {
         "status": "bounded_diagnostic",
-        "evidence": "较早与最新响应通过，四价、对 C 的一档保护、独立关系均未通过",
-        "remaining": "两种子共用测试，直接线性失败不等于没有非线性信息"
+        "evidence": "联合组过人工价格底线，未过相对保护、短长关系双种子、游走和换题",
+        "remaining": "不以档距取整重判，附录误报下界为事后定位"
       },
       "data": {
         "status": "bounded_diagnostic",
-        "evidence": "96 段独立人工历史，另以旧模型各周期 12 个固定样例核对上限",
-        "remaining": "不估计真实行情效应，不凭样例判断周期原因"
+        "evidence": "人工独立场景和随机游走，真实数据仅核对每周期12段旧样例真值",
+        "remaining": "非全市场，不评估混周期净影响"
       },
       "engineering": {
         "status": "bounded_diagnostic",
-        "evidence": "发布后核验 12 路和原输出摘要，5 项工程测试和冻结检查通过",
-        "remaining": "仅人工摘要，无新增真实权重，原 GPU 资产回执仍待核"
+        "evidence": "已发布后运行，测试6项，191目录冻结检查，核对全部10路摘要",
+        "remaining": "未加载真实模型，无可部署权重或新真实训练"
       }
     }
   },
@@ -38397,5 +38416,96 @@
         "current": "先在同一批开发行情做双种子机制诊断。不开最终留出，未取得真实模型或离机备份回执。"
       }
     }
+  },
+  "previous_candle_resolution_20261224": {
+    "current_iteration": "20261224_candle_resolution_v1",
+    "current_iteration_scope": "长窗写入与影线分辨率能否同时改善，并在普通向量里留下可直接读取的先后关系",
+    "current_plan": {
+      "status": "closed_synthetic_mechanism_no_promotion",
+      "roadmap_anchor": "candle-resolution",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "暂不上 GPU。不续训本配方。保留单状态价格记忆、分位置写入和独立复用检查。只将由另一段历史决定读取位置的价格问题列为数学候选。",
+      "implementation": "experiments/20261224_candle_resolution_v1",
+      "execution": "cpu_synthetic_and_prior_fixed_outputs",
+      "operator": null,
+      "conclusion": "人工长窗分位置写入改善单档响应。逐价未达标，直接先后读取无增益。保留写入机制和无上下文对照，结束本配方。",
+      "verified_facts": {
+        "release": {
+          "path": "experiments/20261224_candle_resolution_v1/release.json",
+          "sha256": "484289ad863d7f1e2d32e7d5de769845d1176cd787956710176a40b21f587634"
+        },
+        "commit": "adf6e21535c3e0e817ad6c411ad76077e0f25d4e",
+        "decision": {
+          "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/decision.json",
+          "sha256": "9fdb49a2e1addbb9c7838366a2e831f3839ee80c4396185bb151012e4a8b05ce"
+        },
+        "bounds": {
+          "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/bounds.json",
+          "sha256": "92f63c5cf344e0e53be5e182aee0c36daefac32ca2ba354da3021bb00d3bbf29"
+        },
+        "checks": {
+          "price": false,
+          "local": true,
+          "contact": true,
+          "safety": true,
+          "edge_over_C": false,
+          "structure": false
+        },
+        "updates": 18432,
+        "real_updates": 0
+      },
+      "review": {
+        "purpose": {
+          "status": "bounded_diagnostic",
+          "evidence": "分位置写入缓解长窗单档响应不足，主比较四价失败",
+          "remaining": "无真实模型进步结论"
+        },
+        "architecture": {
+          "status": "bounded_diagnostic",
+          "evidence": "固定状态和前后主干，比较叠加与分位置写读，额外形态角度无优势",
+          "remaining": "写读参数量及短窗容量不同，无法单独归因于归一化"
+        },
+        "training": {
+          "status": "bounded_diagnostic",
+          "evidence": "12 路各 1536 次，分种子核对共同初始化、数据和顺序",
+          "remaining": "人工价格，仅比较末步，未证明收敛"
+        },
+        "validation": {
+          "status": "bounded_diagnostic",
+          "evidence": "较早与最新响应通过，四价、对 C 的一档保护、独立关系均未通过",
+          "remaining": "两种子共用测试，直接线性失败不等于没有非线性信息"
+        },
+        "data": {
+          "status": "bounded_diagnostic",
+          "evidence": "96 段独立人工历史，另以旧模型各周期 12 个固定样例核对上限",
+          "remaining": "不估计真实行情效应，不凭样例判断周期原因"
+        },
+        "engineering": {
+          "status": "bounded_diagnostic",
+          "evidence": "发布后核验 12 路和原输出摘要，5 项工程测试和冻结检查通过",
+          "remaining": "仅人工摘要，无新增真实权重，原 GPU 资产回执仍待核"
+        }
+      }
+    },
+    "current_work_mode": {
+      "mode": "closed_synthetic_mechanism_no_promotion",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": true,
+      "market_arithmetic_only": true
+    },
+    "current_task_ids": [
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ]
   }
 }
