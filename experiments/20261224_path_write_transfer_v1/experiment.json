@@ -1,0 +1,118 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261224_path_write_transfer_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 12288,
+  "predecessor": {
+    "parents": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/release.json",
+        "sha256": "83b81e5db3d7e38bd9b01f943bd79fdf66104ecf74d347de9f72b91ad13f0886"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/release.json",
+        "sha256": "9c88f5224c58c236c1bc7bba1100fc756694e9c0fb3c92b6d862e1f8510ebf4c"
+      }
+    ],
+    "copied": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/net.py",
+        "sha256": "5526102cb790fade23c024618cb302b4858271767dc896f10bef23dc0290c429"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/identity.py",
+        "sha256": "c93e1e6b08e01fc0c4e05b1ed2e910d68513c61f0fc89c40d8de14cf9a37c6c4"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/configs/tape.json",
+        "sha256": "deede604641df67a9bbe5621b838ab4fc337d643a6549e9d6231e87018e91a10"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/configs/weights.json",
+        "sha256": "e010274704c84b6f0d65b9bd5efc6585267794360dbaf571955d838e9292b414"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/series.py",
+        "sha256": "e69323b8502515bddc10daa66c84eba6c5dd15ab9d9d0a09d4a629b528647aeb"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/measure.py",
+        "sha256": "01a8320e5827c1a21b4797d1389f839864f9adee4336b61718d9ffea33216a25"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/market.py",
+        "sha256": "c63b4d41c43256a55dcb652c6c417219488f08aba40720b380802393ca15b2d7"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/src/path.py",
+        "sha256": "8af5d82b7f8f447f08b8d81b1a7b53f12e05872b411436d9058de2c7e2a5ef06"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/src/study.py",
+        "sha256": "3f5205ec6e43f961fa1420f18e7329873fbf20dd85c9a436ca62f8a31cbfd307"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/src/scenes.py",
+        "sha256": "11b79b794e88b3bdc4f128a0f2b03083d8d1b8bf0eda7fac009cf1fd050bd877"
+      },
+      {
+        "path": "experiments/20261224_conditional_path_v1/src/decision.py",
+        "sha256": "c1b074c64929c18b1088fd15a575c57d8c77e73a2ef93b91549e3e77a9a04df9"
+      }
+    ],
+    "changes": "Price-preserving interval write before export, frozen artificial states. No real weights or candidate promotion."
+  },
+  "entrypoints": {
+    "synthetic": "src/study.py",
+    "decision": "src/decision.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/decision.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/net.py",
+    "src/price.py",
+    "src/scenes.py",
+    "src/study.py",
+    "src/write.py",
+    "tests/test_write.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/tape.json",
+    "configs/weights.json"
+  ]
+}
