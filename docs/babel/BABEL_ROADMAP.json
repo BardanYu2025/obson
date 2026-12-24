@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "一分钟 12,060 个窗口各多读一处收盘，按轮廓改变选址与修正的组合，相对最大振幅段中点配统一修正只多降 0.346% 的均方误差，未达到事前 1%。只换修正方式下降 0.650%，只换选址反增 0.224%。保留逐根证据、时价旋转、路径注意力和末根双向回看作为设计参照。关闭本次选点配方，不叠加独立选择器或多轮循环。背景调节修正留作未验问题，暂不上 GPU。",
-    "choices_and_limits": "一次收盘存一份向量。区分逐价、关系和阅读器能力。留出封存，没有神经执行。",
+    "current_commitment": "在已给定对应位置的人工长窗中，普通更新让遮挡涨跌的均方误差相对猜零降低 27.50% 和 30.33%，但看全后反常位置的涨跌命中仅剩 36.07% 和 8.94%。额外交叉门控没有通过。保留既有逐根价格参照和条件补价问题，停止让补价更新直接改写已知报价。本轮不加交叉门控，不上 GPU。",
+    "choices_and_limits": "每次收盘一份向量。补价收益不能代替已知价格和关系的独立读取。无真实验证。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_impression_revision_v1",
+  "current_iteration": "20261224_context_update_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "训练分区价格算术。区分首遍印象对再次选点和对修正其他价格的价值。",
+  "current_iteration_scope": "人工价格背景更新对照。区分补价、事实记忆、换题和幅度变化。",
   "current_work_mode": {
     "mode": "closed_cpu_no_promotion",
     "training_code": null,
@@ -884,7 +884,7 @@
     "total_updates": 35322
   },
   "next_after_active": {
-    "action": "保留逐根证据、时价旋转、路径注意力和末根双向回看作为设计参照。关闭本次选点配方，不叠加独立选择器或多轮循环。背景调节修正留作未验问题，暂不上 GPU。",
+    "action": "保留既有逐根价格参照和条件补价问题，停止让补价更新直接改写已知报价。本轮不加交叉门控，不上 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -995,7 +995,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "固定相同观察和地址，背景参与修正能否相对同预算普通更新改善换题，同时保留远端、单根影线和转折",
+    "research_question_if_reopened": "固定读价不变，受限问题只允许读同一份状态中确实可见的内容，改变幅度和问法后能否超过初始化与算术参照",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1024,7 +1024,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/review.md"
+    "review_companion": "experiments/20261224_context_update_v1/reports/20261224_cpu/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1034,12 +1034,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261224_impression_revision_v1",
+    "current_experiment": "experiments/20261224_context_update_v1",
     "status": "closed_cpu_no_promotion",
-    "prior_experiment": "experiments/20261224_ordered_attention_v1",
+    "prior_experiment": "experiments/20261224_impression_revision_v1",
     "prior_review": {
-      "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/review.md",
-      "sha256": "9e8861915a1c08f75aaf4ca4717389538f4497d9fc25644310d3f140232e7d80"
+      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/review.md",
+      "sha256": "44863a349a226c1af75f331c1debbd228d053c323db231385389b3e94f7dd8cb"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1416,6 +1416,14 @@
     "impression_revision_figure": {
       "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/explore.html",
       "sha256": "40d89c383341a66f9a42baa785ddaf6e791587edad613edbdea4cd77effb231a"
+    },
+    "context_update_review": {
+      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/review.md",
+      "sha256": "4bfe8b25edb8bb05b32021517ffed92f7728947ad09dbc7bd515273617465b31"
+    },
+    "context_update_figure": {
+      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/explore.html",
+      "sha256": "d11880ae332956227317e1b6c449468be24ad820676c09301eecf3302f7681f8"
     }
   },
   "document_policy": {
@@ -2544,118 +2552,121 @@
   },
   "current_plan": {
     "status": "closed_cpu_no_promotion",
-    "roadmap_anchor": "impression-revision",
+    "roadmap_anchor": "context-update",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留逐根证据、时价旋转、路径注意力和末根双向回看作为设计参照。关闭本次选点配方，不叠加独立选择器或多轮循环。背景调节修正留作未验问题，暂不上 GPU。",
-    "implementation": "experiments/20261224_impression_revision_v1",
-    "execution": "cpu_train_partition_price_arithmetic",
+    "decision": "保留既有逐根价格参照和条件补价问题，停止让补价更新直接改写已知报价。本轮不加交叉门控，不上 GPU。",
+    "implementation": "experiments/20261224_context_update_v1",
+    "execution": "cpu_synthetic_context_update",
     "operator": null,
-    "conclusion": "一分钟 12,060 个窗口各多读一处收盘，按轮廓改变选址与修正的组合，相对最大振幅段中点配统一修正只多降 0.346% 的均方误差，未达到事前 1%。只换修正方式下降 0.650%，只换选址反增 0.224%。",
+    "conclusion": "在已给定对应位置的人工长窗中，普通更新让遮挡涨跌的均方误差相对猜零降低 27.50% 和 30.33%，但看全后反常位置的涨跌命中仅剩 36.07% 和 8.94%。额外交叉门控没有通过。",
     "verified_facts": {
       "release": {
-        "path": "experiments/20261224_impression_revision_v1/release.json",
-        "sha256": "cb07b7cbfe226e47ff2af514b643f46334579390aef9ab3e364ff080188150c9"
+        "path": "experiments/20261224_context_update_v1/release.json",
+        "sha256": "99cf67a9e9d3945248de5519ca9277e0c858e97eae92944cef8d02dca7e1ce11"
       },
-      "commit": "ba5eeb648f707bb626ded4f4df3075e1d5a0f37c",
-      "result": {
-        "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/result.json",
-        "sha256": "02bd559eed1315fed654f7c9da687d2cb5fdda05c4991a5eb0292eaf9fa4cf6f"
-      },
+      "commit": "78f0d82a7f0185c6aece025804b0c52479634f99",
       "crosscheck": {
-        "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/crosscheck.json",
-        "sha256": "e9421261d8cf16a73569b277d114320d8c52b00c4364e240e2f86396f446b621"
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/crosscheck.json",
+        "sha256": "05aaf5865044f09848b4cac7014485bf52b2e7bd35ff1dc98a028d1272aa9ee6"
       },
-      "replay": {
-        "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/replay.json",
-        "sha256": "96526b047be076cb5122dcf8b143e1bacec12ba1e163e58cf64859191dced8e1"
+      "replays": [
+        {
+          "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/replay-873.json",
+          "sha256": "d439530911351f862e44f2ff68209388e140d0ddba308678f520471e8c0ba298"
+        },
+        {
+          "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/replay-874.json",
+          "sha256": "25628b0783e4acc4a9dc395d5cc79ac09989850ee05349ed88d651ffb2a481dc"
+        }
+      ],
+      "archive": {
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/local_archive.json",
+        "sha256": "cf9e945ce5622d5d0cddb4437df02eeecaf4d81b217bb6867822d17fa2d01a98"
       },
-      "synthetic_updates": 0,
+      "synthetic_updates": 20480,
       "real_updates": 0,
-      "primary_period": 1,
-      "periods": {
-        "1": {
-          "n": 12060,
-          "decision": {
-            "supported": true,
-            "combined": false,
-            "where": false,
-            "how": false,
-            "local_order": false,
-            "remote_order": false
+      "checks": {
+        "873": {
+          "ordinary": {
+            "price": false,
+            "conditional": true,
+            "probe": false,
+            "null_not_overcorrected": true
           },
-          "relative_vs_range": {
-            "choose": -0.0022371170730148826,
-            "revise": 0.006496692879272903,
-            "both": 0.0034555461237263385
-          }
+          "cross": {
+            "price": false,
+            "conditional": false,
+            "probe": false,
+            "null_not_overcorrected": true
+          },
+          "local": {
+            "price": true,
+            "conditional": false,
+            "probe": false,
+            "null_not_overcorrected": true
+          },
+          "ordinary_gradient_cost": false,
+          "cross_gradient_cost": false,
+          "extra_gate": false
         },
-        "5": {
-          "n": 1914,
-          "decision": {
-            "supported": true,
-            "combined": true,
-            "where": false,
-            "how": true,
-            "local_order": false,
-            "remote_order": false
+        "874": {
+          "ordinary": {
+            "price": false,
+            "conditional": true,
+            "probe": false,
+            "null_not_overcorrected": true
           },
-          "relative_vs_range": {
-            "choose": 0.005819170259621864,
-            "revise": 0.006388503664715439,
-            "both": 0.010655901358127773
-          }
-        },
-        "15": {
-          "n": 484,
-          "decision": {
-            "supported": true,
-            "combined": false,
-            "where": false,
-            "how": false,
-            "local_order": false,
-            "remote_order": false
+          "cross": {
+            "price": false,
+            "conditional": false,
+            "probe": false,
+            "null_not_overcorrected": true
           },
-          "relative_vs_range": {
-            "choose": 0.001012299889721513,
-            "revise": 0.005704258058833789,
-            "both": 0.00666399760619274
-          }
+          "local": {
+            "price": true,
+            "conditional": false,
+            "probe": false,
+            "null_not_overcorrected": true
+          },
+          "ordinary_gradient_cost": false,
+          "cross_gradient_cost": false,
+          "extra_gate": false
         }
       }
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "同一份第一眼简图下，至多看一个额外收盘，分开检查读哪里和怎样用。所有候选及已知段末不计分。",
-        "remaining": "无法据此判定人怎样看图或模型已经理解形态"
+        "evidence": "固定对应位置，考查能否同时利用背景、保留反例并在完整记录上换题。",
+        "remaining": "对应已给定，没有检验发现关键线或真实行情语义"
       },
       "architecture": {
-        "status": "proposal_only",
-        "evidence": "核对时价旋转、路径注意力、双向更新、单份状态与解码。给出同权中心化严格抵消、受保护更新逐价梯度为零和末行降维的边界。",
-        "remaining": "只测简图条件下的一次观察。整网和背景调节表达式未训练"
+        "status": "pass_for_scope",
+        "evidence": "冻结 J 的逐根感知、时价旋转、路径和末端回看。保存前按位更新，普通和交叉只改门输入排列，均有 2496 个新增参数。",
+        "remaining": "旧主干未更新。保护指定仿射读价的事后推导需要付出覆盖其余坐标的代价，尚未训练"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "只有早期其他品种价格的加权二阶矩，没有网络、优化器、权重执行或参数更新。",
-        "remaining": "完整输入下重复读取同一行情未必增加信息"
+        "status": "closed_for_recipe",
+        "evidence": "同初始化、同洗牌，人工 2 个种子各 5 组 2048 步。完整四价与位移、受限涨跌同更新。切断完整价格梯度的两组只诊断。",
+        "remaining": "只有普通两种子通过背景利用。切断梯度的差不能支持梯度冲突为共同根因"
       },
       "validation": {
         "status": "closed_for_recipe",
-        "evidence": "一分钟 12,060 个窗口各多读一处收盘，按轮廓改变选址与修正的组合，相对最大振幅段中点配统一修正只多降 0.346% 的均方误差，未达到事前 1%。只换修正方式下降 0.650%，只换选址反增 0.224%。 一分钟组合的配对区间为 0.076% 至 0.622%。只换修正方式的方向在 38/39 个品种为正。",
-        "remaining": "主判未通过。五分钟的结果与分解线索均不替代它，无法验收四价或语义"
+        "evidence": "在已给定对应位置的人工长窗中，普通更新让遮挡涨跌的均方误差相对猜零降低 27.50% 和 30.33%，但看全后反常位置的涨跌命中仅剩 36.07% 和 8.94%。额外交叉门控没有通过。 中途改变关系时，向量直接读取两主组均为零组。原状态还原后按对齐算术得到 128/128。",
+        "remaining": "宽度、位置先验和读法不同的对照不能互相归功。重复段及改变局部涨跌幅度是事后定位，不回填判定"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "只用真实训练区同一月份合约满窗，先前其他品种查表。一、五、十五分钟分开检查 12060、1914、484 窗。",
-        "remaining": "同一来源周期重合，不合并统计。开发及最终留出未启用"
+        "evidence": "全部为人工底稿，遮掉后重新生成价格路径与尺度。128 个底稿内四版本配对重抽。游走、远近影线与严格转折单查。",
+        "remaining": "反号副本共享抽签，独立单元按底稿。没有真实行情、权重或最终留出"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "冻结源与数据核验、八项测试、新进程全字段重算、分块重抽和分组均值复算、交互脚本三个周期检查。",
-        "remaining": "模拟 DOM 检查，未做浏览器截图。无新增模型资产。此前离机回执不变"
+        "evidence": "12 项测试、发布审查、双种子独立重放及分组均值、配对区间、曝光复核。修复草稿阶段投影分解的短窗补齐。",
+        "remaining": "交互仅模拟 DOM 核查。仅本地人工包，历史离机回执未更新"
       }
     }
   },

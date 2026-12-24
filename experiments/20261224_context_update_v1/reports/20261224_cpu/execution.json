@@ -1,0 +1,114 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_context_update_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "固定对应位置，考查能否同时利用背景、保留反例并在完整记录上换题。",
+      "remaining": "对应已给定，没有检验发现关键线或真实行情语义"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "冻结 J 的逐根感知、时价旋转、路径和末端回看。保存前按位更新，普通和交叉只改门输入排列，均有 2496 个新增参数。",
+      "remaining": "旧主干未更新。保护指定仿射读价的事后推导需要付出覆盖其余坐标的代价，尚未训练"
+    },
+    "training": {
+      "status": "closed_for_recipe",
+      "evidence": "同初始化、同洗牌，人工 2 个种子各 5 组 2048 步。完整四价与位移、受限涨跌同更新。切断完整价格梯度的两组只诊断。",
+      "remaining": "只有普通两种子通过背景利用。切断梯度的差不能支持梯度冲突为共同根因"
+    },
+    "validation": {
+      "status": "closed_for_recipe",
+      "evidence": "在已给定对应位置的人工长窗中，普通更新让遮挡涨跌的均方误差相对猜零降低 27.50% 和 30.33%，但看全后反常位置的涨跌命中仅剩 36.07% 和 8.94%。额外交叉门控没有通过。 中途改变关系时，向量直接读取两主组均为零组。原状态还原后按对齐算术得到 128/128。",
+      "remaining": "宽度、位置先验和读法不同的对照不能互相归功。重复段及改变局部涨跌幅度是事后定位，不回填判定"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "全部为人工底稿，遮掉后重新生成价格路径与尺度。128 个底稿内四版本配对重抽。游走、远近影线与严格转折单查。",
+      "remaining": "反号副本共享抽签，独立单元按底稿。没有真实行情、权重或最终留出"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "12 项测试、发布审查、双种子独立重放及分组均值、配对区间、曝光复核。修复草稿阶段投影分解的短窗补齐。",
+      "remaining": "交互仅模拟 DOM 核查。仅本地人工包，历史离机回执未更新"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_context_update_v1/release.json",
+      "sha256": "99cf67a9e9d3945248de5519ca9277e0c858e97eae92944cef8d02dca7e1ce11"
+    },
+    "commit": "78f0d82a7f0185c6aece025804b0c52479634f99",
+    "crosscheck": {
+      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "05aaf5865044f09848b4cac7014485bf52b2e7bd35ff1dc98a028d1272aa9ee6"
+    },
+    "replays": [
+      {
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/replay-873.json",
+        "sha256": "d439530911351f862e44f2ff68209388e140d0ddba308678f520471e8c0ba298"
+      },
+      {
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/replay-874.json",
+        "sha256": "25628b0783e4acc4a9dc395d5cc79ac09989850ee05349ed88d651ffb2a481dc"
+      }
+    ],
+    "archive": {
+      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "cf9e945ce5622d5d0cddb4437df02eeecaf4d81b217bb6867822d17fa2d01a98"
+    },
+    "synthetic_updates": 20480,
+    "real_updates": 0,
+    "checks": {
+      "873": {
+        "ordinary": {
+          "price": false,
+          "conditional": true,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "cross": {
+          "price": false,
+          "conditional": false,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "local": {
+          "price": true,
+          "conditional": false,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "ordinary_gradient_cost": false,
+        "cross_gradient_cost": false,
+        "extra_gate": false
+      },
+      "874": {
+        "ordinary": {
+          "price": false,
+          "conditional": true,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "cross": {
+          "price": false,
+          "conditional": false,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "local": {
+          "price": true,
+          "conditional": false,
+          "probe": false,
+          "null_not_overcorrected": true
+        },
+        "ordinary_gradient_cost": false,
+        "cross_gradient_cost": false,
+        "extra_gate": false
+      }
+    }
+  },
+  "decision": "保留既有逐根价格参照和条件补价问题，停止让补价更新直接改写已知报价。本轮不加交叉门控，不上 GPU。"
+}
