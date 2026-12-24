@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个向量，怎样记住一根影线 · Babel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#122e39;font:16px/1.58 system-ui,"PingFang SC",sans-serif}main{max-width:960px;margin:auto;padding:32px 26px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,35px);margin:6px 0}h2{font-size:21px}b{font-weight:650}header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer,small,.muted{font-size:14px;color:#49636d}header b{letter-spacing:2px;color:#006764}a{color:#006764}article{background:white;border:1px solid #d6dfdf;border-radius:14px;overflow:hidden}.path{margin-top:20px}details{border-top:1px solid #dae4e3}details:first-child{border:none}summary{list-style:none;display:flex;align-items:center;padding:14px 18px;gap:16px;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:#406077}details[open] summary:after{content:"−"}summary:hover{background:#f2f9f7}summary span{flex:1}summary i{background:#e6f2ef;font-style:normal;color:#006764;font-weight:650;text-align:center;line-height:32px;width:32px;border-radius:50%}small{display:block;margin-top:2px}code{font:600 15px/1.4 ui-monospace,monospace;color:#02716c}details p{padding:0 42px 16px 66px;color:#344f59;font-size:15px}.save{background:#122e39;color:white;padding:16px 21px}.save b{font-size:18px;color:#ffdb96}.save small{color:#cddee3}.explain{margin:25px 0 12px}.demo{display:grid;grid-template-columns:1.07fr 1fr}.chart{padding:20px}.controls{background:#e6f1ed;padding:20px}.options{display:flex;gap:6px;margin:8px 0 18px}button{font:inherit;font-size:14px;cursor:pointer;border-radius:8px;padding:6px 10px;flex:1;background:white;color:#146862;border:1px solid #bdd8d0}button[aria-pressed=true]{background:#0a6c67;color:white}input{width:100%;accent-color:#006764}.track{height:12px;border-radius:12px;overflow:hidden;background:#c7d9d7;margin:6px 0 14px}.track div{background:#08716a;height:100%}output{font-weight:700;color:#006764;font-size:19px}svg{display:block;width:100%;height:auto;margin:8px 0}footer{border-top:1px solid #d1dddc;margin:22px 0 0;padding-top:13px}.note{margin-top:12px;font-size:14px;color:#49636d}
+@media(max-width:720px){main{padding:16px 12px}summary{padding:12px;display:grid;grid-template-columns:30px 1fr 20px;gap:6px 10px}summary i{line-height:30px;width:30px}summary code{grid-column:2}summary:after{grid-row:1;grid-column:3}details p{padding:0 13px 14px}.demo{grid-template-columns:1fr}.chart,.controls{padding:14px}code{font-size:14px}}
+</style>
+<main>
+<header><b>BABEL　/　KLINE EMBEDDING</b><span>架构复审　·　2026.12.24</span></header>
+<h1>整张行情，怎样写入同一份记忆</h1>
+<p>以满窗 512 根为例。展开每层查看保留了什么，拖动下方滑块观察一次信息丢失。</p>
+<article class="path">
+<details><summary><i>1</i><span><b>看全图，再回到每一根</b><small>价格编码与六层时价 Transformer，保留路径和相邻取值。</small></span><code>[512,4] → [512,512]</code></summary>
+<p>每次收盘只看当时已有的同周期行情。模型以时间和价差定位，用两处之间的经历改变关注，再重读全窗。短窗先按有效根数处理，只在写入前把隐藏行靠右放进统一地址表。</p></details>
+<details><summary><i>2</i><span><b>在压缩前学习怎样组合不同时间的特征</b><small>可以看全窗共同的变化，也可以比较任意两处的差异。</small></span><code>[512,512] → [512,512]</code></summary>
+<p>对全窗的行做一次可学习的正交变换。每个新方向都可以覆盖多根历史，具体组合没有预定。这一步本身不减维，也不能独自带来理解。</p></details>
+<details><summary><i>3</i><span><b>把两行合成一行，连续做六次</b><small>行数依次减为 256、128、64、32、16、8。每次都会舍去部分方向。</small></span><code>[512,512] → [8,512]</code></summary>
+<p>每级把两行 512 个数接成 1024 个数，再学习保留其中的 512 个方向。最后八行组合的是变换后的特征。若时间变换退化成原顺序，仍会出现固定分组的限制。展平后再舍去三个方向，给元数据留出空间。</p></details>
+<div class="save"><div class="flex"><b>只保存一份向量</b><strong>3 ＋ 4093 ＝ 4096　·　16 KiB</strong></div><small>长度、首开、价格单位和共同学习的内容。没有逐根专属槽位，也没有另存的整窗语义区。</small></div>
+<details><summary><i>4</i><span><b>按写入时的方向展开，独立解码</b><small>断开原始行情，用相同矩阵的转置展开，再经六层解码器。</small></span><code>[4096] → [512,4]</code></summary>
+<p>转置可以完整展开已经保留的方向。被删掉的信息若未在其他方向留下痕迹，解码器只能猜测。价格轴来自它自己的初步估计，无原始价格输入。</p></details>
+</article>
+<div class="explain"><h2>同一档变化，为什么可能完全看不见？</h2>
+<p class="muted">人工例子。仅第 95 根和第 390 根的最高价分别加、减一个单位，长度、首开与窗口尺度都相同。</p></div>
+<article class="demo">
+<div class="chart">
+<b>两根 K 线的上影发生变化</b>
+<svg viewBox="0 0 390 192" role="img" aria-label="原来的高价都是2，变化后第95根为3，第390根为1">
+<g stroke="#dce4e4"><path d="M32 27H374 M32 50H374 M32 73H374 M32 96H374 M32 142H374"/></g>
+<g font-size="12" fill="#526674" text-anchor="end"><text x="23" y="31">3</text><text x="23" y="54">2</text><text x="23" y="77">1</text><text x="23" y="100">0</text><text x="23" y="146">−2</text></g>
+<g stroke="#8b9aa5" stroke-width="3"><path d="M95 50V142 M79 96H111 M262 50V142 M246 96H278"/></g>
+<g stroke="#05736d" stroke-width="3.3"><path d="M139 27V142 M123 96H155 M306 73V142 M290 96H322"/></g>
+<g fill="#0b6d66" font-size="14" text-anchor="middle"><text x="139" y="18">＋1</text><text x="332" y="77">−1</text></g>
+<g text-anchor="middle" fill="#25414d" font-size="14"><text x="117" y="171">第 95 根</text><text x="284" y="171">第 390 根</text></g></svg>
+<small>灰色为原始价格，绿色为改动后价格。仅考察两根之间的这一项差异，其余输入保持不变。</small>
+</div>
+<div class="controls">
+<label for="angle" class="flex"><b>保留方向与变化的夹角</b><output id="angleValue" for="angle">0°</output></label>
+<input id="angle" type="range" min="0" max="90" value="0">
+<div class="options"><button data-value="0">平行</button><button data-value="45">偏转 45°</button><button data-value="90">垂直</button></div>
+<div class="flex"><b>留下的变化能量</b><output for="angle" id="fraction">100%</output></div>
+<div class="track"><div id="remain"></div></div>
+<p id="meaning" aria-live="polite"></p>
+</div></article>
+<p class="note">滑块只演示一处正交投影。若变化仅出现在这个二维平面内，且只保留一条轴，能量比例为 cos²θ。真实网络可以把同一变化写往多个方向。图中百分比不代表模型准确率。</p>
+<footer><span>数学提案　·　尚未训练或选型</span><a href="KLINE_JOINT_WRITE.md">完整推导、参数与失败边界 ↗</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const slider=byId('angle')
+function update(){
+ const a=Number(slider.value), f=100*Math.cos(a*Math.PI/180)**2
+ byId('angleValue').textContent=a+'°'
+ byId('fraction').textContent=Number(f.toFixed(2))+'%'
+ byId('remain').style.width=f+'%'
+ byId('meaning').textContent=a===0?'这个方向完整传递了两根上影的差别。读端仍需把它放回正确位置。':a===90?'两份记录完全相同。即使换更强的解码器，也无法从同一个输入确定是哪一段。':'一部分差异已被舍去。实际影响还取决于其他方向是否也保存了这次变化。'
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.value===a)))
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.dataset.value;update()})
+slider.oninput=update
+update()
+</script></html>
