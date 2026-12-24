@@ -1,0 +1,74 @@
+{
+  "experiment": "20261224_candle_resolution_v1",
+  "run_id": "20261224_cpu",
+  "date": "2026-12-24",
+  "status": "closed_mechanism_only_no_promotion",
+  "review": {
+    "purpose": {
+      "status": "bounded_diagnostic",
+      "evidence": "分位置写入缓解长窗单档响应不足，主比较四价失败",
+      "remaining": "无真实模型进步结论"
+    },
+    "architecture": {
+      "status": "bounded_diagnostic",
+      "evidence": "固定状态和前后主干，比较叠加与分位置写读，额外形态角度无优势",
+      "remaining": "写读参数量及短窗容量不同，无法单独归因于归一化"
+    },
+    "training": {
+      "status": "bounded_diagnostic",
+      "evidence": "12 路各 1536 次，分种子核对共同初始化、数据和顺序",
+      "remaining": "人工价格，仅比较末步，未证明收敛"
+    },
+    "validation": {
+      "status": "bounded_diagnostic",
+      "evidence": "较早与最新响应通过，四价、对 C 的一档保护、独立关系均未通过",
+      "remaining": "两种子共用测试，直接线性失败不等于没有非线性信息"
+    },
+    "data": {
+      "status": "bounded_diagnostic",
+      "evidence": "96 段独立人工历史，另以旧模型各周期 12 个固定样例核对上限",
+      "remaining": "不估计真实行情效应，不凭样例判断周期原因"
+    },
+    "engineering": {
+      "status": "bounded_diagnostic",
+      "evidence": "发布后核验 12 路和原输出摘要，5 项工程测试和冻结检查通过",
+      "remaining": "仅人工摘要，无新增真实权重，原 GPU 资产回执仍待核"
+    }
+  },
+  "release": {
+    "path": "experiments/20261224_candle_resolution_v1/release.json",
+    "sha256": "484289ad863d7f1e2d32e7d5de769845d1176cd787956710176a40b21f587634"
+  },
+  "commit": "adf6e21535c3e0e817ad6c411ad76077e0f25d4e",
+  "decision": {
+    "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/decision.json",
+    "sha256": "9fdb49a2e1addbb9c7838366a2e831f3839ee80c4396185bb151012e4a8b05ce"
+  },
+  "bounds": {
+    "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/bounds.json",
+    "sha256": "92f63c5cf344e0e53be5e182aee0c36daefac32ca2ba354da3021bb00d3bbf29"
+  },
+  "checks": {
+    "price": false,
+    "local": true,
+    "contact": true,
+    "safety": true,
+    "edge_over_C": false,
+    "structure": false
+  },
+  "updates": 18432,
+  "real_updates": 0,
+  "original_examples": {
+    "path": "experiments/20261224_candle_resolution_v1/configs/examples.json",
+    "sha256": "5555b1f02b01cee415891e9d858a444d1e830e91e4387d9ada32b01a312392bb"
+  },
+  "initialization_data_verified": true,
+  "rows": 12,
+  "training_only": "CPU synthetic",
+  "real_model_execution": false,
+  "holdout": false,
+  "review_document": {
+    "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
+    "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
+  }
+}
