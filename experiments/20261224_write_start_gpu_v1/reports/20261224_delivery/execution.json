@@ -1,0 +1,187 @@
+{
+  "experiment": "20261224_write_start_gpu_v1",
+  "run_id": "20261224_delivery",
+  "status": "released_pending_cuda_preflight",
+  "date": "2026-12-24",
+  "conclusion": "正式实现、逐文件复核和离线包交付完成。合成测试和真实行情地址算术通过。CUDA 预检、真实训练和开发评测均未执行。",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "release_commit": "203befb6103a17063b75da94b581bd510ed52bc4",
+    "arms": [
+      "A",
+      "B"
+    ],
+    "seeds": [
+      873,
+      874
+    ],
+    "parameters": 43361380,
+    "updates_each": 17661,
+    "updates_all": 70644,
+    "coverage": {
+      "full": 454196,
+      "cold": 1474000,
+      "valid": 276056440,
+      "padded": 289280477,
+      "at_least_16": 812234,
+      "price_targets": 1102297564,
+      "first_64_of_full": 115819980,
+      "steps": 17661,
+      "relative_targets": 828169320,
+      "total_fields": 1930466884,
+      "first64_fields_in_full": 203025612
+    },
+    "orders": "b41ba2c243264e71f86e9d44d55cdf5bf4b39c052515a389e77e1f3fa108d36f",
+    "support": {
+      "calibration": {
+        "conditional": {
+          "blocks": 4,
+          "effective": 3.355774811375508,
+          "n": 826,
+          "negative": 399,
+          "products": 39
+        },
+        "fixed": {
+          "blocks": 3,
+          "effective": 2.688888888888889,
+          "n": 11,
+          "negative": 4,
+          "products": 8
+        },
+        "native": 1724,
+        "strata": [
+          81,
+          769,
+          779,
+          95
+        ]
+      },
+      "development": {
+        "conditional": {
+          "blocks": 27,
+          "effective": 25.87542991143089,
+          "n": 6005,
+          "negative": 2962,
+          "products": 39
+        },
+        "fixed": {
+          "blocks": 25,
+          "effective": 19.794520547945204,
+          "n": 85,
+          "negative": 48,
+          "products": 31
+        },
+        "native": 14110,
+        "strata": [
+          713,
+          6257,
+          6304,
+          833
+        ]
+      }
+    },
+    "monitor_starts": [
+      180265,
+      1127322,
+      2227580,
+      3196710,
+      4073083,
+      4510007,
+      5334640,
+      6439007
+    ],
+    "min_wick_questions_per_position": [
+      648,
+      324,
+      162,
+      81,
+      40
+    ],
+    "trace_blocks": 27,
+    "local_cpu_synthetic_tests": 14,
+    "unpacked_tests": 14,
+    "guard_experiments": 211,
+    "cuda_preflight": false,
+    "market_neural_execution": false,
+    "promotion": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
+      "remaining": "只有末步能判断真实逐价表现。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "43,361,380 参数，整窗写入，六层编码与六层解码。内容 4093 个数另存三个标尺。仅差六个矩阵，展开共享转置。",
+      "remaining": "起步能量不能证明还原精度。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子各八轮，复核两份完整顺序和窗口边界。锁定每路 17,661 步和 1,930,466,884 项监督。",
+      "remaining": "显存、梯度拆分、真实稳定性和完整用时待预检与运行。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "原 648 窗保护，14,110 个一分钟主窗。反例修正统一平局门槛。",
+      "remaining": "6,005 个开发母窗可做地址条件下的先后题。固定地址仅 85 个，只描述。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "仅研究区 tqdata_2015 月份。复算 16 份摘要、96 窗两组起点地址、监测不重叠、四种变体。",
+      "remaining": "本机无任何真实神经前向，服务器需验输入。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "源码与独立解包各通过 14 项测试。211 个实验守卫通过。",
+      "remaining": "真实 GPU 独立子进程和完整离机包待核。"
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/release.json",
+      "sha256": "0d623e542895f1bdbd6d12ac96a8fe4957677feb819c2b6ae95d454bab5b5053"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/README.md",
+      "sha256": "aba41f08e65199cdc5ec62c570ffce35961ee70b314e45fd9cb75c2c24728585"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/DECISION.md",
+      "sha256": "f5df03996a6b21bce04ece55c187e802d6cde7632b51b4a66da999e80adad035"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/configs/order-support.json",
+      "sha256": "eb389b4c5a8f457e6da9596d2f38021dd041ecb70555c9b72426f581fa21fa7b"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/delivery.json",
+      "sha256": "8f2a4d492af37b5a15d0751c4b01245d8e08bd4b664c0bd2a220d57dace0ec3c"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/autodl.md",
+      "sha256": "c2fa5c8f1bbda7172fa142d19cab9f3c08932970e8e30bb2e62d3856724d32f5"
+    },
+    {
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
+      "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
+    }
+  ]
+}

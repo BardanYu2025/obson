@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。建议准备随机和样本两种初始化的完整长窗 GPU 价格验证。辅助配方保持关闭。未授权代为开训，没有正式运行入口。",
-    "choices_and_limits": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+    "current_commitment": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。用户在 AutoDL 的 96 GB 单卡上先执行预检，核对预计耗时后单独启动 run。不开最终留出，不自动晋升。",
+    "choices_and_limits": "正式实现、逐文件复核和离线包交付完成。合成测试和真实行情地址算术通过。CUDA 预检、真实训练和开发评测均未执行。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -68,11 +68,11 @@
       ],
       "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
       "architecture": "讲清张量传递的信息、数学假设和可验证的收益。",
-      "current": "训练区算术、人工 64 根训练与完整 512 根写入检查已完。未上 GPU 或开留出，旧模型离机回执维持原状。"
+      "current": "正式实现、逐文件复核和离线包交付完成。合成测试和真实行情地址算术通过。CUDA 预检、真实训练和开发评测均未执行。"
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_write_start_paired",
+  "current_iteration": "20261224_write_start_gpu_delivery",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,11 +851,11 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
+  "current_iteration_scope": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
   "current_work_mode": {
-    "mode": "closed_cpu_synthetic",
-    "training_code": "experiments/20261224_write_start_v1",
-    "formal_training_code": false,
+    "mode": "released_pending_cuda_preflight",
+    "training_code": "experiments/20261224_write_start_gpu_v1",
+    "formal_training_code": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
@@ -864,14 +864,14 @@
     "market_arithmetic_only": true,
     "all_neural_inputs_synthetic": true
   },
-  "active_phase": "closed_cpu_synthetic",
+  "active_phase": "released_pending_cuda_preflight",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "建议准备随机和样本两种初始化的完整长窗 GPU 价格验证。辅助配方保持关闭。未授权代为开训，没有正式运行入口。",
+    "action": "用户在 AutoDL 的 96 GB 单卡上先执行预检，核对预计耗时后单独启动 run。不开最终留出，不自动晋升。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -982,7 +982,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "真实 512 根训练后，写入起点的优势能否保留到单根影线、远端连续报价和转折，脱离解码器能否额外读出未教的先后？",
+    "research_question_if_reopened": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1011,7 +1011,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md"
+    "review_companion": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1021,12 +1021,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": null,
-    "status": "closed_cpu_no_promotion",
-    "prior_experiment": "experiments/20261224_auxiliary_ceiling_v1",
+    "current_experiment": "experiments/20261224_write_start_gpu_v1",
+    "status": "released_pending_cuda_preflight",
+    "prior_experiment": "experiments/20261224_write_start_v1",
     "prior_review": {
-      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
-      "sha256": "b4b70f8f110d0b8cd0b4cd6e2d5224d79eca65c045a46b02711810ae487e0465"
+      "path": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md",
+      "sha256": "5e97318a0f740e398042ae68d409dee0ffe4173fabe4af1b2c638b39ebb20a26"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1334,8 +1334,8 @@
       "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
     },
     "operator_guide": {
-      "path": "docs/babel/PRICE_GEOMETRY_AUTODL.md",
-      "sha256": "c36148089590b106c0b2e850188fcac9dab8d26fc14ef3b25953337df05e98e0"
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/autodl.md",
+      "sha256": "c2fa5c8f1bbda7172fa142d19cab9f3c08932970e8e30bb2e62d3856724d32f5"
     },
     "price_geometry_development": {
       "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
@@ -1485,6 +1485,14 @@
     "write_start_review": {
       "path": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md",
       "sha256": "5e97318a0f740e398042ae68d409dee0ffe4173fabe4af1b2c638b39ebb20a26"
+    },
+    "write_start_gpu_review": {
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
+      "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
+    },
+    "write_start_gpu_delivery": {
+      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/delivery.json",
+      "sha256": "8f2a4d492af37b5a15d0751c4b01245d8e08bd4b664c0bd2a220d57dace0ec3c"
     }
   },
   "document_policy": {
@@ -1528,7 +1536,7 @@
         }
       ]
     },
-    "current_body": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+    "current_body": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。正式实现、逐文件复核和离线包交付完成。合成测试和真实行情地址算术通过。CUDA 预检、真实训练和开发评测均未执行。",
     "architecture_figure": {
       "type": "architecture_diagram_in_note",
       "path": "docs/babel/KLINE_RETURN_QUERY.md",
@@ -1538,14 +1546,14 @@
       "head": "20261224_memory_return_query_design",
       "roadmap_anchor": "memory-return-query"
     },
-    "current_review_anchor": "write-start-training",
+    "current_review_anchor": "write-start-gpu",
     "reader_guide": {
-      "stages": "write-start-training",
-      "architecture": "memory-return-query",
-      "execution": "closed_cpu_no_promotion",
-      "acceptance": null,
-      "previous_evidence": "price-interaction-training",
-      "training": "write-start-training",
+      "stages": "write-start-gpu",
+      "architecture": "write-start-gpu",
+      "execution": "write-start-gpu",
+      "acceptance": "write-start-gpu",
+      "previous_evidence": "write-start-training",
+      "training": "write-start-gpu",
       "paused_training": "general-training"
     },
     "historical_release_fields": [
@@ -2622,309 +2630,205 @@
       "status": "closed_cpu_no_promotion",
       "review": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md",
       "implementation": "experiments/20261224_write_start_v1"
+    },
+    {
+      "stage": 155,
+      "deliverable": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
+      "status": "released_pending_cuda_preflight",
+      "review": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
+      "implementation": "experiments/20261224_write_start_gpu_v1"
     }
   ],
   "execution_gates": {
-    "implementation": false,
-    "preflight": false,
+    "implementation": true,
+    "preflight": true,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "separate_new_decision",
+      "verified_cuda_plan_and_receipt",
+      "operator_review_of_estimate",
       "user_AutoDL_CUDA_only"
     ]
   },
   "current_plan": {
-    "status": "closed_cpu_no_promotion",
-    "roadmap_anchor": "write-start-training",
-    "formal_implementation": false,
-    "preflight_allowed": false,
+    "status": "released_pending_cuda_preflight",
+    "roadmap_anchor": "write-start-gpu",
+    "formal_implementation": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "建议准备随机和样本两种初始化的完整长窗 GPU 价格验证。辅助配方保持关闭。未授权代为开训，没有正式运行入口。",
+    "decision": "用户在 AutoDL 的 96 GB 单卡上先执行预检，核对预计耗时后单独启动 run。不开最终留出，不自动晋升。",
     "implementation": [
-      "experiments/20261224_write_start_v1"
+      "experiments/20261224_write_start_gpu_v1"
     ],
-    "execution": "synthetic_cpu_and_market_arithmetic_completed",
-    "operator": "local_synthetic_only",
-    "conclusion": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+    "execution": "released_pending_cuda_preflight",
+    "operator": "user_AutoDL_CUDA_only",
+    "conclusion": "正式实现、逐文件复核和离线包交付完成。合成测试和真实行情地址算术通过。CUDA 预检、真实训练和开发评测均未执行。",
     "verified_facts": {
-      "seeds": [
-        1101,
-        1102
+      "release_commit": "203befb6103a17063b75da94b581bd510ed52bc4",
+      "arms": [
+        "A",
+        "B"
       ],
-      "frozen_code": "4802474fec5a2cb00800635d07121fc2e0cdfba8",
-      "market_arithmetic": "train_only",
-      "real_weights_used": false,
-      "artificial_steps_per_run": 2048,
-      "synthetic_bars": 64,
-      "synthetic_state": 512,
-      "synthetic_runs": 4,
-      "replayed": 4,
-      "stress_bars": 512,
-      "stress_state": 4096,
-      "stress_updates": 0,
-      "stress_parameters": 43361380,
-      "stress": {
-        "512-1101-aligned": {
-          "mean": 0.9690818786621094,
-          "p10": 0.9539029598236084,
-          "early": 0.9649420380592346,
-          "late": 0.9732216596603394
-        },
-        "512-1101-random": {
-          "mean": 0.01550277043133974,
-          "p10": 0.015080315992236137,
-          "early": 0.01545313186943531,
-          "late": 0.015552409924566746
-        },
-        "512-1102-aligned": {
-          "mean": 0.9704121947288513,
-          "p10": 0.9573355913162231,
-          "early": 0.966938853263855,
-          "late": 0.9738855361938477
-        },
-        "512-1102-random": {
-          "mean": 0.015863854438066483,
-          "p10": 0.015430886298418045,
-          "early": 0.015907343477010727,
-          "late": 0.015820365399122238
-        }
+      "seeds": [
+        873,
+        874
+      ],
+      "parameters": 43361380,
+      "updates_each": 17661,
+      "updates_all": 70644,
+      "coverage": {
+        "full": 454196,
+        "cold": 1474000,
+        "valid": 276056440,
+        "padded": 289280477,
+        "at_least_16": 812234,
+        "price_targets": 1102297564,
+        "first_64_of_full": 115819980,
+        "steps": 17661,
+        "relative_targets": 828169320,
+        "total_fields": 1930466884,
+        "first64_fields_in_full": 203025612
       },
-      "trained": {
-        "64-1101-aligned": {
-          "prices": {
-            "mae": 0.013800005428493023,
-            "quote": 0.99957275390625,
-            "early": 0.008807760663330555,
-            "late": 0.019757796078920364,
-            "recall": 1.0,
-            "false": 0.0
-          },
-          "order": {
-            "direct": 0.5013020634651184,
-            "all_four": 0,
-            "each_side": 0.6695963740348816,
-            "two_facts": 33,
-            "decoded": 384,
-            "all_locations": 384
-          },
-          "wick": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "64-1101-random": {
-          "prices": {
-            "mae": 0.021302299574017525,
-            "quote": 0.999420166015625,
-            "early": 0.017243362963199615,
-            "late": 0.026509856805205345,
-            "recall": 1.0,
-            "false": 0.0
-          },
-          "order": {
-            "direct": 0.5032551884651184,
-            "all_four": 0,
-            "each_side": 0.6722005009651184,
-            "two_facts": 38,
-            "decoded": 384,
-            "all_locations": 384
-          },
-          "wick": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "64-1102-aligned": {
-          "prices": {
-            "mae": 0.015966590493917465,
-            "quote": 0.999755859375,
-            "early": 0.011361080221831799,
-            "late": 0.02086314558982849,
-            "recall": 1.0,
-            "false": 0.0
-          },
-          "order": {
-            "direct": 0.5026041865348816,
-            "all_four": 0,
-            "each_side": 0.671875,
-            "two_facts": 38,
-            "decoded": 384,
-            "all_locations": 384
-          },
-          "wick": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "64-1102-random": {
-          "prices": {
-            "mae": 0.018859809264540672,
-            "quote": 0.9991455078125,
-            "early": 0.01573663018643856,
-            "late": 0.02368246205151081,
-            "recall": 0.9998872876167297,
-            "false": 6.300403038039804e-05
-          },
-          "order": {
-            "direct": 0.50390625,
-            "all_four": 0,
-            "each_side": 0.6676432490348816,
-            "two_facts": 32,
-            "decoded": 384,
-            "all_locations": 384
-          },
-          "wick": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      },
+      "orders": "b41ba2c243264e71f86e9d44d55cdf5bf4b39c052515a389e77e1f3fa108d36f",
       "support": {
-        "1": {
-          "windows": 39681,
-          "eligible": 15586,
-          "fixed": 210,
-          "effective": 74.99001237879737,
-          "support": true
+        "calibration": {
+          "conditional": {
+            "blocks": 4,
+            "effective": 3.355774811375508,
+            "n": 826,
+            "negative": 399,
+            "products": 39
+          },
+          "fixed": {
+            "blocks": 3,
+            "effective": 2.688888888888889,
+            "n": 11,
+            "negative": 4,
+            "products": 8
+          },
+          "native": 1724,
+          "strata": [
+            81,
+            769,
+            779,
+            95
+          ]
         },
-        "5": {
-          "windows": 6101,
-          "eligible": 4452,
-          "fixed": 91,
-          "effective": 81.69615432175095,
-          "support": true
-        },
-        "15": {
-          "windows": 1498,
-          "eligible": 1243,
-          "fixed": 39,
-          "effective": 74.13507029413176,
-          "support": true
+        "development": {
+          "conditional": {
+            "blocks": 27,
+            "effective": 25.87542991143089,
+            "n": 6005,
+            "negative": 2962,
+            "products": 39
+          },
+          "fixed": {
+            "blocks": 25,
+            "effective": 19.794520547945204,
+            "n": 85,
+            "negative": 48,
+            "products": 31
+          },
+          "native": 14110,
+          "strata": [
+            713,
+            6257,
+            6304,
+            833
+          ]
         }
       },
-      "decision": {
-        "seeds": {
-          "1101": {
-            "criteria": {
-              "tail_protected": true,
-              "detail_protected": true,
-              "stable": true,
-              "full_pressure": true,
-              "faster": true,
-              "aligned_accuracy": true
-            },
-            "early_gain": 0.10319579388050393,
-            "final_mae_reduction": 0.35218244487538564,
-            "interval": [
-              0.33666913050826874,
-              0.3669580840340431
-            ],
-            "random_accuracy": true,
-            "aligned_transfer": false,
-            "random_transfer": false,
-            "local_candidate": true
-          },
-          "1102": {
-            "criteria": {
-              "tail_protected": true,
-              "detail_protected": true,
-              "stable": true,
-              "full_pressure": true,
-              "faster": true,
-              "aligned_accuracy": true
-            },
-            "early_gain": 0.4127904243361279,
-            "final_mae_reduction": 0.153406520454061,
-            "interval": [
-              0.12717856926712803,
-              0.1828717501173338
-            ],
-            "random_accuracy": true,
-            "aligned_transfer": false,
-            "random_transfer": false,
-            "local_candidate": true
-          }
-        },
-        "market_support": true,
-        "mechanism_gpu": true,
-        "semantic_signal": false,
-        "launch": false
-      }
+      "monitor_starts": [
+        180265,
+        1127322,
+        2227580,
+        3196710,
+        4073083,
+        4510007,
+        5334640,
+        6439007
+      ],
+      "min_wick_questions_per_position": [
+        648,
+        324,
+        162,
+        81,
+        40
+      ],
+      "trace_blocks": 27,
+      "local_cpu_synthetic_tests": 14,
+      "unpacked_tests": 14,
+      "guard_experiments": 211,
+      "cuda_preflight": false,
+      "market_neural_execution": false,
+      "promotion": false,
+      "holdout": false
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
-        "remaining": "训练效率、价格恢复、可复用语义分别作答。"
+        "evidence": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
+        "remaining": "只有末步能判断真实逐价表现。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "六层时价编码和独立六层解码，完整 512 根路径从三维中间量改成等价三角乘法。只改初始折叠方向。",
-        "remaining": "满窗按成对上影变化测投影，不等于单根准确率。未比较草稿回看。"
+        "evidence": "43,361,380 参数，整窗写入，六层编码与六层解码。内容 4093 个数另存三个标尺。仅差六个矩阵，展开共享转置。",
+        "remaining": "起步能量不能证明还原精度。"
       },
       "training": {
         "status": "pass_for_scope",
-        "evidence": "同种子同初值、输入和预算。两组计算相同二阶矩，仅新组应用。写入方向全程可训练。",
-        "remaining": "只有 64 根实际更新，512 根仅模拟前向、反向、保存。"
+        "evidence": "两种子各八轮，复核两份完整顺序和窗口边界。锁定每路 17,661 步和 1,930,466,884 项监督。",
+        "remaining": "显存、梯度拆分、真实稳定性和完整用时待预检与运行。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
-        "remaining": "四联题排除纯加性，不能代表全部盘面语义。两个种子共用检验样本。"
+        "evidence": "原 648 窗保护，14,110 个一分钟主窗。反例修正统一平局门槛。",
+        "remaining": "6,005 个开发母窗可做地址条件下的先后题。固定地址仅 85 个，只描述。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "tqdata_2015 真实月份缓存核对哈希。只做训练区覆盖和收盘算术，重复计算一致。",
-        "remaining": "地址可选和固定位置分别列出。交换反例不视为真实成交。"
+        "evidence": "仅研究区 tqdata_2015 月份。复算 16 份摘要、96 窗两组起点地址、监测不重叠、四种变体。",
+        "remaining": "本机无任何真实神经前向，服务器需验输入。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "四项合成测试及 210 个实验守卫通过。四路合成末步干净进程模型、优化器、计分核对，本地归档逐项核验。",
-        "remaining": "无真实权重，中途续跑、异机恢复与 CUDA 未验证。"
+        "evidence": "源码与独立解包各通过 14 项测试。211 个实验守卫通过。",
+        "remaining": "真实 GPU 独立子进程和完整离机包待核。"
       }
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
-      "remaining": "训练效率、价格恢复、可复用语义分别作答。"
+      "evidence": "在完整 512 根价格网络上只对照六张写入矩阵的初始化，逐价、单根影线和未训练的先后问题分别判。",
+      "remaining": "只有末步能判断真实逐价表现。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "六层时价编码和独立六层解码，完整 512 根路径从三维中间量改成等价三角乘法。只改初始折叠方向。",
-      "remaining": "满窗按成对上影变化测投影，不等于单根准确率。未比较草稿回看。"
+      "evidence": "43,361,380 参数，整窗写入，六层编码与六层解码。内容 4093 个数另存三个标尺。仅差六个矩阵，展开共享转置。",
+      "remaining": "起步能量不能证明还原精度。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "同种子同初值、输入和预算。两组计算相同二阶矩，仅新组应用。写入方向全程可训练。",
-      "remaining": "只有 64 根实际更新，512 根仅模拟前向、反向、保存。"
+      "evidence": "两种子各八轮，复核两份完整顺序和窗口边界。锁定每路 17,661 步和 1,930,466,884 项监督。",
+      "remaining": "显存、梯度拆分、真实稳定性和完整用时待预检与运行。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
-      "remaining": "四联题排除纯加性，不能代表全部盘面语义。两个种子共用检验样本。"
+      "evidence": "原 648 窗保护，14,110 个一分钟主窗。反例修正统一平局门槛。",
+      "remaining": "6,005 个开发母窗可做地址条件下的先后题。固定地址仅 85 个，只描述。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "tqdata_2015 真实月份缓存核对哈希。只做训练区覆盖和收盘算术，重复计算一致。",
-      "remaining": "地址可选和固定位置分别列出。交换反例不视为真实成交。"
+      "evidence": "仅研究区 tqdata_2015 月份。复算 16 份摘要、96 窗两组起点地址、监测不重叠、四种变体。",
+      "remaining": "本机无任何真实神经前向，服务器需验输入。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "四项合成测试及 210 个实验守卫通过。四路合成末步干净进程模型、优化器、计分核对，本地归档逐项核验。",
-      "remaining": "无真实权重，中途续跑、异机恢复与 CUDA 未验证。"
+      "evidence": "源码与独立解包各通过 14 项测试。211 个实验守卫通过。",
+      "remaining": "真实 GPU 独立子进程和完整离机包待核。"
     }
   },
   "design_rationale": {
@@ -39909,5 +39813,326 @@
       "market_arithmetic_only": false
     },
     "active_phase": "closed_cpu_synthetic"
+  },
+  "prior_write_start_synthetic_20261224": {
+    "current_iteration": "20261224_write_start_paired",
+    "current_iteration_scope": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
+    "current_plan": {
+      "status": "closed_cpu_no_promotion",
+      "roadmap_anchor": "write-start-training",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "建议准备随机和样本两种初始化的完整长窗 GPU 价格验证。辅助配方保持关闭。未授权代为开训，没有正式运行入口。",
+      "implementation": [
+        "experiments/20261224_write_start_v1"
+      ],
+      "execution": "synthetic_cpu_and_market_arithmetic_completed",
+      "operator": "local_synthetic_only",
+      "conclusion": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+      "verified_facts": {
+        "seeds": [
+          1101,
+          1102
+        ],
+        "frozen_code": "4802474fec5a2cb00800635d07121fc2e0cdfba8",
+        "market_arithmetic": "train_only",
+        "real_weights_used": false,
+        "artificial_steps_per_run": 2048,
+        "synthetic_bars": 64,
+        "synthetic_state": 512,
+        "synthetic_runs": 4,
+        "replayed": 4,
+        "stress_bars": 512,
+        "stress_state": 4096,
+        "stress_updates": 0,
+        "stress_parameters": 43361380,
+        "stress": {
+          "512-1101-aligned": {
+            "mean": 0.9690818786621094,
+            "p10": 0.9539029598236084,
+            "early": 0.9649420380592346,
+            "late": 0.9732216596603394
+          },
+          "512-1101-random": {
+            "mean": 0.01550277043133974,
+            "p10": 0.015080315992236137,
+            "early": 0.01545313186943531,
+            "late": 0.015552409924566746
+          },
+          "512-1102-aligned": {
+            "mean": 0.9704121947288513,
+            "p10": 0.9573355913162231,
+            "early": 0.966938853263855,
+            "late": 0.9738855361938477
+          },
+          "512-1102-random": {
+            "mean": 0.015863854438066483,
+            "p10": 0.015430886298418045,
+            "early": 0.015907343477010727,
+            "late": 0.015820365399122238
+          }
+        },
+        "trained": {
+          "64-1101-aligned": {
+            "prices": {
+              "mae": 0.013800005428493023,
+              "quote": 0.99957275390625,
+              "early": 0.008807760663330555,
+              "late": 0.019757796078920364,
+              "recall": 1.0,
+              "false": 0.0
+            },
+            "order": {
+              "direct": 0.5013020634651184,
+              "all_four": 0,
+              "each_side": 0.6695963740348816,
+              "two_facts": 33,
+              "decoded": 384,
+              "all_locations": 384
+            },
+            "wick": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "64-1101-random": {
+            "prices": {
+              "mae": 0.021302299574017525,
+              "quote": 0.999420166015625,
+              "early": 0.017243362963199615,
+              "late": 0.026509856805205345,
+              "recall": 1.0,
+              "false": 0.0
+            },
+            "order": {
+              "direct": 0.5032551884651184,
+              "all_four": 0,
+              "each_side": 0.6722005009651184,
+              "two_facts": 38,
+              "decoded": 384,
+              "all_locations": 384
+            },
+            "wick": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "64-1102-aligned": {
+            "prices": {
+              "mae": 0.015966590493917465,
+              "quote": 0.999755859375,
+              "early": 0.011361080221831799,
+              "late": 0.02086314558982849,
+              "recall": 1.0,
+              "false": 0.0
+            },
+            "order": {
+              "direct": 0.5026041865348816,
+              "all_four": 0,
+              "each_side": 0.671875,
+              "two_facts": 38,
+              "decoded": 384,
+              "all_locations": 384
+            },
+            "wick": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "64-1102-random": {
+            "prices": {
+              "mae": 0.018859809264540672,
+              "quote": 0.9991455078125,
+              "early": 0.01573663018643856,
+              "late": 0.02368246205151081,
+              "recall": 0.9998872876167297,
+              "false": 6.300403038039804e-05
+            },
+            "order": {
+              "direct": 0.50390625,
+              "all_four": 0,
+              "each_side": 0.6676432490348816,
+              "two_facts": 32,
+              "decoded": 384,
+              "all_locations": 384
+            },
+            "wick": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "support": {
+          "1": {
+            "windows": 39681,
+            "eligible": 15586,
+            "fixed": 210,
+            "effective": 74.99001237879737,
+            "support": true
+          },
+          "5": {
+            "windows": 6101,
+            "eligible": 4452,
+            "fixed": 91,
+            "effective": 81.69615432175095,
+            "support": true
+          },
+          "15": {
+            "windows": 1498,
+            "eligible": 1243,
+            "fixed": 39,
+            "effective": 74.13507029413176,
+            "support": true
+          }
+        },
+        "decision": {
+          "seeds": {
+            "1101": {
+              "criteria": {
+                "tail_protected": true,
+                "detail_protected": true,
+                "stable": true,
+                "full_pressure": true,
+                "faster": true,
+                "aligned_accuracy": true
+              },
+              "early_gain": 0.10319579388050393,
+              "final_mae_reduction": 0.35218244487538564,
+              "interval": [
+                0.33666913050826874,
+                0.3669580840340431
+              ],
+              "random_accuracy": true,
+              "aligned_transfer": false,
+              "random_transfer": false,
+              "local_candidate": true
+            },
+            "1102": {
+              "criteria": {
+                "tail_protected": true,
+                "detail_protected": true,
+                "stable": true,
+                "full_pressure": true,
+                "faster": true,
+                "aligned_accuracy": true
+              },
+              "early_gain": 0.4127904243361279,
+              "final_mae_reduction": 0.153406520454061,
+              "interval": [
+                0.12717856926712803,
+                0.1828717501173338
+              ],
+              "random_accuracy": true,
+              "aligned_transfer": false,
+              "random_transfer": false,
+              "local_candidate": true
+            }
+          },
+          "market_support": true,
+          "mechanism_gpu": true,
+          "semantic_signal": false,
+          "launch": false
+        }
+      },
+      "review": {
+        "purpose": {
+          "status": "pass_for_scope",
+          "evidence": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
+          "remaining": "训练效率、价格恢复、可复用语义分别作答。"
+        },
+        "architecture": {
+          "status": "pass_for_scope",
+          "evidence": "六层时价编码和独立六层解码，完整 512 根路径从三维中间量改成等价三角乘法。只改初始折叠方向。",
+          "remaining": "满窗按成对上影变化测投影，不等于单根准确率。未比较草稿回看。"
+        },
+        "training": {
+          "status": "pass_for_scope",
+          "evidence": "同种子同初值、输入和预算。两组计算相同二阶矩，仅新组应用。写入方向全程可训练。",
+          "remaining": "只有 64 根实际更新，512 根仅模拟前向、反向、保存。"
+        },
+        "validation": {
+          "status": "pass_for_scope",
+          "evidence": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+          "remaining": "四联题排除纯加性，不能代表全部盘面语义。两个种子共用检验样本。"
+        },
+        "data": {
+          "status": "pass_for_scope",
+          "evidence": "tqdata_2015 真实月份缓存核对哈希。只做训练区覆盖和收盘算术，重复计算一致。",
+          "remaining": "地址可选和固定位置分别列出。交换反例不视为真实成交。"
+        },
+        "engineering": {
+          "status": "pass_for_scope",
+          "evidence": "四项合成测试及 210 个实验守卫通过。四路合成末步干净进程模型、优化器、计分核对，本地归档逐项核验。",
+          "remaining": "无真实权重，中途续跑、异机恢复与 CUDA 未验证。"
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "固定价格架构和逐价主损失。用训练样本确定正交写入的初始方向，检验长窗影线传递、学习速度和未教过的顺序。",
+        "remaining": "训练效率、价格恢复、可复用语义分别作答。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "六层时价编码和独立六层解码，完整 512 根路径从三维中间量改成等价三角乘法。只改初始折叠方向。",
+        "remaining": "满窗按成对上影变化测投影，不等于单根准确率。未比较草稿回看。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "同种子同初值、输入和预算。两组计算相同二阶矩，仅新组应用。写入方向全程可训练。",
+        "remaining": "只有 64 根实际更新，512 根仅模拟前向、反向、保存。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "样本初始化让完整 512 根网络在独立人工上影变动中保留约 97% 的隐藏变化能量。64 根实际人工训练的两个种子末步逐价误差分别降低 35.22% 和 15.34%。直接读取四种顺序组合均未通过。",
+        "remaining": "四联题排除纯加性，不能代表全部盘面语义。两个种子共用检验样本。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "tqdata_2015 真实月份缓存核对哈希。只做训练区覆盖和收盘算术，重复计算一致。",
+        "remaining": "地址可选和固定位置分别列出。交换反例不视为真实成交。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "四项合成测试及 210 个实验守卫通过。四路合成末步干净进程模型、优化器、计分核对，本地归档逐项核验。",
+        "remaining": "无真实权重，中途续跑、异机恢复与 CUDA 未验证。"
+      }
+    },
+    "current_work_mode": {
+      "mode": "closed_cpu_synthetic",
+      "training_code": "experiments/20261224_write_start_v1",
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": false,
+      "market_arithmetic_only": true,
+      "all_neural_inputs_synthetic": true
+    },
+    "active_phase": "closed_cpu_synthetic",
+    "execution_gates": {
+      "implementation": true,
+      "preflight": true,
+      "launch": false,
+      "promotion": false,
+      "holdout": false,
+      "requires": [
+        "verified_cuda_plan_and_receipt",
+        "operator_review_of_estimate",
+        "user_AutoDL_CUDA_only"
+      ]
+    }
   }
 }
