@@ -1,0 +1,111 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_impression_revision_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "同一份第一眼简图下，至多看一个额外收盘，分开检查读哪里和怎样用。所有候选及已知段末不计分。",
+      "remaining": "无法据此判定人怎样看图或模型已经理解形态"
+    },
+    "architecture": {
+      "status": "proposal_only",
+      "evidence": "核对时价旋转、路径注意力、双向更新、单份状态与解码。给出同权中心化严格抵消、受保护更新逐价梯度为零和末行降维的边界。",
+      "remaining": "只测简图条件下的一次观察。整网和背景调节表达式未训练"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "只有早期其他品种价格的加权二阶矩，没有网络、优化器、权重执行或参数更新。",
+      "remaining": "完整输入下重复读取同一行情未必增加信息"
+    },
+    "validation": {
+      "status": "closed_for_recipe",
+      "evidence": "一分钟 12,060 个窗口各多读一处收盘，按轮廓改变选址与修正的组合，相对最大振幅段中点配统一修正只多降 0.346% 的均方误差，未达到事前 1%。只换修正方式下降 0.650%，只换选址反增 0.224%。 一分钟组合的配对区间为 0.076% 至 0.622%。只换修正方式的方向在 38/39 个品种为正。",
+      "remaining": "主判未通过。五分钟的结果与分解线索均不替代它，无法验收四价或语义"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "只用真实训练区同一月份合约满窗，先前其他品种查表。一、五、十五分钟分开检查 12060、1914、484 窗。",
+      "remaining": "同一来源周期重合，不合并统计。开发及最终留出未启用"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "冻结源与数据核验、八项测试、新进程全字段重算、分块重抽和分组均值复算、交互脚本三个周期检查。",
+      "remaining": "模拟 DOM 检查，未做浏览器截图。无新增模型资产。此前离机回执不变"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_impression_revision_v1/release.json",
+      "sha256": "cb07b7cbfe226e47ff2af514b643f46334579390aef9ab3e364ff080188150c9"
+    },
+    "commit": "ba5eeb648f707bb626ded4f4df3075e1d5a0f37c",
+    "result": {
+      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/result.json",
+      "sha256": "02bd559eed1315fed654f7c9da687d2cb5fdda05c4991a5eb0292eaf9fa4cf6f"
+    },
+    "crosscheck": {
+      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "e9421261d8cf16a73569b277d114320d8c52b00c4364e240e2f86396f446b621"
+    },
+    "replay": {
+      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/replay.json",
+      "sha256": "96526b047be076cb5122dcf8b143e1bacec12ba1e163e58cf64859191dced8e1"
+    },
+    "synthetic_updates": 0,
+    "real_updates": 0,
+    "primary_period": 1,
+    "periods": {
+      "1": {
+        "n": 12060,
+        "decision": {
+          "supported": true,
+          "combined": false,
+          "where": false,
+          "how": false,
+          "local_order": false,
+          "remote_order": false
+        },
+        "relative_vs_range": {
+          "choose": -0.0022371170730148826,
+          "revise": 0.006496692879272903,
+          "both": 0.0034555461237263385
+        }
+      },
+      "5": {
+        "n": 1914,
+        "decision": {
+          "supported": true,
+          "combined": true,
+          "where": false,
+          "how": true,
+          "local_order": false,
+          "remote_order": false
+        },
+        "relative_vs_range": {
+          "choose": 0.005819170259621864,
+          "revise": 0.006388503664715439,
+          "both": 0.010655901358127773
+        }
+      },
+      "15": {
+        "n": 484,
+        "decision": {
+          "supported": true,
+          "combined": false,
+          "where": false,
+          "how": false,
+          "local_order": false,
+          "remote_order": false
+        },
+        "relative_vs_range": {
+          "choose": 0.001012299889721513,
+          "revise": 0.005704258058833789,
+          "both": 0.00666399760619274
+        }
+      }
+    }
+  },
+  "decision": "保留逐根证据、时价旋转、路径注意力和末根双向回看作为设计参照。关闭本次选点配方，不叠加独立选择器或多轮循环。背景调节修正留作未验问题，暂不上 GPU。"
+}
