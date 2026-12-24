@@ -1,0 +1,107 @@
+{
+  "event_id": "20261224_price_geometry_gpu_v1_length_period_review",
+  "parent_event": "20261224_price_geometry_gpu_v1_development_b7f7fcaf",
+  "date": "2026-12-24",
+  "type": "supplementary_arithmetic",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "next_task_ids": [],
+  "conclusion": "同一合约同一收盘时刻，影线随周期变长。长窗在无填充时也会削弱单根响应。",
+  "review": {
+    "purpose": {
+      "status": "supplement_only",
+      "evidence": "周期和长度的解释范围",
+      "remaining": "无因果分离"
+    },
+    "architecture": {
+      "status": "supplement_only",
+      "evidence": "汇总前至保存向量的响应缩小",
+      "remaining": "未分离位置、变换与解码"
+    },
+    "training": {
+      "status": "supplement_only",
+      "evidence": "16 份顺序摘要复核",
+      "remaining": "系数不等于实测梯度"
+    },
+    "validation": {
+      "status": "supplement_only",
+      "evidence": "固定第 95 根 27 个时间块、两侧各一档",
+      "remaining": "事后定位不作正式验收"
+    },
+    "data": {
+      "status": "supplement_only",
+      "evidence": "只在训练区对齐三个周期的收盘",
+      "remaining": "周期之间共享原始分钟"
+    },
+    "engineering": {
+      "status": "supplement_only",
+      "evidence": "读取冻结运行记录，未执行真实权重",
+      "remaining": "完整包离机核验待补"
+    }
+  },
+  "decision_impact": "事后复算，维持原判。先定位长窗写入至解码的信号变化，不自动开训。",
+  "facts": {
+    "basis": "20261224_price_geometry_gpu_v1_development_b7f7fcaf",
+    "reference": {
+      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/details.json",
+      "sha256": "c8b39db2628aff665ac538a37f9c1529aa129fac2c1ded7adae76832970bda75"
+    },
+    "paired_closes": 1558079,
+    "periods": [
+      1,
+      5,
+      15
+    ],
+    "wick_bp_mean": [
+      2.39198919,
+      5.53526185,
+      10.54487048
+    ],
+    "schedules": 16,
+    "allocation_512": [
+      0.82082736,
+      0.82082151
+    ],
+    "allocation_by_period": [
+      [
+        0.77331371,
+        0.1661235,
+        0.0605628
+      ],
+      [
+        0.77332726,
+        0.16612334,
+        0.06054941
+      ]
+    ],
+    "masked_tensor_slots": 0.04571355,
+    "paired_medians_512_over_128": [
+      [
+        1,
+        0.9318,
+        0.9391,
+        0.4662
+      ],
+      [
+        1,
+        0.9238,
+        0.929,
+        0.5075
+      ]
+    ],
+    "cuda_started": false
+  }
+}
