@@ -1,0 +1,64 @@
+{
+  "event_id": "20261224_price_geometry_gpu_v1_chart_period_review",
+  "parent_event": "20261224_price_geometry_gpu_v1_length_period_review",
+  "date": "2026-12-24",
+  "type": "supplementary_arithmetic",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "next_task_ids": [],
+  "conclusion": "无可见影线比例保留周期线索，原价解码的零影线偏差值得先定位。",
+  "review": {
+    "purpose": {
+      "status": "diagnostic",
+      "evidence": "单图中存在可用于分辨周期的形态差异",
+      "remaining": "不评估人类或视觉模型"
+    },
+    "architecture": {
+      "status": "diagnostic",
+      "evidence": "Softplus 有限输入时在实数域不产生零影线",
+      "remaining": "没有分离编码与解码责任"
+    },
+    "training": {
+      "status": "diagnostic",
+      "evidence": "只用训练区中位数作参照",
+      "remaining": "未改变价格训练"
+    },
+    "validation": {
+      "status": "diagnostic",
+      "evidence": "三周期同末端，单张判对 1278/1623",
+      "remaining": "开发区事后对照，不作验收"
+    },
+    "data": {
+      "status": "diagnostic",
+      "evidence": "训练区 1498 组、开发区 541 组，37 个开发品种",
+      "remaining": "不推断其他时期或样本外品种"
+    },
+    "engineering": {
+      "status": "diagnostic",
+      "evidence": "复算输入哈希和导出样例",
+      "remaining": "无新模型与权重执行"
+    }
+  },
+  "decision_impact": "不改原判，不加周期标签，无自动后续。",
+  "facts": {
+    "summary": {
+      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_chart_period/details.json",
+      "sha256": "5591ea673264803d919d48dfe15612b08181d29d4cd5fd1fd485b8d14a3496c2"
+    },
+    "n": 1623,
+    "correct": 1278
+  }
+}
