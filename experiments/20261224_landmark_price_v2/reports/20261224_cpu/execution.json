@@ -1,0 +1,73 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_landmark_price_v2",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "去掉指定极值监督，隔离价格成本对选点的影响。终止三点题",
+      "remaining": "未证明自主语义、底座改善或真实迁移"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "单份 4096 个 FP32，写入保护指定仿射读法，轮廓扫描一个离散位置并解三行，完整读取保留孤立影线",
+      "remaining": "原有四个投影被覆盖，三角加权先验含解析解。逐行底座也能完成同题"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "主干与新仿射读价冻结。四份人工状态各两路，短窗末步共 12288 次有效更新，选择器梯度解析与实测一致",
+      "remaining": "完整读价对专用参数无梯度，增加的受限价格观察才提供信号。首版停止已单独记录"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "J、P 双种子均过人工机制线，解析法普通游走误差更低。严格误报 25.76% 至 26.30%，全部位于原相邻同价处",
+      "remaining": "未经独立语义验收，真实模型误报归因不明，未修改判分"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "校准、人工游走、反例分开。真实月份合约训练区 1、5、15 分钟只做价格算术，1 分钟相邻收盘同价 21.55%",
+      "remaining": "周期共享底层数据，真实行情只用于算术，不能判断混周期训练因果"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "首版合成幅度检查停止，独立修订版锁定同一输入和判分。十项测试、196 目录校验、四份人工快照独立进程重放，复算判定与同价归因，含人工父包的归档逐文件核验",
+      "remaining": "仅本机人工资产，无正式训练入口，既有真实离机回执另管"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_landmark_price_v2/release.json",
+      "sha256": "59c53a0d8a36af376ba8eb1a64c1fe0b13c137f9edbd52a7f0ee300210450c84"
+    },
+    "commit": "eafe75309cd704cd03283d14ebd1404929298216",
+    "decision": {
+      "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/decision.json",
+      "sha256": "70674d84784737fb19236fc854ef4fda5485f6bd629c21a261338d9a13c49df0"
+    },
+    "checks": {
+      "J": true,
+      "P": true
+    },
+    "market": {
+      "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/market.json",
+      "sha256": "bd34f769bfc863569385b04a05ea3c8c59ab348774cfe19c439deabfbfb84bfe"
+    },
+    "recheck": {
+      "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/recheck.json",
+      "sha256": "dd52bfd4a614c6a9b0f6e8b16daf73ca45d58ee346ee6720c4a509a96cd6d459"
+    },
+    "archive": {
+      "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/local_archive.json",
+      "sha256": "1215a4f4f8b078489690168f66800fb4d652c43c89d3bc7d3c2ce2a9a27cdc73"
+    },
+    "interruption": {
+      "path": "experiments/20261224_landmark_price_v1/reports/20261224_cpu/interruption.json",
+      "sha256": "b29cf0ede14618a7e0588f030e42f906c293b663411606e126d2557879bc0797"
+    },
+    "rows": 8,
+    "updates": 12288,
+    "real_updates": 0
+  },
+  "decision": "保留单向量的逐价与受限读取、时价二维旋转、路径注意力和历史回看。固定三点题结案，禁止把它当语义增益。后续重点是同价跨位置一致与未按折线定义的关系复用。不开 GPU。"
+}
