@@ -1,0 +1,64 @@
+{
+  "event_id": "20261224_price_scale_context_v1_direction_windows",
+  "parent_event": "20261224_price_scale_context_v1_cpu_review",
+  "date": "2026-12-24",
+  "type": "supplementary_arithmetic",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "next_task_ids": [],
+  "conclusion": "真实训练轮内分块，跨轮错开64根并保留首尾。人工高低点差距不能归因于真实行情的方向分布。",
+  "review": {
+    "purpose": {
+      "status": "diagnostic",
+      "evidence": "区分真实取样、市场方向与人工高低点不对称",
+      "remaining": "无法比较 2015 年前后"
+    },
+    "architecture": {
+      "status": "diagnostic",
+      "evidence": "对数价反射保持包络、交换高低与影线，不改变时间方向",
+      "remaining": "尚未测网络反射一致性"
+    },
+    "training": {
+      "status": "diagnostic",
+      "evidence": "两种子真实排程逐轮校验，人工输入重放摘要与十路一致",
+      "remaining": "没有训练镜像增强"
+    },
+    "validation": {
+      "status": "diagnostic",
+      "evidence": "只复算输入、反射标签及时间窗口，不改变原判定",
+      "remaining": "四段同向和净走幅只作描述"
+    },
+    "data": {
+      "status": "diagnostic",
+      "evidence": "真实训练区39品种，按周期分别统计；两个种子各73728个人工事件窗",
+      "remaining": "统计不代表全市场，未用留出行情"
+    },
+    "engineering": {
+      "status": "diagnostic",
+      "evidence": "冻结校验通过，所用价格带和原始实验输入身份已核对",
+      "remaining": "未加载或运行权重"
+    }
+  },
+  "decision_impact": "保持原判，不启动镜像训练或独立验证。",
+  "facts": {
+    "summary": {
+      "path": "experiments/20261224_price_scale_context_v1/reports/20261224_direction_windows/details.json",
+      "sha256": "358d745b10ff548195c110f15d47b07bf69fbe239ecd32e16f8449f447e261f9"
+    },
+    "real_training": false,
+    "network_execution": false
+  }
+}
