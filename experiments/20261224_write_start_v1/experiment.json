@@ -1,0 +1,66 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261224_write_start_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "synthetic_only": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "parent": "experiments/20261224_auxiliary_ceiling_v1",
+    "commit": "18a33760a32970f2fe494abfc98fbe8b8d4cb5f7",
+    "release_sha256": "4dc786b41cf61e847a780c859f0f4700270b1e0be3acee37e867652f21be136c",
+    "copied_before_edits": {
+      "experiments/20261224_auxiliary_ceiling_v1/requirements.lock": "50da8a3cb919216d52e6a2ac2abde8474cbae253c2a207625958facd91d04f6a",
+      "experiments/20261224_auxiliary_ceiling_v1/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "experiments/20261224_auxiliary_ceiling_v1/src/model.py": "0295d75a4fd5ab869dee1a2d21613a884f5383d95dc37b48791d7204ad3be090",
+      "experiments/20261224_auxiliary_ceiling_v1/src/score.py": "d7d2e686cc1308d6200ee0bc02f7e3f316ba398ee264067cbadb4e807b2b9642",
+      "experiments/20261224_auxiliary_ceiling_v1/src/run.py": "25a789d5deee4eb7616e65024b6c842d810881d47e1ed0689276c1794d29dffc",
+      "experiments/20261224_auxiliary_ceiling_v1/src/tape.py": "fd096997dfecf81c3ca99a61db5fe1affbb6c7d7d53df059eae9a24782ef1c4c",
+      "experiments/20261224_protected_context_v1/configs/tape.json": "deede604641df67a9bbe5621b838ab4fc337d643a6549e9d6231e87018e91a10",
+      "experiments/20261224_protected_context_v1/src/market.py": "4e65dd9a329ccf7de927f4ea5976474f64d5f8b9953b5313b9b0ba08bce19a26"
+    },
+    "changes": "New training study. Model and price loss scaled, analytic path rewrite, no auxiliary gradients. Training, scoring and arithmetic isolated."
+  },
+  "entrypoints": {
+    "train": "src/run.py",
+    "evaluate": "src/observe.py",
+    "export": "src/run.py",
+    "decision": "src/judge.py",
+    "market_arithmetic": "src/address.py",
+    "local": "run.sh"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/address.py",
+    "src/judge.py",
+    "src/model.py",
+    "src/observe.py",
+    "src/run.py",
+    "src/seal.py",
+    "src/tape.py",
+    "tests/test_write.py"
+  ],
+  "data_manifests": [
+    "tape.json"
+  ],
+  "market_arithmetic_only": true
+}
