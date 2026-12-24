@@ -1,0 +1,101 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261224_candle_resolution_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 18432,
+  "predecessor": {
+    "parent": "experiments/20261224_price_geometry_gpu_v1",
+    "release": {
+      "path": "experiments/20261224_price_geometry_gpu_v1/release.json",
+      "sha256": "36967e317853bb6728490f389c2200fd4bb9e6f79e755545016035a60b27f094"
+    },
+    "commit": "50060a9e1c57fff5c36f5b022f43a87479b83e54",
+    "copied": [
+      {
+        "path": "experiments/20261223_order_resolution_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261223_order_resolution_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/src/net.py",
+        "sha256": "da18ed798e40f598e30aa7447ba6716e7b2ee36d80d6ce448d889bbd719e2115"
+      },
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/src/readout.py",
+        "sha256": "34331d250bcaaec408543c88a5053c02214d8e06c19b2c52b68127c8f4be357e"
+      },
+      {
+        "path": "experiments/20261223_order_resolution_v1/src/identity.py",
+        "sha256": "93b4cf096c5dcc430d78498b25debede26ebf79a95627f9be43876b2faaabd86"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_chart_period/review.md",
+        "sha256": "35ea75e4702ef9cb0bb59f857bf268e37fafcf5833799ada6aae53d2beab058f"
+      },
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+        "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
+      },
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_length_and_period/review.md",
+        "sha256": "79298bdb4ea92135572d8fed894dfc15c2a6338cbc45854580e27aec38ee30c9"
+      },
+      {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+        "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
+      },
+      {
+        "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
+        "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
+      }
+    ],
+    "changes": "Independent synthetic factorial, pointwise control, local geometry extension and post hoc price-only bounds. No live weights."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py",
+    "decision": "src/decision.py",
+    "bounds": "src/bounds.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/bounds.py",
+    "src/decision.py",
+    "src/identity.py",
+    "src/measure.py",
+    "src/net.py",
+    "src/series.py",
+    "tests/test_audit.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/examples.json"
+  ]
+}
