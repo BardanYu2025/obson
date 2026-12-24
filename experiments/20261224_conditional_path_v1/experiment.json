@@ -1,0 +1,108 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261224_conditional_path_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 36864,
+  "predecessor": {
+    "parent": "experiments/20261224_mirror_roll_v1",
+    "release": {
+      "path": "experiments/20261224_mirror_roll_v1/release.json",
+      "sha256": "83b81e5db3d7e38bd9b01f943bd79fdf66104ecf74d347de9f72b91ad13f0886"
+    },
+    "commit": "c65d4cf8a206c708bdfe2a0c6cfef3e138814adc",
+    "copied": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/identity.py",
+        "sha256": "c93e1e6b08e01fc0c4e05b1ed2e910d68513c61f0fc89c40d8de14cf9a37c6c4"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/net.py",
+        "sha256": "5526102cb790fade23c024618cb302b4858271767dc896f10bef23dc0290c429"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/audit.py",
+        "sha256": "14dfcd49312b1147c471fc8af8fe32d82737ad7caf128eff2232e0e1a56766f8"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/paired.py",
+        "sha256": "d5eb542775fe7070a48f5071167aa81f2d009c6357f15fb07a65fc5d538efe13"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/src/decision.py",
+        "sha256": "b86dcd0edf7694906c33f8be9e52d9a8479f10b5d83b38d6ab206990044dc099"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/configs/protocol.json",
+        "sha256": "e1df535105f3258556dcc0c8ac34c142709cde2b0c6bce903188908a3e2d5d1b"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/tests/test_pair.py",
+        "sha256": "2ca6561a41129bda9d03a41e98644767e8c7587a533af7fcedea5b98c952fc57"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/review.md",
+        "sha256": "0ebd50d2fde47c16e2cde3807d984548798f547fbb77c3f0405e25f42596491d"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/local_archive.json",
+        "sha256": "4ab863f729894d1c7496d6f97117b06a5056bc15939726ac8f2cafd5b2432095"
+      },
+      {
+        "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/decision.json",
+        "sha256": "155cb16d6ee46cdfca2fe5c7811b4530609e441012185e2728b1c800a9cb3b44"
+      }
+    ],
+    "changes": "Frozen synthetic states only. Conditional interval attention over estimated quotes and learned rows. No encoder gradients."
+  },
+  "entrypoints": {
+    "synthetic": "src/study.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/decision.py",
+    "src/identity.py",
+    "src/net.py",
+    "src/path.py",
+    "src/scenes.py",
+    "src/study.py",
+    "tests/test_path.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/weights.json"
+  ]
+}
