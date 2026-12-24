@@ -1,0 +1,114 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_expectation_observation_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分预期、实际跨段关系和逐价记忆",
+      "remaining": "没有真实市场效果结论"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "每窗 4096 个 FP32，两次观察共用参数，改写末行两个方向。指定读价与第一次印象通过保护",
+      "remaining": "价格主干冻结，关系模块独立看收盘；原深解码及其他用途无保护"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子各两组 1024 步。初始化逐对一致，曝光哈希一致，仅联合项回传不同。另用独立读者校准",
+      "remaining": "小批统计、预划分段、隐含相关性均有人为构造。不能替代全网或真实训练"
+    },
+    "validation": {
+      "status": "closed_for_recipe",
+      "evidence": "第二种子常规形状两段都先低后高时 128 题全部失败。变形后两种子都未过。简单时间矩更好",
+      "remaining": "波形、位置和宽度同时变化，无单因果结论。严格非转折误报仍在 26% 左右"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "纯人工，训练、价格校准、读者校准、逐价、四种变化和跳变独立组。按底稿配对",
+      "remaining": "无真实网络、无真实价格或最终留出"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "七项测试，两份人工快照清洁进程恢复，核对四格、矩阵精度、交互图、父包及本地归档",
+      "remaining": "本地合成资产，无离机回执。此前实际权重状态不变"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_expectation_observation_v1/release.json",
+      "sha256": "a1d981acd34f840ee4769ad1e68ccae7a05e7cfea1bf9db04e727208fb8f1e37"
+    },
+    "commit": "b88948860bb17d666f976a931581f46fc1577452",
+    "crosscheck": {
+      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "98da9c389790fd1baa9cc7cf5512a4893a3f030536c175d1c813635e5cae0f90"
+    },
+    "decomposition": {
+      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/decomposition.json",
+      "sha256": "5136454fd1ee79b1e3a13fae84634fe80b6ba17e05d4ed20e8db5d3ced6466a0"
+    },
+    "replays": [
+      {
+        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/replay-873.json",
+        "sha256": "d01c6d16babee4555f62749cbb0ef511f6aa321bf922e00df378ed718ec158bc"
+      },
+      {
+        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/replay-874.json",
+        "sha256": "1501b2b86f7b5ebfe7d76ed61c442469584169b93202750d3f37405cf8105a83"
+      }
+    ],
+    "archive": {
+      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "a813ffd46363a3aeb56971126b56b597307f938dd08661c3c180fb8e874fcf11"
+    },
+    "synthetic_updates": 4096,
+    "real_updates": 0,
+    "results": {
+      "873": {
+        "checks": {
+          "price_protected": true,
+          "panels": {
+            "check": {
+              "recovered": true,
+              "learned": true,
+              "above_simple": false
+            },
+            "shift": {
+              "recovered": false,
+              "learned": false,
+              "above_simple": false
+            }
+          }
+        },
+        "exposure": "ffa1c9ed491c056ba804e3f68b3ddefb817865708992538713a2686d7e9bc9e9",
+        "null_residual_double": 3.885780586188048e-16,
+        "max_roundoff_bound": 4.0396085807700764e-08,
+        "null_residual": 1.7221832959712913e-08
+      },
+      "874": {
+        "checks": {
+          "price_protected": true,
+          "panels": {
+            "check": {
+              "recovered": false,
+              "learned": false,
+              "above_simple": false
+            },
+            "shift": {
+              "recovered": false,
+              "learned": false,
+              "above_simple": false
+            }
+          }
+        },
+        "exposure": "ffa1c9ed491c056ba804e3f68b3ddefb817865708992538713a2686d7e9bc9e9",
+        "null_residual_double": 1.8735013540549517e-16,
+        "max_roundoff_bound": 3.574660146051616e-08,
+        "null_residual": 1.252866976830802e-08
+      }
+    }
+  },
+  "decision": "关闭这份绝对位置池化和二阶联合训练配方。保留分别读取第一次印象与实际证据的条件、指定价格读法保护、简单算术对照。没有达到稳定关系复用，不追加训练，不上 GPU。"
+}
