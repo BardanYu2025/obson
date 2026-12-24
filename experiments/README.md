@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-2026-12-24　[单份价格记忆与三种关系读法](./20261224_price_geometry_gpu_v1/README.md)。双种子各 8 轮，逐价梯度隔离。已发布，待用户预检。[AutoDL 命令](../docs/babel/PRICE_GEOMETRY_AUTODL.md)。
+2026-12-24　[单份价格记忆与三种关系读法](./20261224_price_geometry_gpu_v1/README.md)。双种子各 8 轮，逐价梯度隔离。[两种子开发完成](./20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md)，本配方未达标，关闭且不启动新训练。[AutoDL 命令](../docs/babel/PRICE_GEOMETRY_AUTODL.md)。
 
 2026-12-24　[真实长窗与单向量关系复用资格](./20261223_long_window_readiness_v2/reports/20261223_cpu/review.md)。1 分钟主问题通过事前数据和人工通路资格。开发区只看前半段净涨跌就能猜对 89.04% 的极值顺序，四格等权后仅 50%。5 和 15 分钟校准不够，不能合并认定。结束人工短窗推演，建议一次真实长窗双种子验证。逐价学习和末层关系训练隔离，比较同一主干的直接内容、初始变换、学习变换。未发布正式训练入口，用户未启动 GPU，旧配方保持暂停。
 

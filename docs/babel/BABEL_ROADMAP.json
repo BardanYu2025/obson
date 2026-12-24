@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
+  "current_iteration_scope": "同一份长窗向量能否逐价读回并让关系训练迁移到新的极值先后题",
   "current_work_mode": {
-    "mode": "released_awaiting_user_preflight",
+    "mode": "development_closed_no_promotion",
     "training_code": "experiments/20261224_price_geometry_gpu_v1",
     "formal_training_code": true,
     "remote_operation": false,
@@ -861,16 +861,12 @@
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
     "artificial_only": false,
-    "market_arithmetic_only": true
+    "market_arithmetic_only": false
   },
-  "active_phase": "released_awaiting_user_preflight",
-  "active_order": [
-    "user_cuda_preflight",
-    "user_review_estimate_and_launch",
-    "two_seed_development_review"
-  ],
+  "active_phase": "development_closed_no_promotion",
+  "active_order": [],
   "active_training_budget": {
-    "status": "released_awaiting_user_preflight",
+    "status": "completed",
     "automatic_runs": 0,
     "limit_hours": null,
     "previous_unrun": {
@@ -888,7 +884,7 @@
     "total_updates": 35322
   },
   "next_after_active": {
-    "action": "独立发布正式代码和离线包。由用户在 96 GB 单卡上预检，核对计划和时间后自行启动。主问题限 1 分钟，5 和 15 分钟只作迁移描述。没有自动续训、模型晋升或最终留出。",
+    "action": "收束现有配方，保留解码走势和同位置长度对照。优先核对两份完整包。待另行决定是否冻结末步模型定位局部变化在写入和读取中的衰减，不自动启动。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -977,13 +973,29 @@
         "clean_restore": "inferred_from_sealed_export_path",
         "off_instance_verified": false,
         "experiment": "experiments/20261221_active_history_gpu_v1"
+      },
+      {
+        "bytes": 216874977,
+        "members": 81,
+        "name": "geometry-873.tar.gz",
+        "sha256": "ae8350fd21b1d106a630057a30f2f289a71818e5511725ccf881dc7e5a8000ee",
+        "seed": 873,
+        "verified_off_instance": false
+      },
+      {
+        "bytes": 216898749,
+        "members": 81,
+        "name": "geometry-874.tar.gz",
+        "sha256": "f6463982fb321d2f8466f4b13bf6cfc6eb5373daf276236a8774738214f95ea3",
+        "seed": 874,
+        "verified_off_instance": false
       }
     ],
     "parent_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
+    "research_question_if_reopened": "同位置单根影线的可读变化在写入前、保存后还是原解码时减弱",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1012,7 +1024,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md"
+    "review_companion": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1023,7 +1035,7 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261224_price_geometry_gpu_v1",
-    "status": "released_awaiting_user_preflight",
+    "status": "development_closed_no_promotion",
     "prior_experiment": "experiments/20261223_long_window_readiness_v2",
     "prior_review": {
       "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
@@ -1209,6 +1221,10 @@
       "20261224_price_geometry_gpu_v1": {
         "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
         "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
+      },
+      "20261224_price_geometry_gpu_v1_development_b7f7fcaf": {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+        "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
       }
     },
     "training_review": {
@@ -1328,6 +1344,10 @@
     "operator_guide": {
       "path": "docs/babel/PRICE_GEOMETRY_AUTODL.md",
       "sha256": "c36148089590b106c0b2e850188fcac9dab8d26fc14ef3b25953337df05e98e0"
+    },
+    "price_geometry_development": {
+      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+      "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
     }
   },
   "document_policy": {
@@ -2420,132 +2440,148 @@
       "status": "released_awaiting_user_preflight",
       "review": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
       "implementation": "experiments/20261224_price_geometry_gpu_v1"
+    },
+    {
+      "stage": 149,
+      "deliverable": "同一份长窗向量能否逐价读回并让关系训练迁移到新的极值先后题",
+      "status": "development_closed_no_promotion",
+      "review": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+      "implementation": "experiments/20261224_price_geometry_gpu_v1"
     }
   ],
   "execution_gates": {
     "implementation": true,
-    "preflight": true,
+    "preflight": false,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "verified_preflight",
+      "separate_new_decision",
       "user_AutoDL_CUDA_only"
     ]
   },
   "current_plan": {
-    "status": "released_awaiting_user_preflight",
-    "roadmap_anchor": "price-geometry-gpu",
+    "status": "development_closed_no_promotion",
+    "roadmap_anchor": "price-geometry-review",
     "formal_implementation": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "独立发布正式代码和离线包。由用户在 96 GB 单卡上预检，核对计划和时间后自行启动。主问题限 1 分钟，5 和 15 分钟只作迁移描述。没有自动续训、模型晋升或最终留出。",
+    "decision": "收束现有配方，保留解码走势和同位置长度对照。优先核对两份完整包。待另行决定是否冻结末步模型定位局部变化在写入和读取中的衰减，不自动启动。",
     "implementation": "experiments/20261224_price_geometry_gpu_v1",
-    "execution": "user_AutoDL_CUDA_only",
+    "execution": "both_seeds_last_step_verified_in_review",
     "operator": "docs/babel/PRICE_GEOMETRY_AUTODL.md",
-    "conclusion": "两种子分别共用一套价格网络，同时比较直接内容、初始冻结变换和学习变换。人工输入的纯价格对照与同一步关系训练有相同的价格参数和 AdamW 状态。离线包复验通过，CUDA 实测和真实效果未知。",
+    "conclusion": "价格主干保留了大致路径。满窗逐根四价只有 1.26% 和 0.86% 同时达标。关系训练改善原题，未改善新题读取，最大解码漂移也超出事前上限。",
     "verified_facts": {
-      "commit": "50060a9e1c57fff5c36f5b022f43a87479b83e54",
+      "package": {
+        "bytes": 15636670,
+        "members": 55,
+        "name": "geometry-review.tar.gz",
+        "sha256": "b7f7fcaf353c30663183b4cd97d5e52cb123326c3389971b4d7dbbd0f32b2f55"
+      },
       "release": {
         "path": "experiments/20261224_price_geometry_gpu_v1/release.json",
         "sha256": "36967e317853bb6728490f389c2200fd4bb9e6f79e755545016035a60b27f094"
       },
-      "files": 45,
-      "code_package": {
-        "name": "babel-price-geometry-v1.tar.gz",
-        "bytes": 277104,
-        "sha256": "0f03796ed6f0badea7c0c918a9ef6a2cdc37f2877077b0e9e6c4917fe1a63243"
-      },
-      "private_inputs": {
-        "name": "babel-history-inputs.tar.gz",
-        "bytes": 309367688,
-        "sha256": "7d2e66d151690c288acd5b2dadbbb0b9c4f040c46d9327f11e3651dc15676364"
-      },
-      "ticks": 974,
-      "study_orders": "b41ba2c243264e71f86e9d44d55cdf5bf4b39c052515a389e77e1f3fa108d36f",
+      "commit": "50060a9e1c57fff5c36f5b022f43a87479b83e54",
+      "plan_key": "32a59fbab276bf9349cac57dc3726c8e7f564b234ccfa2e6004d666de551ec96",
       "seeds": [
         873,
         874
       ],
-      "epochs": 8,
       "steps_per_seed": 17661,
-      "parameter_counts": {
-        "price": 8674308,
-        "change": 2096128,
-        "each_head": 515970
-      },
-      "primary_windows": 14110,
-      "matched_panel": 648,
-      "artificial_tests_passed": 11,
-      "offline_artificial_tests_passed": 11,
-      "cuda_preflight": null,
-      "formal_training": false,
+      "order": "b41ba2c243264e71f86e9d44d55cdf5bf4b39c052515a389e77e1f3fa108d36f",
+      "full_exports": [
+        {
+          "bytes": 216874977,
+          "members": 81,
+          "name": "geometry-873.tar.gz",
+          "sha256": "ae8350fd21b1d106a630057a30f2f289a71818e5511725ccf881dc7e5a8000ee",
+          "seed": 873,
+          "verified_off_instance": false
+        },
+        {
+          "bytes": 216898749,
+          "members": 81,
+          "name": "geometry-874.tar.gz",
+          "sha256": "f6463982fb321d2f8466f4b13bf6cfc6eb5373daf276236a8774738214f95ea3",
+          "seed": 874,
+          "verified_off_instance": false
+        }
+      ],
+      "verified_window_count": 14110,
+      "review_sha": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd",
+      "joint": [
+        0.012573916991495394,
+        0.00858267629340893
+      ],
+      "scope": "development only",
+      "promotion": false,
       "holdout": false
     },
     "review": {
       "purpose": {
-        "status": "scoped",
-        "evidence": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
-        "remaining": "新题迁移不能替代真实价格验收，不能据此宣称通用语义。"
+        "status": "bounded",
+        "evidence": "自然窗口解码后极值顺序约 94.7%，只用真实收盘即可达到 93.79%。",
+        "remaining": "不能据此认定完整形态语义。"
       },
       "architecture": {
-        "status": "reviewed",
-        "evidence": "一份 4096 维 FP32 状态含长度、首开和 4094 个内容数。恢复时可移除价格编码器。",
-        "remaining": "真实长窗的历史细节、首开舍入及变换漂移待核。"
+        "status": "mixed",
+        "evidence": "同末两根影线对一档改动的正确响应从 16 根的 86.96% 和 81.79% 降至 512 根的 0.27% 和 0.46%。",
+        "remaining": "向量有变化，尚未在等容量下分离写入和解码责任。"
       },
       "training": {
-        "status": "reviewed",
-        "evidence": "关系读取停止价格梯度。三套头同初始化，固定和学习变换同起点，五个优化器分开裁剪。",
-        "remaining": "待真实 CUDA 梯度、微批与恢复预检。"
+        "status": "completed",
+        "evidence": "两个末步回执均为 17661，计划、地址及 11 个监测点匹配。辅助题提高，迁移未达标。",
+        "remaining": "无完整优化器及 history.json，未对每步学习率和更新重演。没有证明收敛。"
       },
       "validation": {
-        "status": "preregistered",
-        "evidence": "末步双种子逐个判断，四格等权，28 日块配对重抽，反例与逐价保护独立判定。",
-        "remaining": "没有使用真实开发成绩，未判定方法。"
+        "status": "failed",
+        "evidence": "四价、转折误报、精度、先后增量和反例未通过。独立复算主面板逐根标记、三周期标签、组合题、2000 次配对区间。",
+        "remaining": "逐根成功位可核，未见全部逐价输出和原 648 窗 core.npz。"
       },
       "data": {
-        "status": "verified_arithmetic",
-        "evidence": "从原始行情与配套私有包得到相同输入文件，两种子八轮的顺序、档位和原 648 窗核对一致。",
-        "remaining": "AutoDL 重新核验输入身份。"
+        "status": "verified",
+        "evidence": "复核本地行情文件哈希、逐窗地址和真实极值。主判 39 品种 503 份合约 27 块，14110 窗，同根排除 3 窗仅影响先后。",
+        "remaining": "5 与 15 分钟只作迁移描述。"
       },
       "engineering": {
-        "status": "local_pass",
-        "evidence": "本地 11 项人工测试通过。已推送版本的独立解压件重测通过。",
-        "remaining": "待用户 CUDA 预检、完整包恢复及离机回执。"
+        "status": "pending_off_instance",
+        "evidence": "55 个包成员和所含回执匹配，固定样例核对。无本地真实网络执行。",
+        "remaining": "完整种子包与同名 JSON 尚未离机核验。实际总用时与峰值不能由预检估算替代。"
       }
     }
   },
   "review": {
     "purpose": {
-      "status": "scoped",
-      "evidence": "长窗历史价格记忆能否保护远端细节，并让同一向量更容易读出未教过的高低先后",
-      "remaining": "新题迁移不能替代真实价格验收，不能据此宣称通用语义。"
+      "status": "bounded",
+      "evidence": "自然窗口解码后极值顺序约 94.7%，只用真实收盘即可达到 93.79%。",
+      "remaining": "不能据此认定完整形态语义。"
     },
     "architecture": {
-      "status": "reviewed",
-      "evidence": "一份 4096 维 FP32 状态含长度、首开和 4094 个内容数。恢复时可移除价格编码器。",
-      "remaining": "真实长窗的历史细节、首开舍入及变换漂移待核。"
+      "status": "mixed",
+      "evidence": "同末两根影线对一档改动的正确响应从 16 根的 86.96% 和 81.79% 降至 512 根的 0.27% 和 0.46%。",
+      "remaining": "向量有变化，尚未在等容量下分离写入和解码责任。"
     },
     "training": {
-      "status": "reviewed",
-      "evidence": "关系读取停止价格梯度。三套头同初始化，固定和学习变换同起点，五个优化器分开裁剪。",
-      "remaining": "待真实 CUDA 梯度、微批与恢复预检。"
+      "status": "completed",
+      "evidence": "两个末步回执均为 17661，计划、地址及 11 个监测点匹配。辅助题提高，迁移未达标。",
+      "remaining": "无完整优化器及 history.json，未对每步学习率和更新重演。没有证明收敛。"
     },
     "validation": {
-      "status": "preregistered",
-      "evidence": "末步双种子逐个判断，四格等权，28 日块配对重抽，反例与逐价保护独立判定。",
-      "remaining": "没有使用真实开发成绩，未判定方法。"
+      "status": "failed",
+      "evidence": "四价、转折误报、精度、先后增量和反例未通过。独立复算主面板逐根标记、三周期标签、组合题、2000 次配对区间。",
+      "remaining": "逐根成功位可核，未见全部逐价输出和原 648 窗 core.npz。"
     },
     "data": {
-      "status": "verified_arithmetic",
-      "evidence": "从原始行情与配套私有包得到相同输入文件，两种子八轮的顺序、档位和原 648 窗核对一致。",
-      "remaining": "AutoDL 重新核验输入身份。"
+      "status": "verified",
+      "evidence": "复核本地行情文件哈希、逐窗地址和真实极值。主判 39 品种 503 份合约 27 块，14110 窗，同根排除 3 窗仅影响先后。",
+      "remaining": "5 与 15 分钟只作迁移描述。"
     },
     "engineering": {
-      "status": "local_pass",
-      "evidence": "本地 11 项人工测试通过。已推送版本的独立解压件重测通过。",
-      "remaining": "待用户 CUDA 预检、完整包恢复及离机回执。"
+      "status": "pending_off_instance",
+      "evidence": "55 个包成员和所含回执匹配，固定样例核对。无本地真实网络执行。",
+      "remaining": "完整种子包与同名 JSON 尚未离机核验。实际总用时与峰值不能由预检估算替代。"
     }
   },
   "design_rationale": {
