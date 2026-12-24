@@ -1,0 +1,119 @@
+{
+  "status": "closed_arithmetic_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_impression_access_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "刻画印象改善有限回看的条件和完整逐价不可由其替代的原因",
+      "remaining": "未证明真实语义或模型进步"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "预览只看开收和总振幅，选择先于细节。单份状态内保留独立逐价通道及受限关系写入。二维旋转、路径与末端回看仍为候选",
+      "remaining": "可行容量分配不等于网络定稿。价格抄录仍能过完整读价"
+    },
+    "training": {
+      "status": "not_run",
+      "evidence": "仅计算条件均值与理想增益，未拟合参数",
+      "remaining": "无训练、损失权重或正式任务变更"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "穷举三种人工总体、48 种策略风险并独立复算。提前偷看可在独立数据伪造同量增益",
+      "remaining": "真实跨背景净收益与正常向量复用待证。人工配对关系由构造给出"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "冻结月份合约训练区分别计数。1 分钟 39681 满窗有 37552 窗支持至少两次互不重叠的等体等振幅交换",
+      "remaining": "反事实只保证 OHLC 合法，未断言其在自然市场发生。三周期不可合并为独立样本"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "四项测试、197 目录发布检查、独立排序配对和有限误差表复核通过",
+      "remaining": "纯算术，未产生权重。旧资产要求不变"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_impression_access_v1/release.json",
+      "sha256": "f4d481dce5d1d30dbc6d0256777b348d6a108570067d8f1547cceb5b0784d8b7"
+    },
+    "commit": "c76ee609c8fc0c87ae4c36ed1f84e16221739739",
+    "evidence": {
+      "path": "experiments/20261224_impression_access_v1/reports/20261224_cpu/evidence.json",
+      "sha256": "011d308c1d40ddda715f09205210f6bb7105d548186bfea4a37387d3cc865ad4"
+    },
+    "crosscheck": {
+      "path": "experiments/20261224_impression_access_v1/reports/20261224_cpu/crosscheck.md",
+      "sha256": "9632a8d9bf1d95e64a67101f41b8fd194bd0885ef8cc636e5fbf6f41f4ecfe19"
+    },
+    "verified_risks": 48,
+    "synthetic_updates": 0,
+    "real_updates": 0,
+    "counts": {
+      "1": {
+        "anywhere": {
+          "windows": 39681,
+          "one_or_more": 38380,
+          "two_or_more": 37552,
+          "median": 40.0,
+          "maximum": 108,
+          "sum": 1532597,
+          "unseen_after_one": 1494217
+        },
+        "far": {
+          "windows": 39681,
+          "one_or_more": 15875,
+          "two_or_more": 12773,
+          "median": 0.0,
+          "maximum": 47,
+          "sum": 105100,
+          "unseen_after_one": 89225
+        }
+      },
+      "5": {
+        "anywhere": {
+          "windows": 6101,
+          "one_or_more": 5363,
+          "two_or_more": 4871,
+          "median": 10.0,
+          "maximum": 95,
+          "sum": 100434,
+          "unseen_after_one": 95071
+        },
+        "far": {
+          "windows": 6101,
+          "one_or_more": 1492,
+          "two_or_more": 930,
+          "median": 0.0,
+          "maximum": 30,
+          "sum": 5169,
+          "unseen_after_one": 3677
+        }
+      },
+      "15": {
+        "anywhere": {
+          "windows": 1498,
+          "one_or_more": 1087,
+          "two_or_more": 855,
+          "median": 2.0,
+          "maximum": 65,
+          "sum": 8845,
+          "unseen_after_one": 7758
+        },
+        "far": {
+          "windows": 1498,
+          "one_or_more": 206,
+          "two_or_more": 87,
+          "median": 0.0,
+          "maximum": 11,
+          "sum": 395,
+          "unseen_after_one": 189
+        }
+      }
+    }
+  },
+  "decision": "保留每根价格与单独的同价保护，印象只指导有限的关系写入。关闭单次观察必要条件题，不据此指定真实选址、调整主干或发布 GPU 入口。"
+}
