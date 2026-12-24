@@ -1,0 +1,148 @@
+{
+  "status": "closed_arithmetic_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_joint_price_information_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "刻画单价重建与多价关系之间的差距，并检查换题收益",
+      "remaining": "未回答整体语义或真实学习能力"
+    },
+    "architecture": {
+      "status": "open",
+      "evidence": "混合所有输入能还原所有报价，关系仍无法仿射读出。给出同一向量的候选补写条件",
+      "remaining": "固定价格参照只保证算术保存。保护指定读取不保证梯度隔离"
+    },
+    "training": {
+      "status": "not_run",
+      "evidence": "仅计算早期价格频数和中期仿射读者的最小二乘解，无神经更新",
+      "remaining": "没有改正式任务或发布 GPU 入口"
+    },
+    "validation": {
+      "status": "pass_for_limited_local_arithmetic",
+      "evidence": "一分钟局部组合和三根反复均过事前筛查，三周期各两项的分块均值及区间已用不同公式复算",
+      "remaining": "更长周期与远端细分未过。读者看过迁移题，不能泛化到全局先后或通用模型"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "旧训练区月份合约分期。主核对 39 品种、12060 非重叠满窗、23 个市场块。全部后段影线分配不进关系写入",
+      "remaining": "只在影线不等、时间相邻的合法题计分。三个周期不独立"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "独立发布校验、六项测试、字节重读、完整价格和边际一致性检查通过",
+      "remaining": "无权重或新增离机资产。此前交付要求保持"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_joint_price_information_v1/release.json",
+      "sha256": "97eace5a01601dc7a3a926cfe875ee7995bc314a75ea714f87075bfeaaeaa0f6"
+    },
+    "commit": "477b8fea717c9797007ddd8c1f0d437fcbb8f98d",
+    "result": {
+      "path": "experiments/20261224_joint_price_information_v1/reports/20261224_cpu/result.json",
+      "sha256": "487df4b3f4e55410b49bd6f002f70392256356c5f9a899ec380a2512aaafcc86"
+    },
+    "crosscheck": {
+      "path": "experiments/20261224_joint_price_information_v1/reports/20261224_cpu/crosscheck.md",
+      "sha256": "acd4cb2c312e153e110f12e633dcba9405c352fafa3b56aa41abc203ddfdda8d"
+    },
+    "synthetic_updates": 0,
+    "real_updates": 0,
+    "primary": {
+      "pair": {
+        "means": {
+          "independent": 0.7401760199047847,
+          "joint": 0.7325372802822652,
+          "past": 0.733960828180671
+        },
+        "n": 12060,
+        "cases": 1254546,
+        "products": 39,
+        "covered": true,
+        "effective": 22.47178581383118,
+        "deltas": {
+          "joint": {
+            "gain": 0.007638739622520643,
+            "interval": [
+              0.00563239736984471,
+              0.00959648252689416
+            ],
+            "by_year": [
+              0.009369190163609927,
+              0.005312185201413822
+            ],
+            "supported": true
+          },
+          "past": {
+            "gain": -0.0014235478984051812,
+            "interval": [
+              -0.001622432006366531,
+              -0.001233920817009912
+            ],
+            "by_year": [
+              -0.0012613295477669085,
+              -0.001641647065009826
+            ],
+            "supported": false
+          }
+        }
+      },
+      "triple": {
+        "means": {
+          "independent": 0.15446070463559858,
+          "joint": 0.15206274900901628,
+          "past": 0.15218084300605797
+        },
+        "n": 12060,
+        "cases": 948164,
+        "products": 39,
+        "covered": true,
+        "effective": 22.47178581383118,
+        "deltas": {
+          "joint": {
+            "gain": 0.0023979556265823414,
+            "interval": [
+              0.0022412999408579957,
+              0.0025733914642854542
+            ],
+            "by_year": [
+              0.002476226550312876,
+              0.0022927220129508536
+            ],
+            "supported": true
+          },
+          "past": {
+            "gain": -0.00011809399704101795,
+            "interval": [
+              -0.0001580695645648479,
+              -8.034928809934963e-05
+            ],
+            "by_year": [
+              -0.00012827768709408052,
+              -0.0001044022395746531
+            ],
+            "supported": false
+          }
+        }
+      }
+    },
+    "screens": {
+      "1": {
+        "joint": true,
+        "past": false
+      },
+      "5": {
+        "joint": false,
+        "past": false
+      },
+      "15": {
+        "joint": false,
+        "past": false
+      }
+    }
+  },
+  "decision": "保留逐根实际价格与局部联合信息候选。5、15 分钟未通过，关闭这次经验表与前半窗反复标志。尚无全局语义证据，不启动 GPU。"
+}
