@@ -1,0 +1,101 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_protected_context_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分清完整观察的价格、受限补价、整段换题。给定配对地址的旧问题收束，改用无配对的人工行情。",
+      "remaining": "相邻两根按顺序提供。读出关系强度另用人工真值标定。无法据此推断真实盘面语义"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "固定人工 J 和价格出口。原向量按位置重新选基，保留价格需要的投影。相邻有向实体另写四个数，所有组均只有一份 4096 维记录。",
+      "remaining": "原正交余量被替换，未验证原深解码器与真实权重。保留时价旋转、路径注意力和末端回看的参照地位，不能从中单独归因"
+    },
+    "training": {
+      "status": "closed_for_recipe",
+      "evidence": "同初始化、同人工素材、同洗牌，两个种子各 3 组 2048 步。新增写入 172、补价读者 241 个参数，固定初值组不训练写入。价格由固定读法保护。",
+      "remaining": "局部捷径已可获益。没有充分利用背景，主干冻结。事后只在背景期望值上推导补价响应界"
+    },
+    "validation": {
+      "status": "closed_for_recipe",
+      "evidence": "同一份记录用固定出口读价，两种子保留了人工反常位置的四价命中。切换题带背景训练命中 251 和 249 个，仅局部训练命中 252 和 250 个，简单算术全中 256 个。真实训练区 1 分钟控制幅度等因素后，相邻方向只让单根补价误差再降 0.061%。 变幅长窗交换背景后误差降幅变化不到 0.003 个百分点，读价保护通过，其余事前检查未通过。",
+      "remaining": "简单算术定位已满分。未取整的严格非峰谷误报仍超过四分之一。背景干预的区间只作描述"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "训练及重放仅用人工神经权重。更改目标价格并平移后续，核对允许视图逐位相同。真实价格只做训练区二阶统计，独立分时间和品种，1 分钟 12060 窗。",
+      "remaining": "训练期反复使用。按相邻方向计算延续与反复不区分整体时间反转。没有查看开发或最终留出"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "9 项测试、发布检查、人工及市场独立重放、均值和配对区间复算，32 项本地资产逐项核对。交互文档的 40 种组合以模拟 DOM 复核。",
+      "remaining": "交互未人工逐屏核对。本地人工包不含外部市场缓存本体，无 GPU 恢复或离机回执更新"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_protected_context_v1/release.json",
+      "sha256": "a1a5d10b3cd47238cef6dcda506c6a098166c420c4e0a53572ae8fa16539102a"
+    },
+    "commit": "f83a219afa0382782ba0c45b918e7aace3919580",
+    "crosscheck": {
+      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "4f0cf5b21f7751c7144956dc867b5d4e92686991123f8c9c1326deed5c739d93"
+    },
+    "replays": [
+      {
+        "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/replay-873.json",
+        "sha256": "d32637b1a8acf45ac0dc55914bc75ededfa52a9f255b3c1a0da9b4307d5db53f"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/replay-874.json",
+        "sha256": "cfa1545e4c9bdab6949e7ecf73580263afd1304b5f0208d6b524da5d7d1d9787"
+      }
+    ],
+    "archive": {
+      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "1622ba1f4472ef1e1d625f9ccfe6525e0c52616d61ceb650b935d8f3f683ea8c"
+    },
+    "market": {
+      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/market.json",
+      "sha256": "f7cc64eacadb5592e612826ff79d575259b4f63292dd3457d50238a9fa735b45"
+    },
+    "market_replay": {
+      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/market-replay.json",
+      "sha256": "4367b472ce9b81c6b06c60d2f5f443ac94d8c308256c2b51a0f4e2c6c42b3041"
+    },
+    "market_pass": {
+      "1": false,
+      "5": false,
+      "15": false
+    },
+    "sensitivity": {
+      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/algebra.json",
+      "sha256": "871ef15e635cf124040f6c8f249679155de2c68267e2666cbacdd3082808dbba"
+    },
+    "synthetic_updates": 12288,
+    "real_updates": 0,
+    "checks": {
+      "873": {
+        "price": true,
+        "context": false,
+        "beyond_fixed": false,
+        "null_safe": false,
+        "transfer": false,
+        "beyond_arithmetic": false
+      },
+      "874": {
+        "price": true,
+        "context": false,
+        "beyond_fixed": false,
+        "null_safe": false,
+        "transfer": false,
+        "beyond_arithmetic": false
+      }
+    }
+  },
+  "decision": "保留单份记录和保护读价的条件，结束用后段背景补单根有向实体的方案。不上 GPU，不改旧模型。"
+}
