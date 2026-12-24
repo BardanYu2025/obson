@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。保留逐根证据、事后按区间读取与聚合价格监督的迁移证据。关闭为高低定位单独增加可学习汇总层的方案，不上 GPU。",
-    "choices_and_limits": "人工模型与训练区真实价格算术分别报告。没有运行真实权重。",
+    "current_commitment": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
+    "choices_and_limits": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -68,11 +68,11 @@
       ],
       "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
       "architecture": "讲清张量传递的信息、数学假设和可验证的收益。",
-      "current": "上轮双种子真实训练开发已结案，本轮只执行人工机制验证和旧输出算术。最终留出封存，完整权重离机回执仍待核对。"
+      "current": "本轮交付架构理论与图，未执行模型。过去真实开发结果不改判。最终留出封存，完整权重离机回执仍待核对。"
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_reciprocal_attention_v1",
+  "current_iteration": "20261224_general_architecture_design",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,40 +851,26 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "冻结人工底座，从短段聚合价学习汇总，再从保存的整窗记录找位置与第一次触价。",
+  "current_iteration_scope": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
   "current_work_mode": {
-    "mode": "closed_cpu_no_promotion",
+    "mode": "architecture_design_only",
     "training_code": null,
     "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "artificial_only": true,
-    "market_arithmetic_only": true
+    "artificial_only": false,
+    "market_arithmetic_only": false
   },
-  "active_phase": "development_closed_no_promotion",
+  "active_phase": "architecture_design_only",
   "active_order": [],
   "active_training_budget": {
-    "status": "completed",
-    "automatic_runs": 0,
-    "limit_hours": null,
-    "previous_unrun": {
-      "experiment": "20261223_prefix_distance_gpu_v1",
-      "steps_per_run": 39681,
-      "total_updates": 158724,
-      "limit_hours": null
-    },
-    "seeds": [
-      873,
-      874
-    ],
-    "epochs": 8,
-    "steps_per_seed": 17661,
-    "total_updates": 35322
+    "status": "not_scheduled",
+    "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "保留逐根证据、事后按区间读取与聚合价格监督的迁移证据。关闭为高低定位单独增加可学习汇总层的方案，不上 GPU。",
+    "action": "保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -995,7 +981,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "在已知相同高低、先后与相近轮廓的条件下，能否利用整体印象更有效地区分两次冲高之间的回落、反复与停留，保留少数例外并优于同预算按段计算",
+    "research_question_if_reopened": "与同容量、读价同样准的逐根参照相比，同一编码器能否让同样简单的读法在未教过的历史关系上更好地使用上下文？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1024,7 +1010,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/review.md"
+    "review_companion": "docs/babel/KLINE_GENERAL_ARCHITECTURE.md"
   },
   "current_task_ids": [
     "F01",
@@ -1034,8 +1020,8 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261224_reciprocal_attention_v1",
-    "status": "closed_cpu_no_promotion",
+    "current_experiment": null,
+    "status": "architecture_design_only",
     "prior_experiment": "experiments/20261224_shared_query_v1",
     "prior_review": {
       "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
@@ -1126,8 +1112,8 @@
       "sha256": "ceab15bdb57ae4007bffbf879c14b86c0867addce7fdd181b42100b3d3722c0b"
     },
     "architecture_note": {
-      "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
-      "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
+      "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.md",
+      "sha256": "097c7f1e7a58da4f05c11b9b065c8a11696d2d5e4e342c0c4918a7024773f43d"
     },
     "prior_architecture_note": {
       "path": "docs/babel/KLINE_FINITE_ATTENTION.md",
@@ -1456,6 +1442,15 @@
     "reciprocal_figure": {
       "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/explore.html",
       "sha256": "00882b5b125c43689d70c0af23fda6575adacb77968e88d3ba7531383ebac46e"
+    },
+    "last_completed_experiment": "experiments/20261224_reciprocal_attention_v1",
+    "previous_price_geometry_note": {
+      "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
+      "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
+    },
+    "general_architecture_figure": {
+      "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
+      "sha256": "4904f7760dd0055e57532fef7023915817e6f4ed218335b874472fff6586498a"
     }
   },
   "document_policy": {
@@ -1499,22 +1494,23 @@
         }
       ]
     },
-    "current_body": "固定状态跨品种检索已复核。保留查询时选取时间段与局部定标读法，停止当前训练立项。尚未证明通用语义。",
+    "current_body": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
     "architecture_figure": {
-      "type": "late address",
-      "path": "experiments/20261216_region_access_v1/README.md"
+      "type": "interactive_design",
+      "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
+      "sha256": "4904f7760dd0055e57532fef7023915817e6f4ed218335b874472fff6586498a"
     },
     "architecture_decisions": {
-      "head": "20261216_region_access_v1_0e3ab3e7",
-      "roadmap_anchor": "interval-search"
+      "head": "20261224_general_architecture_design",
+      "roadmap_anchor": "general-architecture"
     },
-    "current_review_anchor": "interval-search",
+    "current_review_anchor": "general-architecture",
     "reader_guide": {
-      "stages": "interval-search",
-      "architecture": "interval-search",
-      "execution": "closed_no_active_launch",
-      "acceptance": "experiments/20261216_region_access_v1/DECISION.md",
-      "previous_evidence": "reference-review"
+      "stages": "general-architecture",
+      "architecture": "general-architecture",
+      "execution": "design_only_no_launch",
+      "acceptance": null,
+      "previous_evidence": "reciprocal-attention"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -2572,7 +2568,7 @@
     }
   ],
   "execution_gates": {
-    "implementation": true,
+    "implementation": false,
     "preflight": false,
     "launch": false,
     "promotion": false,
@@ -2583,141 +2579,95 @@
     ]
   },
   "current_plan": {
-    "status": "closed_cpu_no_promotion",
-    "roadmap_anchor": "reciprocal-attention",
+    "status": "architecture_design_only",
+    "roadmap_anchor": "general-architecture",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留逐根证据、事后按区间读取与聚合价格监督的迁移证据。关闭为高低定位单独增加可学习汇总层的方案，不上 GPU。",
-    "implementation": "experiments/20261224_reciprocal_attention_v1",
-    "execution": "synthetic_cpu_and_market_arithmetic",
+    "decision": "保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
+    "implementation": null,
+    "execution": "derivation_and_document_checks_only",
     "operator": null,
-    "conclusion": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。",
+    "conclusion": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。",
     "verified_facts": {
-      "release": {
-        "path": "experiments/20261224_reciprocal_attention_v1/release.json",
-        "sha256": "5a536f1362376a851269d03f1664ef1d681ec791e276d95a116219a8ca1fa67d"
-      },
-      "commit": "175e77c60d2f5ff53d3ce5c7535173c308d1525a",
-      "crosscheck": {
-        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/crosscheck.json",
-        "sha256": "871b4bff2a17b4ab2317526dd57e61282f92d1bfe62505e3e1a83b1927dd1d9f"
-      },
-      "market": {
-        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market.json",
-        "sha256": "915f33a88fb8005dd37918f96d35bb8207acb581a6a9e822409bfb514fef96da"
-      },
-      "replay": {
-        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market-replay.json",
-        "sha256": "8b4dcbf4ff19b6143228f3eb495c7f60b240fe036537cee321f4064634328913"
-      },
-      "archive": {
-        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/local_archive.json",
-        "sha256": "6d73ea548e94f130845cb2708cca9d7c26c02bdc06a7b5dae269752a61e996c9"
-      },
-      "synthetic_updates": 8192,
-      "real_updates": 0,
-      "checks": {
-        "P-873": {
-          "price": true,
-          "locations": true,
-          "first": true,
-          "reads": true,
-          "swap": true,
-          "transfer": true
-        },
-        "P-874": {
-          "price": true,
-          "locations": true,
-          "first": true,
-          "reads": true,
-          "swap": true,
-          "transfer": true
-        },
-        "J-873": {
-          "price": true,
-          "locations": true,
-          "first": true,
-          "reads": true,
-          "swap": true,
-          "transfer": true
-        },
-        "J-874": {
-          "price": true,
-          "locations": true,
-          "first": true,
-          "reads": true,
-          "swap": true,
-          "transfer": true
-        }
-      },
-      "transfer": true,
-      "prefer_attention": false
+      "kind": "architecture_math_only",
+      "record_fp32": 4096,
+      "header": 3,
+      "shared": 509,
+      "per_position": 7,
+      "positions_max": 512,
+      "hidden_width": 512,
+      "heads": 8,
+      "encoder_layers": 6,
+      "decoder_layers": 6,
+      "parameter_count_on_paper": 40404576,
+      "trained": false,
+      "proof_scope": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。"
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "存后才指定区间和价位。目标是分清价格学习、位置查找和额外计算各自的贡献。",
-        "remaining": "只验可核对的历史事实，没有自主语义结论。"
+        "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+        "remaining": "换问题后的独立复用尚未验证。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "固定 4096 个 FP32。冻结人工 P 与 J，四维价格坐标加可合并注意力，未使用原行情旁路。",
-        "remaining": "只保护仿射出口。原完整解码器和其他用途不受保护。汇总使用恢复价格和手工固定的区间查找。"
+        "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
+        "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
       },
       "training": {
-        "status": "pass_for_scope",
-        "evidence": "两种底座各两种子，以同一批人工窗口只训练 8 个新参数，4、8、16 根两侧价格同一步监督，各 2048 步。",
-        "remaining": "底座原权重学习经历不同。J 曾有事件监督，未对真实价格执行网络。"
+        "status": "not_applicable",
+        "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
+        "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。 三档读取达到人工保护要求，但对照读取成本优势未过。真实训练区按段记八组高低只作算术。",
-        "remaining": "强干预 J 两份有 385 和 584 根至少一价未过半档。事后推导表明加权平均不能保证保留孤立触价。"
+        "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
+        "remaining": "公式复核没有测出真实效果。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "独立人工普通离散窗 256 个，交换与镜像 96 个母窗。真实算术沿用 tqdata_2015 月份合约训练区原地址、相位和配对。",
-        "remaining": "真实训练区已复用，5 与 15 分钟配对不足，开发、确认与最终留出继续封存。"
+        "evidence": "只引述既有报告，另核对构造例子。",
+        "remaining": "不新增行情访问，最终留出封存。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "13 项测试，四份 CPU 模型在独立进程恢复人工权重、校准、优化器和末步分数。算术新进程重放一致，核对曝光、计数、区间和 36 项归档。交互图检查 6108 种组合并查看首屏。",
-        "remaining": "人工父包和原始行情按哈希引用。无真实模型交付或离机回执变动。"
+        "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
+        "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
       }
     }
   },
   "review": {
     "purpose": {
-      "status": "bounded",
-      "evidence": "自然窗口解码后极值顺序约 94.7%，只用真实收盘即可达到 93.79%。",
-      "remaining": "不能据此认定完整形态语义。"
+      "status": "pass_for_scope",
+      "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+      "remaining": "换问题后的独立复用尚未验证。"
     },
     "architecture": {
-      "status": "mixed",
-      "evidence": "同末两根影线对一档改动的正确响应从 16 根的 86.96% 和 81.79% 降至 512 根的 0.27% 和 0.46%。",
-      "remaining": "向量有变化，尚未在等容量下分离写入和解码责任。"
+      "status": "pass_for_scope",
+      "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
+      "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
     },
     "training": {
-      "status": "completed",
-      "evidence": "两个末步回执均为 17661，计划、地址及 11 个监测点匹配。辅助题提高，迁移未达标。",
-      "remaining": "无完整优化器及 history.json，未对每步学习率和更新重演。没有证明收敛。"
+      "status": "not_applicable",
+      "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
+      "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
     },
     "validation": {
-      "status": "failed",
-      "evidence": "四价、转折误报、精度、先后增量和反例未通过。独立复算主面板逐根标记、三周期标签、组合题、2000 次配对区间。",
-      "remaining": "逐根成功位可核，未见全部逐价输出和原 648 窗 core.npz。"
+      "status": "pass_for_scope",
+      "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
+      "remaining": "公式复核没有测出真实效果。"
     },
     "data": {
-      "status": "verified",
-      "evidence": "复核本地行情文件哈希、逐窗地址和真实极值。主判 39 品种 503 份合约 27 块，14110 窗，同根排除 3 窗仅影响先后。",
-      "remaining": "5 与 15 分钟只作迁移描述。"
+      "status": "pass_for_scope",
+      "evidence": "只引述既有报告，另核对构造例子。",
+      "remaining": "不新增行情访问，最终留出封存。"
     },
     "engineering": {
-      "status": "pending_off_instance",
-      "evidence": "55 个包成员和所含回执匹配，固定样例核对。无本地真实网络执行。",
-      "remaining": "完整种子包与同名 JSON 尚未离机核验。实际总用时与峰值不能由预检估算替代。"
+      "status": "pass_for_scope",
+      "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
+      "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
     }
   },
   "design_rationale": {
@@ -38802,6 +38752,189 @@
         "evidence": "发布前后7项测试，192目录检查，J与P重演四路训练和评测一致。八份本地快照独立读回，核验归档45个文件",
         "remaining": "本地人工归档，未离机，无真实新权重"
       }
+    }
+  },
+  "previous_reciprocal_attention_20261224": {
+    "current_iteration": "20261224_reciprocal_attention_v1",
+    "current_iteration_scope": "冻结人工底座，从短段聚合价学习汇总，再从保存的整窗记录找位置与第一次触价。",
+    "current_plan": {
+      "status": "closed_cpu_no_promotion",
+      "roadmap_anchor": "reciprocal-attention",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "保留逐根证据、事后按区间读取与聚合价格监督的迁移证据。关闭为高低定位单独增加可学习汇总层的方案，不上 GPU。",
+      "implementation": "experiments/20261224_reciprocal_attention_v1",
+      "execution": "synthetic_cpu_and_market_arithmetic",
+      "operator": null,
+      "conclusion": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。",
+      "verified_facts": {
+        "release": {
+          "path": "experiments/20261224_reciprocal_attention_v1/release.json",
+          "sha256": "5a536f1362376a851269d03f1664ef1d681ec791e276d95a116219a8ca1fa67d"
+        },
+        "commit": "175e77c60d2f5ff53d3ce5c7535173c308d1525a",
+        "crosscheck": {
+          "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/crosscheck.json",
+          "sha256": "871b4bff2a17b4ab2317526dd57e61282f92d1bfe62505e3e1a83b1927dd1d9f"
+        },
+        "market": {
+          "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market.json",
+          "sha256": "915f33a88fb8005dd37918f96d35bb8207acb581a6a9e822409bfb514fef96da"
+        },
+        "replay": {
+          "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market-replay.json",
+          "sha256": "8b4dcbf4ff19b6143228f3eb495c7f60b240fe036537cee321f4064634328913"
+        },
+        "archive": {
+          "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/local_archive.json",
+          "sha256": "6d73ea548e94f130845cb2708cca9d7c26c02bdc06a7b5dae269752a61e996c9"
+        },
+        "synthetic_updates": 8192,
+        "real_updates": 0,
+        "checks": {
+          "P-873": {
+            "price": true,
+            "locations": true,
+            "first": true,
+            "reads": true,
+            "swap": true,
+            "transfer": true
+          },
+          "P-874": {
+            "price": true,
+            "locations": true,
+            "first": true,
+            "reads": true,
+            "swap": true,
+            "transfer": true
+          },
+          "J-873": {
+            "price": true,
+            "locations": true,
+            "first": true,
+            "reads": true,
+            "swap": true,
+            "transfer": true
+          },
+          "J-874": {
+            "price": true,
+            "locations": true,
+            "first": true,
+            "reads": true,
+            "swap": true,
+            "transfer": true
+          }
+        },
+        "transfer": true,
+        "prefer_attention": false
+      },
+      "review": {
+        "purpose": {
+          "status": "pass_for_scope",
+          "evidence": "存后才指定区间和价位。目标是分清价格学习、位置查找和额外计算各自的贡献。",
+          "remaining": "只验可核对的历史事实，没有自主语义结论。"
+        },
+        "architecture": {
+          "status": "pass_for_scope",
+          "evidence": "固定 4096 个 FP32。冻结人工 P 与 J，四维价格坐标加可合并注意力，未使用原行情旁路。",
+          "remaining": "只保护仿射出口。原完整解码器和其他用途不受保护。汇总使用恢复价格和手工固定的区间查找。"
+        },
+        "training": {
+          "status": "pass_for_scope",
+          "evidence": "两种底座各两种子，以同一批人工窗口只训练 8 个新参数，4、8、16 根两侧价格同一步监督，各 2048 步。",
+          "remaining": "底座原权重学习经历不同。J 曾有事件监督，未对真实价格执行网络。"
+        },
+        "validation": {
+          "status": "pass_for_scope",
+          "evidence": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。 三档读取达到人工保护要求，但对照读取成本优势未过。真实训练区按段记八组高低只作算术。",
+          "remaining": "强干预 J 两份有 385 和 584 根至少一价未过半档。事后推导表明加权平均不能保证保留孤立触价。"
+        },
+        "data": {
+          "status": "pass_for_scope",
+          "evidence": "独立人工普通离散窗 256 个，交换与镜像 96 个母窗。真实算术沿用 tqdata_2015 月份合约训练区原地址、相位和配对。",
+          "remaining": "真实训练区已复用，5 与 15 分钟配对不足，开发、确认与最终留出继续封存。"
+        },
+        "engineering": {
+          "status": "pass_for_scope",
+          "evidence": "13 项测试，四份 CPU 模型在独立进程恢复人工权重、校准、优化器和末步分数。算术新进程重放一致，核对曝光、计数、区间和 36 项归档。交互图检查 6108 种组合并查看首屏。",
+          "remaining": "人工父包和原始行情按哈希引用。无真实模型交付或离机回执变动。"
+        }
+      }
+    },
+    "active_training_budget": {
+      "status": "completed",
+      "automatic_runs": 0,
+      "limit_hours": null,
+      "previous_unrun": {
+        "experiment": "20261223_prefix_distance_gpu_v1",
+        "steps_per_run": 39681,
+        "total_updates": 158724,
+        "limit_hours": null
+      },
+      "seeds": [
+        873,
+        874
+      ],
+      "epochs": 8,
+      "steps_per_seed": 17661,
+      "total_updates": 35322
+    },
+    "review": {
+      "purpose": {
+        "status": "bounded",
+        "evidence": "自然窗口解码后极值顺序约 94.7%，只用真实收盘即可达到 93.79%。",
+        "remaining": "不能据此认定完整形态语义。"
+      },
+      "architecture": {
+        "status": "mixed",
+        "evidence": "同末两根影线对一档改动的正确响应从 16 根的 86.96% 和 81.79% 降至 512 根的 0.27% 和 0.46%。",
+        "remaining": "向量有变化，尚未在等容量下分离写入和解码责任。"
+      },
+      "training": {
+        "status": "completed",
+        "evidence": "两个末步回执均为 17661，计划、地址及 11 个监测点匹配。辅助题提高，迁移未达标。",
+        "remaining": "无完整优化器及 history.json，未对每步学习率和更新重演。没有证明收敛。"
+      },
+      "validation": {
+        "status": "failed",
+        "evidence": "四价、转折误报、精度、先后增量和反例未通过。独立复算主面板逐根标记、三周期标签、组合题、2000 次配对区间。",
+        "remaining": "逐根成功位可核，未见全部逐价输出和原 648 窗 core.npz。"
+      },
+      "data": {
+        "status": "verified",
+        "evidence": "复核本地行情文件哈希、逐窗地址和真实极值。主判 39 品种 503 份合约 27 块，14110 窗，同根排除 3 窗仅影响先后。",
+        "remaining": "5 与 15 分钟只作迁移描述。"
+      },
+      "engineering": {
+        "status": "pending_off_instance",
+        "evidence": "55 个包成员和所含回执匹配，固定样例核对。无本地真实网络执行。",
+        "remaining": "完整种子包与同名 JSON 尚未离机核验。实际总用时与峰值不能由预检估算替代。"
+      }
+    },
+    "current_work_mode": {
+      "mode": "closed_cpu_no_promotion",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": true,
+      "market_arithmetic_only": true
+    },
+    "active_phase": "development_closed_no_promotion",
+    "execution_gates": {
+      "implementation": true,
+      "preflight": false,
+      "launch": false,
+      "promotion": false,
+      "holdout": false,
+      "requires": [
+        "separate_new_decision",
+        "user_AutoDL_CUDA_only"
+      ]
     }
   }
 }

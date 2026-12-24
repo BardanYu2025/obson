@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一张盘面怎样变成一份记忆 · Babel</title>
+<style>
+:root{--ink:#132c3d;--teal:#0c706c;--sand:#f4f5f1;--mist:#e0efee;--lite:#647681;--gold:#f7c178;--edge:#d5dedc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--sand);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{margin:auto;max-width:982px;padding:32px 32px 42px} h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:6px 0}h2{font-size:21px}
+.eyebrow,footer,.between,.play,.line,.payload{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow,footer,.muted{font-size:14px;color:#4e616c}
+.eyebrow b{color:var(--teal);letter-spacing:2px}
+a{color:var(--teal);text-underline-offset:3px}
+.play{flex-wrap:wrap;margin:20px 0 10px}.choice{display:flex;gap:6px}
+input{accent-color:var(--teal);min-width:100px;flex:1}button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--edge);color:var(--teal);background:white;padding:4px 12px;border-radius:8px}
+button[aria-pressed=true]{color:white;background:var(--teal)}
+.field{background:white;border:1px solid var(--edge);border-radius:15px;overflow:hidden}
+details{border-top:1px solid var(--edge)}details:first-child{border-top:0}
+summary{cursor:pointer;display:flex;align-items:center;gap:16px;padding:15px 19px;list-style:none}
+summary:hover{background:#f6faf9}summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';font-size:19px;color:#567482;margin-left:2px}details[open] summary::after{content:'−'}
+.step{width:32px;height:32px;text-align:center;line-height:32px;border-radius:50%;font-weight:650;color:var(--teal);background:var(--mist);font-variant-numeric:tabular-nums}
+.info{flex:1}strong{font-size:17px}.info small{display:block;color:#485e69;font-size:14px}
+code{font:600 15px/1.5 ui-monospace,monospace;color:var(--teal)}
+details p{padding:0 24px 18px 67px;font-size:15px;color:#355260}
+details p + p{padding-top:0}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 0}
+.bridge article{border:1px solid #bfd8d5;border-radius:14px;padding:12px 18px;background:#e5f1ef;position:relative}
+.bridge article:before{content:'↓';position:absolute;top:-25px;left:49%;color:var(--teal)}
+.bridge p{font-size:14px;color:#285859;margin-top:3px}.bridge code{float:right}.save{background:var(--ink);color:white;border-radius:14px;margin-top:18px;padding:17px 21px;position:relative}
+.save::before,.save::after{content:'↓';position:absolute;top:-23px;color:var(--teal);left:24%}.save::after{left:75%}
+.save b{color:var(--gold);font-size:18px}.save .muted{color:#deeced} .save strong{font-weight:500}
+.bar{height:12px;display:flex;margin:14px 0 10px;border-radius:5px;overflow:hidden;background:#51626f}
+.bar i:nth-child(1){background:#ffdc9d}.bar i:nth-child(2){background:#76d4bd}.bar i:nth-child(3){background:#75b7ea}
+.payload{flex-wrap:wrap;gap:5px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.payload>span:nth-child(1){color:#ffdc9d}.payload>span:nth-child(2){color:#8ce2cd}.payload>span:nth-child(3){color:#96d3ff}.payload>span:nth-child(4){color:#dae4e6}
+.cut{text-align:center;font-size:14px;color:#4e616c;margin:13px 0;display:flex;align-items:center;gap:10px}.cut:after,.cut:before{content:'';border-top:1px dashed #a7b8bd;flex:1}
+.compare{margin-top:27px}.pair{margin:14px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.case{background:#fff;border-radius:15px;border:1px solid var(--edge);padding:14px 16px 8px}
+svg{display:block;width:100%;height:auto}.case strong{font-size:15px}.case:nth-child(2) strong{color:#954918}
+footer{margin-top:25px;padding-top:12px;border-top:1px solid var(--edge);flex-wrap:wrap}
+@media(max-width:710px){main{padding:20px 14px}.eyebrow{font-size:12px}.choice{width:100%}.play button{flex:1}summary{gap:9px;padding:12px 10px;display:grid;grid-template-columns:27px 1fr 20px}summary .step{width:27px;height:27px;font-size:13px;line-height:27px}summary:after{grid-column:3;grid-row:1}summary code{grid-column:2;grid-row:2}.bridge,.pair{grid-template-columns:1fr;gap:9px}.bridge article{padding:9px 12px}.bridge article:before,.save:after{display:none}.save:before{left:49%}.save{padding:14px}.save .between{flex-wrap:wrap;gap:2px}.info strong{font-size:16px}details p{padding:2px 12px 14px}.muted{font-size:13px}}
+@media print{body{background:white}main{padding:0}.compare{break-inside:avoid}.save{print-color-adjust:exact}.choice,input{display:none}}
+</style>
+<main>
+<header><div class="eyebrow"><b>BABEL　/　KLINE EMBEDDING</b><span>架构推演　·　2026.12.24</span></div>
+<h1>看完整段行情，也能回到每一根</h1>
+<p>每根收盘都能保存一份独立向量。拖动历史长度查看尺寸，展开各层看它如何工作。</p></header>
+<div class="play"><label for="n">已收盘 <strong id="amount">512</strong> 根</label>
+<input id="n" type="range" min="1" max="512" value="512">
+<div class="choice" aria-label="常用长度"><button>1</button><button>95</button><button>200</button><button>512</button></div></div>
+<section class="field">
+<details><summary><span class="step">1</span><span class="info"><strong>保留每根的价位与内部形状</strong><small>首开作锚，同周期四价按整窗单位换算，再逐根升维。</small></span><code>[<span data-n></span>,4] → [<span data-n></span>,512]</code></summary>
+<p>每根输入开盘位置、高减开、低减开、收减开。整窗统一用对数价格，尺度由平均振幅与跳空取得。第一根也享有完整写入位置，没有周期、形态、成交量或未来输入。</p></details>
+<details><summary><span class="step">2</span><span class="info"><strong>看全图，沿着价格走过的路径再看　× 6</strong><small>时间和价格共同定位。两处之间发生过什么，可以改变注意力。</small></span><code>[<span data-n></span>,512] × 6 层</code></summary>
+<p>每层 8 个头，每头 64 维。最后一根能查询全部历史。其余各行也能在本次收盘范围内看全图，再用更新后的背景重读。每头可同时取回目标及相邻两根的特征。没有根据注意力永久丢弃位置。</p>
+<p id="paths"></p></details>
+<details><summary><span class="step">3</span><span class="info"><strong>共享投影，形成同一张特征表</strong><small>所有行都已看过全窗。把每根相对全图的差异写下来。</small></span><code>[<span data-n></span>,509]</code></summary>
+<p>保存全表均值乘以根数的平方根，再从每行减去均值，留下七个学习方向。各方向的含义由共享投影学习。没有指定哪列存影线或转折。</p></details>
+</section>
+<div class="bridge">
+<article><code>[509]</code><strong>全窗共有特征</strong><p>可以概括先后、持续与反复。内容由模型学习。</p></article>
+<article><code>[<span data-n></span>,7]</code><strong>逐位置差异</strong><p id="residual">每根都有写入位置，低关注度不会取消写入机会。</p></article>
+</div>
+<div class="save" aria-live="polite"><div class="between"><b>只保存一个 z</b><strong>4096 个 FP32 数　·　16 KiB</strong></div>
+<div class="bar" aria-hidden="true"><i style="width:0.0732421875%"></i><i style="width:12.4267578125%"></i><i id="fill"></i></div>
+<div class="payload"><span>长度、首开、单位　3</span><span>共有特征　509</span><span>位置差异　<span id="local"></span></span><span>空位　<span id="pad"></span></span></div></div>
+<div class="cut">↓　从这里断开原始行情与编码器　↓</div>
+<section class="field">
+<details><summary><span class="step">4</span><span class="info"><strong>用同一份记忆展开所有位置</strong><small>每一行先拿到共有特征，再加回自己保留的差异。</small></span><code>[4096] → [<span data-n></span>,512]</code></summary>
+<p>七个方向上的逐根变化按原位置展开。其余 502 个方向只保留全窗均值。单根影线是否写入这七个方向，架构没有给出保证。</p></details>
+<details><summary><span class="step">5</span><span class="info"><strong>独立解码，边读边修正　× 6</strong><small>只用自己估计的价格定位，最终给出全部开、高、低、收。</small></span><code>[<span data-n></span>,512] → [<span data-n></span>,4]</code></summary>
+<p>每层使用同一四价映射生成当前收盘估计，用于下一层时价旋转，末层读数再乘回尺度并恢复为真实报价。若希望知道某根当时的判断，需要取那次收盘独立生成的向量。</p></details>
+</section>
+<section class="compare">
+<h2>同样的高低点，两个不同的过程</h2><p class="muted">独立的 8 根数学例子。两段起终点、极值位置、价格分布和总波动相同。观察第 3 至 6 根。</p>
+<div class="pair">
+<div class="case"><strong>甲　连续回升，随后回落</strong><svg viewBox="0 0 376 170" role="img" aria-label="收盘为 0、4、1、2、3、1、负1、0"></svg></div>
+<div class="case"><strong>乙　一步冲高，随后连续回落</strong><svg viewBox="0 0 376 170" role="img" aria-label="收盘为 0、4、1、3、2、1、负1、0"></svg></div>
+</div>
+<div class="field"><details><summary><span class="info"><strong>为什么同一向量可以把它们区分开？</strong><small>点开看一个注意力头的数学构造。图中的数值只用于证明表达能力。</small></span></summary>
+<p>让一个头按 2 的收盘价次方分配权重，取回本根与下一根收盘之和。两段加权读数分别为 141.5 ÷ 34.5 和 143.5 ÷ 34.5。这个不同的数可以进入整窗共有特征，同时另一些方向能恢复价格。这里没有训练出一个模型。</p></details></div>
+</section>
+<footer><span>数学构造与尺寸示意　·　没有新增实盘或训练结果</span><a href="KLINE_GENERAL_ARCHITECTURE.md">查看完整推导与证据 ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),n=el('n')
+function update(){
+ const k=Number(n.value)
+ document.querySelectorAll('[data-n]').forEach(x=>x.textContent=k)
+ el('amount').textContent=k
+ el('local').textContent=7*k
+ el('pad').textContent=7*(512-k)
+ el('fill').style.width=(7*k*100/4096)+'%'
+ el('residual').textContent=k===1?'只有一根，差异为零。全部学习内容由共有特征恢复。':'每根都有写入位置，低关注度不会取消写入机会。'
+ el('paths').textContent=k<3?'不足三根，路径项为零。仍可使用普通注意力。':'第 1 根至第 '+k+' 根之间共有 '+(k-2)+' 根可参与路径打分。'
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.textContent)===k)))
+}
+n.addEventListener('input',update)
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{n.value=b.textContent;update()})
+update()
+document.querySelectorAll('svg').forEach((svg,index)=>{
+ const a=index?[0,4,1,3,2,1,-1,0]:[0,4,1,2,3,1,-1,0]
+ const col=index?'#a44c19':'#077468',x=i=>26+i*46,y=v=>106-21*v
+ const add=(tag,attrs,t='')=>{const m=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(attrs).forEach(k=>m.setAttribute(k,attrs[k]));m.textContent=t;svg.appendChild(m)}
+ add('rect',{x:97,y:5,width:181,height:136,fill:index?'#fbf0e6':'#e6f4f1',rx:7})
+ for(let j=-1;j<=4;j++)add('line',{x1:8,x2:368,y1:y(j),y2:y(j),stroke:j?'#dae3e3':'#b5c5c6'})
+ add('polyline',{points:a.map((v,i)=>[x(i),y(v)].join(',')).join(' '),fill:'none',stroke:col,'stroke-width':2.8,'stroke-linejoin':'round'})
+ a.forEach((v,i)=>{
+ add('circle',{cx:x(i),cy:y(v),r:4.2,fill:col})
+ add('text',{x:x(i),y:y(v)-8,fill:col,'text-anchor':'middle','font-size':13,'font-weight':700},String(v))
+ add('text',{x:x(i),y:157,fill:'#526777','text-anchor':'middle','font-size':12},'第'+(i+1)+'根')
+ })
+})
+</script></html>
