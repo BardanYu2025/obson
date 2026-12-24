@@ -1,0 +1,126 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261224_reciprocal_attention_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "synthetic_only": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "predecessor": {
+    "parent": "experiments/20261224_shared_query_v1",
+    "release": {
+      "path": "experiments/20261224_shared_query_v1/release.json",
+      "sha256": "481916580ab3cee3e1de66e0f44a65c3be1ab2778822f8f2a6b1a0228ef8e4e3"
+    },
+    "prior_review": {
+      "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
+      "sha256": "74fa445f2f2374dddb9192b9a72941ab67ce97c56116115cdb9191fbf305b0d8"
+    },
+    "copied": [
+      {
+        "path": "experiments/20261224_protected_context_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/identity.py",
+        "sha256": "c93e1e6b08e01fc0c4e05b1ed2e910d68513c61f0fc89c40d8de14cf9a37c6c4"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/net.py",
+        "sha256": "5526102cb790fade23c024618cb302b4858271767dc896f10bef23dc0290c429"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/readout.py",
+        "sha256": "5729b906a7624acb5efb9d10e81c267944e18e6283a67b40a5435d1fd5e7fe66"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/configs/weights.json",
+        "sha256": "e010274704c84b6f0d65b9bd5efc6585267794360dbaf571955d838e9292b414"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/configs/tape.json",
+        "sha256": "deede604641df67a9bbe5621b838ab4fc337d643a6549e9d6231e87018e91a10"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261224_protected_context_v1/src/data.py",
+        "sha256": "564b69a0289366aa1221b1e6bbbc81e13fbfe5cdf3e0e940f5088b500cea6ebe"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/study.py",
+        "sha256": "f40bc2e2868fa22209832db400f047ad637a9b1042e5b95ad67187b43caed419"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/checks.py",
+        "sha256": "6e0945814a297ee24c2457043d857f22e48d17b30ca52ad2542c8c82cae96793"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/src/store.py",
+        "sha256": "2e2e0bd8095c4859ce2d84cf83c6952c0726293869aa68d24a1e7b15d3a20b0c"
+      },
+      {
+        "path": "experiments/20261224_shared_query_v1/src/study.py",
+        "sha256": "ac4d26a25a4da6e55e46000e6d88372b55bea30e32e50232158a67e5de564171"
+      },
+      {
+        "path": "experiments/20261224_shared_query_v1/src/ask.py",
+        "sha256": "cf6d36f4ed9bc1dc1bf2bd26a4e1c92d8a6a0d0acce74dfb1dc68a027a533889"
+      },
+      {
+        "path": "experiments/20261224_shared_query_v1/configs/protocol.json",
+        "sha256": "18bf76fb8165ebf818cd49e720c97087a236bd9d74da1eb0769132a4aea040a4"
+      },
+      {
+        "path": "experiments/20261224_protected_context_v1/experiment.json",
+        "sha256": "fb9de8beaa7b8a1bf65ccc3ea749c928aa50ded9cf0ab5a3af6861eb5e63e4fc"
+      }
+    ]
+  },
+  "entrypoints": {
+    "train": "src/study.py",
+    "evaluate": "src/study.py",
+    "export": "src/study.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/data.py",
+    "src/identity.py",
+    "src/market.py",
+    "src/net.py",
+    "src/parent.py",
+    "src/readout.py",
+    "src/score.py",
+    "src/study.py",
+    "src/tree.py",
+    "tests/test_attention.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/weights.json",
+    "configs/tape.json"
+  ]
+}
