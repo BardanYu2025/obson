@@ -1,0 +1,79 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_path_write_transfer_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "独立区分简单读取增益与直接估价算术的结果。只作架构推演",
+      "remaining": "未证明自主语义或真实迁移"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "同一 4096 维，核方向替换与新价格读法兼容。两方向严格内部权重经逐项枚举核对",
+      "remaining": "牺牲其他用途的风险已在旧解码器上复现。新增配对项无净证据"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "主干冻结，仅两个极值价格校准选择器。四份人工状态各两路末步，共 12288 步。读头事后独立拟合",
+      "remaining": "精确保价写入对专用参数没有逐价梯度。无正式任务或预算"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "J 和 P 两种子均通过机制与价格保护，R 对 A 增量未过。直接算术仍更好。严格转折误报保留",
+      "remaining": "人工区间是设计先验，尚无未指定语义和真实能力验收"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "人工校准、读头拟合、游走和交换题分开。真实训练区三周期只做对数涨跌与极值并列算术复核",
+      "remaining": "真实题不应把并列位置暗定为唯一真值"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "8项测试，194目录校验，四组人工快照独立进程恢复读头和优化器并复现逐题结果，本机压缩包逐文件核对",
+      "remaining": "本地人工资产未离机。无正式 CUDA 入口，原真实权重回执仍独立"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_path_write_transfer_v1/release.json",
+      "sha256": "6dc99ebaf6da87f842fa8c41e4cec3101998f3c100b48f313cf981df33f9bac1"
+    },
+    "commit": "8d5a8e810ba7603e96aa0a5f529c8fd327c322f2",
+    "decision": {
+      "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/decision.json",
+      "sha256": "0e8c3cb1bad84ecc629253eb9cafc4103d76d506f24fe6a88d583d1329866870"
+    },
+    "checks": {
+      "J": {
+        "protection": true,
+        "R": true,
+        "A": true,
+        "extra_pair_geometry": false
+      },
+      "P": {
+        "protection": true,
+        "R": true,
+        "A": true,
+        "extra_pair_geometry": false
+      }
+    },
+    "support": {
+      "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/support.json",
+      "sha256": "2cadcc102b18425844e9af63dc6cc31ca114d5304aa8fdfd95598874cd1da6fe"
+    },
+    "recheck": {
+      "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/recheck.json",
+      "sha256": "44a40478089074a38b93f7c71d6bd8d1092feac52e9239d8b637b34b108fe6c5"
+    },
+    "archive": {
+      "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "89b191da6c00ea683def9f35ebd9eb725ad3783fe21e7aea367cbfd05956b4db"
+    },
+    "rows": 8,
+    "updates": 12288,
+    "real_updates": 0
+  },
+  "decision": "保留指定读价保护与分方向区间写入作为架构候选，保留原主干，额外配对项未过增量线。关闭极值题，不开真实训练。"
+}
