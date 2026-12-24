@@ -1,0 +1,94 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_first_read_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "单份记录的第一眼写定后再追问，价格概括和先后位置分别检查。",
+      "remaining": "第一眼可见内容少于完整记录，未验证真实神经模型的记忆或形态理解"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "每窗 32 个 FP32 可见，内容选择按 24 个系数与 8 个地址字段收费。另有 4096 维完整记录用于价格边界核对。",
+      "remaining": "投影、选择及精读余量均来自算术，计算和字典体积不等。二维时价与路径主干未运行"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "按早期异品种的价格二阶矩统一计算方向，只使用价格。零真实权重和神经更新。",
+      "remaining": "没有证据表明注意力可以自主学到本次选择"
+    },
+    "validation": {
+      "status": "closed_for_recipe",
+      "evidence": "1 分钟的 12,060 个整窗，每窗先读 128 字节。按内容选方向相对固定投影使四价均方误差降低 11.76%。相反顺序配对中，先后与位置联合命中在 64 根提高 2.87 个百分点，128 根下降 3.39 个百分点。 7727 对主问，按结束时间分组。主问和画面通过，精读未过。",
+      "remaining": "精读以静态档位衡量的偏差上界小于半档，事后核对未改变原零错条件。未证明各尺度受益"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "只用 tqdata_2015 月份合约 train 有效段。按时间和品种分离，39 个 1 分钟品种，另核对 5 和 15 分钟。",
+      "remaining": "训练区已复用，长周期配对数不足。未检查开发或最终留出"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "发布冻结，8 项测试，独立进程全量一致，按重抽次数另算区间与样本量。交互页面 162 种组合模拟及浏览器首屏检查，19 项本地包逐项核对。",
+      "remaining": "仅算术代码与报告包，原始市场资产按哈希引用，没有神经模型交付或离机回执更新"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_first_read_v1/release.json",
+      "sha256": "b6440217a47cc811353ce87f6f6933fcd983771434a05f6a178154594a0417ac"
+    },
+    "commit": "74504e6404b1722f3ac91ab56d144bcbaa939447",
+    "crosscheck": {
+      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "c85a1bfc25f86644ff72c0a821201cd18aaa77f0f622f158aef4c6f94ce58e93"
+    },
+    "result": {
+      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/result.json",
+      "sha256": "8cebb7a55f45b425ebb521403a3b4de1e3ad93450f00a40a9729e82bf4a1b162"
+    },
+    "replay": {
+      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/replay.json",
+      "sha256": "45ce7220ffd6e8d5b5fd631b9bad9e7f221124eddd2a88adb84371d23c21a35b"
+    },
+    "price_units": {
+      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/price_units.json",
+      "sha256": "63d53cd00fbcf1cb5a67bd31afc7caaf338fc7537b6fd0ab0f2b7aeb3547c67f"
+    },
+    "archive": {
+      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "a9d48ec48752d283d1f84204f42b79b3481f3b770d1dfd896bf152517c704787"
+    },
+    "synthetic_updates": 0,
+    "real_updates": 0,
+    "checks": {
+      "1": {
+        "price": false,
+        "support": true,
+        "picture": true,
+        "query": true,
+        "full": true,
+        "all_pass": false
+      },
+      "5": {
+        "price": false,
+        "support": false,
+        "picture": true,
+        "query": true,
+        "full": true,
+        "all_pass": false
+      },
+      "15": {
+        "price": false,
+        "support": false,
+        "picture": true,
+        "query": false,
+        "full": false,
+        "all_pass": false
+      }
+    }
+  },
+  "decision": "保留提问前概括整窗和等字节核对。精读未达原报价存储单位零错误，本次按能量选方向的方案结案，不进入 GPU。"
+}
