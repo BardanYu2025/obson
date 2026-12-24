@@ -1,0 +1,118 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261224_price_scale_context_v1",
+  "kind": "data_audit",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "synthetic_updates": 30720,
+  "predecessor": {
+    "parent": "experiments/20261224_candle_resolution_v1",
+    "release": {
+      "path": "experiments/20261224_candle_resolution_v1/release.json",
+      "sha256": "484289ad863d7f1e2d32e7d5de769845d1176cd787956710176a40b21f587634"
+    },
+    "commit": "adf6e21535c3e0e817ad6c411ad76077e0f25d4e",
+    "copied": [
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/identity.py",
+        "sha256": "c93e1e6b08e01fc0c4e05b1ed2e910d68513c61f0fc89c40d8de14cf9a37c6c4"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/configs/examples.json",
+        "sha256": "5555b1f02b01cee415891e9d858a444d1e830e91e4387d9ada32b01a312392bb"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      }
+    ],
+    "adapted": [
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/net.py",
+        "sha256": "9da9df16a412addd5cc79a4cda1dbad733e07f52471ddde85f5290218206b81f"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/measure.py",
+        "sha256": "b014b47686b2eacd94b4cab384353541cbb49c3d7be67d52b0cb72bf7c62465a"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/series.py",
+        "sha256": "d78fe144df10cdda3ad757cd112ba8b2f499b29e7b0d241c815abcfba413d7cc"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/audit.py",
+        "sha256": "97b1802ec424da66dea375ec176ec79bbec0ee6176413d26aaf99ce27aed04bc"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/decision.py",
+        "sha256": "0be56f44eb6da65b8cb0e54a3fd11570e28c05199b0ac32d2b64ef208524998e"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/src/bounds.py",
+        "sha256": "73d1fe954b5363fd6f13b88b6994b2b7bc4e9d7d0a860fa9c74516c8174c9ed7"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/tests/test_audit.py",
+        "sha256": "5225a29758b577288bff6689fe4b463a9e72731dfe9398d2b057c91f7d186b9e"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/configs/protocol.json",
+        "sha256": "a6714c12d7f8058b763855ec999c8219208b34355f864878756f6c25b3ae6695"
+      }
+    ],
+    "reference": [
+      {
+        "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
+        "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
+      },
+      {
+        "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/decision.json",
+        "sha256": "9fdb49a2e1addbb9c7838366a2e831f3839ee80c4396185bb151012e4a8b05ce"
+      }
+    ],
+    "changes": "One independent paired CPU screen of resolution, retrieval and transfer. No market input to neural models."
+  },
+  "entrypoints": {
+    "synthetic": "src/audit.py",
+    "decision": "src/decision.py",
+    "quotes": "src/quotes.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/audit.py",
+    "src/decision.py",
+    "src/identity.py",
+    "src/measure.py",
+    "src/net.py",
+    "src/quotes.py",
+    "src/series.py",
+    "tests/test_scale.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json",
+    "configs/examples.json"
+  ]
+}
