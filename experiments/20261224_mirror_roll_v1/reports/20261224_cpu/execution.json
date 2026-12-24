@@ -1,0 +1,87 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_mirror_roll_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "完成镜像与滚动读回有界定位，关闭本次增强配方",
+      "remaining": "无独立行情验收"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "同一4096维合成状态，首行5数独立回读成功。强制单头位置仅作诊断",
+      "remaining": "未证明普通注意力或全部编码器的根因"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "四组双种子同初值与游走，事件前半批相同，后半批独立、重复或镜像，每路3072次更新",
+      "remaining": "事件开盘恒零，未验证价位背景迁移"
+    },
+    "validation": {
+      "status": "open",
+      "evidence": "镜像组保住价格，未通过双种子跨窗、关系与未教问题。复算配对与重叠位置计数",
+      "remaining": "真实可复用语义仍开放，不按特殊读法改判"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "96组同背景反射，96条游走变换，47280段真实训练满窗仅计算跨度",
+      "remaining": "非真实模型运行，镜像移位不得充当独立母样本"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "发布前后7项测试，192目录检查，J与P重演四路训练和评测一致。八份本地快照独立读回，核验归档45个文件",
+      "remaining": "本地人工归档，未离机，无真实新权重"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_mirror_roll_v1/release.json",
+      "sha256": "83b81e5db3d7e38bd9b01f943bd79fdf66104ecf74d347de9f72b91ad13f0886"
+    },
+    "commit": "c65d4cf8a206c708bdfe2a0c6cfef3e138814adc",
+    "decision": {
+      "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/decision.json",
+      "sha256": "155cb16d6ee46cdfca2fe5c7811b4530609e441012185e2728b1c800a9cb3b44"
+    },
+    "checks": {
+      "original_skew": true,
+      "J_roll": false,
+      "P_roll": false,
+      "J_price_order": true,
+      "P_price_order": true,
+      "M_short": false,
+      "M_long": false,
+      "M_improves_both_controls": false,
+      "M_price": true,
+      "M_roll": false,
+      "M_price_order": true,
+      "M_walk": false,
+      "M_order": false,
+      "keep_mirror": false
+    },
+    "recheck": {
+      "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/recheck.json",
+      "sha256": "b7025f3b4c2ae657af0d257da606bd99f8b86d72aa22d56aa2ba7cc5117ae0f5"
+    },
+    "market": {
+      "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/market.json",
+      "sha256": "3c5748def4d7222dbab2aa2a0bc9cec4e6e7bf21fa77791ddaefc5f2ce65490c"
+    },
+    "local_archive": {
+      "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "4ab863f729894d1c7496d6f97117b06a5056bc15939726ac8f2cafd5b2432095"
+    },
+    "rows": 8,
+    "updates": 24576,
+    "real_updates": 0
+  },
+  "review_document": {
+    "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/review.md",
+    "sha256": "0ebd50d2fde47c16e2cde3807d984548798f547fbb77c3f0405e25f42596491d"
+  },
+  "real_model_execution": false,
+  "holdout": false,
+  "off_machine": false
+}
