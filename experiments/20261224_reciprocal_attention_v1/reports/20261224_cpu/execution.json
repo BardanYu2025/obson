@@ -1,0 +1,100 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_reciprocal_attention_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "存后才指定区间和价位。目标是分清价格学习、位置查找和额外计算各自的贡献。",
+      "remaining": "只验可核对的历史事实，没有自主语义结论。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "固定 4096 个 FP32。冻结人工 P 与 J，四维价格坐标加可合并注意力，未使用原行情旁路。",
+      "remaining": "只保护仿射出口。原完整解码器和其他用途不受保护。汇总使用恢复价格和手工固定的区间查找。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种底座各两种子，以同一批人工窗口只训练 8 个新参数，4、8、16 根两侧价格同一步监督，各 2048 步。",
+      "remaining": "底座原权重学习经历不同。J 曾有事件监督，未对真实价格执行网络。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "只用人工短段高低价更新汇总层。四份底座均通过 96 组一档交换和上下倒置，直接按段记高低也全对。按注意力总量选分支仅通过 38 至 39 组。 三档读取达到人工保护要求，但对照读取成本优势未过。真实训练区按段记八组高低只作算术。",
+      "remaining": "强干预 J 两份有 385 和 584 根至少一价未过半档。事后推导表明加权平均不能保证保留孤立触价。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "独立人工普通离散窗 256 个，交换与镜像 96 个母窗。真实算术沿用 tqdata_2015 月份合约训练区原地址、相位和配对。",
+      "remaining": "真实训练区已复用，5 与 15 分钟配对不足，开发、确认与最终留出继续封存。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "13 项测试，四份 CPU 模型在独立进程恢复人工权重、校准、优化器和末步分数。算术新进程重放一致，核对曝光、计数、区间和 36 项归档。交互图检查 6108 种组合并查看首屏。",
+      "remaining": "人工父包和原始行情按哈希引用。无真实模型交付或离机回执变动。"
+    }
+  },
+  "facts": {
+    "release": {
+      "path": "experiments/20261224_reciprocal_attention_v1/release.json",
+      "sha256": "5a536f1362376a851269d03f1664ef1d681ec791e276d95a116219a8ca1fa67d"
+    },
+    "commit": "175e77c60d2f5ff53d3ce5c7535173c308d1525a",
+    "crosscheck": {
+      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/crosscheck.json",
+      "sha256": "871b4bff2a17b4ab2317526dd57e61282f92d1bfe62505e3e1a83b1927dd1d9f"
+    },
+    "market": {
+      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market.json",
+      "sha256": "915f33a88fb8005dd37918f96d35bb8207acb581a6a9e822409bfb514fef96da"
+    },
+    "replay": {
+      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/market-replay.json",
+      "sha256": "8b4dcbf4ff19b6143228f3eb495c7f60b240fe036537cee321f4064634328913"
+    },
+    "archive": {
+      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/local_archive.json",
+      "sha256": "6d73ea548e94f130845cb2708cca9d7c26c02bdc06a7b5dae269752a61e996c9"
+    },
+    "synthetic_updates": 8192,
+    "real_updates": 0,
+    "checks": {
+      "P-873": {
+        "price": true,
+        "locations": true,
+        "first": true,
+        "reads": true,
+        "swap": true,
+        "transfer": true
+      },
+      "P-874": {
+        "price": true,
+        "locations": true,
+        "first": true,
+        "reads": true,
+        "swap": true,
+        "transfer": true
+      },
+      "J-873": {
+        "price": true,
+        "locations": true,
+        "first": true,
+        "reads": true,
+        "swap": true,
+        "transfer": true
+      },
+      "J-874": {
+        "price": true,
+        "locations": true,
+        "first": true,
+        "reads": true,
+        "swap": true,
+        "transfer": true
+      }
+    },
+    "transfer": true,
+    "prefer_attention": false
+  },
+  "decision": "保留逐根证据、事后按区间读取与聚合价格监督的迁移证据。关闭为高低定位单独增加可学习汇总层的方案，不上 GPU。"
+}
