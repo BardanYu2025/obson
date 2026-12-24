@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
-    "choices_and_limits": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。",
+    "current_commitment": "沿用同一份 4096 维记录。同一次更新里逐根还原、直接重画多尺度价格、直接读取前后两段组合。保留价格参照、分开观察和联合观察的同预算训练提案。未锁正式协议，不上 GPU。",
+    "choices_and_limits": "同一组配平构造里，局部加性读法无法恢复两段乘积，现有结构有表达能力，固定位置的非线性计算也能解。没有实训增益结论。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -68,11 +68,11 @@
       ],
       "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
       "architecture": "讲清张量传递的信息、数学假设和可验证的收益。",
-      "current": "本轮交付架构理论与图，未执行模型。过去真实开发结果不改判。最终留出封存，完整权重离机回执仍待核对。"
+      "current": "本轮交付同一步训练方法的数学设计，未执行模型。过去真实开发结果不改判。最终留出封存，完整权重离机回执仍待核对。"
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_general_architecture_design",
+  "current_iteration": "20261224_general_training_design",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+  "current_iteration_scope": "沿用同一份 4096 维记录。同一次更新里逐根还原、直接重画多尺度价格、直接读取前后两段组合。",
   "current_work_mode": {
-    "mode": "architecture_design_only",
+    "mode": "training_design_only",
     "training_code": null,
     "formal_training_code": false,
     "remote_operation": false,
@@ -863,14 +863,14 @@
     "artificial_only": false,
     "market_arithmetic_only": false
   },
-  "active_phase": "architecture_design_only",
+  "active_phase": "training_design_only",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
+    "action": "保留价格参照、分开观察和联合观察的同预算训练提案。未锁正式协议，不上 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -981,7 +981,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "与同容量、读价同样准的逐根参照相比，同一编码器能否让同样简单的读法在未教过的历史关系上更好地使用上下文？",
+    "research_question_if_reopened": "在逐根四价、远端、单档与转折保护下，直接教前后组合能否比同预算分开教各段，更便于简单读者在未教过的历史关系上复用？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1010,7 +1010,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "docs/babel/KLINE_GENERAL_ARCHITECTURE.md"
+    "review_companion": "docs/babel/KLINE_GENERAL_TRAINING.md"
   },
   "current_task_ids": [
     "F01",
@@ -1021,7 +1021,7 @@
   ],
   "current_reference": {
     "current_experiment": null,
-    "status": "architecture_design_only",
+    "status": "training_design_only",
     "prior_experiment": "experiments/20261224_shared_query_v1",
     "prior_review": {
       "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
@@ -1128,8 +1128,8 @@
       "sha256": "a3ce3be8ca79fa6404b63f923d605170f73804737f16326e617400500c26637f"
     },
     "training_design": {
-      "path": "docs/babel/KLINE_PRICE_FIRST_TRAINING.md",
-      "sha256": "f7f15efb46659177d347f9e42c98a33a988f0075eb52f3d037da2beccc325004"
+      "path": "docs/babel/KLINE_GENERAL_TRAINING.md",
+      "sha256": "f4aad6663d5b27af42d61fada08304d9ef437c13028aa7a264bb18033501c7c0"
     },
     "latest_checks": {
       "20261223_price_balance_v1": {
@@ -1451,6 +1451,10 @@
     "general_architecture_figure": {
       "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
       "sha256": "4904f7760dd0055e57532fef7023915817e6f4ed218335b874472fff6586498a"
+    },
+    "prior_price_training_design": {
+      "path": "docs/babel/KLINE_PRICE_FIRST_TRAINING.md",
+      "sha256": "f7f15efb46659177d347f9e42c98a33a988f0075eb52f3d037da2beccc325004"
     }
   },
   "document_policy": {
@@ -1494,7 +1498,7 @@
         }
       ]
     },
-    "current_body": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+    "current_body": "沿用同一份 4096 维记录。同一次更新里逐根还原、直接重画多尺度价格、直接读取前后两段组合。",
     "architecture_figure": {
       "type": "interactive_design",
       "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
@@ -1504,13 +1508,14 @@
       "head": "20261224_general_architecture_design",
       "roadmap_anchor": "general-architecture"
     },
-    "current_review_anchor": "general-architecture",
+    "current_review_anchor": "general-training",
     "reader_guide": {
-      "stages": "general-architecture",
+      "stages": "general-training",
       "architecture": "general-architecture",
       "execution": "design_only_no_launch",
       "acceptance": null,
-      "previous_evidence": "reciprocal-attention"
+      "previous_evidence": "reciprocal-attention",
+      "training": "general-training"
     },
     "historical_release_fields": [
       "active_block_experts_release",
@@ -2579,95 +2584,101 @@
     ]
   },
   "current_plan": {
-    "status": "architecture_design_only",
-    "roadmap_anchor": "general-architecture",
+    "status": "training_design_only",
+    "roadmap_anchor": "general-training",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
+    "decision": "保留价格参照、分开观察和联合观察的同预算训练提案。未锁正式协议，不上 GPU。",
     "implementation": null,
     "execution": "derivation_and_document_checks_only",
     "operator": null,
-    "conclusion": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。",
+    "conclusion": "同一组配平构造里，局部加性读法无法恢复两段乘积，现有结构有表达能力，固定位置的非线性计算也能解。没有实训增益结论。",
     "verified_facts": {
-      "kind": "architecture_math_only",
-      "record_fp32": 4096,
-      "header": 3,
-      "shared": 509,
-      "per_position": 7,
-      "positions_max": 512,
-      "hidden_width": 512,
-      "heads": 8,
-      "encoder_layers": 6,
-      "decoder_layers": 6,
-      "parameter_count_on_paper": 40404576,
-      "trained": false,
-      "proof_scope": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。"
+      "kind": "training_derivation_only",
+      "architecture_commit": "7bbc636",
+      "state_size": 4096,
+      "shared_for_aux": 502,
+      "chart_outputs": 187,
+      "pair_outputs": 228,
+      "training_only_parameters": 208745,
+      "illustration": {
+        "length": 512,
+        "positions": [
+          96,
+          192,
+          256,
+          352
+        ],
+        "matched_substrings_through": 64,
+        "additive_mse_lower_bound": 1
+      },
+      "trained": false
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
-        "remaining": "换问题后的独立复用尚未验证。"
+        "evidence": "沿用同一份 4096 维记录。同一次更新里逐根还原、直接重画多尺度价格、直接读取前后两段组合。",
+        "remaining": "通用语义和跨题复用仍待验证。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
-        "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
+        "evidence": "延续原编解码器和状态。502 个共有数供仿射辅助读取，训练时额外 208745 个参数。",
+        "remaining": "固定位置非线性也能解配平构造，不能据此判断主动回看。"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
-        "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
+        "status": "design_only",
+        "evidence": "设计 P、S、R 三项及同一次回传。区分写入列的直接梯度与共享主干的间接变化。",
+        "remaining": "无实际校准、训练和预算。候选比例未锁。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
-        "remaining": "公式复核没有测出真实效果。"
+        "evidence": "1 至 512 根逐一核算地址和维数。四个构造的 1 至 64 根局部片段多重集相同，最优加性均方误差为 1，存在性公式可恢复正负。",
+        "remaining": "只验证数学题，不涉及训练表现。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "只引述既有报告，另核对构造例子。",
-        "remaining": "不新增行情访问，最终留出封存。"
+        "evidence": "既有证据和确定性构造，未执行行情模型或查看新开发与留出。",
+        "remaining": "尚需核对训练区对照余量。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
-        "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
+        "evidence": "报告、索引与方案证据分开归档。",
+        "remaining": "正式代码、实测预算与运行未交付，旧权重回执独立保留。"
       }
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
-      "remaining": "换问题后的独立复用尚未验证。"
+      "evidence": "沿用同一份 4096 维记录。同一次更新里逐根还原、直接重画多尺度价格、直接读取前后两段组合。",
+      "remaining": "通用语义和跨题复用仍待验证。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
-      "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
+      "evidence": "延续原编解码器和状态。502 个共有数供仿射辅助读取，训练时额外 208745 个参数。",
+      "remaining": "固定位置非线性也能解配平构造，不能据此判断主动回看。"
     },
     "training": {
-      "status": "not_applicable",
-      "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
-      "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
+      "status": "design_only",
+      "evidence": "设计 P、S、R 三项及同一次回传。区分写入列的直接梯度与共享主干的间接变化。",
+      "remaining": "无实际校准、训练和预算。候选比例未锁。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
-      "remaining": "公式复核没有测出真实效果。"
+      "evidence": "1 至 512 根逐一核算地址和维数。四个构造的 1 至 64 根局部片段多重集相同，最优加性均方误差为 1，存在性公式可恢复正负。",
+      "remaining": "只验证数学题，不涉及训练表现。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "只引述既有报告，另核对构造例子。",
-      "remaining": "不新增行情访问，最终留出封存。"
+      "evidence": "既有证据和确定性构造，未执行行情模型或查看新开发与留出。",
+      "remaining": "尚需核对训练区对照余量。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
-      "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
+      "evidence": "报告、索引与方案证据分开归档。",
+      "remaining": "正式代码、实测预算与运行未交付，旧权重回执独立保留。"
     }
   },
   "design_rationale": {
@@ -38936,5 +38947,113 @@
         "user_AutoDL_CUDA_only"
       ]
     }
+  },
+  "previous_general_architecture_20261224": {
+    "current_iteration": "20261224_general_architecture_design",
+    "current_iteration_scope": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+    "current_plan": {
+      "status": "architecture_design_only",
+      "roadmap_anchor": "general-architecture",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "保留共用时价与路径注意力、逐位置写入和独立解码作为一套设计。停止按个别盘面加专用模块，不发布训练。",
+      "implementation": null,
+      "execution": "derivation_and_document_checks_only",
+      "operator": null,
+      "conclusion": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。",
+      "verified_facts": {
+        "kind": "architecture_math_only",
+        "record_fp32": 4096,
+        "header": 3,
+        "shared": 509,
+        "per_position": 7,
+        "positions_max": 512,
+        "hidden_width": 512,
+        "heads": 8,
+        "encoder_layers": 6,
+        "decoder_layers": 6,
+        "parameter_count_on_paper": 40404576,
+        "trained": false,
+        "proof_scope": "一份向量可以同时表达逐根四价和依赖次序的全局特征。只靠还原仍允许退化成逐根编码。任意指定的一对可辨，不等于一套参数已能理解各类盘面。"
+      },
+      "review": {
+        "purpose": {
+          "status": "pass_for_scope",
+          "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+          "remaining": "换问题后的独立复用尚未验证。"
+        },
+        "architecture": {
+          "status": "pass_for_scope",
+          "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
+          "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
+        },
+        "training": {
+          "status": "not_applicable",
+          "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
+          "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
+        },
+        "validation": {
+          "status": "pass_for_scope",
+          "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
+          "remaining": "公式复核没有测出真实效果。"
+        },
+        "data": {
+          "status": "pass_for_scope",
+          "evidence": "只引述既有报告，另核对构造例子。",
+          "remaining": "不新增行情访问，最终留出封存。"
+        },
+        "engineering": {
+          "status": "pass_for_scope",
+          "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
+          "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "从同一张全窗特征表学习行情结构与逐根价格，在每次收盘时只保存一份状态。",
+        "remaining": "换问题后的独立复用尚未验证。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "给出单份状态的投影恒等式、局部保真边界、经过路径重新打分的表达例子及配对可分证明。",
+        "remaining": "保存层会丢掉 502 个方向的逐根偏差，训练是否会把关键变化放进可用方向未知。"
+      },
+      "training": {
+        "status": "not_applicable",
+        "evidence": "没有训练、预检或新实现。保留多跨度聚合价格的既有证据。",
+        "remaining": "价格还原本身不唯一决定关系。训练协议未锁。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "核算 1 至 512 根布局、局部变动能量、双向路径等价展开、八根例子及参数。",
+        "remaining": "公式复核没有测出真实效果。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "只引述既有报告，另核对构造例子。",
+        "remaining": "不新增行情访问，最终留出封存。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "架构正文及交互图独立核对，两个浏览器宽度检查所有长度和展开按钮。",
+        "remaining": "没有模型运行与验收。旧模型离机回执仍按原记录处理。"
+      }
+    },
+    "current_work_mode": {
+      "mode": "architecture_design_only",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": false,
+      "market_arithmetic_only": false
+    },
+    "active_phase": "architecture_design_only"
   }
 }
