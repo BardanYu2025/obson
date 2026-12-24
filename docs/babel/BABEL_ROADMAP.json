@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。撤回每根七维与全窗 509 维作为默认分配的决定。只读 502 维的训练提案及相应梯度保护暂停。保留逐位置参照，整窗联合投影作为待比较候选。",
-    "choices_and_limits": "整窗联合投影可表达逐根四价与顺序关系，也能发生影线碰撞。仅核对数学构造，尚无新模型结果。",
+    "current_commitment": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
+    "choices_and_limits": "实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_joint_window_write_design",
+  "current_iteration": "20261224_memory_return_query_design",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
+  "current_iteration_scope": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
   "current_work_mode": {
     "mode": "architecture_design_only",
     "training_code": null,
@@ -870,7 +870,7 @@
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "撤回每根七维与全窗 509 维作为默认分配的决定。只读 502 维的训练提案及相应梯度保护暂停。保留逐位置参照，整窗联合投影作为待比较候选。",
+    "action": "保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -981,7 +981,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同一主干、同样存储下，整窗联合投影能否同时保住逐根、远端与转折，并让简单读者更容易复用未教过的历史关系？",
+    "research_question_if_reopened": "同一保存容量和读者下，草稿生成查询能否同时保住近远端价格与转折，并让整份向量更容易回答未教过的跨段问题？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1010,7 +1010,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "docs/babel/KLINE_JOINT_WRITE.md"
+    "review_companion": "docs/babel/KLINE_RETURN_QUERY.md"
   },
   "current_task_ids": [
     "F01",
@@ -1112,8 +1112,8 @@
       "sha256": "ceab15bdb57ae4007bffbf879c14b86c0867addce7fdd181b42100b3d3722c0b"
     },
     "architecture_note": {
-      "path": "docs/babel/KLINE_JOINT_WRITE.md",
-      "sha256": "8520db5918f26c5de150a8e184f8f70f62a1f96a18df092e446ec9160ef50ac4"
+      "path": "docs/babel/KLINE_RETURN_QUERY.md",
+      "sha256": "3bd60bfe2450e9c6dc7f4ab17e33754b41a9adabdd8484fdba969965a7b3bc55"
     },
     "prior_architecture_note": {
       "path": "docs/babel/KLINE_FINITE_ATTENTION.md",
@@ -1464,6 +1464,10 @@
     "paused_partitioned_training": {
       "path": "docs/babel/KLINE_GENERAL_TRAINING.md",
       "sha256": "f4aad6663d5b27af42d61fada08304d9ef437c13028aa7a264bb18033501c7c0"
+    },
+    "joint_window_write_note": {
+      "path": "docs/babel/KLINE_JOINT_WRITE.md",
+      "sha256": "8520db5918f26c5de150a8e184f8f70f62a1f96a18df092e446ec9160ef50ac4"
     }
   },
   "document_policy": {
@@ -1507,23 +1511,23 @@
         }
       ]
     },
-    "current_body": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。整窗联合投影可表达逐根四价与顺序关系，也能发生影线碰撞。仅核对数学构造，尚无新模型结果。",
+    "current_body": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
     "architecture_figure": {
-      "type": "interactive_design",
-      "path": "docs/babel/KLINE_JOINT_WRITE.html",
-      "sha256": "7c6032a14bd9e1b699b74e356ecc3926312961b23cc7fabd85eb83b9d07001e5"
+      "type": "architecture_diagram_in_note",
+      "path": "docs/babel/KLINE_RETURN_QUERY.md",
+      "sha256": "3bd60bfe2450e9c6dc7f4ab17e33754b41a9adabdd8484fdba969965a7b3bc55"
     },
     "architecture_decisions": {
-      "head": "20261224_joint_window_write_design",
-      "roadmap_anchor": "joint-window-write"
+      "head": "20261224_memory_return_query_design",
+      "roadmap_anchor": "memory-return-query"
     },
-    "current_review_anchor": "joint-window-write",
+    "current_review_anchor": "memory-return-query",
     "reader_guide": {
-      "stages": "joint-window-write",
-      "architecture": "joint-window-write",
+      "stages": "memory-return-query",
+      "architecture": "memory-return-query",
       "execution": "design_only_no_launch",
       "acceptance": null,
-      "previous_evidence": "reciprocal-attention",
+      "previous_evidence": "joint-window-write",
       "training": null,
       "paused_training": "general-training"
     },
@@ -2595,16 +2599,16 @@
   },
   "current_plan": {
     "status": "architecture_design_only",
-    "roadmap_anchor": "joint-window-write",
+    "roadmap_anchor": "memory-return-query",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "撤回每根七维与全窗 509 维作为默认分配的决定。只读 502 维的训练提案及相应梯度保护暂停。保留逐位置参照，整窗联合投影作为待比较候选。",
+    "decision": "保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
     "implementation": null,
     "execution": "derivation_and_document_checks_only",
     "operator": null,
-    "conclusion": "整窗联合投影可表达逐根四价与顺序关系，也能发生影线碰撞。仅核对数学构造，尚无新模型结果。",
+    "conclusion": "实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
     "verified_facts": {
       "kind": "architecture_derivation_only",
       "state_size": 4096,
@@ -2615,89 +2619,119 @@
       ],
       "learned_content": 4093,
       "per_bar_quota": null,
-      "projection_raw_parameters": 3420160,
-      "model_raw_parameters_on_paper": 43303520,
+      "trunk_layers": 6,
+      "decoder_layers": 6,
+      "proposed_change": "source_of_last_block_query_only",
+      "trained": false,
       "arithmetic_only": {
+        "constructive_not_learned": true,
         "lengths": [
           1,
           2,
+          16,
           95,
           200,
+          496,
+          497,
           511,
           512
         ],
-        "matched_wicks": [
-          95,
-          390
+        "softmax_example_fp32_equal_lengths_at_unit_scale": [
+          256,
+          512
         ],
-        "retained_norm": "sqrt(2)",
-        "discarded_norm_in_exact_arithmetic": 0
-      },
-      "trained": false
+        "tested_softmax_lengths": [
+          16,
+          64,
+          128,
+          256,
+          512
+        ],
+        "balanced_high_changes": 511,
+        "max_response_error_log_bp": {
+          "ordinary": 3.092066224263945e-05,
+          "return_query": 3.0920551767010807e-05
+        },
+        "relation_panel": 4,
+        "interaction_norms_ordinary_then_return": {
+          "retain_both": [
+            0.006477218418209773,
+            0.005408645027383577
+          ],
+          "drop_ordinary": [
+            0,
+            0.002716393818850222
+          ],
+          "drop_return": [
+            0.003253065413885968,
+            0
+          ]
+        }
+      }
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
-        "remaining": "保留逐价与描述的共同目标，尚无能力交付。"
+        "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+        "remaining": "存在性和易读性都不等于学到了真实行情语义。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "保留时价与路径注意力，采用可学习时间组合、六次共享降维及转置展开作为候选。给出同价和非加性关系的共存构造及同一对影线的碰撞。",
-        "remaining": "分组、零空间与价格记录捷径仍然可能存在。"
+        "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
+        "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
       },
       "training": {
         "status": "not_applicable",
-        "evidence": "旧 502 维读者及相应梯度隔离证明不直接适用。无新训练、新模型或执行入口。",
-        "remaining": "旧提案暂停。"
+        "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
+        "remaining": "新候选尚未锁定学习验证。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "六个长度的四方向算术、满窗投影和配平变化的公式双精度核对。",
-        "remaining": "未比较新模型实测精度或用途迁移。"
+        "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
+        "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "只用确定性矩阵核对和旧证据。",
+        "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
         "remaining": "未读取新行情、真实权重、开发或留出。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "两种浏览器宽度复核交互图，参数账本与读写维度核对。",
-        "remaining": "未实现训练程序，不估时或申请资源。旧备份记录独立保留。"
+        "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
+        "remaining": "没有实现神经训练入口或完整模型存储回放。"
       }
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
-      "remaining": "保留逐价与描述的共同目标，尚无能力交付。"
+      "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+      "remaining": "存在性和易读性都不等于学到了真实行情语义。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "保留时价与路径注意力，采用可学习时间组合、六次共享降维及转置展开作为候选。给出同价和非加性关系的共存构造及同一对影线的碰撞。",
-      "remaining": "分组、零空间与价格记录捷径仍然可能存在。"
+      "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
+      "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
     },
     "training": {
       "status": "not_applicable",
-      "evidence": "旧 502 维读者及相应梯度隔离证明不直接适用。无新训练、新模型或执行入口。",
-      "remaining": "旧提案暂停。"
+      "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
+      "remaining": "新候选尚未锁定学习验证。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "六个长度的四方向算术、满窗投影和配平变化的公式双精度核对。",
-      "remaining": "未比较新模型实测精度或用途迁移。"
+      "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
+      "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "只用确定性矩阵核对和旧证据。",
+      "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
       "remaining": "未读取新行情、真实权重、开发或留出。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "两种浏览器宽度复核交互图，参数账本与读写维度核对。",
-      "remaining": "未实现训练程序，不估时或申请资源。旧备份记录独立保留。"
+      "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
+      "remaining": "没有实现神经训练入口或完整模型存储回放。"
     }
   },
   "design_rationale": {
@@ -39188,5 +39222,128 @@
       "market_arithmetic_only": false
     },
     "active_phase": "training_design_only"
+  },
+  "previous_joint_window_write_20261224": {
+    "current_iteration": "20261224_joint_window_write_design",
+    "current_iteration_scope": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
+    "current_plan": {
+      "status": "architecture_design_only",
+      "roadmap_anchor": "joint-window-write",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "撤回每根七维与全窗 509 维作为默认分配的决定。只读 502 维的训练提案及相应梯度保护暂停。保留逐位置参照，整窗联合投影作为待比较候选。",
+      "implementation": null,
+      "execution": "derivation_and_document_checks_only",
+      "operator": null,
+      "conclusion": "整窗联合投影可表达逐根四价与顺序关系，也能发生影线碰撞。仅核对数学构造，尚无新模型结果。",
+      "verified_facts": {
+        "kind": "architecture_derivation_only",
+        "state_size": 4096,
+        "explicit_fields": [
+          "length",
+          "first_open",
+          "unit"
+        ],
+        "learned_content": 4093,
+        "per_bar_quota": null,
+        "projection_raw_parameters": 3420160,
+        "model_raw_parameters_on_paper": 43303520,
+        "arithmetic_only": {
+          "lengths": [
+            1,
+            2,
+            95,
+            200,
+            511,
+            512
+          ],
+          "matched_wicks": [
+            95,
+            390
+          ],
+          "retained_norm": "sqrt(2)",
+          "discarded_norm_in_exact_arithmetic": 0
+        },
+        "trained": false
+      },
+      "review": {
+        "purpose": {
+          "status": "pass_for_scope",
+          "evidence": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
+          "remaining": "保留逐价与描述的共同目标，尚无能力交付。"
+        },
+        "architecture": {
+          "status": "pass_for_scope",
+          "evidence": "保留时价与路径注意力，采用可学习时间组合、六次共享降维及转置展开作为候选。给出同价和非加性关系的共存构造及同一对影线的碰撞。",
+          "remaining": "分组、零空间与价格记录捷径仍然可能存在。"
+        },
+        "training": {
+          "status": "not_applicable",
+          "evidence": "旧 502 维读者及相应梯度隔离证明不直接适用。无新训练、新模型或执行入口。",
+          "remaining": "旧提案暂停。"
+        },
+        "validation": {
+          "status": "pass_for_scope",
+          "evidence": "六个长度的四方向算术、满窗投影和配平变化的公式双精度核对。",
+          "remaining": "未比较新模型实测精度或用途迁移。"
+        },
+        "data": {
+          "status": "pass_for_scope",
+          "evidence": "只用确定性矩阵核对和旧证据。",
+          "remaining": "未读取新行情、真实权重、开发或留出。"
+        },
+        "engineering": {
+          "status": "pass_for_scope",
+          "evidence": "两种浏览器宽度复核交互图，参数账本与读写维度核对。",
+          "remaining": "未实现训练程序，不估时或申请资源。旧备份记录独立保留。"
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "复审从时价 Transformer 的整张隐藏表到单份 4096 维记录的写入与配套展开。",
+        "remaining": "保留逐价与描述的共同目标，尚无能力交付。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "保留时价与路径注意力，采用可学习时间组合、六次共享降维及转置展开作为候选。给出同价和非加性关系的共存构造及同一对影线的碰撞。",
+        "remaining": "分组、零空间与价格记录捷径仍然可能存在。"
+      },
+      "training": {
+        "status": "not_applicable",
+        "evidence": "旧 502 维读者及相应梯度隔离证明不直接适用。无新训练、新模型或执行入口。",
+        "remaining": "旧提案暂停。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "六个长度的四方向算术、满窗投影和配平变化的公式双精度核对。",
+        "remaining": "未比较新模型实测精度或用途迁移。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "只用确定性矩阵核对和旧证据。",
+        "remaining": "未读取新行情、真实权重、开发或留出。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "两种浏览器宽度复核交互图，参数账本与读写维度核对。",
+        "remaining": "未实现训练程序，不估时或申请资源。旧备份记录独立保留。"
+      }
+    },
+    "current_work_mode": {
+      "mode": "architecture_design_only",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": false,
+      "market_arithmetic_only": false
+    },
+    "active_phase": "architecture_design_only"
   }
 }
