@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
-    "choices_and_limits": "实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
+    "current_commitment": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。保留逐价训练基准、独立解码、替换读取与四种组合诊断。停止这组辅助训练和调权，真实训练未放行。",
+    "choices_and_limits": "单向限幅在两个新种子上挽回四价通过率，保留多数联合变化读取收益。首尾连续价格与先后迁移未过预设保护或增益线。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -68,11 +68,11 @@
       ],
       "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
       "architecture": "讲清张量传递的信息、数学假设和可验证的收益。",
-      "current": "只完成架构复审与公式复算。过去实测结论不改判。无运行队列，最终留出封存，模型完整包离机回执仍待核对。"
+      "current": "仅本地人工训练与一次机制定位完成，真实训练未开，留出封存，旧完整包回执仍待核。"
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_memory_return_query_design",
+  "current_iteration": "20261224_auxiliary_ceiling_synthetic",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,26 +851,26 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+  "current_iteration_scope": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。",
   "current_work_mode": {
-    "mode": "architecture_design_only",
-    "training_code": null,
+    "mode": "closed_cpu_synthetic",
+    "training_code": "experiments/20261224_auxiliary_ceiling_v1",
     "formal_training_code": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "artificial_only": false,
+    "artificial_only": true,
     "market_arithmetic_only": false
   },
-  "active_phase": "architecture_design_only",
+  "active_phase": "closed_cpu_synthetic",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
+    "action": "保留逐价训练基准、独立解码、替换读取与四种组合诊断。停止这组辅助训练和调权，真实训练未放行。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -981,7 +981,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "同一保存容量和读者下，草稿生成查询能否同时保住近远端价格与转折，并让整份向量更容易回答未教过的跨段问题？",
+    "research_question_if_reopened": "将起点、终点、高低范围与趋势线索配平后，同一份向量能否支持未训练的顺序问题，同时不增加最早和最近的逐价误差？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1010,7 +1010,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "docs/babel/KLINE_RETURN_QUERY.md"
+    "review_companion": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1021,11 +1021,11 @@
   ],
   "current_reference": {
     "current_experiment": null,
-    "status": "architecture_design_only",
-    "prior_experiment": "experiments/20261224_shared_query_v1",
+    "status": "closed_cpu_no_promotion",
+    "prior_experiment": "experiments/20261224_price_interaction_v1",
     "prior_review": {
-      "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
-      "sha256": "74fa445f2f2374dddb9192b9a72941ab67ce97c56116115cdb9191fbf305b0d8"
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
+      "sha256": "22ec7c02b00c3b8cfab1a6b9547611e782fe93ba1650a4b9a1345b023039bbbc"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1440,7 +1440,7 @@
       "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/explore.html",
       "sha256": "00882b5b125c43689d70c0af23fda6575adacb77968e88d3ba7531383ebac46e"
     },
-    "last_completed_experiment": "experiments/20261224_reciprocal_attention_v1",
+    "last_completed_experiment": "experiments/20261224_auxiliary_ceiling_v1",
     "previous_price_geometry_note": {
       "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
       "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
@@ -1468,6 +1468,18 @@
     "joint_window_write_note": {
       "path": "docs/babel/KLINE_JOINT_WRITE.md",
       "sha256": "8520db5918f26c5de150a8e184f8f70f62a1f96a18df092e446ec9160ef50ac4"
+    },
+    "price_interaction_review": {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
+      "sha256": "22ec7c02b00c3b8cfab1a6b9547611e782fe93ba1650a4b9a1345b023039bbbc"
+    },
+    "auxiliary_ceiling_review": {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
+      "sha256": "b4b70f8f110d0b8cd0b4cd6e2d5224d79eca65c045a46b02711810ae487e0465"
+    },
+    "synthetic_training_protocol": {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/README.md",
+      "sha256": "21a383af676c603476c63674e9e213dddf9cb5fe67f922ac4d370d81863e0a68"
     }
   },
   "document_policy": {
@@ -1511,7 +1523,7 @@
         }
       ]
     },
-    "current_body": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
+    "current_body": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。单向限幅在两个新种子上挽回四价通过率，保留多数联合变化读取收益。首尾连续价格与先后迁移未过预设保护或增益线。",
     "architecture_figure": {
       "type": "architecture_diagram_in_note",
       "path": "docs/babel/KLINE_RETURN_QUERY.md",
@@ -1521,14 +1533,14 @@
       "head": "20261224_memory_return_query_design",
       "roadmap_anchor": "memory-return-query"
     },
-    "current_review_anchor": "memory-return-query",
+    "current_review_anchor": "price-interaction-training",
     "reader_guide": {
-      "stages": "memory-return-query",
+      "stages": "price-interaction-training",
       "architecture": "memory-return-query",
-      "execution": "design_only_no_launch",
+      "execution": "closed_cpu_no_promotion",
       "acceptance": null,
-      "previous_evidence": "joint-window-write",
-      "training": null,
+      "previous_evidence": "memory-return-query",
+      "training": "price-interaction-training",
       "paused_training": "general-training"
     },
     "historical_release_fields": [
@@ -2584,6 +2596,20 @@
       "status": "closed_cpu_no_promotion",
       "review": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
       "implementation": "experiments/20261224_price_scale_context_v1"
+    },
+    {
+      "stage": 152,
+      "deliverable": "等初始化、等输入、等更新下，能否把两处价格共同造成的变化写进同一个向量并保护细节。",
+      "status": "closed_cpu_no_promotion",
+      "review": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
+      "implementation": "experiments/20261224_price_interaction_v1"
+    },
+    {
+      "stage": 153,
+      "deliverable": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。",
+      "status": "closed_cpu_no_promotion",
+      "review": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
+      "implementation": "experiments/20261224_auxiliary_ceiling_v1"
     }
   ],
   "execution_gates": {
@@ -2598,140 +2624,205 @@
     ]
   },
   "current_plan": {
-    "status": "architecture_design_only",
-    "roadmap_anchor": "memory-return-query",
+    "status": "closed_cpu_no_promotion",
+    "roadmap_anchor": "price-interaction-training",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
-    "implementation": null,
-    "execution": "derivation_and_document_checks_only",
-    "operator": null,
-    "conclusion": "实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
+    "decision": "保留逐价训练基准、独立解码、替换读取与四种组合诊断。停止这组辅助训练和调权，真实训练未放行。",
+    "implementation": [
+      "experiments/20261224_price_interaction_v1",
+      "experiments/20261224_auxiliary_ceiling_v1"
+    ],
+    "execution": "local_synthetic_cpu_completed",
+    "operator": "local_synthetic_only",
+    "conclusion": "单向限幅在两个新种子上挽回四价通过率，保留多数联合变化读取收益。首尾连续价格与先后迁移未过预设保护或增益线。",
     "verified_facts": {
-      "kind": "architecture_derivation_only",
-      "state_size": 4096,
-      "explicit_fields": [
-        "length",
-        "first_open",
-        "unit"
+      "kind": "cpu_synthetic_no_promotion",
+      "bars_per_window": 16,
+      "state_size": 128,
+      "trained_synthetic_only": true,
+      "seeds": [
+        971,
+        972
       ],
-      "learned_content": 4093,
-      "per_bar_quota": null,
-      "trunk_layers": 6,
-      "decoder_layers": 6,
-      "proposed_change": "source_of_last_block_query_only",
-      "trained": false,
-      "arithmetic_only": {
-        "constructive_not_learned": true,
-        "lengths": [
-          1,
-          2,
-          16,
-          95,
-          200,
-          496,
-          497,
-          511,
-          512
-        ],
-        "softmax_example_fp32_equal_lengths_at_unit_scale": [
-          256,
-          512
-        ],
-        "tested_softmax_lengths": [
-          16,
-          64,
-          128,
-          256,
-          512
-        ],
-        "balanced_high_changes": 511,
-        "max_response_error_log_bp": {
-          "ordinary": 3.092066224263945e-05,
-          "return_query": 3.0920551767010807e-05
+      "runs": 8,
+      "steps_per_run": 2048,
+      "calibration_steps": 128,
+      "parents_per_step": 8,
+      "matched_variant_count": 4,
+      "frozen_code": "b016ce16d60384aa4a966a77ee8c1901ca0134f8",
+      "max_gradient_reconciliation_error": 2.3222100284896953e-05,
+      "separate_process_restore_count": 8,
+      "branch_decision": {
+        "keep_joint": false,
+        "keep_levels": false,
+        "keep_bounded": false,
+        "limited_finding": true
+      },
+      "results": {
+        "bounded-971": {
+          "quote": 0.9989013671875,
+          "mae": 0.034001145511865616,
+          "recall": 0.9995033740997314,
+          "false": 0.0,
+          "state": {
+            "new_mse": 0.04395899176597595,
+            "new_joint": 0.526986837387085,
+            "order": 0.9216946959495544
+          },
+          "decoded_joint": 0.0160475205630064
         },
-        "relation_panel": 4,
-        "interaction_norms_ordinary_then_return": {
-          "retain_both": [
-            0.006477218418209773,
-            0.005408645027383577
-          ],
-          "drop_ordinary": [
-            0,
-            0.002716393818850222
-          ],
-          "drop_return": [
-            0.003253065413885968,
-            0
-          ]
+        "bounded-972": {
+          "quote": 0.99835205078125,
+          "mae": 0.049263790249824524,
+          "recall": 1.0,
+          "false": 0.0002092633949359879,
+          "state": {
+            "new_mse": 0.04144876450300217,
+            "new_joint": 0.4857932925224304,
+            "order": 0.9279976189136505
+          },
+          "decoded_joint": 0.02318485639989376
+        },
+        "joint-971": {
+          "quote": 0.830322265625,
+          "mae": 0.19906586408615112,
+          "recall": 0.9391606450080872,
+          "false": 0.010393415577709675,
+          "state": {
+            "new_mse": 0.03100406378507614,
+            "new_joint": 0.46329015493392944,
+            "order": 0.9327057003974915
+          },
+          "decoded_joint": 0.12721611559391022
+        },
+        "joint-972": {
+          "quote": 0.8551025390625,
+          "mae": 0.18853506445884705,
+          "recall": 0.9724360704421997,
+          "false": 0.00537109375,
+          "state": {
+            "new_mse": 0.03201598674058914,
+            "new_joint": 0.43074822425842285,
+            "order": 0.9240134060382843
+          },
+          "decoded_joint": 0.14878322184085846
+        },
+        "levels-971": {
+          "quote": 0.998291015625,
+          "mae": 0.02299037203192711,
+          "recall": 0.9997516870498657,
+          "false": 0.0,
+          "state": {
+            "new_mse": 0.042094886302948,
+            "new_joint": 0.8315700888633728,
+            "order": 0.9148130416870117
+          },
+          "decoded_joint": 0.0011752728605642915
+        },
+        "levels-972": {
+          "quote": 0.99798583984375,
+          "mae": 0.02300078794360161,
+          "recall": 0.9995033740997314,
+          "false": 6.975446740398183e-05,
+          "state": {
+            "new_mse": 0.049632810056209564,
+            "new_joint": 0.9595333337783813,
+            "order": 0.9142343103885651
+          },
+          "decoded_joint": 0.0007706459728069603
+        },
+        "price-971": {
+          "quote": 0.9984130859375,
+          "mae": 0.023495759814977646,
+          "recall": 0.9997516870498657,
+          "false": 0.0,
+          "state": {
+            "new_mse": 0.06077951937913895,
+            "new_joint": 1.0043761730194092,
+            "order": 0.9188698530197144
+          },
+          "decoded_joint": 0.0005211498937569559
+        },
+        "price-972": {
+          "quote": 0.9981689453125,
+          "mae": 0.022001897916197777,
+          "recall": 0.9995033740997314,
+          "false": 6.975446740398183e-05,
+          "state": {
+            "new_mse": 0.060490682721138,
+            "new_joint": 1.0013030767440796,
+            "order": 0.9133652448654175
+          },
+          "decoded_joint": 0.0005663305637426674
         }
       }
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
-        "remaining": "存在性和易读性都不等于学到了真实行情语义。"
+        "evidence": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。",
+        "remaining": "可解码内容、线性直接读取、语义复用分别记录。仍无真实模型结论。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
-        "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
+        "evidence": "锁普通查询。16 根、32 宽、六层编码和六层解码、联合正交写入及转置展开，128 维 FP32，辅助只收 125 个内容数。",
+        "remaining": "未执行 512 根或 4096 维，未比较保存前的新查询候选。"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
-        "remaining": "新候选尚未锁定学习验证。"
+        "status": "pass_for_scope",
+        "evidence": "新种子 971、972 各四路，同种子共享 128 步预热。联合组与限幅组只改变合成共享梯度的单向上限。",
+        "remaining": "首段校准与原始梯度不是实际参数更新份额。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
-        "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
+        "evidence": "两种子同时达到限定的缓解条件。首尾报价误差和先后增益两项均未通过，971 还未通过对普通区间组的无干预误差保护。",
+        "remaining": "干预合法但有人工痕迹。合成证据不能代表真实市场，各项过线按 decision.json。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
-        "remaining": "未读取新行情、真实权重、开发或留出。"
+        "evidence": "人工游走，母窗四变体配平，测试按母窗统计。未读真实行情、开发或留出。",
+        "remaining": "没有跨品种、周期、长窗、报价精度结论。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
-        "remaining": "没有实现神经训练入口或完整模型存储回放。"
+        "evidence": "版本已封存并推送。逐种子核同初值、同序列、同预热。每路独立进程还原模型和 AdamW 并重算结果，合成归档逐文件核哈希。",
+        "remaining": "只保留本地人工末步复核包。未验证中途续跑或异机备份，旧资产回执保持不变。"
       }
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
-      "remaining": "存在性和易读性都不等于学到了真实行情语义。"
+      "evidence": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。",
+      "remaining": "可解码内容、线性直接读取、语义复用分别记录。仍无真实模型结论。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
-      "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
+      "evidence": "锁普通查询。16 根、32 宽、六层编码和六层解码、联合正交写入及转置展开，128 维 FP32，辅助只收 125 个内容数。",
+      "remaining": "未执行 512 根或 4096 维，未比较保存前的新查询候选。"
     },
     "training": {
-      "status": "not_applicable",
-      "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
-      "remaining": "新候选尚未锁定学习验证。"
+      "status": "pass_for_scope",
+      "evidence": "新种子 971、972 各四路，同种子共享 128 步预热。联合组与限幅组只改变合成共享梯度的单向上限。",
+      "remaining": "首段校准与原始梯度不是实际参数更新份额。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
-      "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
+      "evidence": "两种子同时达到限定的缓解条件。首尾报价误差和先后增益两项均未通过，971 还未通过对普通区间组的无干预误差保护。",
+      "remaining": "干预合法但有人工痕迹。合成证据不能代表真实市场，各项过线按 decision.json。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
-      "remaining": "未读取新行情、真实权重、开发或留出。"
+      "evidence": "人工游走，母窗四变体配平，测试按母窗统计。未读真实行情、开发或留出。",
+      "remaining": "没有跨品种、周期、长窗、报价精度结论。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
-      "remaining": "没有实现神经训练入口或完整模型存储回放。"
+      "evidence": "版本已封存并推送。逐种子核同初值、同序列、同预热。每路独立进程还原模型和 AdamW 并重算结果，合成归档逐文件核哈希。",
+      "remaining": "只保留本地人工末步复核包。未验证中途续跑或异机备份，旧资产回执保持不变。"
     }
   },
   "design_rationale": {
@@ -39331,6 +39422,159 @@
         "status": "pass_for_scope",
         "evidence": "两种浏览器宽度复核交互图，参数账本与读写维度核对。",
         "remaining": "未实现训练程序，不估时或申请资源。旧备份记录独立保留。"
+      }
+    },
+    "current_work_mode": {
+      "mode": "architecture_design_only",
+      "training_code": null,
+      "formal_training_code": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": false,
+      "market_arithmetic_only": false
+    },
+    "active_phase": "architecture_design_only"
+  },
+  "previous_return_query_design_20261224": {
+    "current_iteration": "20261224_memory_return_query_design",
+    "current_iteration_scope": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+    "current_plan": {
+      "status": "architecture_design_only",
+      "roadmap_anchor": "memory-return-query",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "保留普通时价注意力与整窗联合写入。只留一个等参数候选，用临时记忆展开的内容产生第六层查询，键和值仍查原表。暂停另建宽记忆网络，保持单份 4096 维记录和独立解码。",
+      "implementation": null,
+      "execution": "derivation_and_document_checks_only",
+      "operator": null,
+      "conclusion": "实数下可恢复的直接注意力可在 FP32 中合并不同影线。手工权重下，两种查询都能补回局部变化。只换一个投影方向，整份向量的线性关系可读性就能翻转。没有真实模型优劣结论。",
+      "verified_facts": {
+        "kind": "architecture_derivation_only",
+        "state_size": 4096,
+        "explicit_fields": [
+          "length",
+          "first_open",
+          "unit"
+        ],
+        "learned_content": 4093,
+        "per_bar_quota": null,
+        "trunk_layers": 6,
+        "decoder_layers": 6,
+        "proposed_change": "source_of_last_block_query_only",
+        "trained": false,
+        "arithmetic_only": {
+          "constructive_not_learned": true,
+          "lengths": [
+            1,
+            2,
+            16,
+            95,
+            200,
+            496,
+            497,
+            511,
+            512
+          ],
+          "softmax_example_fp32_equal_lengths_at_unit_scale": [
+            256,
+            512
+          ],
+          "tested_softmax_lengths": [
+            16,
+            64,
+            128,
+            256,
+            512
+          ],
+          "balanced_high_changes": 511,
+          "max_response_error_log_bp": {
+            "ordinary": 3.092066224263945e-05,
+            "return_query": 3.0920551767010807e-05
+          },
+          "relation_panel": 4,
+          "interaction_norms_ordinary_then_return": {
+            "retain_both": [
+              0.006477218418209773,
+              0.005408645027383577
+            ],
+            "drop_ordinary": [
+              0,
+              0.002716393818850222
+            ],
+            "drop_return": [
+              0.003253065413885968,
+              0
+            ]
+          }
+        }
+      },
+      "review": {
+        "purpose": {
+          "status": "pass_for_scope",
+          "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+          "remaining": "存在性和易读性都不等于学到了真实行情语义。"
+        },
+        "architecture": {
+          "status": "pass_for_scope",
+          "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
+          "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
+        },
+        "training": {
+          "status": "not_applicable",
+          "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
+          "remaining": "新候选尚未锁定学习验证。"
+        },
+        "validation": {
+          "status": "pass_for_scope",
+          "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
+          "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
+        },
+        "data": {
+          "status": "pass_for_scope",
+          "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
+          "remaining": "未读取新行情、真实权重、开发或留出。"
+        },
+        "engineering": {
+          "status": "pass_for_scope",
+          "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
+          "remaining": "没有实现神经训练入口或完整模型存储回放。"
+        }
+      }
+    },
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "核对直接注意力和整窗写入的逐价容量，区分末根关系信号与整份向量可读的跨段关系。",
+        "remaining": "存在性和易读性都不等于学到了真实行情语义。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "保持联合投影、转置展开与独立解码。比较末层查询的两个来源，核对短窗、跨边界旁路和全窗投影。",
+        "remaining": "残差可覆盖原来已记住的价格，主动回看也会丢掉原有关系。"
+      },
+      "training": {
+        "status": "not_applicable",
+        "evidence": "只复算代数构造，未训练。原分区训练、固定维度语义读法继续暂停。",
+        "remaining": "新候选尚未锁定学习验证。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "双精度复算九个长度、511 组配平干预、四个交叉组合和三个投影，另对直接注意力构造做 FP32 碰撞复核。",
+        "remaining": "构造使用指定参数和已知方向，不可作模型评分、选型或泛化结论。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "仅人工合法四价和既有报告。各对同窗干预保持长度、首开和价格单位一致。",
+        "remaining": "未读取新行情、真实权重、开发或留出。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "复核解析式、两种影线差分算法、完整交互差及文件引用。",
+        "remaining": "没有实现神经训练入口或完整模型存储回放。"
       }
     },
     "current_work_mode": {

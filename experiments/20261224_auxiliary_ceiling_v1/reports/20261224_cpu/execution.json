@@ -1,0 +1,204 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_auxiliary_ceiling_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "固定普通时价注意力和整窗写入，核对限制辅助梯度能否同时保护逐价并提高关系读取。",
+      "remaining": "可解码内容、线性直接读取、语义复用分别记录。仍无真实模型结论。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "锁普通查询。16 根、32 宽、六层编码和六层解码、联合正交写入及转置展开，128 维 FP32，辅助只收 125 个内容数。",
+      "remaining": "未执行 512 根或 4096 维，未比较保存前的新查询候选。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "新种子 971、972 各四路，同种子共享 128 步预热。联合组与限幅组只改变合成共享梯度的单向上限。",
+      "remaining": "首段校准与原始梯度不是实际参数更新份额。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两种子同时达到限定的缓解条件。首尾报价误差和先后增益两项均未通过，971 还未通过对普通区间组的无干预误差保护。",
+      "remaining": "干预合法但有人工痕迹。合成证据不能代表真实市场，各项过线按 decision.json。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "人工游走，母窗四变体配平，测试按母窗统计。未读真实行情、开发或留出。",
+      "remaining": "没有跨品种、周期、长窗、报价精度结论。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "版本已封存并推送。逐种子核同初值、同序列、同预热。每路独立进程还原模型和 AdamW 并重算结果，合成归档逐文件核哈希。",
+      "remaining": "只保留本地人工末步复核包。未验证中途续跑或异机备份，旧资产回执保持不变。"
+    }
+  },
+  "conclusion": "单向限幅在两个新种子上挽回四价通过率，保留多数联合变化读取收益。首尾连续价格与先后迁移未过预设保护或增益线。",
+  "facts": {
+    "kind": "cpu_synthetic_no_promotion",
+    "bars_per_window": 16,
+    "state_size": 128,
+    "trained_synthetic_only": true,
+    "seeds": [
+      971,
+      972
+    ],
+    "runs": 8,
+    "steps_per_run": 2048,
+    "calibration_steps": 128,
+    "parents_per_step": 8,
+    "matched_variant_count": 4,
+    "frozen_code": "b016ce16d60384aa4a966a77ee8c1901ca0134f8",
+    "max_gradient_reconciliation_error": 2.3222100284896953e-05,
+    "separate_process_restore_count": 8,
+    "branch_decision": {
+      "keep_joint": false,
+      "keep_levels": false,
+      "keep_bounded": false,
+      "limited_finding": true
+    },
+    "results": {
+      "bounded-971": {
+        "quote": 0.9989013671875,
+        "mae": 0.034001145511865616,
+        "recall": 0.9995033740997314,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.04395899176597595,
+          "new_joint": 0.526986837387085,
+          "order": 0.9216946959495544
+        },
+        "decoded_joint": 0.0160475205630064
+      },
+      "bounded-972": {
+        "quote": 0.99835205078125,
+        "mae": 0.049263790249824524,
+        "recall": 1.0,
+        "false": 0.0002092633949359879,
+        "state": {
+          "new_mse": 0.04144876450300217,
+          "new_joint": 0.4857932925224304,
+          "order": 0.9279976189136505
+        },
+        "decoded_joint": 0.02318485639989376
+      },
+      "joint-971": {
+        "quote": 0.830322265625,
+        "mae": 0.19906586408615112,
+        "recall": 0.9391606450080872,
+        "false": 0.010393415577709675,
+        "state": {
+          "new_mse": 0.03100406378507614,
+          "new_joint": 0.46329015493392944,
+          "order": 0.9327057003974915
+        },
+        "decoded_joint": 0.12721611559391022
+      },
+      "joint-972": {
+        "quote": 0.8551025390625,
+        "mae": 0.18853506445884705,
+        "recall": 0.9724360704421997,
+        "false": 0.00537109375,
+        "state": {
+          "new_mse": 0.03201598674058914,
+          "new_joint": 0.43074822425842285,
+          "order": 0.9240134060382843
+        },
+        "decoded_joint": 0.14878322184085846
+      },
+      "levels-971": {
+        "quote": 0.998291015625,
+        "mae": 0.02299037203192711,
+        "recall": 0.9997516870498657,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.042094886302948,
+          "new_joint": 0.8315700888633728,
+          "order": 0.9148130416870117
+        },
+        "decoded_joint": 0.0011752728605642915
+      },
+      "levels-972": {
+        "quote": 0.99798583984375,
+        "mae": 0.02300078794360161,
+        "recall": 0.9995033740997314,
+        "false": 6.975446740398183e-05,
+        "state": {
+          "new_mse": 0.049632810056209564,
+          "new_joint": 0.9595333337783813,
+          "order": 0.9142343103885651
+        },
+        "decoded_joint": 0.0007706459728069603
+      },
+      "price-971": {
+        "quote": 0.9984130859375,
+        "mae": 0.023495759814977646,
+        "recall": 0.9997516870498657,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.06077951937913895,
+          "new_joint": 1.0043761730194092,
+          "order": 0.9188698530197144
+        },
+        "decoded_joint": 0.0005211498937569559
+      },
+      "price-972": {
+        "quote": 0.9981689453125,
+        "mae": 0.022001897916197777,
+        "recall": 0.9995033740997314,
+        "false": 6.975446740398183e-05,
+        "state": {
+          "new_mse": 0.060490682721138,
+          "new_joint": 1.0013030767440796,
+          "order": 0.9133652448654175
+        },
+        "decoded_joint": 0.0005663305637426674
+      }
+    }
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "evidence": [
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/release.json",
+      "sha256": "4dc786b41cf61e847a780c859f0f4700270b1e0be3acee37e867652f21be136c"
+    },
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/README.md",
+      "sha256": "21a383af676c603476c63674e9e213dddf9cb5fe67f922ac4d370d81863e0a68"
+    },
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/archive.json",
+      "sha256": "f80e02ae8347926f368fd5ae5ff75c5dceb220d68bc9fce961a3e785a0e73504"
+    },
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/decision.json",
+      "sha256": "a5a19708f2c072ba935ae6607ed6fceeb3eea34d8441d0abfd611522a23021c6"
+    },
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/results.json",
+      "sha256": "3f59591c456ca36d0babd200ef5df9388a54d6e3e3b2c949350ad10e50621c31"
+    },
+    {
+      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
+      "sha256": "b4b70f8f110d0b8cd0b4cd6e2d5224d79eca65c045a46b02711810ae487e0465"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "status": "closed_cpu_no_promotion",
+  "run_id": "20261224_cpu",
+  "experiment": "20261224_price_interaction_v1",
+  "date": "2026-12-24",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "等初始化、等输入、等更新下，能否把两处价格共同造成的变化写进同一个向量并保护细节。",
+      "remaining": "可解码内容、线性直接读取、语义复用分别记录。仍无真实模型结论。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "锁普通查询。16 根、32 宽、六层编码和六层解码、联合正交写入及转置展开，128 维 FP32，辅助只收 125 个内容数。",
+      "remaining": "未执行 512 根或 4096 维，未比较保存前的新查询候选。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子各三组，2048 步末步。联合组在另 32 批的加权辅助梯度与价格梯度范数比中位数达 14.22 和 13.01。",
+      "remaining": "首段校准与原始梯度不是实际参数更新份额。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "普通区间与加强联合均未通过完整判据，末步梯度和替换读者是诊断。",
+      "remaining": "干预合法但有人工痕迹。合成证据不能代表真实市场，各项过线按 decision.json。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "人工游走，母窗四变体配平，测试按母窗统计。未读真实行情、开发或留出。",
+      "remaining": "没有跨品种、周期、长窗、报价精度结论。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "版本已封存并推送。逐种子核同初值、同序列、同预热。每路独立进程还原模型和 AdamW 并重算结果，合成归档逐文件核哈希。",
+      "remaining": "只保留本地人工末步复核包。未验证中途续跑或异机备份，旧资产回执保持不变。"
+    }
+  },
+  "conclusion": "加强联合作用使未教区间的直接读取误差相对普通区间组约减半。逐价、先后与转折保护未同时通过，关闭两份辅助配方。",
+  "facts": {
+    "kind": "cpu_synthetic_no_promotion",
+    "bars_per_window": 16,
+    "state_size": 128,
+    "trained_synthetic_only": true,
+    "seeds": [
+      873,
+      874
+    ],
+    "runs": 6,
+    "steps_per_run": 2048,
+    "calibration_steps": 128,
+    "parents_per_step": 8,
+    "matched_variant_count": 4,
+    "frozen_code": "6e3c14220bf2b55c2bef4ddb58a12a65f5a1bc2b",
+    "max_gradient_reconciliation_error": 1.3114057188007465e-05,
+    "separate_process_restore_count": 6,
+    "branch_decision": {
+      "keep_joint": false,
+      "keep_levels": false
+    },
+    "results": {
+      "joint-873": {
+        "quote": 0.73809814453125,
+        "mae": 0.22825242578983307,
+        "recall": 0.9254643321037292,
+        "false": 0.014508928172290325,
+        "state": {
+          "new_mse": 0.031195927411317825,
+          "new_joint": 0.4718157649040222,
+          "order": 0.9527310729026794
+        },
+        "decoded_joint": 0.14657756686210632
+      },
+      "joint-874": {
+        "quote": 0.827392578125,
+        "mae": 0.19311800599098206,
+        "recall": 0.9623655676841736,
+        "false": 0.007254464086145163,
+        "state": {
+          "new_mse": 0.03324539586901665,
+          "new_joint": 0.4615402817726135,
+          "order": 0.9358797371387482
+        },
+        "decoded_joint": 0.14080576598644257
+      },
+      "levels-873": {
+        "quote": 0.997802734375,
+        "mae": 0.022623300552368164,
+        "recall": 0.9992668628692627,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.04657382890582085,
+          "new_joint": 0.945421576499939,
+          "order": 0.9332083165645599
+        },
+        "decoded_joint": 0.0007036420283839107
+      },
+      "levels-874": {
+        "quote": 0.9986572265625,
+        "mae": 0.024885691702365875,
+        "recall": 1.0,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.04745037108659744,
+          "new_joint": 0.9841849207878113,
+          "order": 0.9289815723896027
+        },
+        "decoded_joint": 0.0007357033318839967
+      },
+      "price-873": {
+        "quote": 0.99810791015625,
+        "mae": 0.0198498722165823,
+        "recall": 0.9992668628692627,
+        "false": 0.0,
+        "state": {
+          "new_mse": 0.05894459784030914,
+          "new_joint": 1.0009739398956299,
+          "order": 0.9361865818500519
+        },
+        "decoded_joint": 0.0005820480873808265
+      },
+      "price-874": {
+        "quote": 0.99871826171875,
+        "mae": 0.021442458033561707,
+        "recall": 1.0,
+        "false": 6.975446740398183e-05,
+        "state": {
+          "new_mse": 0.05940203368663788,
+          "new_joint": 1.0008418560028076,
+          "order": 0.9332083165645599
+        },
+        "decoded_joint": 0.000519054476171732
+      }
+    }
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "evidence": [
+    {
+      "path": "experiments/20261224_price_interaction_v1/release.json",
+      "sha256": "7c45f2e42c1bf5789a5fb3e8f2d329b0927201f4316ac014f0f7811fdd840738"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/README.md",
+      "sha256": "44bfec30195d8a08a08516f02bb7915efd08ca74362776c5f5fd3160019bd9d2"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/archive.json",
+      "sha256": "daa86516e968c4174538d271e4e64480717535022d027f7d0a3bf187c9d8bf00"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/controls.json",
+      "sha256": "2b39af8aa8222ae8babe295e5348a84ad81c2ad6d1238176120f6984f531bbde"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/decision.json",
+      "sha256": "9ff0f4914aedd743ebb95ad02b63bdf7b2db079032992b73cf685b2bc598e17a"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/endpoint.json",
+      "sha256": "5dab5203b266de253e64536107d22384ba644633afe2cb7f5eb33715a12ed4e8"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/results.json",
+      "sha256": "e4e079b7b8608c7c4d23a43f94298698ee1a352f454c5f86f807e465eeff584b"
+    },
+    {
+      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
+      "sha256": "22ec7c02b00c3b8cfab1a6b9547611e782fe93ba1650a4b9a1345b023039bbbc"
+    }
+  ]
+}
