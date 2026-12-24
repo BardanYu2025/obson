@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "人工 512 根收盘向量在校准读法下保住了价格。额外从共同变化学习，两种子在常规形状 128 组四问中全对 127、0 组，改变位置和波形后只剩 3、0 组。相同向量解码再计算时间矩可过 95 组。关闭这份绝对位置池化和二阶联合训练配方。保留分别读取第一次印象与实际证据的条件、指定价格读法保护、简单算术对照。没有达到稳定关系复用，不追加训练，不上 GPU。",
-    "choices_and_limits": "每次收盘一份向量。区分通常的价格关系与这次真实发生的情况。保护读价，另核同价和转折。人工试验不作真实能力晋升。",
+    "current_commitment": "同一份 4096 维向量的人工逐价读取受保护。普通、移到前半、改为三角形三个面板各有 128 组四问。按关注顺序读取，种子 873 全部为零组，874 分别为 128、127、86 组。保留按注意力先后汇总和分开读取方向、关系的候选。关闭本次人工波形和配对总相关目标。未通过双种子换形判据，不上 GPU。",
+    "choices_and_limits": "每次收盘一份向量。区分价格、方向与共同关系。保留同价和转折。两种子不能互补，人工试验不作真实能力晋升。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261224_expectation_observation_v1",
+  "current_iteration": "20261224_ordered_attention_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "人工架构验证。在一份完整收盘向量中分别读取第一次印象和实际关系，保护已校准价格。",
+  "current_iteration_scope": "人工架构验证。按内容排列注意力，保护价格，分开定位方向和关系读法。",
   "current_work_mode": {
     "mode": "closed_cpu_no_promotion",
     "training_code": null,
@@ -884,7 +884,7 @@
     "total_updates": 35322
   },
   "next_after_active": {
-    "action": "关闭这份绝对位置池化和二阶联合训练配方。保留分别读取第一次印象与实际证据的条件、指定价格读法保护、简单算术对照。没有达到稳定关系复用，不追加训练，不上 GPU。",
+    "action": "保留按注意力先后汇总和分开读取方向、关系的候选。关闭本次人工波形和配对总相关目标。未通过双种子换形判据，不上 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -995,7 +995,7 @@
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "无人工四段地址时，能否在已有相对时价与路径注意力内分开单段方向与跨段关系，保护实际价格、意外响应和严格非转折，并超过直接计算",
+    "research_question_if_reopened": "控制品种、周期、尺度和波动，不泄漏接缝时，真实历史中是否存在可复用的顺序信息。先做仅限训练区的价格算术",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1024,7 +1024,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/review.md"
+    "review_companion": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1034,12 +1034,12 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261224_expectation_observation_v1",
+    "current_experiment": "experiments/20261224_ordered_attention_v1",
     "status": "closed_cpu_no_promotion",
-    "prior_experiment": "experiments/20261224_joint_price_information_v1",
+    "prior_experiment": "experiments/20261224_expectation_observation_v1",
     "prior_review": {
-      "path": "experiments/20261224_joint_price_information_v1/reports/20261224_cpu/review.md",
-      "sha256": "1759c6c12dfffff515bece6831e2757dcdd3c81d582403de855857946ce6a826"
+      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/review.md",
+      "sha256": "bfb717e35f3f42baf68570ac770ca749e7aa97e7274b84111e8d16a3352ee181"
     },
     "supplementary_report": {
       "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
@@ -1400,6 +1400,14 @@
     "expectation_figure": {
       "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/evidence.html",
       "sha256": "b81fa97a5685d357dbada85061371bb22463b3c6272a43ef51162039ac2505db"
+    },
+    "ordered_attention_review": {
+      "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/review.md",
+      "sha256": "9e8861915a1c08f75aaf4ca4717389538f4497d9fc25644310d3f140232e7d80"
+    },
+    "ordered_figure": {
+      "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/evidence.html",
+      "sha256": "a201a79671dcfe312af16c8c2f8849f38e6511b37b62fef2baf0adae8fdebc54"
     }
   },
   "document_policy": {
@@ -2528,121 +2536,99 @@
   },
   "current_plan": {
     "status": "closed_cpu_no_promotion",
-    "roadmap_anchor": "expectation-observation",
+    "roadmap_anchor": "ordered-attention",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "关闭这份绝对位置池化和二阶联合训练配方。保留分别读取第一次印象与实际证据的条件、指定价格读法保护、简单算术对照。没有达到稳定关系复用，不追加训练，不上 GPU。",
-    "implementation": "experiments/20261224_expectation_observation_v1",
-    "execution": "cpu_synthetic_paired_two_views",
+    "decision": "保留按注意力先后汇总和分开读取方向、关系的候选。关闭本次人工波形和配对总相关目标。未通过双种子换形判据，不上 GPU。",
+    "implementation": "experiments/20261224_ordered_attention_v1",
+    "execution": "cpu_synthetic_ordered_attention",
     "operator": null,
-    "conclusion": "人工 512 根收盘向量在校准读法下保住了价格。额外从共同变化学习，两种子在常规形状 128 组四问中全对 127、0 组，改变位置和波形后只剩 3、0 组。相同向量解码再计算时间矩可过 95 组。",
+    "conclusion": "同一份 4096 维向量的人工逐价读取受保护。普通、移到前半、改为三角形三个面板各有 128 组四问。按关注顺序读取，种子 873 全部为零组，874 分别为 128、127、86 组。",
     "verified_facts": {
       "release": {
-        "path": "experiments/20261224_expectation_observation_v1/release.json",
-        "sha256": "a1d981acd34f840ee4769ad1e68ccae7a05e7cfea1bf9db04e727208fb8f1e37"
+        "path": "experiments/20261224_ordered_attention_v1/release.json",
+        "sha256": "c66562d39d67c79275c469ed6d834acc00eba5ada64f51aab2bad29229c3d3fa"
       },
-      "commit": "b88948860bb17d666f976a931581f46fc1577452",
+      "commit": "9b118707eec8c965e98e34bc479bc84d7bc74511",
       "crosscheck": {
-        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/crosscheck.json",
-        "sha256": "98da9c389790fd1baa9cc7cf5512a4893a3f030536c175d1c813635e5cae0f90"
+        "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/crosscheck.json",
+        "sha256": "fc764c89e089ee273414f5fa20e0bf06f572c2b2a01bec1baff912d79802fad0"
       },
-      "decomposition": {
-        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/decomposition.json",
-        "sha256": "5136454fd1ee79b1e3a13fae84634fe80b6ba17e05d4ed20e8db5d3ced6466a0"
+      "attribution": {
+        "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/attribution.json",
+        "sha256": "c5e56fa7a42a9572ccb806bf58a907ef5ed3d7fe907351608c014b3e953ba643"
       },
       "replays": [
         {
-          "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/replay-873.json",
-          "sha256": "d01c6d16babee4555f62749cbb0ef511f6aa321bf922e00df378ed718ec158bc"
+          "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/replay-873.json",
+          "sha256": "98e90d0ecf66216bb91256603e595829856916719b1ea3af5e81bbb858b7a547"
         },
         {
-          "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/replay-874.json",
-          "sha256": "1501b2b86f7b5ebfe7d76ed61c442469584169b93202750d3f37405cf8105a83"
+          "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/replay-874.json",
+          "sha256": "c41dfead8d71c9eb06159b8e2042a4be233fcffd9b44980922e46638ee8d65c6"
         }
       ],
       "archive": {
-        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/local_archive.json",
-        "sha256": "a813ffd46363a3aeb56971126b56b597307f938dd08661c3c180fb8e874fcf11"
+        "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/local_archive.json",
+        "sha256": "b93d0649406408ddaac973132226f911194b0842bd07a4200fa79afee9d2317e"
       },
       "synthetic_updates": 4096,
       "real_updates": 0,
       "results": {
         "873": {
-          "checks": {
-            "price_protected": true,
-            "panels": {
-              "check": {
-                "recovered": true,
-                "learned": true,
-                "above_simple": false
-              },
-              "shift": {
-                "recovered": false,
-                "learned": false,
-                "above_simple": false
-              }
-            }
+          "price": true,
+          "all_correct": {
+            "check": 0,
+            "move": 0,
+            "shape": 0
           },
-          "exposure": "ffa1c9ed491c056ba804e3f68b3ddefb817865708992538713a2686d7e9bc9e9",
-          "null_residual_double": 3.885780586188048e-16,
-          "max_roundoff_bound": 4.0396085807700764e-08,
-          "null_residual": 1.7221832959712913e-08
+          "ordinary_attention": 0.04128591902554035,
+          "shared_product": 2
         },
         "874": {
-          "checks": {
-            "price_protected": true,
-            "panels": {
-              "check": {
-                "recovered": false,
-                "learned": false,
-                "above_simple": false
-              },
-              "shift": {
-                "recovered": false,
-                "learned": false,
-                "above_simple": false
-              }
-            }
+          "price": true,
+          "all_correct": {
+            "check": 128,
+            "move": 127,
+            "shape": 86
           },
-          "exposure": "ffa1c9ed491c056ba804e3f68b3ddefb817865708992538713a2686d7e9bc9e9",
-          "null_residual_double": 1.8735013540549517e-16,
-          "max_roundoff_bound": 3.574660146051616e-08,
-          "null_residual": 1.252866976830802e-08
+          "ordinary_attention": 0.7725485431728885,
+          "shared_product": 94
         }
       }
     },
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "区分预期、实际跨段关系和逐价记忆",
-        "remaining": "没有真实市场效果结论"
+        "evidence": "不告诉段落边界，检查方向与相对顺序是否能共同保存，定位注意力与组合读法",
+        "remaining": "人工配对事先决定了共同因素，不能认定市场语义涌现"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "每窗 4096 个 FP32，两次观察共用参数，改写末行两个方向。指定读价与第一次印象通过保护",
-        "remaining": "价格主干冻结，关系模块独立看收盘；原深解码及其他用途无保护"
+        "evidence": "原人工主干冻结，写入只接收校准收盘。按关注先后计算八个有符号的期望，二次组合另占一数，仍存 4096 个 FP32",
+        "remaining": "给出相差 256 个价格而八个数相同的精确反例。仅保护指定读价，未归功于原旋转和路径模块"
       },
       "training": {
         "status": "pass_for_scope",
-        "evidence": "两种子各两组 1024 步。初始化逐对一致，曝光哈希一致，仅联合项回传不同。另用独立读者校准",
-        "remaining": "小批统计、预划分段、隐含相关性均有人为构造。不能替代全网或真实训练"
+        "evidence": "两个种子各四组 512 步。同一配对内两种注意力的输入相同。干扰组额外共享幅度和宽度。确认初值与曝光摘要、末步恢复",
+        "remaining": "目标允许学习共享干扰，不能直接移植。优化失败的具体轨迹未定位"
       },
       "validation": {
         "status": "closed_for_recipe",
-        "evidence": "第二种子常规形状两段都先低后高时 128 题全部失败。变形后两种子都未过。简单时间矩更好",
-        "remaining": "波形、位置和宽度同时变化，无单因果结论。严格非转折误报仍在 26% 左右"
+        "evidence": "两个种子的价格保护通过。874 干扰配对普通题从八个数分别读方向再比较有 94 组全对，直接用组合分数为零。873 注意力仅 4.13% 在实际波动区。",
+        "remaining": "原扫描模板存在嵌套，撤销 above_scan 优势解释，保留布尔原值。事后利用生成宽度的算术复核全对，不回填主判"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "纯人工，训练、价格校准、读者校准、逐价、四种变化和跳变独立组。按底稿配对",
-        "remaining": "无真实网络、无真实价格或最终留出"
+        "evidence": "纯人工。三面板配对底稿，四方向、镜像、平价、跳变与同价误报单列，事后新人工底稿另算",
+        "remaining": "严格非转折误报约 26%。未使用真实分区或真实权重"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "七项测试，两份人工快照清洁进程恢复，核对四格、矩阵精度、交互图、父包及本地归档",
-        "remaining": "本地合成资产，无离机回执。此前实际权重状态不变"
+        "evidence": "八项测试、冻结目录检查、双种子新进程恢复与复算，交互数据 24 种组合检查，完整人工包逐文件验算",
+        "remaining": "图按模拟 DOM 检查。只有本地人工资产，此前离机回执不变"
       }
     }
   },
