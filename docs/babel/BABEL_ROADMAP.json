@@ -58,8 +58,8 @@
         100
       ]
     },
-    "current_commitment": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。用户先在原 AutoDL 机器做只读断点回放和预检。仅在复现、归因、修正同批及四路预检全部通过并核对成本后，单独启动四路新训练。保留原版。",
-    "choices_and_limits": "原版 873 A 在打印第 704 步之后中断，尚无胜负。人工分数已复现路径前向有限、梯度非有限的缺陷。独立修正版本已发布，实际故障归因待原机器回放。",
+    "current_commitment": "写入初值对照的故障归因与开训资格。沿用 F01、F02、F03、F05、F11 原协议。用户可在原环境单独启动四路，保守估计 48.80 小时，无硬截止。收到的日志止于预检，尚无正式训练结果。",
+    "choices_and_limits": "原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。",
     "research_and_delivery": {
       "ids": [
         "N07",
@@ -68,11 +68,11 @@
       ],
       "scope": "事前明确机制、对照和停止条件，同一行情核对证据，独立保存实验与资产。区分工程可运行、能力验收与完整资产恢复。",
       "architecture": "讲清张量传递的信息、数学假设和可验证的收益。",
-      "current": "原版 873 A 在打印第 704 步之后中断，尚无胜负。人工分数已复现路径前向有限、梯度非有限的缺陷。独立修正版本已发布，实际故障归因待原机器回放。"
+      "current": "原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。"
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261225_write_start_stability_delivery",
+  "current_iteration": "20261225_write_start_cuda_preflight_74e0a312",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。",
+  "current_iteration_scope": "写入初值对照的故障归因与开训资格。沿用 F01、F02、F03、F05、F11 原协议。",
   "current_work_mode": {
-    "mode": "released_pending_cuda_preflight",
+    "mode": "cuda_preflight_passed_user_launch_ready",
     "training_code": "experiments/20261225_write_start_gpu_v2",
     "formal_training_code": true,
     "remote_operation": false,
@@ -861,17 +861,17 @@
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
     "artificial_only": false,
-    "market_arithmetic_only": true,
-    "all_neural_inputs_synthetic": true
+    "market_arithmetic_only": false,
+    "all_neural_inputs_synthetic": false
   },
-  "active_phase": "released_pending_cuda_preflight",
+  "active_phase": "cuda_preflight_passed_user_launch_ready",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "用户先在原 AutoDL 机器做只读断点回放和预检。仅在复现、归因、修正同批及四路预检全部通过并核对成本后，单独启动四路新训练。保留原版。",
+    "action": "用户可在原环境单独启动四路，保守估计 48.80 小时，无硬截止。收到的日志止于预检，尚无正式训练结果。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1011,7 +1011,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md"
+    "review_companion": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1022,7 +1022,7 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261225_write_start_gpu_v2",
-    "status": "released_pending_cuda_preflight",
+    "status": "cuda_preflight_passed_user_launch_ready",
     "prior_experiment": "experiments/20261224_write_start_gpu_v1",
     "prior_review": {
       "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
@@ -1501,6 +1501,10 @@
     "write_start_stability_delivery": {
       "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/delivery.json",
       "sha256": "85ee5600b38642756d18d1adfc9d6c241b30ee807e97113075db067688569e00"
+    },
+    "write_start_cuda_preflight": {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md",
+      "sha256": "3ce495ca3a7198793b9655a9615916be6b1f74d77f0b287b0c385e59e46c9503"
     }
   },
   "document_policy": {
@@ -1544,7 +1548,7 @@
         }
       ]
     },
-    "current_body": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。原版 873 A 在打印第 704 步之后中断，尚无胜负。人工分数已复现路径前向有限、梯度非有限的缺陷。独立修正版本已发布，实际故障归因待原机器回放。",
+    "current_body": "写入初值对照的故障归因与开训资格。沿用 F01、F02、F03、F05、F11 原协议。原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。",
     "architecture_figure": {
       "type": "architecture_diagram_in_note",
       "path": "docs/babel/KLINE_RETURN_QUERY.md",
@@ -2649,38 +2653,37 @@
     {
       "stage": 156,
       "deliverable": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。",
-      "status": "released_pending_cuda_preflight",
+      "status": "cuda_preflight_passed_user_launch_ready",
       "review": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md",
-      "implementation": "experiments/20261225_write_start_gpu_v2"
+      "implementation": "experiments/20261225_write_start_gpu_v2",
+      "preflight_review": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md"
     }
   ],
   "execution_gates": {
     "implementation": true,
     "preflight": true,
-    "launch": false,
+    "launch": true,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "exact_predecessor_replay_path_attribution_and_same_step_fix",
-      "verified_cuda_plan_and_receipt",
-      "operator_review_of_estimate",
+      "same_environment_and_verified_plan",
       "user_AutoDL_CUDA_only"
     ]
   },
   "current_plan": {
-    "status": "released_pending_cuda_preflight",
+    "status": "cuda_preflight_passed_user_launch_ready",
     "roadmap_anchor": "write-start-stability",
     "formal_implementation": true,
     "preflight_allowed": true,
-    "launch_allowed_now": false,
+    "launch_allowed_now": true,
     "no_automatic_followup": true,
-    "decision": "用户先在原 AutoDL 机器做只读断点回放和预检。仅在复现、归因、修正同批及四路预检全部通过并核对成本后，单独启动四路新训练。保留原版。",
+    "decision": "用户可在原环境单独启动四路，保守估计 48.80 小时，无硬截止。收到的日志止于预检，尚无正式训练结果。",
     "implementation": [
       "experiments/20261225_write_start_gpu_v2"
     ],
-    "execution": "released_pending_cuda_preflight",
+    "execution": "cuda_preflight_passed_user_launch_ready",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "原版 873 A 在打印第 704 步之后中断，尚无胜负。人工分数已复现路径前向有限、梯度非有限的缺陷。独立修正版本已发布，实际故障归因待原机器回放。",
+    "conclusion": "原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。",
     "verified_facts": {
       "predecessor": {
         "id": "20261224_write_start_gpu_v1",
@@ -2688,7 +2691,7 @@
           "path": "experiments/20261224_write_start_gpu_v1/release.json",
           "sha256": "0d623e542895f1bdbd6d12ac96a8fe4957677feb819c2b6ae95d454bab5b5053"
         },
-        "source": "user preflight and traceback",
+        "source": "AutoDL preflight transcript and published incident checks",
         "preflight": true,
         "seed": 873,
         "arm": "A",
@@ -2700,8 +2703,8 @@
         ],
         "failure": "nonfinite gradient norm before optimizer step",
         "previous_checkpoint_expected": 512,
-        "verified_checkpoint": false,
-        "actual_cause_confirmed": false,
+        "verified_checkpoint": true,
+        "actual_cause_confirmed": true,
         "normalized_input_check": {
           "windows": 10048,
           "bars": 503380,
@@ -2709,7 +2712,9 @@
           "max_abs": 65.56928,
           "finite": true
         },
-        "status": "interrupted_no_comparison"
+        "status": "interrupted_no_comparison",
+        "failed_step": 727,
+        "cause": "reader.0 forward-direction path backward arithmetic"
       },
       "release_commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
       "arms": [
@@ -2806,74 +2811,207 @@
       "local_cpu_synthetic_tests": 19,
       "unpacked_tests": 19,
       "guard_experiments": 212,
-      "cuda_preflight": false,
-      "market_neural_execution": false,
+      "cuda_preflight": true,
+      "market_neural_execution": true,
       "promotion": false,
-      "holdout": false
+      "holdout": false,
+      "formal_started_in_log": false,
+      "development_scores": false,
+      "receipt_sha256": "74e0a31243127c191dbbbee989c77c0aca8fb86f0d70894043d8cd99d7507ba7",
+      "preflight": {
+        "source": "user_provided_terminal_transcript",
+        "reference_steps": [
+          544,
+          576,
+          608,
+          640,
+          672,
+          704
+        ],
+        "same_input_old": {
+          "calls": 744,
+          "local_failures": 2,
+          "largest_gap": 85.87734985351562,
+          "path_evidence": [
+            {
+              "layer": "reader.0",
+              "micro": 8,
+              "direction": "forward",
+              "width": 8,
+              "input_finite": true,
+              "output_finite": true,
+              "max_shift_gap": 85.87734985351562,
+              "batch_head_query": [
+                35,
+                1,
+                1
+              ],
+              "upstream_finite": true,
+              "input_gradient_finite": false
+            },
+            {
+              "layer": "reader.0",
+              "micro": 14,
+              "direction": "forward",
+              "width": 8,
+              "input_finite": true,
+              "output_finite": true,
+              "max_shift_gap": 85.59056091308594,
+              "batch_head_query": [
+                26,
+                1,
+                2
+              ],
+              "upstream_finite": true,
+              "input_gradient_finite": false
+            }
+          ],
+          "bad_parameter_count": 101,
+          "first_bad": [
+            "end",
+            "offset",
+            "start.0.weight",
+            "start.0.bias",
+            "start.1.fn.0.weight",
+            "start.1.fn.1.weight",
+            "start.1.fn.1.bias",
+            "start.1.fn.3.weight",
+            "start.1.fn.3.bias",
+            "encoder.0.freq",
+            "encoder.0.gamma",
+            "encoder.0.neighbor"
+          ],
+          "loss": [
+            0.2368239164352417,
+            0.1304677575826645
+          ],
+          "finite_component_norm": 2.402719406416366,
+          "address": "f2cd69d9357a5985014adfb750b453a1e627322ba63e9849a3aab190e28ea8a4",
+          "windows": 1869,
+          "bars": 13116
+        },
+        "same_input_corrected": {
+          "calls": 744,
+          "local_failures": 0,
+          "largest_gap": 85.87734985351562,
+          "path_evidence": [],
+          "bad_parameter_count": 0,
+          "first_bad": [],
+          "loss": [
+            0.2368239015340805,
+            0.1304677575826645
+          ],
+          "finite_component_norm": 3.8459316283010443,
+          "address": "f2cd69d9357a5985014adfb750b453a1e627322ba63e9849a3aab190e28ea8a4",
+          "windows": 1869,
+          "bars": 13116
+        },
+        "disposable_through": 768,
+        "pilots": {
+          "873-A": {
+            "gradient_error": [
+              4.2677112332967226e-07,
+              3.521997200550686e-07
+            ],
+            "p90_seconds": 0.908,
+            "peak_gib": 48.14
+          },
+          "873-B": {
+            "gradient_error": [
+              3.047506709208392e-07,
+              1.736421779696684e-07
+            ],
+            "p90_seconds": 0.906,
+            "peak_gib": 48.14
+          },
+          "874-A": {
+            "gradient_error": [
+              4.2489804741308035e-07,
+              3.2346892453460896e-07
+            ],
+            "p90_seconds": 0.904,
+            "peak_gib": 48.14
+          },
+          "874-B": {
+            "gradient_error": [
+              3.1381324561152724e-07,
+              1.7339608859856526e-07
+            ],
+            "p90_seconds": 0.906,
+            "peak_gib": 48.14
+          }
+        },
+        "disk_gib_after_inputs": 33.97,
+        "common_micro_tokens": 16384,
+        "updates_hours": 22.76,
+        "scoring_hours": 14.48,
+        "guarded_hours": 48.8,
+        "cutoff": false
+      }
     },
     "review": {
       "purpose": {
-        "status": "pass_for_scope",
-        "evidence": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。",
-        "remaining": "中断不能替代开发结论。"
+        "status": "pass_for_preflight",
+        "evidence": "原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。",
+        "remaining": "待正式比较两种初值。"
       },
       "architecture": {
-        "status": "pass_for_scope",
-        "evidence": "整窗 4096 维状态、六级投影、双向路径定义均保留。稳定分段使有效分母在实数下不低于 exp(−32)。",
-        "remaining": "极端分数的安全性不保证所有算子稳定。"
+        "status": "pass_for_preflight",
+        "evidence": "第 8、14 个微批均在 reader.0 正序路径内产生异常梯度。输入、输出、上游梯度有限。",
+        "remaining": "宽度 8 是分桶宽度。分数跨度为何形成尚未单独验证。"
       },
       "training": {
-        "status": "pass_for_scope",
-        "evidence": "两种子各八轮，四路从初值开始。与原版训练更新和配置文件一致。",
-        "remaining": "回放参数不得用于正式起点。额外计算的真实开销待 GPU 估算。"
+        "status": "pass_for_preflight",
+        "evidence": "从 512 步只读回放，六个打印点与原日志相符，临时副本通过 768 步。",
+        "remaining": "正式四路均从各自初值训练，不接续旧权重。"
       },
       "validation": {
-        "status": "pass_for_scope",
-        "evidence": "维持 14,110 主窗、648 固定窗、6,005 先后题及原判据。回放另有六条进度参照。",
-        "remaining": "真实 CUDA 重现和开发结果均未知。"
+        "status": "pass_for_preflight",
+        "evidence": "同地址同权重，异常参数张量数从 101 到 0，四路均通过干净进程恢复。",
+        "remaining": "正式末步才评价格、影线、转折和先后。"
       },
       "data": {
-        "status": "pass_for_scope",
-        "evidence": "原计划的 705 至 736 步共 10,048 窗，503,380 根次。归一化后全部有限。复核训练地址与边界。",
-        "remaining": "本地未运行真实权重。"
+        "status": "pass_for_preflight",
+        "evidence": "16 份顺序与三个面板已校验。故障批含 1869 窗、13116 根次。",
+        "remaining": "未解封最终留出。"
       },
       "engineering": {
-        "status": "pass_for_scope",
-        "evidence": "源码及独立解包分别通过 19 项合成测试，212 个实验的静态守卫通过。旧故障与修正两次诊断使用同一批次和参数。",
-        "remaining": "原目录只读，预期第 512 步断点须在 AutoDL 核验。"
+        "status": "pass_for_preflight",
+        "evidence": "终端代码摘要与发布提交一致。预检峰值 48.14 GiB，磁盘余量 33.97 GiB。",
+        "remaining": "依据用户终端记录，未直接读取服务器文件。运行入口还会复核计划及故障回执。"
       }
     }
   },
   "review": {
     "purpose": {
-      "status": "pass_for_scope",
-      "evidence": "F01、F02、F03、F05、F11。写入矩阵初始化对照中断，先定位非有限梯度，修正数值计算后仍按原协议比较。",
-      "remaining": "中断不能替代开发结论。"
+      "status": "pass_for_preflight",
+      "evidence": "原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。",
+      "remaining": "待正式比较两种初值。"
     },
     "architecture": {
-      "status": "pass_for_scope",
-      "evidence": "整窗 4096 维状态、六级投影、双向路径定义均保留。稳定分段使有效分母在实数下不低于 exp(−32)。",
-      "remaining": "极端分数的安全性不保证所有算子稳定。"
+      "status": "pass_for_preflight",
+      "evidence": "第 8、14 个微批均在 reader.0 正序路径内产生异常梯度。输入、输出、上游梯度有限。",
+      "remaining": "宽度 8 是分桶宽度。分数跨度为何形成尚未单独验证。"
     },
     "training": {
-      "status": "pass_for_scope",
-      "evidence": "两种子各八轮，四路从初值开始。与原版训练更新和配置文件一致。",
-      "remaining": "回放参数不得用于正式起点。额外计算的真实开销待 GPU 估算。"
+      "status": "pass_for_preflight",
+      "evidence": "从 512 步只读回放，六个打印点与原日志相符，临时副本通过 768 步。",
+      "remaining": "正式四路均从各自初值训练，不接续旧权重。"
     },
     "validation": {
-      "status": "pass_for_scope",
-      "evidence": "维持 14,110 主窗、648 固定窗、6,005 先后题及原判据。回放另有六条进度参照。",
-      "remaining": "真实 CUDA 重现和开发结果均未知。"
+      "status": "pass_for_preflight",
+      "evidence": "同地址同权重，异常参数张量数从 101 到 0，四路均通过干净进程恢复。",
+      "remaining": "正式末步才评价格、影线、转折和先后。"
     },
     "data": {
-      "status": "pass_for_scope",
-      "evidence": "原计划的 705 至 736 步共 10,048 窗，503,380 根次。归一化后全部有限。复核训练地址与边界。",
-      "remaining": "本地未运行真实权重。"
+      "status": "pass_for_preflight",
+      "evidence": "16 份顺序与三个面板已校验。故障批含 1869 窗、13116 根次。",
+      "remaining": "未解封最终留出。"
     },
     "engineering": {
-      "status": "pass_for_scope",
-      "evidence": "源码及独立解包分别通过 19 项合成测试，212 个实验的静态守卫通过。旧故障与修正两次诊断使用同一批次和参数。",
-      "remaining": "原目录只读，预期第 512 步断点须在 AutoDL 核验。"
+      "status": "pass_for_preflight",
+      "evidence": "终端代码摘要与发布提交一致。预检峰值 48.14 GiB，磁盘余量 33.97 GiB。",
+      "remaining": "依据用户终端记录，未直接读取服务器文件。运行入口还会复核计划及故障回执。"
     }
   },
   "design_rationale": {

@@ -22,13 +22,13 @@
 
 <a name="write-start-stability"></a>
 
-## 当前工作｜定位写入初值对照的非有限梯度
+## 当前工作｜写入初值对照已通过故障回放和四路预检
 
-[修正原理](../../experiments/20261225_write_start_gpu_v2/DECISION.md) · [故障复核](../../experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md) · [AutoDL 操作](../../experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/autodl.md)
+[修正原理](../../experiments/20261225_write_start_gpu_v2/DECISION.md) · [故障初查](../../experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md) · [CUDA 回放复核](../../experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md) · [AutoDL 操作](../../experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/autodl.md)
 
-**旧版预检通过，正式训练在 873 A 第一轮中断。** 第 704 步有完整输出，下一次应打印第 736 步。区间内复算的 503,380 根次输入都有限。人工反例证明路径注意力可能在前向值正常时产生非有限梯度。实际失败步和原因仍待原机器回放。
+**原版 873 A 第 727 步的非有限梯度已定位到解码器第一层路径注意力反向计算。修正版本同批通过，临时回放至第 768 步，四路预检通过。** 第 512 步断点只用于回放。同权重同批次下，含异常梯度的参数张量从 101 个降到 0 个。
 
-独立版本按合法区间稳定计算同一条路径公式。读取原第 512 步断点，只在临时副本复现故障、同权重同批对照、继续检查至第 768 步。无法归因即停止。新预检通过后另行启动，四路均从各自初值开始，保留下列数据、预算和判据。
+用户可在原环境单独启动四路，保守估计 48.80 小时，无硬截止。收到的日志止于预检，尚无正式训练结果。 两个种子各自比较随机与样本初始化，全部从各自初值开始。逐价、单根响应、转折和先后题沿用原判据。
 
 <a name="write-start-gpu"></a>
 
