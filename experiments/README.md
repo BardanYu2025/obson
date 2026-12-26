@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-27　[三路末步冻结诊断](./20261227_frozen_price_diagnosis_v1/README.md)。只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。
+
 2026-12-26　[保留架构的尺度与历史自监督研究](./20261226_scale_history_v2/reports/20261226_cpu/review.md) · [数学推导](../docs/babel/KLINE_SCALE_HISTORY.md) · [初版本地测试纠错](./20261226_scale_history_v1/reports/20261226_expected_sign/review.md)。本地缩小版人工双种子和真实训练区算术完成。按累计波动回看没有换题收益，本配方关闭。没有新 GPU 入口。
 
 2026-12-26　[同形 K 线与同期成交](./20261226_context_activity_v1/reports/20261226_local/review.md) · [当前价与历史区间](./20261226_price_revisit_v1/reports/20261226_local/review.md) · [同一份状态的价格保护与关系写入](../docs/babel/KLINE_PRICE_CONTEXT.md)。独立封存的训练区算术与人工反例。成交远端未过，价格题通过出题检查。原四路保持，未新增训练入口。

@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261226_write_start_retrain_archive",
+  "current_iteration": "20261227_frozen_price_diagnosis_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,27 +851,27 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "三路末评已归档。保留高精度逐价与影线响应证据，转折误报未过，直接读取先后关系无增益。874-B 中断，未完成原四路，不更改判据。",
+  "current_iteration_scope": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
   "current_work_mode": {
-    "mode": "archived_three_final_one_interrupted_original_weights_not_backed_up",
-    "training_code": "experiments/20261225_write_start_gpu_v2",
-    "formal_training_code": true,
+    "mode": "released_pending_server_verification",
+    "training_code": "experiments/20261227_frozen_price_diagnosis_v1",
+    "formal_training_code": false,
+    "probe_fit_only": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "artificial_only": false,
-    "market_arithmetic_only": false,
-    "all_neural_inputs_synthetic": false
+    "market_arithmetic_only": true,
+    "all_neural_inputs_synthetic": true
   },
-  "active_phase": "archived_three_final_one_interrupted_original_weights_not_backed_up",
+  "active_phase": "released_pending_server_verification",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
+    "action": "由用户在原 AutoDL 先无卡核对三包，再上卡预检、核对估时并单独执行冻结诊断。只回传小复核包和对应回执。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1054,510 +1054,16 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261225_write_start_gpu_v2",
-    "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
-    "prior_experiment": "experiments/20261224_write_start_gpu_v1",
+    "current_experiment": "experiments/20261227_frozen_price_diagnosis_v1",
+    "status": "released_pending_server_verification",
+    "prior_experiment": "experiments/20261225_write_start_gpu_v2",
     "prior_review": {
-      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
-      "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
-    },
-    "supplementary_report": {
-      "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
-      "sha256": "055af6d663bbeda5208ef3da21c5c4173eb6a889d59fe837f1b3cdeccae29aa6"
-    },
-    "arithmetic": {
-      "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/arithmetic.json",
-      "sha256": "ee4386ddfe8c192a356dfc994a11922e3f7f59198b6b54785397bc3d5458cc55"
-    },
-    "prefix_review": {
-      "path": "experiments/20261222_prefix_transformer_v1/reports/20261222_cpu/review.md",
-      "sha256": "023e916eaba1a86c5ef279b287fa79c09ebbe498d65aa5e8b3533397a78a3ff5"
-    },
-    "localization": {
-      "path": "experiments/20261222_prefix_precision_v1/reports/20261222_cpu/review.md",
-      "sha256": "d95cb8845bdc5f034156d415c4be65707358eb2c97183ebbcc0dfe6620269470"
-    },
-    "order_review": {
-      "path": "experiments/20261222_order_geometry_v1/reports/20261222_cpu/review.md",
-      "sha256": "cacbf0f14268e7a5c835b1fa33e01d414df46ad48ae9cda9e22fea32a6fe59ca"
-    },
-    "progressive_review": {
-      "path": "experiments/20261222_progressive_recall_v1/reports/20261222_cpu/review.md",
-      "sha256": "f559fb8bd0b6c73aa9a58a9e65b63cbe6a61c46eac4e7e386d3e0af6d437f4d8"
-    },
-    "path_memory_review": {
-      "path": "experiments/20261222_path_memory_v1/reports/20261222_cpu/review.md",
-      "sha256": "18fcce8a61d980cb2f4fed14cc86ad4499b4763d4f1bf0e63ef9aa9a5b5fbb82"
-    },
-    "path_witness": {
-      "path": "experiments/20261222_path_witness_v1/reports/20261222_cpu/witness.json",
-      "sha256": "8a46c3d63dbe89ce24c2df176d4122368ee3e32027de8a93f182783c46df6e80"
-    },
-    "length_readback_review": {
-      "path": "experiments/20261222_length_and_readback_v1/reports/20261222_cpu/review.md",
-      "sha256": "6d61df4edbd2b70c2865dbb8943b6569edc4b69c52b48580bb785332e7900c51"
-    },
-    "observed_review": {
-      "path": "experiments/20261222_observed_recall_v1/reports/20261222_cpu/review.md",
-      "sha256": "d3224f5ba452238bb6a5ab985794c3db85a8e92e36164ab28a0605c34aead302"
-    },
-    "rounding_figure": {
-      "path": "experiments/20261222_turn_rounding_v1/reports/20261222_cpu/turn.png",
-      "sha256": "c799f174f217c4dc0641ef50b3202c0615c6e63e85c9806a1c800f15bd1d778a"
-    },
-    "address_review": {
-      "path": "experiments/20261222_history_address_v1/reports/20261222_cpu/review.md",
-      "sha256": "52b9b29f80552918e0fc9792689139115ad06fff4fcd4f268669de019fca678d"
-    },
-    "address_figure": {
-      "path": "experiments/20261222_history_address_v1/reports/20261222_cpu/example.png",
-      "sha256": "114923b83a0e6e232956891aa9a4ab41d203ee864a5afdb3dfa0f1aabf40526d"
-    },
-    "affine_path_review": {
-      "path": "experiments/20261222_affine_path_v1/reports/20261222_cpu/review.md",
-      "sha256": "35d46cb9806bd7883368719bdde1cc76b238a088f3097e143863aca4ba550267"
-    },
-    "affine_path_figure": {
-      "path": "experiments/20261222_affine_path_v1/reports/20261222_cpu/comparison.png",
-      "sha256": "8b1b90e0d442b1c096191c1d0041f80e9b1ddb40a2cc49a1924e8239c4c20633"
-    },
-    "joint_price_review": {
-      "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/review.md",
-      "sha256": "a1fc1b132e7ae672cf2ea995f6ff3833d806ce011091b3309d156217f550fe79"
-    },
-    "price_geometry_review": {
-      "path": "experiments/20261222_price_geometry_v1/reports/20261222_cpu/review.md",
-      "sha256": "0c3e8d57a5bbeefc2580bfe712eb4c76ada45fd8b40cd69d03a1c5c59ba2065b"
-    },
-    "price_query_support_review": {
-      "path": "experiments/20261222_price_query_support_v1/reports/20261222_cpu/review.md",
-      "sha256": "38a4e42c30b5a53b08e953d910cb93496523d2a23fb4de52aff5a60e5e0c78d8"
-    },
-    "nested_price_review": {
-      "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/review.md",
-      "sha256": "69f7c1572ff631e29fb0c5bab175fb9d2927c99686d80fb92a5e5520ce1249e6"
-    },
-    "price_assignment_review": {
-      "path": "experiments/20261222_price_assignment_v1/reports/20261222_cpu/review.md",
-      "sha256": "9b4bb21606e8936b707da9094eb366e07ea12f33d85843aa572bffd5269ec929"
-    },
-    "preview_support_review": {
-      "path": "experiments/20261222_preview_support_v1/reports/20261222_cpu/review.md",
-      "sha256": "ceab15bdb57ae4007bffbf879c14b86c0867addce7fdd181b42100b3d3722c0b"
-    },
-    "architecture_note": {
-      "path": "docs/babel/KLINE_RETURN_QUERY.md",
-      "sha256": "3bd60bfe2450e9c6dc7f4ab17e33754b41a9adabdd8484fdba969965a7b3bc55"
-    },
-    "prior_architecture_note": {
-      "path": "docs/babel/KLINE_FINITE_ATTENTION.md",
-      "sha256": "6c4b5cfccf0976cc615267059aefaccbe373c7e4b87ba439de1617e31e745f97"
-    },
-    "architecture_archive": {
-      "path": "docs/babel/archives/20261223_kline_architecture.json",
-      "sha256": "eefdfcf8cd454d4135046b7858347e7a353329787ff36106bc7c07cba491d6ee"
-    },
-    "architecture_index": {
-      "path": "docs/babel/archives/20261223_kline_architecture.md",
-      "sha256": "a3ce3be8ca79fa6404b63f923d605170f73804737f16326e617400500c26637f"
-    },
-    "training_design": null,
-    "latest_checks": {
-      "20261223_price_balance_v1": {
-        "path": "experiments/20261223_price_balance_v1/reports/20261223_cpu/review.md",
-        "sha256": "3c8a0d9cd4d567842f85d4482e5b6aa90833b305643b572e8493b1b2f52f7c3b"
-      },
-      "20261223_wick_scale_v1": {
-        "path": "experiments/20261223_wick_scale_v1/reports/20261223_cpu/review.md",
-        "sha256": "67b2f444c38a5c8e6ef0d94b51f58f264942168dfce6f2d4dd1d1669cadbd03a"
-      },
-      "20261223_wick_scale_v2": {
-        "path": "experiments/20261223_wick_scale_v2/reports/20261223_cpu/review.md",
-        "sha256": "5e0f7032640114df387edb266edd9312e5553618cbf4ff18a59e0a63aafe6153"
-      },
-      "20261223_turn_margin_v1": {
-        "path": "experiments/20261223_turn_margin_v1/reports/20261223_cpu/review.md",
-        "sha256": "c33b736426f195256f7f5e5d5bb7546a3746331c25e355a6b68649fa50da4d81"
-      },
-      "20261223_address_shape_v1": {
-        "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/review.md",
-        "sha256": "f722e019187faa631cb791e188021425eb89e74bee6b5214372adc6e4ead61f3"
-      },
-      "20261223_stable_history_v1": {
-        "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/review.md",
-        "sha256": "5a3bcc4477f825904d90a1b375548274bf35cd2360d310165540dd7e35c28b5a"
-      },
-      "20261223_shared_quote_v1": {
-        "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/review.md",
-        "sha256": "4ecb04ca9b622baed5a3313de8d77bfe8fd99dcbe710787c9de98ee8e75f94ca"
-      },
-      "20261223_frozen_length_v1": {
-        "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
-        "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
-      },
-      "20261223_intrinsic_length_v1": {
-        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
-        "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
-      },
-      "20261223_context_detail_v1": {
-        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
-        "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
-      },
-      "20261223_order_transfer_v1": {
-        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
-        "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
-      },
-      "20261223_ordered_price_v2": {
-        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
-        "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
-      },
-      "20261223_window_contract_v1": {
-        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
-        "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
-      },
-      "20261223_attention_write_v3": {
-        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/review.md",
-        "sha256": "92b40eec298fac6bd5ab06226c50f57203d38ef6bd9864f7ad278ef70907ea4a"
-      },
-      "20261223_multiscale_price_questions_v1": {
-        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/review.md",
-        "sha256": "fdb79e0b2f37e6073c22ff1c4204e49a8013b9955fc795f262341d10cf2213c9"
-      },
-      "20261223_interval_gradient_v1": {
-        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/review.md",
-        "sha256": "d103757fd9b2eb42bf6590751bd51467e2d56863ddc413045fe3e24e35ec1651"
-      },
-      "20261223_order_resolution_v1": {
-        "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
-        "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
-      },
-      "20261223_long_window_readiness_v2": {
-        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
-        "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
-      },
-      "20261224_price_geometry_gpu_v1": {
-        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
-        "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
-      },
-      "20261224_price_geometry_gpu_v1_development_b7f7fcaf": {
-        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
-        "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
-      },
-      "20261224_price_geometry_gpu_v1_length_period_review": {
-        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_length_and_period/review.md",
-        "sha256": "79298bdb4ea92135572d8fed894dfc15c2a6338cbc45854580e27aec38ee30c9"
-      },
-      "20261224_price_geometry_gpu_v1_chart_period_review": {
-        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_chart_period/review.md",
-        "sha256": "35ea75e4702ef9cb0bb59f857bf268e37fafcf5833799ada6aae53d2beab058f"
-      }
-    },
-    "training_review": {
-      "path": "docs/babel/KLINE_PRICE_GRADIENT_REVIEW.md",
-      "sha256": "3ab4a6ebdd3ba12f99cc2e4cedb14f4cb24a2171fa71d89bc9f87d56c5c02e4e"
-    },
-    "prefix_distance_prelaunch_review": {
-      "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
-      "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
-    },
-    "loss_review": {
-      "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md",
-      "sha256": "8bbb64c888b2427b2c8f03facc269de3147bfe083a9f461066f08c2a342905f1"
-    },
-    "paused_prefix_gpu": {
-      "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
-      "release": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
-        "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
-      },
-      "archive": {
-        "name": "babel-prefix-distance-v1.tar.gz",
-        "sha256": "c2ee7f7c039366e92b72a2c3312c636c4343278db0309a4139d68befb533e14f",
-        "bytes": 269366
-      },
-      "protocol": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/DECISION.md",
-        "sha256": "299ee7229a12fe6e0c929c71fcc052cc22b204ee4d334fb1c62fab7f9dc8c867"
-      },
-      "inspection": {
-        "path": "experiments/20261223_prefix_distance_gpu_v1/AUDIT.md",
-        "sha256": "9b39c1c9ed0541b4a990f634060ad50f691c53eaf3605a54c0803885572318c5"
-      },
-      "supersedes_for_launch": "20261223_prefix_price_gpu_v2",
-      "local_checks": {
-        "tests": 23,
-        "unpacked_offline_verified": true,
-        "synthetic_full_size": true,
-        "real_model_run": false,
-        "cuda": false,
-        "train": 39681,
-        "calibration": 1724,
-        "dev": 648,
-        "products": 39,
-        "blocks": 27
-      },
-      "epochs": 4,
-      "seeds": [
-        381,
-        382
-      ],
-      "arms": [
-        "original",
-        "distance"
-      ],
-      "steps_per_run": 39681,
-      "total_updates": 158724,
-      "limit_hours": null,
-      "estimated_by": "CUDA preflight",
-      "weight_448_to_511": [
-        0.008282016616625075,
-        0.047188011077750044
-      ],
-      "schedule": {
-        "381": "f9e6bbf04d28247b3e5fdcd77fcd068ad6507fa75207e63e60ffdea93338582e",
-        "382": "3108be38950bc1149919199105f97d0fc7179a4353e7d79ad27d5a2c6e584da6"
-      }
-    },
-    "support_review": {
-      "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
-      "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
-    },
-    "intrinsic_length_review": {
-      "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
-      "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
-    },
-    "context_detail_review": {
-      "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
-      "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
-    },
-    "order_transfer_review": {
-      "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
-      "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
-    },
-    "ordered_price_review": {
-      "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
-      "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
-    },
-    "window_contract_review": {
-      "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
-      "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
-    },
-    "attention_write_review": {
-      "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/review.md",
-      "sha256": "92b40eec298fac6bd5ab06226c50f57203d38ef6bd9864f7ad278ef70907ea4a"
-    },
-    "multiscale_price_review": {
-      "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/review.md",
-      "sha256": "fdb79e0b2f37e6073c22ff1c4204e49a8013b9955fc795f262341d10cf2213c9"
-    },
-    "interval_gradient_review": {
-      "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/review.md",
-      "sha256": "d103757fd9b2eb42bf6590751bd51467e2d56863ddc413045fe3e24e35ec1651"
-    },
-    "order_resolution_review": {
-      "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
-      "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
-    },
-    "long_window_readiness_review": {
-      "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
-      "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
-    },
-    "price_geometry_gpu_review": {
-      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
-      "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
-    },
-    "operator_guide": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/autodl.md",
-      "sha256": "616cc1f13b3bf0f77bc01883217b80f04c1afd876e38ad0256629ec86bae36aa"
-    },
-    "price_geometry_development": {
-      "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
-      "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
-    },
-    "candle_resolution_review": {
-      "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
-      "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
-    },
-    "price_scale_context_review": {
-      "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
-      "sha256": "4124eddab48eab36f973204c427afb4c7aeb1c461199cc1ec1ae9270f79dd6cf"
-    },
-    "mirror_roll_review": {
-      "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/review.md",
-      "sha256": "0ebd50d2fde47c16e2cde3807d984548798f547fbb77c3f0405e25f42596491d"
-    },
-    "conditional_path_review": {
-      "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/review.md",
-      "sha256": "79ccbbb822a4f7343454242763ee9cc32c3dfd727f82dc9005e9f83506cc16c8"
-    },
-    "path_write_transfer_review": {
-      "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/review.md",
-      "sha256": "b7932f082ffd0888d4ae9133633f55a40890f7b0bdb72a07ff3c299819b3939c"
-    },
-    "landmark_price_review": {
-      "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/review.md",
-      "sha256": "79dd94de377d6b9ae2fbe649059e65f2c06285360f148903b17e0be2c13ddddd"
-    },
-    "impression_access_review": {
-      "path": "experiments/20261224_impression_access_v1/reports/20261224_cpu/review.md",
-      "sha256": "25cc759e9860f8a3a6113da9b038afe702d89f605cdadc9129a3c3fdaa2cb199"
-    },
-    "context_read_value_review": {
-      "path": "experiments/20261224_context_read_value_v1/reports/20261224_cpu/review.md",
-      "sha256": "38b606157b9a80781de2a946a8d903b56908375585cc1c8f42a3dbc62100bf5a"
-    },
-    "joint_price_information_review": {
-      "path": "experiments/20261224_joint_price_information_v1/reports/20261224_cpu/review.md",
-      "sha256": "1759c6c12dfffff515bece6831e2757dcdd3c81d582403de855857946ce6a826"
-    },
-    "expectation_observation_review": {
-      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/review.md",
-      "sha256": "bfb717e35f3f42baf68570ac770ca749e7aa97e7274b84111e8d16a3352ee181"
-    },
-    "expectation_figure": {
-      "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/evidence.html",
-      "sha256": "b81fa97a5685d357dbada85061371bb22463b3c6272a43ef51162039ac2505db"
-    },
-    "ordered_attention_review": {
-      "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/review.md",
-      "sha256": "9e8861915a1c08f75aaf4ca4717389538f4497d9fc25644310d3f140232e7d80"
-    },
-    "ordered_figure": {
-      "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/evidence.html",
-      "sha256": "a201a79671dcfe312af16c8c2f8849f38e6511b37b62fef2baf0adae8fdebc54"
-    },
-    "impression_revision_review": {
-      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/review.md",
-      "sha256": "44863a349a226c1af75f331c1debbd228d053c323db231385389b3e94f7dd8cb"
-    },
-    "impression_revision_figure": {
-      "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/explore.html",
-      "sha256": "40d89c383341a66f9a42baa785ddaf6e791587edad613edbdea4cd77effb231a"
-    },
-    "context_update_review": {
-      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/review.md",
-      "sha256": "4bfe8b25edb8bb05b32021517ffed92f7728947ad09dbc7bd515273617465b31"
-    },
-    "context_update_figure": {
-      "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/explore.html",
-      "sha256": "d11880ae332956227317e1b6c449468be24ad820676c09301eecf3302f7681f8"
-    },
-    "protected_context_review": {
-      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/review.md",
-      "sha256": "fb14893cc93dc558861d08a4396c79322558105be40c55348283b6ab15e2964e"
-    },
-    "protected_context_figure": {
-      "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/explore.html",
-      "sha256": "44f9320933c9c3e7fe95d1bbf9a75e76b2d008f537e4c5439e9d1ceafd37b5de"
-    },
-    "first_read_review": {
-      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/review.md",
-      "sha256": "b5a5b5c7477845089fc2b44492d6036adcb94a90b6962ff8f2bf7a3874abb582"
-    },
-    "first_read_figure": {
-      "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/explore.html",
-      "sha256": "d85ebbe9470cb48308aded000ae465c1273c1b8aa0ca435101421a6bcba87c49"
-    },
-    "shared_query_review": {
-      "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
-      "sha256": "74fa445f2f2374dddb9192b9a72941ab67ce97c56116115cdb9191fbf305b0d8"
-    },
-    "shared_query_figure": {
-      "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/explore.html",
-      "sha256": "88d72760d6d50d5f5b75a61dbeb544fc2afe0a95359d6718add24ba8da5bbeec"
-    },
-    "reciprocal_review": {
-      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/review.md",
-      "sha256": "8c7633769ff7a775571f3f57d7e681cf2590a4ce20218e81253d7e3fde8d9a35"
-    },
-    "reciprocal_figure": {
-      "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/explore.html",
-      "sha256": "00882b5b125c43689d70c0af23fda6575adacb77968e88d3ba7531383ebac46e"
-    },
-    "last_completed_experiment": "experiments/20261224_write_start_v1",
-    "previous_price_geometry_note": {
-      "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
-      "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
-    },
-    "general_architecture_figure": {
-      "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
-      "sha256": "4904f7760dd0055e57532fef7023915817e6f4ed218335b874472fff6586498a"
-    },
-    "prior_price_training_design": {
-      "path": "docs/babel/KLINE_PRICE_FIRST_TRAINING.md",
-      "sha256": "f7f15efb46659177d347f9e42c98a33a988f0075eb52f3d037da2beccc325004"
-    },
-    "prior_partitioned_architecture": {
-      "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.md",
-      "sha256": "097c7f1e7a58da4f05c11b9b065c8a11696d2d5e4e342c0c4918a7024773f43d"
-    },
-    "joint_window_write_figure": {
-      "path": "docs/babel/KLINE_JOINT_WRITE.html",
-      "sha256": "7c6032a14bd9e1b699b74e356ecc3926312961b23cc7fabd85eb83b9d07001e5"
-    },
-    "paused_partitioned_training": {
-      "path": "docs/babel/KLINE_GENERAL_TRAINING.md",
-      "sha256": "f4aad6663d5b27af42d61fada08304d9ef437c13028aa7a264bb18033501c7c0"
-    },
-    "joint_window_write_note": {
-      "path": "docs/babel/KLINE_JOINT_WRITE.md",
-      "sha256": "8520db5918f26c5de150a8e184f8f70f62a1f96a18df092e446ec9160ef50ac4"
-    },
-    "price_interaction_review": {
-      "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
-      "sha256": "22ec7c02b00c3b8cfab1a6b9547611e782fe93ba1650a4b9a1345b023039bbbc"
-    },
-    "auxiliary_ceiling_review": {
-      "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
-      "sha256": "b4b70f8f110d0b8cd0b4cd6e2d5224d79eca65c045a46b02711810ae487e0465"
-    },
-    "synthetic_training_protocol": {
-      "path": "experiments/20261224_write_start_v1/README.md",
-      "sha256": "49d3c85e63802421b464bc0af7b971ad6cd5f03d247900ef8cd2f3b290166c21"
-    },
-    "write_start_review": {
-      "path": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md",
-      "sha256": "5e97318a0f740e398042ae68d409dee0ffe4173fabe4af1b2c638b39ebb20a26"
-    },
-    "write_start_gpu_review": {
-      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
-      "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
-    },
-    "write_start_gpu_delivery": {
-      "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/delivery.json",
-      "sha256": "8f2a4d492af37b5a15d0751c4b01245d8e08bd4b664c0bd2a220d57dace0ec3c"
-    },
-    "write_start_stability_review": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md",
-      "sha256": "ac2c202944997005353053c423c588299f0365f61dd91799dc3136b876fc3f10"
-    },
-    "write_start_stability_delivery": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/delivery.json",
-      "sha256": "85ee5600b38642756d18d1adfc9d6c241b30ee807e97113075db067688569e00"
-    },
-    "write_start_cuda_preflight": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md",
-      "sha256": "3ce495ca3a7198793b9655a9615916be6b1f74d77f0b287b0c385e59e46c9503"
-    },
-    "write_start_873_interim": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/review.md",
-      "sha256": "f04326f528d9334af9f0e2cab307fcb9175bc8ab687548af47e08426ee5631b9"
-    },
-    "write_start_three_run_review": {
       "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
       "sha256": "399feb985c523f3b092e73426bd2499e4e19b543459fde4a2402aa8971831a20"
     },
-    "write_start_three_run_execution": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/execution.json",
-      "sha256": "d45ad4bc54a8e7c1ecbf4443ed65e05dd6854c04cef2a2bd715d2f427b0b844c"
-    },
-    "write_start_retrain_guide": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
-      "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
-    },
-    "write_start_retrain_manifest": {
-      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
-      "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
+    "review": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
+      "sha256": "f12fd709430211bf676b55dfc4a055a3fcbf28ad1cc62de16392322d10f09062"
     }
   },
   "document_policy": {
@@ -2713,6 +2219,13 @@
       "interim_review": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/review.md",
       "partial_review": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
       "archive": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md"
+    },
+    {
+      "stage": 157,
+      "deliverable": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
+      "status": "released_pending_server_verification",
+      "review": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
+      "implementation": "experiments/20261227_frozen_price_diagnosis_v1"
     }
   ],
   "execution_gates": {
@@ -2727,238 +2240,65 @@
     ]
   },
   "current_plan": {
-    "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
-    "roadmap_anchor": "write-start-stability",
+    "status": "released_pending_server_verification",
+    "roadmap_anchor": "frozen-price-diagnosis",
     "formal_implementation": true,
-    "preflight_allowed": false,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
+    "decision": "由用户在原 AutoDL 先无卡核对三包，再上卡预检、核对估时并单独执行冻结诊断。只回传小复核包和对应回执。",
     "implementation": [
-      "experiments/20261225_write_start_gpu_v2"
+      "experiments/20261227_frozen_price_diagnosis_v1"
     ],
-    "execution": "partial_development_three_final_874_B_interrupted",
+    "execution": "frozen_parents_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "A 两个种子一分钟四价半基点通过率为 99.9194% 和 99.8895%。三路影线均过，未取整转折误报均未过。位置精度不均，给定地址直接比较两段先后仍约为 50%。873 的 B 未达到替换 A 的必要条件。",
+    "conclusion": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
     "verified_facts": {
-      "experiment": "20261225_write_start_gpu_v2",
-      "source": "user_partial_review_archive",
-      "archive": {
-        "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
-        "bytes": 828893
+      "experiment": "20261227_frozen_price_diagnosis_v1",
+      "code_commit": "3f67f53c962464531a16c9f7e46d49e9e417d2a3",
+      "release": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/release.json",
+        "sha256": "6c212ca607a54700c1ed087df9a6ca4340847f02f49bd3137d7ab9f75c9ad89e"
       },
-      "release": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0",
-      "commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
-      "observations": {
-        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
-        "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272"
+      "offline": {
+        "path": "artifacts/babel-frozen-price-diagnosis-v1.tar.gz",
+        "sha256": "6db6a1e8a9b91c2b107ce9ef8ce1cd7f30af87a694d7cac940d2f6696101691c",
+        "bytes": 126531
       },
-      "completed": [
+      "model": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3"
+      },
+      "parent_manifest": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/parents.json",
+        "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
+      },
+      "matched": [
+        11620,
+        1797,
+        431
+      ],
+      "shifted": [
+        512,
+        512,
+        429
+      ],
+      "arms": [
         "873-A",
         "873-B",
         "874-A"
       ],
-      "updates_each": 17661,
-      "exposure_digest_reproduced": [
-        "873-A",
-        "873-B",
-        "874-A"
+      "seeds_probe": [
+        71,
+        89
       ],
-      "minute_windows": 14110,
-      "interrupt": {
-        "seed": 874,
-        "arm": "B",
-        "cause": "user_reported_billing_interruption",
-        "last_log": 4320,
-        "checkpoint_pointer": 4096,
-        "checkpoint_bytes_verified": false
-      },
-      "formal_started": true,
-      "completed_matrix_verified": false,
-      "promotion": false,
+      "development_scored": false,
       "holdout": false,
-      "off_instance_verified": false,
-      "automatic_resume": false
+      "original_parameter_updates": 0
     },
     "review": {
-      "purpose": {
-        "status": "partial",
-        "evidence": "开发集三路末步与一份中断指针已复核。核实价格、影线、误报和顺序读取，按原协议判断补跑是否改变决策。",
-        "remaining": "874-B 跨种子重复性未知。补跑不能改变 873 未达到替换必要条件的结论。"
-      },
-      "architecture": {
-        "status": "supported_for_price_only",
-        "evidence": "单份记录解码与只留元数据、错配学习内容、零步和首开对照有明显差距。",
-        "remaining": "最差位置跨周期复现属于事后诊断，未定位具体层。"
-      },
-      "training": {
-        "status": "three_final",
-        "evidence": "按行情缓存复算 16 轮地址和学习率，三路曝光摘要与完成清单相同，三份曲线各 14 个时点。",
-        "remaining": "没有逐步权重及训练日志，未取中途结果替代末步。"
-      },
-      "validation": {
-        "status": "failed_original_gates",
-        "evidence": "复算三路九种视角的原有判据。影线通过，非转折和含持平的非转折误报均越线。顺序一致性直接读取均未通过。",
-        "remaining": "取整仅作诊断。缺逐窗数组，未复算原始预测、置信区间、实际整窗全对率或第 95 根连续跟踪。"
-      },
-      "data": {
-        "status": "checked",
-        "evidence": "核对行情与报价档哈希，复算各周期满窗、短段、真实转折及自然题和配对题覆盖。",
-        "remaining": "同一批开发行情，独立留出未启封。"
-      },
-      "engineering": {
-        "status": "partial",
-        "evidence": "计划回执、发布提交、三路运行身份和曲线与评测文件的长度及 SHA256 相符。",
-        "remaining": "外层哈希为本地计算。三路导出及 874-B 断点只见清单，完整包离机待核。"
-      }
-    },
-    "parallel_research": {
-      "roadmap_anchor": "price-context-screen",
-      "implementation": "arithmetic_only",
-      "execution": "screen_completed",
-      "report": {
-        "path": "docs/babel/KLINE_PRICE_CONTEXT.md",
-        "sha256": "59e757dec0245e771c297448f2b7959ff4a88c871937549407b1326fefe60dcf"
-      },
-      "reviews": [
-        {
-          "path": "experiments/20261226_context_activity_v1/reports/20261226_local/review.md",
-          "sha256": "72fe6c640ab901ef30dbfa73f096670c0d8ee50473dfc19194b6f0900325afbb"
-        },
-        {
-          "path": "experiments/20261226_price_revisit_v1/reports/20261226_local/review.md",
-          "sha256": "6cbfd4458465bf1ac0ad997a6dddb4143f1bf96468b24ba8a4f1a64ea5385286"
-        }
-      ],
-      "facts": {
-        "experiments": [
-          "20261226_context_activity_v1",
-          "20261226_price_revisit_v1"
-        ],
-        "phase": "local_screen_only",
-        "neural_execution": false,
-        "development_read": false,
-        "holdout": false,
-        "windows": 39681,
-        "period_minutes": 1,
-        "volume": {
-          "far": "stop",
-          "near": "candidate_only"
-        },
-        "far_hit": 464781,
-        "far_always_no": 0.9542463450706887,
-        "far_quartets": 1376,
-        "formal_run_changed": false
-      },
-      "conclusion": "同期成交仅保留近处候选。末收与远处区间的四格题有 1,376 个训练底稿，但包含关系可由三个价格直接计算。保价后能否迁移未验证。",
-      "decision": "受约束的关系写入仍为提案。原训练停在 874-B，不自动续跑。",
-      "training_authorized": false,
-      "followup": "仅保留反例和评价要求。额外写入层、约束求解器和成交量题未采用。"
-    },
-    "scale_history_screen": {
-      "roadmap_anchor": "scale-history-screen",
-      "implementation": "synthetic_cpu_and_training_partition_arithmetic",
-      "execution": "closed_negative_joint_screen",
-      "report": {
-        "path": "docs/babel/KLINE_SCALE_HISTORY.md",
-        "sha256": "ef8c9e78df63983b21b50144de3f3ad120349ea1343a1c8b4f1c56dbd915ea05"
-      },
-      "review": {
-        "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/review.md",
-        "sha256": "7bd02f566a20311a2bca6369b9bc637cbbe0187168f35934e93e71cd1d8ba8da"
-      },
-      "facts": {
-        "experiment": "20261226_scale_history_v2",
-        "formal_experiment_changed": false,
-        "real_neural_execution": false,
-        "synthetic_only_neural": true,
-        "real_data_arithmetic": "train only",
-        "windows_by_period": {
-          "1": 39681,
-          "5": 6101,
-          "15": 1498
-        },
-        "synthetic_seeds": [
-          1205,
-          1206
-        ],
-        "steps": {
-          "common": 2048,
-          "per_arm": 1024
-        },
-        "bars": 32,
-        "width": 32,
-        "embedding": 256,
-        "decisions": [
-          {
-            "protection": false,
-            "price_mae": true,
-            "task": [
-              false,
-              false
-            ],
-            "transfer": {
-              "swings": false,
-              "late_minus_early_body": false
-            },
-            "candidate": false
-          },
-          {
-            "protection": false,
-            "price_mae": false,
-            "task": [
-              false,
-              false
-            ],
-            "transfer": {
-              "swings": false,
-              "late_minus_early_body": false
-            },
-            "candidate": false
-          }
-        ],
-        "holdout": false,
-        "gpu_next": false
-      },
-      "conclusion": "两个短人工种子的价格内容配正确尺度比原价线性读取更准。额外回传后，换题问最大有序上涨下跌的均方误差上升 4.35% 和 3.41%，实体力度差上升 2.20% 和 2.07%。两种子未通过保护和迁移。",
-      "decision": "保留原架构和按问题使用尺度的读法。结束按累计活动回看的辅助回传方案，不加步、不调权、不排新 GPU。原四路不动，等真实复核包。"
-    },
-    "archive": {
-      "experiment": "20261225_write_start_gpu_v2",
-      "code_commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
-      "partial_review_commit": "8c57bde2afe55a27ab00884f3b6765cea71fe506",
-      "manifest": {
-        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
-        "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
-      },
-      "guide": {
-        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
-        "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
-      },
-      "local_archive": {
-        "path": "artifacts/babel-write-start-v2-20261226-archive.zip",
-        "bytes": 311946425,
-        "sha256": "58fc330c74f4222166c60410765bdda02becd58e44720d93f6a59e63741ee1e6"
-      },
-      "archive_members": 79,
-      "partial_return": {
-        "name": "write-start-partial.qQMtQ50U.tar.gz",
-        "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
-        "bytes": 828893
-      },
-      "complete_arms": [
-        "873-A",
-        "873-B",
-        "874-A"
-      ],
-      "last_logged_step_874B": 4320,
-      "checkpoint_pointer_874B": 4096,
-      "weights_backed_up": false,
-      "server_assets_removed": false,
-      "server_accessed": false,
-      "new_training_queued": false,
-      "holdout": false,
-      "promotion": false
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
+      "sha256": "f12fd709430211bf676b55dfc4a055a3fcbf28ad1cc62de16392322d10f09062"
     }
   },
   "review": {
@@ -40834,5 +40174,764 @@
         "user_AutoDL_CUDA_only"
       ]
     }
+  },
+  "archive_20261226_before_frozen_diagnosis": {
+    "current_plan": {
+      "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
+      "roadmap_anchor": "write-start-stability",
+      "formal_implementation": true,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
+      "implementation": [
+        "experiments/20261225_write_start_gpu_v2"
+      ],
+      "execution": "partial_development_three_final_874_B_interrupted",
+      "operator": "user_AutoDL_CUDA_only",
+      "conclusion": "A 两个种子一分钟四价半基点通过率为 99.9194% 和 99.8895%。三路影线均过，未取整转折误报均未过。位置精度不均，给定地址直接比较两段先后仍约为 50%。873 的 B 未达到替换 A 的必要条件。",
+      "verified_facts": {
+        "experiment": "20261225_write_start_gpu_v2",
+        "source": "user_partial_review_archive",
+        "archive": {
+          "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
+          "bytes": 828893
+        },
+        "release": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0",
+        "commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
+        "observations": {
+          "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
+          "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272"
+        },
+        "completed": [
+          "873-A",
+          "873-B",
+          "874-A"
+        ],
+        "updates_each": 17661,
+        "exposure_digest_reproduced": [
+          "873-A",
+          "873-B",
+          "874-A"
+        ],
+        "minute_windows": 14110,
+        "interrupt": {
+          "seed": 874,
+          "arm": "B",
+          "cause": "user_reported_billing_interruption",
+          "last_log": 4320,
+          "checkpoint_pointer": 4096,
+          "checkpoint_bytes_verified": false
+        },
+        "formal_started": true,
+        "completed_matrix_verified": false,
+        "promotion": false,
+        "holdout": false,
+        "off_instance_verified": false,
+        "automatic_resume": false
+      },
+      "review": {
+        "purpose": {
+          "status": "partial",
+          "evidence": "开发集三路末步与一份中断指针已复核。核实价格、影线、误报和顺序读取，按原协议判断补跑是否改变决策。",
+          "remaining": "874-B 跨种子重复性未知。补跑不能改变 873 未达到替换必要条件的结论。"
+        },
+        "architecture": {
+          "status": "supported_for_price_only",
+          "evidence": "单份记录解码与只留元数据、错配学习内容、零步和首开对照有明显差距。",
+          "remaining": "最差位置跨周期复现属于事后诊断，未定位具体层。"
+        },
+        "training": {
+          "status": "three_final",
+          "evidence": "按行情缓存复算 16 轮地址和学习率，三路曝光摘要与完成清单相同，三份曲线各 14 个时点。",
+          "remaining": "没有逐步权重及训练日志，未取中途结果替代末步。"
+        },
+        "validation": {
+          "status": "failed_original_gates",
+          "evidence": "复算三路九种视角的原有判据。影线通过，非转折和含持平的非转折误报均越线。顺序一致性直接读取均未通过。",
+          "remaining": "取整仅作诊断。缺逐窗数组，未复算原始预测、置信区间、实际整窗全对率或第 95 根连续跟踪。"
+        },
+        "data": {
+          "status": "checked",
+          "evidence": "核对行情与报价档哈希，复算各周期满窗、短段、真实转折及自然题和配对题覆盖。",
+          "remaining": "同一批开发行情，独立留出未启封。"
+        },
+        "engineering": {
+          "status": "partial",
+          "evidence": "计划回执、发布提交、三路运行身份和曲线与评测文件的长度及 SHA256 相符。",
+          "remaining": "外层哈希为本地计算。三路导出及 874-B 断点只见清单，完整包离机待核。"
+        }
+      },
+      "parallel_research": {
+        "roadmap_anchor": "price-context-screen",
+        "implementation": "arithmetic_only",
+        "execution": "screen_completed",
+        "report": {
+          "path": "docs/babel/KLINE_PRICE_CONTEXT.md",
+          "sha256": "59e757dec0245e771c297448f2b7959ff4a88c871937549407b1326fefe60dcf"
+        },
+        "reviews": [
+          {
+            "path": "experiments/20261226_context_activity_v1/reports/20261226_local/review.md",
+            "sha256": "72fe6c640ab901ef30dbfa73f096670c0d8ee50473dfc19194b6f0900325afbb"
+          },
+          {
+            "path": "experiments/20261226_price_revisit_v1/reports/20261226_local/review.md",
+            "sha256": "6cbfd4458465bf1ac0ad997a6dddb4143f1bf96468b24ba8a4f1a64ea5385286"
+          }
+        ],
+        "facts": {
+          "experiments": [
+            "20261226_context_activity_v1",
+            "20261226_price_revisit_v1"
+          ],
+          "phase": "local_screen_only",
+          "neural_execution": false,
+          "development_read": false,
+          "holdout": false,
+          "windows": 39681,
+          "period_minutes": 1,
+          "volume": {
+            "far": "stop",
+            "near": "candidate_only"
+          },
+          "far_hit": 464781,
+          "far_always_no": 0.9542463450706887,
+          "far_quartets": 1376,
+          "formal_run_changed": false
+        },
+        "conclusion": "同期成交仅保留近处候选。末收与远处区间的四格题有 1,376 个训练底稿，但包含关系可由三个价格直接计算。保价后能否迁移未验证。",
+        "decision": "受约束的关系写入仍为提案。原训练停在 874-B，不自动续跑。",
+        "training_authorized": false,
+        "followup": "仅保留反例和评价要求。额外写入层、约束求解器和成交量题未采用。"
+      },
+      "scale_history_screen": {
+        "roadmap_anchor": "scale-history-screen",
+        "implementation": "synthetic_cpu_and_training_partition_arithmetic",
+        "execution": "closed_negative_joint_screen",
+        "report": {
+          "path": "docs/babel/KLINE_SCALE_HISTORY.md",
+          "sha256": "ef8c9e78df63983b21b50144de3f3ad120349ea1343a1c8b4f1c56dbd915ea05"
+        },
+        "review": {
+          "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/review.md",
+          "sha256": "7bd02f566a20311a2bca6369b9bc637cbbe0187168f35934e93e71cd1d8ba8da"
+        },
+        "facts": {
+          "experiment": "20261226_scale_history_v2",
+          "formal_experiment_changed": false,
+          "real_neural_execution": false,
+          "synthetic_only_neural": true,
+          "real_data_arithmetic": "train only",
+          "windows_by_period": {
+            "1": 39681,
+            "5": 6101,
+            "15": 1498
+          },
+          "synthetic_seeds": [
+            1205,
+            1206
+          ],
+          "steps": {
+            "common": 2048,
+            "per_arm": 1024
+          },
+          "bars": 32,
+          "width": 32,
+          "embedding": 256,
+          "decisions": [
+            {
+              "protection": false,
+              "price_mae": true,
+              "task": [
+                false,
+                false
+              ],
+              "transfer": {
+                "swings": false,
+                "late_minus_early_body": false
+              },
+              "candidate": false
+            },
+            {
+              "protection": false,
+              "price_mae": false,
+              "task": [
+                false,
+                false
+              ],
+              "transfer": {
+                "swings": false,
+                "late_minus_early_body": false
+              },
+              "candidate": false
+            }
+          ],
+          "holdout": false,
+          "gpu_next": false
+        },
+        "conclusion": "两个短人工种子的价格内容配正确尺度比原价线性读取更准。额外回传后，换题问最大有序上涨下跌的均方误差上升 4.35% 和 3.41%，实体力度差上升 2.20% 和 2.07%。两种子未通过保护和迁移。",
+        "decision": "保留原架构和按问题使用尺度的读法。结束按累计活动回看的辅助回传方案，不加步、不调权、不排新 GPU。原四路不动，等真实复核包。"
+      },
+      "archive": {
+        "experiment": "20261225_write_start_gpu_v2",
+        "code_commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
+        "partial_review_commit": "8c57bde2afe55a27ab00884f3b6765cea71fe506",
+        "manifest": {
+          "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
+          "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
+        },
+        "guide": {
+          "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
+          "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
+        },
+        "local_archive": {
+          "path": "artifacts/babel-write-start-v2-20261226-archive.zip",
+          "bytes": 311946425,
+          "sha256": "58fc330c74f4222166c60410765bdda02becd58e44720d93f6a59e63741ee1e6"
+        },
+        "archive_members": 79,
+        "partial_return": {
+          "name": "write-start-partial.qQMtQ50U.tar.gz",
+          "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
+          "bytes": 828893
+        },
+        "complete_arms": [
+          "873-A",
+          "873-B",
+          "874-A"
+        ],
+        "last_logged_step_874B": 4320,
+        "checkpoint_pointer_874B": 4096,
+        "weights_backed_up": false,
+        "server_assets_removed": false,
+        "server_accessed": false,
+        "new_training_queued": false,
+        "holdout": false,
+        "promotion": false
+      }
+    },
+    "current_iteration_scope": "三路末评已归档。保留高精度逐价与影线响应证据，转折误报未过，直接读取先后关系无增益。874-B 中断，未完成原四路，不更改判据。",
+    "current_iteration": "20261226_write_start_retrain_archive",
+    "current_work_mode": {
+      "mode": "archived_three_final_one_interrupted_original_weights_not_backed_up",
+      "training_code": "experiments/20261225_write_start_gpu_v2",
+      "formal_training_code": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "artificial_only": false,
+      "market_arithmetic_only": false,
+      "all_neural_inputs_synthetic": false
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261225_write_start_gpu_v2",
+      "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
+      "prior_experiment": "experiments/20261224_write_start_gpu_v1",
+      "prior_review": {
+        "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
+        "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
+      },
+      "supplementary_report": {
+        "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/review.md",
+        "sha256": "055af6d663bbeda5208ef3da21c5c4173eb6a889d59fe837f1b3cdeccae29aa6"
+      },
+      "arithmetic": {
+        "path": "experiments/20261215_price_consensus_v1/reports/20261222_decomposition_648999be/arithmetic.json",
+        "sha256": "ee4386ddfe8c192a356dfc994a11922e3f7f59198b6b54785397bc3d5458cc55"
+      },
+      "prefix_review": {
+        "path": "experiments/20261222_prefix_transformer_v1/reports/20261222_cpu/review.md",
+        "sha256": "023e916eaba1a86c5ef279b287fa79c09ebbe498d65aa5e8b3533397a78a3ff5"
+      },
+      "localization": {
+        "path": "experiments/20261222_prefix_precision_v1/reports/20261222_cpu/review.md",
+        "sha256": "d95cb8845bdc5f034156d415c4be65707358eb2c97183ebbcc0dfe6620269470"
+      },
+      "order_review": {
+        "path": "experiments/20261222_order_geometry_v1/reports/20261222_cpu/review.md",
+        "sha256": "cacbf0f14268e7a5c835b1fa33e01d414df46ad48ae9cda9e22fea32a6fe59ca"
+      },
+      "progressive_review": {
+        "path": "experiments/20261222_progressive_recall_v1/reports/20261222_cpu/review.md",
+        "sha256": "f559fb8bd0b6c73aa9a58a9e65b63cbe6a61c46eac4e7e386d3e0af6d437f4d8"
+      },
+      "path_memory_review": {
+        "path": "experiments/20261222_path_memory_v1/reports/20261222_cpu/review.md",
+        "sha256": "18fcce8a61d980cb2f4fed14cc86ad4499b4763d4f1bf0e63ef9aa9a5b5fbb82"
+      },
+      "path_witness": {
+        "path": "experiments/20261222_path_witness_v1/reports/20261222_cpu/witness.json",
+        "sha256": "8a46c3d63dbe89ce24c2df176d4122368ee3e32027de8a93f182783c46df6e80"
+      },
+      "length_readback_review": {
+        "path": "experiments/20261222_length_and_readback_v1/reports/20261222_cpu/review.md",
+        "sha256": "6d61df4edbd2b70c2865dbb8943b6569edc4b69c52b48580bb785332e7900c51"
+      },
+      "observed_review": {
+        "path": "experiments/20261222_observed_recall_v1/reports/20261222_cpu/review.md",
+        "sha256": "d3224f5ba452238bb6a5ab985794c3db85a8e92e36164ab28a0605c34aead302"
+      },
+      "rounding_figure": {
+        "path": "experiments/20261222_turn_rounding_v1/reports/20261222_cpu/turn.png",
+        "sha256": "c799f174f217c4dc0641ef50b3202c0615c6e63e85c9806a1c800f15bd1d778a"
+      },
+      "address_review": {
+        "path": "experiments/20261222_history_address_v1/reports/20261222_cpu/review.md",
+        "sha256": "52b9b29f80552918e0fc9792689139115ad06fff4fcd4f268669de019fca678d"
+      },
+      "address_figure": {
+        "path": "experiments/20261222_history_address_v1/reports/20261222_cpu/example.png",
+        "sha256": "114923b83a0e6e232956891aa9a4ab41d203ee864a5afdb3dfa0f1aabf40526d"
+      },
+      "affine_path_review": {
+        "path": "experiments/20261222_affine_path_v1/reports/20261222_cpu/review.md",
+        "sha256": "35d46cb9806bd7883368719bdde1cc76b238a088f3097e143863aca4ba550267"
+      },
+      "affine_path_figure": {
+        "path": "experiments/20261222_affine_path_v1/reports/20261222_cpu/comparison.png",
+        "sha256": "8b1b90e0d442b1c096191c1d0041f80e9b1ddb40a2cc49a1924e8239c4c20633"
+      },
+      "joint_price_review": {
+        "path": "experiments/20261222_joint_price_v1/reports/20261222_cpu/review.md",
+        "sha256": "a1fc1b132e7ae672cf2ea995f6ff3833d806ce011091b3309d156217f550fe79"
+      },
+      "price_geometry_review": {
+        "path": "experiments/20261222_price_geometry_v1/reports/20261222_cpu/review.md",
+        "sha256": "0c3e8d57a5bbeefc2580bfe712eb4c76ada45fd8b40cd69d03a1c5c59ba2065b"
+      },
+      "price_query_support_review": {
+        "path": "experiments/20261222_price_query_support_v1/reports/20261222_cpu/review.md",
+        "sha256": "38a4e42c30b5a53b08e953d910cb93496523d2a23fb4de52aff5a60e5e0c78d8"
+      },
+      "nested_price_review": {
+        "path": "experiments/20261222_nested_price_v1/reports/20261222_cpu/review.md",
+        "sha256": "69f7c1572ff631e29fb0c5bab175fb9d2927c99686d80fb92a5e5520ce1249e6"
+      },
+      "price_assignment_review": {
+        "path": "experiments/20261222_price_assignment_v1/reports/20261222_cpu/review.md",
+        "sha256": "9b4bb21606e8936b707da9094eb366e07ea12f33d85843aa572bffd5269ec929"
+      },
+      "preview_support_review": {
+        "path": "experiments/20261222_preview_support_v1/reports/20261222_cpu/review.md",
+        "sha256": "ceab15bdb57ae4007bffbf879c14b86c0867addce7fdd181b42100b3d3722c0b"
+      },
+      "architecture_note": {
+        "path": "docs/babel/KLINE_RETURN_QUERY.md",
+        "sha256": "3bd60bfe2450e9c6dc7f4ab17e33754b41a9adabdd8484fdba969965a7b3bc55"
+      },
+      "prior_architecture_note": {
+        "path": "docs/babel/KLINE_FINITE_ATTENTION.md",
+        "sha256": "6c4b5cfccf0976cc615267059aefaccbe373c7e4b87ba439de1617e31e745f97"
+      },
+      "architecture_archive": {
+        "path": "docs/babel/archives/20261223_kline_architecture.json",
+        "sha256": "eefdfcf8cd454d4135046b7858347e7a353329787ff36106bc7c07cba491d6ee"
+      },
+      "architecture_index": {
+        "path": "docs/babel/archives/20261223_kline_architecture.md",
+        "sha256": "a3ce3be8ca79fa6404b63f923d605170f73804737f16326e617400500c26637f"
+      },
+      "training_design": null,
+      "latest_checks": {
+        "20261223_price_balance_v1": {
+          "path": "experiments/20261223_price_balance_v1/reports/20261223_cpu/review.md",
+          "sha256": "3c8a0d9cd4d567842f85d4482e5b6aa90833b305643b572e8493b1b2f52f7c3b"
+        },
+        "20261223_wick_scale_v1": {
+          "path": "experiments/20261223_wick_scale_v1/reports/20261223_cpu/review.md",
+          "sha256": "67b2f444c38a5c8e6ef0d94b51f58f264942168dfce6f2d4dd1d1669cadbd03a"
+        },
+        "20261223_wick_scale_v2": {
+          "path": "experiments/20261223_wick_scale_v2/reports/20261223_cpu/review.md",
+          "sha256": "5e0f7032640114df387edb266edd9312e5553618cbf4ff18a59e0a63aafe6153"
+        },
+        "20261223_turn_margin_v1": {
+          "path": "experiments/20261223_turn_margin_v1/reports/20261223_cpu/review.md",
+          "sha256": "c33b736426f195256f7f5e5d5bb7546a3746331c25e355a6b68649fa50da4d81"
+        },
+        "20261223_address_shape_v1": {
+          "path": "experiments/20261223_address_shape_v1/reports/20261223_cpu/review.md",
+          "sha256": "f722e019187faa631cb791e188021425eb89e74bee6b5214372adc6e4ead61f3"
+        },
+        "20261223_stable_history_v1": {
+          "path": "experiments/20261223_stable_history_v1/reports/20261223_cpu/review.md",
+          "sha256": "5a3bcc4477f825904d90a1b375548274bf35cd2360d310165540dd7e35c28b5a"
+        },
+        "20261223_shared_quote_v1": {
+          "path": "experiments/20261223_shared_quote_v1/reports/20261223_cpu/review.md",
+          "sha256": "4ecb04ca9b622baed5a3313de8d77bfe8fd99dcbe710787c9de98ee8e75f94ca"
+        },
+        "20261223_frozen_length_v1": {
+          "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
+          "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
+        },
+        "20261223_intrinsic_length_v1": {
+          "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+          "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
+        },
+        "20261223_context_detail_v1": {
+          "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
+          "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
+        },
+        "20261223_order_transfer_v1": {
+          "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+          "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
+        },
+        "20261223_ordered_price_v2": {
+          "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
+          "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
+        },
+        "20261223_window_contract_v1": {
+          "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+          "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
+        },
+        "20261223_attention_write_v3": {
+          "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/review.md",
+          "sha256": "92b40eec298fac6bd5ab06226c50f57203d38ef6bd9864f7ad278ef70907ea4a"
+        },
+        "20261223_multiscale_price_questions_v1": {
+          "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/review.md",
+          "sha256": "fdb79e0b2f37e6073c22ff1c4204e49a8013b9955fc795f262341d10cf2213c9"
+        },
+        "20261223_interval_gradient_v1": {
+          "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/review.md",
+          "sha256": "d103757fd9b2eb42bf6590751bd51467e2d56863ddc413045fe3e24e35ec1651"
+        },
+        "20261223_order_resolution_v1": {
+          "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
+          "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
+        },
+        "20261223_long_window_readiness_v2": {
+          "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
+          "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
+        },
+        "20261224_price_geometry_gpu_v1": {
+          "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+          "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
+        },
+        "20261224_price_geometry_gpu_v1_development_b7f7fcaf": {
+          "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+          "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
+        },
+        "20261224_price_geometry_gpu_v1_length_period_review": {
+          "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_length_and_period/review.md",
+          "sha256": "79298bdb4ea92135572d8fed894dfc15c2a6338cbc45854580e27aec38ee30c9"
+        },
+        "20261224_price_geometry_gpu_v1_chart_period_review": {
+          "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_chart_period/review.md",
+          "sha256": "35ea75e4702ef9cb0bb59f857bf268e37fafcf5833799ada6aae53d2beab058f"
+        }
+      },
+      "training_review": {
+        "path": "docs/babel/KLINE_PRICE_GRADIENT_REVIEW.md",
+        "sha256": "3ab4a6ebdd3ba12f99cc2e4cedb14f4cb24a2171fa71d89bc9f87d56c5c02e4e"
+      },
+      "prefix_distance_prelaunch_review": {
+        "path": "experiments/20261223_prefix_distance_gpu_v1/reports/20261223_prelaunch_review/review.md",
+        "sha256": "e7b30409bae10c1758ae9efc067aea9fc9ee89253ce473bbff8ef08e50102a53"
+      },
+      "loss_review": {
+        "path": "experiments/20261223_prefix_loss_audit_v2/reports/20261223_cpu/review.md",
+        "sha256": "8bbb64c888b2427b2c8f03facc269de3147bfe083a9f461066f08c2a342905f1"
+      },
+      "paused_prefix_gpu": {
+        "commit": "fd0a9ccd96cb9c398484000c30f9773b6cb292c5",
+        "release": {
+          "path": "experiments/20261223_prefix_distance_gpu_v1/release.json",
+          "sha256": "03b52ddb7c68b31a1b3053c68df15bd8fc0f3d429499a5c66efd4ea2bafade48"
+        },
+        "archive": {
+          "name": "babel-prefix-distance-v1.tar.gz",
+          "sha256": "c2ee7f7c039366e92b72a2c3312c636c4343278db0309a4139d68befb533e14f",
+          "bytes": 269366
+        },
+        "protocol": {
+          "path": "experiments/20261223_prefix_distance_gpu_v1/DECISION.md",
+          "sha256": "299ee7229a12fe6e0c929c71fcc052cc22b204ee4d334fb1c62fab7f9dc8c867"
+        },
+        "inspection": {
+          "path": "experiments/20261223_prefix_distance_gpu_v1/AUDIT.md",
+          "sha256": "9b39c1c9ed0541b4a990f634060ad50f691c53eaf3605a54c0803885572318c5"
+        },
+        "supersedes_for_launch": "20261223_prefix_price_gpu_v2",
+        "local_checks": {
+          "tests": 23,
+          "unpacked_offline_verified": true,
+          "synthetic_full_size": true,
+          "real_model_run": false,
+          "cuda": false,
+          "train": 39681,
+          "calibration": 1724,
+          "dev": 648,
+          "products": 39,
+          "blocks": 27
+        },
+        "epochs": 4,
+        "seeds": [
+          381,
+          382
+        ],
+        "arms": [
+          "original",
+          "distance"
+        ],
+        "steps_per_run": 39681,
+        "total_updates": 158724,
+        "limit_hours": null,
+        "estimated_by": "CUDA preflight",
+        "weight_448_to_511": [
+          0.008282016616625075,
+          0.047188011077750044
+        ],
+        "schedule": {
+          "381": "f9e6bbf04d28247b3e5fdcd77fcd068ad6507fa75207e63e60ffdea93338582e",
+          "382": "3108be38950bc1149919199105f97d0fc7179a4353e7d79ad27d5a2c6e584da6"
+        }
+      },
+      "support_review": {
+        "path": "experiments/20261223_frozen_length_v1/reports/20261223_cpu/review.md",
+        "sha256": "8df8f62e9358f0e4c99d737ee3c67f14f10f8ba9ec5a21e66bade98de715a421"
+      },
+      "intrinsic_length_review": {
+        "path": "experiments/20261223_intrinsic_length_v1/reports/20261223_cpu/review.md",
+        "sha256": "8017f1a5700b7d0de29a9679052e5808c4c029830a31e6990eb5ad1336ba3113"
+      },
+      "context_detail_review": {
+        "path": "experiments/20261223_context_detail_v1/reports/20261223_cpu/review.md",
+        "sha256": "9010b029564351eb7ad130f538fa957df950e4faf5dbed6912f22716253719b6"
+      },
+      "order_transfer_review": {
+        "path": "experiments/20261223_order_transfer_v1/reports/20261223_cpu/review.md",
+        "sha256": "b5d3367cc42c11d456ac9e91b42c4fadb8bcc02391ae5841b4d2f2af9973a6a9"
+      },
+      "ordered_price_review": {
+        "path": "experiments/20261223_ordered_price_v2/reports/20261223_cpu/review.md",
+        "sha256": "fb9bfe54226c6464995267a890ca01d9188944dd232c612a63ecb00d63253e82"
+      },
+      "window_contract_review": {
+        "path": "experiments/20261223_window_contract_v1/reports/20261223_cpu/review.md",
+        "sha256": "f60f015b70cc5cc3cf5fc09749643033e07d84c5a46c573a7bffbfb8ace6b438"
+      },
+      "attention_write_review": {
+        "path": "experiments/20261223_attention_write_v3/reports/20261223_cpu/review.md",
+        "sha256": "92b40eec298fac6bd5ab06226c50f57203d38ef6bd9864f7ad278ef70907ea4a"
+      },
+      "multiscale_price_review": {
+        "path": "experiments/20261223_multiscale_price_questions_v1/reports/20261223_cpu/review.md",
+        "sha256": "fdb79e0b2f37e6073c22ff1c4204e49a8013b9955fc795f262341d10cf2213c9"
+      },
+      "interval_gradient_review": {
+        "path": "experiments/20261223_interval_gradient_v1/reports/20261223_cpu/review.md",
+        "sha256": "d103757fd9b2eb42bf6590751bd51467e2d56863ddc413045fe3e24e35ec1651"
+      },
+      "order_resolution_review": {
+        "path": "experiments/20261223_order_resolution_v1/reports/20261223_cpu/review.md",
+        "sha256": "b9809a00c61d13fce19a0eb98c82a7e699bcd63519ec340173e98afff22c7164"
+      },
+      "long_window_readiness_review": {
+        "path": "experiments/20261223_long_window_readiness_v2/reports/20261223_cpu/review.md",
+        "sha256": "40bebbbe32067396b4741063d25ac2cd19e2edd836dcb7c5016a177dd6994957"
+      },
+      "price_geometry_gpu_review": {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_release/review.md",
+        "sha256": "df61f6322ceddf5855d500e986fc8b1461a6e340ecf7bc1e4771b84fd4554df2"
+      },
+      "operator_guide": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/autodl.md",
+        "sha256": "616cc1f13b3bf0f77bc01883217b80f04c1afd876e38ad0256629ec86bae36aa"
+      },
+      "price_geometry_development": {
+        "path": "experiments/20261224_price_geometry_gpu_v1/reports/20261224_development_b7f7fcaf/review.md",
+        "sha256": "4f590edcbb153761b7325555c88abb79a9a78326edff81e4ff2d2a18c4fe74bd"
+      },
+      "candle_resolution_review": {
+        "path": "experiments/20261224_candle_resolution_v1/reports/20261224_cpu/review.md",
+        "sha256": "54140db7a6f6a0ad606dce6f1b15f03475dccffb0cb26629678515ef1e23099d"
+      },
+      "price_scale_context_review": {
+        "path": "experiments/20261224_price_scale_context_v1/reports/20261224_cpu/review.md",
+        "sha256": "4124eddab48eab36f973204c427afb4c7aeb1c461199cc1ec1ae9270f79dd6cf"
+      },
+      "mirror_roll_review": {
+        "path": "experiments/20261224_mirror_roll_v1/reports/20261224_cpu/review.md",
+        "sha256": "0ebd50d2fde47c16e2cde3807d984548798f547fbb77c3f0405e25f42596491d"
+      },
+      "conditional_path_review": {
+        "path": "experiments/20261224_conditional_path_v1/reports/20261224_cpu/review.md",
+        "sha256": "79ccbbb822a4f7343454242763ee9cc32c3dfd727f82dc9005e9f83506cc16c8"
+      },
+      "path_write_transfer_review": {
+        "path": "experiments/20261224_path_write_transfer_v1/reports/20261224_cpu/review.md",
+        "sha256": "b7932f082ffd0888d4ae9133633f55a40890f7b0bdb72a07ff3c299819b3939c"
+      },
+      "landmark_price_review": {
+        "path": "experiments/20261224_landmark_price_v2/reports/20261224_cpu/review.md",
+        "sha256": "79dd94de377d6b9ae2fbe649059e65f2c06285360f148903b17e0be2c13ddddd"
+      },
+      "impression_access_review": {
+        "path": "experiments/20261224_impression_access_v1/reports/20261224_cpu/review.md",
+        "sha256": "25cc759e9860f8a3a6113da9b038afe702d89f605cdadc9129a3c3fdaa2cb199"
+      },
+      "context_read_value_review": {
+        "path": "experiments/20261224_context_read_value_v1/reports/20261224_cpu/review.md",
+        "sha256": "38b606157b9a80781de2a946a8d903b56908375585cc1c8f42a3dbc62100bf5a"
+      },
+      "joint_price_information_review": {
+        "path": "experiments/20261224_joint_price_information_v1/reports/20261224_cpu/review.md",
+        "sha256": "1759c6c12dfffff515bece6831e2757dcdd3c81d582403de855857946ce6a826"
+      },
+      "expectation_observation_review": {
+        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/review.md",
+        "sha256": "bfb717e35f3f42baf68570ac770ca749e7aa97e7274b84111e8d16a3352ee181"
+      },
+      "expectation_figure": {
+        "path": "experiments/20261224_expectation_observation_v1/reports/20261224_cpu/evidence.html",
+        "sha256": "b81fa97a5685d357dbada85061371bb22463b3c6272a43ef51162039ac2505db"
+      },
+      "ordered_attention_review": {
+        "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/review.md",
+        "sha256": "9e8861915a1c08f75aaf4ca4717389538f4497d9fc25644310d3f140232e7d80"
+      },
+      "ordered_figure": {
+        "path": "experiments/20261224_ordered_attention_v1/reports/20261224_cpu/evidence.html",
+        "sha256": "a201a79671dcfe312af16c8c2f8849f38e6511b37b62fef2baf0adae8fdebc54"
+      },
+      "impression_revision_review": {
+        "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/review.md",
+        "sha256": "44863a349a226c1af75f331c1debbd228d053c323db231385389b3e94f7dd8cb"
+      },
+      "impression_revision_figure": {
+        "path": "experiments/20261224_impression_revision_v1/reports/20261224_cpu/explore.html",
+        "sha256": "40d89c383341a66f9a42baa785ddaf6e791587edad613edbdea4cd77effb231a"
+      },
+      "context_update_review": {
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/review.md",
+        "sha256": "4bfe8b25edb8bb05b32021517ffed92f7728947ad09dbc7bd515273617465b31"
+      },
+      "context_update_figure": {
+        "path": "experiments/20261224_context_update_v1/reports/20261224_cpu/explore.html",
+        "sha256": "d11880ae332956227317e1b6c449468be24ad820676c09301eecf3302f7681f8"
+      },
+      "protected_context_review": {
+        "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/review.md",
+        "sha256": "fb14893cc93dc558861d08a4396c79322558105be40c55348283b6ab15e2964e"
+      },
+      "protected_context_figure": {
+        "path": "experiments/20261224_protected_context_v1/reports/20261224_cpu/explore.html",
+        "sha256": "44f9320933c9c3e7fe95d1bbf9a75e76b2d008f537e4c5439e9d1ceafd37b5de"
+      },
+      "first_read_review": {
+        "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/review.md",
+        "sha256": "b5a5b5c7477845089fc2b44492d6036adcb94a90b6962ff8f2bf7a3874abb582"
+      },
+      "first_read_figure": {
+        "path": "experiments/20261224_first_read_v1/reports/20261224_cpu/explore.html",
+        "sha256": "d85ebbe9470cb48308aded000ae465c1273c1b8aa0ca435101421a6bcba87c49"
+      },
+      "shared_query_review": {
+        "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/review.md",
+        "sha256": "74fa445f2f2374dddb9192b9a72941ab67ce97c56116115cdb9191fbf305b0d8"
+      },
+      "shared_query_figure": {
+        "path": "experiments/20261224_shared_query_v1/reports/20261224_cpu/explore.html",
+        "sha256": "88d72760d6d50d5f5b75a61dbeb544fc2afe0a95359d6718add24ba8da5bbeec"
+      },
+      "reciprocal_review": {
+        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/review.md",
+        "sha256": "8c7633769ff7a775571f3f57d7e681cf2590a4ce20218e81253d7e3fde8d9a35"
+      },
+      "reciprocal_figure": {
+        "path": "experiments/20261224_reciprocal_attention_v1/reports/20261224_cpu/explore.html",
+        "sha256": "00882b5b125c43689d70c0af23fda6575adacb77968e88d3ba7531383ebac46e"
+      },
+      "last_completed_experiment": "experiments/20261224_write_start_v1",
+      "previous_price_geometry_note": {
+        "path": "docs/babel/KLINE_INDEPENDENT_PRICE_GEOMETRY.md",
+        "sha256": "235c522a33ed4484d25b77b5182a9ddfcdb8a3f26d9d3e34c1a07cb2e4942f4f"
+      },
+      "general_architecture_figure": {
+        "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.html",
+        "sha256": "4904f7760dd0055e57532fef7023915817e6f4ed218335b874472fff6586498a"
+      },
+      "prior_price_training_design": {
+        "path": "docs/babel/KLINE_PRICE_FIRST_TRAINING.md",
+        "sha256": "f7f15efb46659177d347f9e42c98a33a988f0075eb52f3d037da2beccc325004"
+      },
+      "prior_partitioned_architecture": {
+        "path": "docs/babel/KLINE_GENERAL_ARCHITECTURE.md",
+        "sha256": "097c7f1e7a58da4f05c11b9b065c8a11696d2d5e4e342c0c4918a7024773f43d"
+      },
+      "joint_window_write_figure": {
+        "path": "docs/babel/KLINE_JOINT_WRITE.html",
+        "sha256": "7c6032a14bd9e1b699b74e356ecc3926312961b23cc7fabd85eb83b9d07001e5"
+      },
+      "paused_partitioned_training": {
+        "path": "docs/babel/KLINE_GENERAL_TRAINING.md",
+        "sha256": "f4aad6663d5b27af42d61fada08304d9ef437c13028aa7a264bb18033501c7c0"
+      },
+      "joint_window_write_note": {
+        "path": "docs/babel/KLINE_JOINT_WRITE.md",
+        "sha256": "8520db5918f26c5de150a8e184f8f70f62a1f96a18df092e446ec9160ef50ac4"
+      },
+      "price_interaction_review": {
+        "path": "experiments/20261224_price_interaction_v1/reports/20261224_cpu/review.md",
+        "sha256": "22ec7c02b00c3b8cfab1a6b9547611e782fe93ba1650a4b9a1345b023039bbbc"
+      },
+      "auxiliary_ceiling_review": {
+        "path": "experiments/20261224_auxiliary_ceiling_v1/reports/20261224_cpu/review.md",
+        "sha256": "b4b70f8f110d0b8cd0b4cd6e2d5224d79eca65c045a46b02711810ae487e0465"
+      },
+      "synthetic_training_protocol": {
+        "path": "experiments/20261224_write_start_v1/README.md",
+        "sha256": "49d3c85e63802421b464bc0af7b971ad6cd5f03d247900ef8cd2f3b290166c21"
+      },
+      "write_start_review": {
+        "path": "experiments/20261224_write_start_v1/reports/20261224_cpu/review.md",
+        "sha256": "5e97318a0f740e398042ae68d409dee0ffe4173fabe4af1b2c638b39ebb20a26"
+      },
+      "write_start_gpu_review": {
+        "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
+        "sha256": "ddda3a5bd9e0ace48717495bd09c5b28abca879113b5ee57fb7df6fb6c95865a"
+      },
+      "write_start_gpu_delivery": {
+        "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/delivery.json",
+        "sha256": "8f2a4d492af37b5a15d0751c4b01245d8e08bd4b664c0bd2a220d57dace0ec3c"
+      },
+      "write_start_stability_review": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md",
+        "sha256": "ac2c202944997005353053c423c588299f0365f61dd91799dc3136b876fc3f10"
+      },
+      "write_start_stability_delivery": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/delivery.json",
+        "sha256": "85ee5600b38642756d18d1adfc9d6c241b30ee807e97113075db067688569e00"
+      },
+      "write_start_cuda_preflight": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md",
+        "sha256": "3ce495ca3a7198793b9655a9615916be6b1f74d77f0b287b0c385e59e46c9503"
+      },
+      "write_start_873_interim": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/review.md",
+        "sha256": "f04326f528d9334af9f0e2cab307fcb9175bc8ab687548af47e08426ee5631b9"
+      },
+      "write_start_three_run_review": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
+        "sha256": "399feb985c523f3b092e73426bd2499e4e19b543459fde4a2402aa8971831a20"
+      },
+      "write_start_three_run_execution": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/execution.json",
+        "sha256": "d45ad4bc54a8e7c1ecbf4443ed65e05dd6854c04cef2a2bd715d2f427b0b844c"
+      },
+      "write_start_retrain_guide": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
+        "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
+      },
+      "write_start_retrain_manifest": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
+        "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
+      }
+    },
+    "active_phase": "archived_three_final_one_interrupted_original_weights_not_backed_up"
   }
 }

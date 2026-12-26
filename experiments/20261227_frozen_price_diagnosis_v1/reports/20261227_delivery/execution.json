@@ -1,0 +1,109 @@
+{
+  "experiment": "20261227_frozen_price_diagnosis_v1",
+  "run_id": "20261227_delivery",
+  "status": "released_pending_server_verification",
+  "date": "2026-12-27",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "experiment": "20261227_frozen_price_diagnosis_v1",
+    "code_commit": "3f67f53c962464531a16c9f7e46d49e9e417d2a3",
+    "release": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/release.json",
+      "sha256": "6c212ca607a54700c1ed087df9a6ca4340847f02f49bd3137d7ab9f75c9ad89e"
+    },
+    "offline": {
+      "path": "artifacts/babel-frozen-price-diagnosis-v1.tar.gz",
+      "sha256": "6db6a1e8a9b91c2b107ce9ef8ce1cd7f30af87a694d7cac940d2f6696101691c",
+      "bytes": 126531
+    },
+    "model": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/src/model.py",
+      "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3"
+    },
+    "parent_manifest": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/parents.json",
+      "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
+    },
+    "matched": [
+      11620,
+      1797,
+      431
+    ],
+    "shifted": [
+      512,
+      512,
+      429
+    ],
+    "arms": [
+      "873-A",
+      "873-B",
+      "874-A"
+    ],
+    "seeds_probe": [
+      71,
+      89
+    ],
+    "development_scored": false,
+    "holdout": false,
+    "original_parameter_updates": 0
+  },
+  "conclusion": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "锁定位置、泛化和结构可读性三问，保持上轮结论与留出边界。",
+      "remaining": "本轮诊断不改变任何候选晋升状态。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "模型逐字节与父发布一致。合成 512 根独立往返，逐层钩子和标准解码结果一致。",
+      "remaining": "三份真实见证与初始指纹待 CUDA 复放。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "原权重无梯度，单独拟合读头。校准和开发按母窗隔离。合成测试发现参数被改能拒绝。",
+      "remaining": "真实校准未执行。没有第四份末步。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "原口径与按档取整分列。合成真值检查换位方向、四变体、加法表示的关系不可线性分及非线性正对照。",
+      "remaining": "反复使用开发集，固定读头结论不能外推全部语义。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "本地只做既有缓存算术。核对 16 份顺序、64109 个原训练与开发满窗、13848 对匹配和 1453 对换窗。",
+      "remaining": "需服务器核对三份完整包及原始输入。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "13 项合成测试通过。逐文件审查、独立发布、隔离解包、清单及离线包校验。",
+      "remaining": "无本机真实权重回放，耗时和显存待实测。"
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/DECISION.md",
+      "sha256": "0971fdf8da92bfc08f7157538dc5be5b75f5ae654ace3f7499ec73bfd93412bc"
+    },
+    {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/README.md",
+      "sha256": "7b2db1290bd09a2d47622e1d6574b728174cb0db2c6664cb70ffb26dad423cb1"
+    }
+  ]
+}
