@@ -1,0 +1,242 @@
+{
+  "schema": "babel.experiment.v1",
+  "status": "released",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "ready_for_execution": true,
+  "id": "20261227_frozen_price_diagnosis_v1",
+  "kind": "neural",
+  "entrypoints": {
+    "train": "src/probes.py",
+    "operator": "scripts/session.sh",
+    "preflight": "src/preflight.py",
+    "evaluate": "src/cli.py",
+    "verify_restore": "src/frozen.py",
+    "export": "src/delivery.py",
+    "offline": "scripts/offline.py",
+    "verify": "src/verify.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/offline.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/batches.py",
+    "src/cli.py",
+    "src/delivery.py",
+    "src/design.py",
+    "src/frozen.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/legacy.py",
+    "src/location.py",
+    "src/model.py",
+    "src/preflight.py",
+    "src/price.py",
+    "src/probes.py",
+    "src/questions.py",
+    "src/runtime.py",
+    "src/semantic.py",
+    "src/tape.py",
+    "src/verify.py",
+    "tests/test_contract.py",
+    "tests/test_frozen.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/coverage.json",
+    "configs/legacy.json",
+    "configs/order-support.json",
+    "configs/orders.json",
+    "configs/parents.json",
+    "configs/protocol.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "parent": "experiments/20261225_write_start_gpu_v2",
+    "basis": [
+      {
+        "release": {
+          "path": "experiments/20261225_write_start_gpu_v2/release.json",
+          "sha256": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0"
+        },
+        "commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6"
+      }
+    ],
+    "sources": [
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/__init__.py",
+        "local": "src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/model.py",
+        "local": "src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/batches.py",
+        "local": "src/batches.py",
+        "sha256": "bc8663f9e3ec5d3389432e9efec1aa227b1eb6e4721a645c083d90e4594751a8",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/identity.py",
+        "local": "src/identity.py",
+        "sha256": "02362775aa8907301de2734ed53b06b0dd3d756d48528705349a3301633a5ada",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/legacy.py",
+        "local": "src/legacy.py",
+        "sha256": "3c02349753ac5e13795449768090ecb79dd6efc4f743ba33c8cfc6c7cf022bef",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/inference.py",
+        "local": "src/inference.py",
+        "sha256": "923cce89acc89c3caab305e940d66a498b47e694d37fb30b315154ab6ce7750c",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/tape.py",
+        "local": "src/tape.py",
+        "sha256": "71ed4126c6548be19ff56fca24a785c76100bf52622100a6d3d84e46432234f5",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/runtime.py",
+        "local": "src/runtime.py",
+        "sha256": "4ce35e3b06772ac94309ec360abdbfaac1418f0a91b871091a94bc19b37df5b5",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/questions.py",
+        "local": "src/questions.py",
+        "sha256": "8318967fe58d2077f7aaf142863f6bd4d7423a433fb469f2a4d90385a0d09c6a",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/scripts/offline.py",
+        "local": "scripts/offline.py",
+        "sha256": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/scripts/autodl.sh",
+        "local": "scripts/autodl.sh",
+        "sha256": "235207317a85eb9bee295aaa9df013075312ba6f5fb063a205712e0fbaf4a2f5",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/requirements.lock",
+        "local": "requirements.lock",
+        "sha256": "984d617f9faa12993ce04739f55e5448a996cd4c4648acf29b97d4d6175ed828",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/legacy.json",
+        "local": "configs/legacy.json",
+        "sha256": "4e5afba39e6d99e75e3820a77fcd91e385f808604d9ee61ef9c4a6d6ac31bab2",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/binding.json",
+        "local": "configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/tape.json",
+        "local": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/coverage.json",
+        "local": "configs/coverage.json",
+        "sha256": "519d3ac24b80e3e7995239fd37a58a35d8a90519307c3973d6d8b87e6fd98fd4",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/order-support.json",
+        "local": "configs/order-support.json",
+        "sha256": "eb389b4c5a8f457e6da9596d2f38021dd041ecb70555c9b72426f581fa21fa7b",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/orders.json",
+        "local": "configs/orders.json",
+        "sha256": "cba4ad33e65a44ac6f8c6bfe2011f422806cc2915a6f689903f8bb0f51c5afab",
+        "identical": true
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/protocol.json",
+        "local": "configs/protocol.json",
+        "sha256": "360ec5ce15cc211994d30414689479afe1cbb6adec447873d946d176ed1aca89",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/train.py",
+        "local": "src/frozen.py",
+        "sha256": "06429430ca2dc24b6e026d5ad4bc268d3685753c7ee6279f5949e470a8f44bc4",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/storage.py",
+        "local": "src/delivery.py",
+        "sha256": "90359fc1a8a8f7579e42e844ca6cfc5ad5051b9507503dc1faa0a2c4721806d1",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/metrics.py",
+        "local": "src/price.py",
+        "sha256": "98dbc8f4271ee091df5390a6fb60198d2964a668c36a933c7a32397e03e25663",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/readout.py",
+        "local": "src/semantic.py",
+        "sha256": "66e1b13a3c3ca3eb64f1339a3b4c39b89232c5ac4f8081907ad46b2fc7b69738",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/price.py",
+        "local": "src/location.py",
+        "sha256": "70b99ea243c88fd8a77202a0481983e093f0ebc6c251852914645b577fdcbc20",
+        "identical": false
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
+        "local": "configs/parents.json",
+        "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272",
+        "identical": false
+      }
+    ],
+    "impact": "三份末步只读，重放原模型与原初值。只拟合独立诊断读头。未完成第四路继续封存。"
+  },
+  "execution": "user_only_AutoDL_CUDA_frozen_probes",
+  "question": "分离位置偏差、已见窗口依赖和直接读取历史结构的能力",
+  "data_identity": "configs/tape.json",
+  "decision": "DECISION.md",
+  "holdout": false,
+  "automatic_launch": false
+}
