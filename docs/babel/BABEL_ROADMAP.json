@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261226_price_context_screen",
+  "current_iteration": "20261226_scale_history_screen",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "种子 873 正式开发汇总初读。核对逐价、转折与跨段先后，等双种子完整复核。 并行完成训练区同期成交与按当前价回看的出题筛查。",
+  "current_iteration_scope": "真实写入初值四路等待完整复核。原架构下按尺度和历史回看的一次本地对照已结案，不新增训练。",
   "current_work_mode": {
     "mode": "partial_development_873_summary_874_in_progress_at_last_log",
     "training_code": "experiments/20261225_write_start_gpu_v2",
@@ -2784,7 +2784,76 @@
       },
       "conclusion": "同期成交仅保留近处候选。末收与远处区间的四格题有 1,376 个训练底稿，但包含关系可由三个价格直接计算。保价后能否迁移未验证。",
       "decision": "原四路继续，不换判据、不选模型。等待完整复核包。只提出受价格约束的关系写入和按当前价回看训练，未安排新 GPU。",
-      "training_authorized": false
+      "training_authorized": false,
+      "followup": "仅保留反例和评价要求。额外写入层、约束求解器和成交量题未采用。"
+    },
+    "scale_history_screen": {
+      "roadmap_anchor": "scale-history-screen",
+      "implementation": "synthetic_cpu_and_training_partition_arithmetic",
+      "execution": "closed_negative_joint_screen",
+      "report": {
+        "path": "docs/babel/KLINE_SCALE_HISTORY.md",
+        "sha256": "ef8c9e78df63983b21b50144de3f3ad120349ea1343a1c8b4f1c56dbd915ea05"
+      },
+      "review": {
+        "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/review.md",
+        "sha256": "7bd02f566a20311a2bca6369b9bc637cbbe0187168f35934e93e71cd1d8ba8da"
+      },
+      "facts": {
+        "experiment": "20261226_scale_history_v2",
+        "formal_experiment_changed": false,
+        "real_neural_execution": false,
+        "synthetic_only_neural": true,
+        "real_data_arithmetic": "train only",
+        "windows_by_period": {
+          "1": 39681,
+          "5": 6101,
+          "15": 1498
+        },
+        "synthetic_seeds": [
+          1205,
+          1206
+        ],
+        "steps": {
+          "common": 2048,
+          "per_arm": 1024
+        },
+        "bars": 32,
+        "width": 32,
+        "embedding": 256,
+        "decisions": [
+          {
+            "protection": false,
+            "price_mae": true,
+            "task": [
+              false,
+              false
+            ],
+            "transfer": {
+              "swings": false,
+              "late_minus_early_body": false
+            },
+            "candidate": false
+          },
+          {
+            "protection": false,
+            "price_mae": false,
+            "task": [
+              false,
+              false
+            ],
+            "transfer": {
+              "swings": false,
+              "late_minus_early_body": false
+            },
+            "candidate": false
+          }
+        ],
+        "holdout": false,
+        "gpu_next": false
+      },
+      "conclusion": "两个短人工种子的价格内容配正确尺度比原价线性读取更准。额外回传后，换题问最大有序上涨下跌的均方误差上升 4.35% 和 3.41%，实体力度差上升 2.20% 和 2.07%。两种子未通过保护和迁移。",
+      "decision": "保留原架构和按问题使用尺度的读法。结束按累计活动回看的辅助回传方案，不加步、不调权、不排新 GPU。原四路不动，等真实复核包。"
     }
   },
   "review": {

@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-26　[保留架构的尺度与历史自监督研究](./20261226_scale_history_v2/reports/20261226_cpu/review.md) · [数学推导](../docs/babel/KLINE_SCALE_HISTORY.md) · [初版本地测试纠错](./20261226_scale_history_v1/reports/20261226_expected_sign/review.md)。本地缩小版人工双种子和真实训练区算术完成。按累计波动回看没有换题收益，本配方关闭。没有新 GPU 入口。
+
 2026-12-26　[同形 K 线与同期成交](./20261226_context_activity_v1/reports/20261226_local/review.md) · [当前价与历史区间](./20261226_price_revisit_v1/reports/20261226_local/review.md) · [同一份状态的价格保护与关系写入](../docs/babel/KLINE_PRICE_CONTEXT.md)。独立封存的训练区算术与人工反例。成交远端未过，价格题通过出题检查。原四路保持，未新增训练入口。
 
 2026-12-25　[写入初值故障回放与数值修正](./20261225_write_start_gpu_v2/README.md)。原版 873 A 在打印第 704 步之后中断，尚无胜负。人工分数已复现路径前向有限、梯度非有限的缺陷。独立修正版本已发布，实际故障归因待原机器回放。用户先在原 AutoDL 机器做只读断点回放和预检。仅在复现、归因、修正同批及四路预检全部通过并核对成本后，单独启动四路新训练。保留原版。

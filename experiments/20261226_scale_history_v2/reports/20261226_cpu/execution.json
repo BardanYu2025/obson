@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-26",
+  "status": "closed_negative_joint_screen",
+  "run_id": "20261226_cpu",
+  "code_commit": "b41865e707a22340b1120f94fb898bb9e42a8314",
+  "release": {
+    "path": "experiments/20261226_scale_history_v2/release.json",
+    "sha256": "aa8b0a37b64166fd3da7499459562a1bcc21de262bb12c90921701d0c42e58e8"
+  },
+  "test_correction": {
+    "path": "experiments/20261226_scale_history_v1/reports/20261226_expected_sign/review.md",
+    "sha256": "431aa53e0efd388f31075ba98de5bcbc7ddf96ef251ac60aed6780548e232e03"
+  },
+  "test_count": 4,
+  "final_and_original_sources_equal": true,
+  "cpu_model_archives_verified_local_only": true,
+  "real_weights_loaded": false,
+  "artifacts": [
+    {
+      "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/seed-1205.json",
+      "sha256": "142475647d1f41d3a3ac49bd4205ed3d0cb5fae37a655af616f880961d4162a7"
+    },
+    {
+      "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/seed-1206.json",
+      "sha256": "f886e0eaba8ecd25f51c14ae1eee283abfeaf6e8b2a7d09f7c3b438da46bbde3"
+    },
+    {
+      "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/market.json",
+      "sha256": "e127e16171efc4fd2ce15b674f3155e42b6a95a6fe055855cca0c1cc45e1966b"
+    },
+    {
+      "path": "experiments/20261226_scale_history_v2/reports/20261226_cpu/review.md",
+      "sha256": "7bd02f566a20311a2bca6369b9bc637cbbe0187168f35934e93e71cd1d8ba8da"
+    }
+  ],
+  "facts": {
+    "experiment": "20261226_scale_history_v2",
+    "formal_experiment_changed": false,
+    "real_neural_execution": false,
+    "synthetic_only_neural": true,
+    "real_data_arithmetic": "train only",
+    "windows_by_period": {
+      "1": 39681,
+      "5": 6101,
+      "15": 1498
+    },
+    "synthetic_seeds": [
+      1205,
+      1206
+    ],
+    "steps": {
+      "common": 2048,
+      "per_arm": 1024
+    },
+    "bars": 32,
+    "width": 32,
+    "embedding": 256,
+    "decisions": [
+      {
+        "protection": false,
+        "price_mae": true,
+        "task": [
+          false,
+          false
+        ],
+        "transfer": {
+          "swings": false,
+          "late_minus_early_body": false
+        },
+        "candidate": false
+      },
+      {
+        "protection": false,
+        "price_mae": false,
+        "task": [
+          false,
+          false
+        ],
+        "transfer": {
+          "swings": false,
+          "late_minus_early_body": false
+        },
+        "candidate": false
+      }
+    ],
+    "holdout": false,
+    "gpu_next": false
+  },
+  "conclusion": "两个短人工种子的价格内容配正确尺度比原价线性读取更准。额外回传后，换题问最大有序上涨下跌的均方误差上升 4.35% 和 3.41%，实体力度差上升 2.20% 和 2.07%。两种子未通过保护和迁移。",
+  "decision": "保留原架构和按问题使用尺度的读法。结束按累计活动回看的辅助回传方案，不加步、不调权、不排新 GPU。原四路不动，等真实复核包。"
+}
