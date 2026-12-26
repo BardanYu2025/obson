@@ -1,0 +1,118 @@
+{
+  "experiment": "20261225_write_start_gpu_v2",
+  "run_id": "20261226_partial_40903370",
+  "status": "partial_development_three_final_874_B_interrupted",
+  "date": "2026-12-26",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "experiment": "20261225_write_start_gpu_v2",
+    "source": "user_partial_review_archive",
+    "archive": {
+      "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
+      "bytes": 828893
+    },
+    "release": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0",
+    "commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
+    "observations": {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
+      "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272"
+    },
+    "completed": [
+      "873-A",
+      "873-B",
+      "874-A"
+    ],
+    "updates_each": 17661,
+    "exposure_digest_reproduced": [
+      "873-A",
+      "873-B",
+      "874-A"
+    ],
+    "minute_windows": 14110,
+    "interrupt": {
+      "seed": 874,
+      "arm": "B",
+      "cause": "user_reported_billing_interruption",
+      "last_log": 4320,
+      "checkpoint_pointer": 4096,
+      "checkpoint_bytes_verified": false
+    },
+    "formal_started": true,
+    "completed_matrix_verified": false,
+    "promotion": false,
+    "holdout": false,
+    "off_instance_verified": false,
+    "automatic_resume": false
+  },
+  "conclusion": "A 两个种子一分钟四价半基点通过率为 99.9194% 和 99.8895%。三路影线均过，未取整转折误报均未过。位置精度不均，给定地址直接比较两段先后仍约为 50%。873 的 B 未达到替换 A 的必要条件。",
+  "review": {
+    "purpose": {
+      "status": "partial",
+      "evidence": "开发集三路末步与一份中断指针已复核。核实价格、影线、误报和顺序读取，按原协议判断补跑是否改变决策。",
+      "remaining": "874-B 跨种子重复性未知。补跑不能改变 873 未达到替换必要条件的结论。"
+    },
+    "architecture": {
+      "status": "supported_for_price_only",
+      "evidence": "单份记录解码与只留元数据、错配学习内容、零步和首开对照有明显差距。",
+      "remaining": "最差位置跨周期复现属于事后诊断，未定位具体层。"
+    },
+    "training": {
+      "status": "three_final",
+      "evidence": "按行情缓存复算 16 轮地址和学习率，三路曝光摘要与完成清单相同，三份曲线各 14 个时点。",
+      "remaining": "没有逐步权重及训练日志，未取中途结果替代末步。"
+    },
+    "validation": {
+      "status": "failed_original_gates",
+      "evidence": "复算三路九种视角的原有判据。影线通过，非转折和含持平的非转折误报均越线。顺序一致性直接读取均未通过。",
+      "remaining": "取整仅作诊断。缺逐窗数组，未复算原始预测、置信区间、实际整窗全对率或第 95 根连续跟踪。"
+    },
+    "data": {
+      "status": "checked",
+      "evidence": "核对行情与报价档哈希，复算各周期满窗、短段、真实转折及自然题和配对题覆盖。",
+      "remaining": "同一批开发行情，独立留出未启封。"
+    },
+    "engineering": {
+      "status": "partial",
+      "evidence": "计划回执、发布提交、三路运行身份和曲线与评测文件的长度及 SHA256 相符。",
+      "remaining": "外层哈希为本地计算。三路导出及 874-B 断点只见清单，完整包离机待核。"
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/release.json",
+      "sha256": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/DECISION.md",
+      "sha256": "21ff4737123c470611c491f8066ac4ba32b5c70b3a1858a17259448d220e93d7"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
+      "sha256": "399feb985c523f3b092e73426bd2499e4e19b543459fde4a2402aa8971831a20"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
+      "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/positions.svg",
+      "sha256": "be03f3721eea29377a95a09c40a4ba5dcc8efba88bc1967b87d40a7da3e33083"
+    }
+  ]
+}
