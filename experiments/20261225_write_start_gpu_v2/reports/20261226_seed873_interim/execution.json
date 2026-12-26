@@ -1,0 +1,97 @@
+{
+  "experiment": "20261225_write_start_gpu_v2",
+  "run_id": "20261226_seed873_interim",
+  "status": "partial_development_873_summary_874_in_progress_at_last_log",
+  "date": "2026-12-26",
+  "conclusion": "873 的一分钟开发集逐根四价半基点通过率 A 99.9194%、B 99.9569%。B 全窗平均误差高 7.96%。两组未取整转折误报集中于相邻收盘持平处。给定位置后直接判断顺序一致性均接近 50%。",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "experiment": "20261225_write_start_gpu_v2",
+    "source": "user_terminal_summary_only",
+    "release": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0",
+    "seed": 873,
+    "updates_each": 17661,
+    "minute_windows": 14110,
+    "observations": {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/observations.json",
+      "sha256": "7fbc96f85f569ac0644dfafbd5a1129dc9c94cef874949880c4cc5ec1e130947"
+    },
+    "last_observed": {
+      "seed": 874,
+      "arm": "A",
+      "epoch": 1,
+      "step": 1696,
+      "live_state_unknown": true
+    },
+    "formal_started": true,
+    "completed_matrix_verified": false,
+    "holdout": false,
+    "promotion": false
+  },
+  "review": {
+    "purpose": {
+      "status": "partial",
+      "evidence": "种子 873 正式开发汇总初读。核对逐价、转折与跨段先后，等双种子完整复核。",
+      "remaining": "未收到四路终报。"
+    },
+    "architecture": {
+      "status": "partial",
+      "evidence": "用户提供的末步指标对应单份状态读回，顺序题只读学习内容。",
+      "remaining": "独立权重与回放待核。"
+    },
+    "training": {
+      "status": "partial",
+      "evidence": "873 两路有导出目录列表，874 A 已见第 1696 步训练行。",
+      "remaining": "预算与地址待包内追溯。"
+    },
+    "validation": {
+      "status": "partial",
+      "evidence": "逐根通过与直接读取分开。误报集中于持平的下界来自三根判定和半档未过数。",
+      "remaining": "待核取整诊断、648 母窗、干预和解码后顺序。"
+    },
+    "data": {
+      "status": "partial",
+      "evidence": "本地核对缓存和报价档哈希。复算 14110 窗的真值分母与报价档。",
+      "remaining": "没有本轮逐窗预测，不能独立重算模型分数。"
+    },
+    "engineering": {
+      "status": "partial",
+      "evidence": "原目录仅追加轻量记录，未启用本机神经计算。",
+      "remaining": "未收到服务器完整包、SHA 及离机回执。"
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/release.json",
+      "sha256": "733482ca0610b100df2a324907c833a633f974eb5e3227d74cf15b57847b52a0"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/DECISION.md",
+      "sha256": "21ff4737123c470611c491f8066ac4ba32b5c70b3a1858a17259448d220e93d7"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/review.md",
+      "sha256": "f04326f528d9334af9f0e2cab307fcb9175bc8ab687548af47e08426ee5631b9"
+    },
+    {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/observations.json",
+      "sha256": "7fbc96f85f569ac0644dfafbd5a1129dc9c94cef874949880c4cc5ec1e130947"
+    }
+  ]
+}
