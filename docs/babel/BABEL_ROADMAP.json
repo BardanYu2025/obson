@@ -58,7 +58,7 @@
         100
       ]
     },
-    "current_commitment": "保留三路导出包与 874-B 现场。建议无卡备份及复核，不为本轮选型续跑。四路未完成，不改判据，不晋升，不开留出。",
+    "current_commitment": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
     "choices_and_limits": "A 两个种子一分钟四价半基点通过率为 99.9194% 和 99.8895%。三路影线均过，未取整转折误报均未过。位置精度不均，给定地址直接比较两段先后仍约为 50%。873 的 B 未达到替换 A 的必要条件。",
     "research_and_delivery": {
       "ids": [
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261226_write_start_partial_40903370",
+  "current_iteration": "20261226_write_start_retrain_archive",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "开发集三路末步与一份中断指针已复核。核实价格、影线、误报和顺序读取，按原协议判断补跑是否改变决策。",
+  "current_iteration_scope": "三路末评已归档。保留高精度逐价与影线响应证据，转折误报未过，直接读取先后关系无增益。874-B 中断，未完成原四路，不更改判据。",
   "current_work_mode": {
-    "mode": "partial_development_three_final_874_B_interrupted",
+    "mode": "archived_three_final_one_interrupted_original_weights_not_backed_up",
     "training_code": "experiments/20261225_write_start_gpu_v2",
     "formal_training_code": true,
     "remote_operation": false,
@@ -864,14 +864,14 @@
     "market_arithmetic_only": false,
     "all_neural_inputs_synthetic": false
   },
-  "active_phase": "partial_development_three_final_874_B_interrupted",
+  "active_phase": "archived_three_final_one_interrupted_original_weights_not_backed_up",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "保留三路导出包与 874-B 现场。建议无卡备份及复核，不为本轮选型续跑。四路未完成，不改判据，不晋升，不开留出。",
+    "action": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -985,7 +985,8 @@
         "seed": 873,
         "arm": "A",
         "verified_off_instance": false,
-        "source": "partial_complete_record"
+        "source": "partial_complete_record",
+        "download_status": "deferred_by_user"
       },
       {
         "bytes": 686385196,
@@ -995,7 +996,8 @@
         "seed": 873,
         "arm": "B",
         "verified_off_instance": false,
-        "source": "partial_complete_record"
+        "source": "partial_complete_record",
+        "download_status": "deferred_by_user"
       },
       {
         "bytes": 686006281,
@@ -1005,14 +1007,15 @@
         "seed": 874,
         "arm": "A",
         "verified_off_instance": false,
-        "source": "partial_complete_record"
+        "source": "partial_complete_record",
+        "download_status": "deferred_by_user"
       }
     ],
     "parent_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
     },
-    "research_question_if_reopened": "已完成三路的逐窗还原、固定位置和持平误报能否通过已有导出明细复核？",
+    "research_question_if_reopened": "需要原权重推理、同配方补训，还是只复核历史指标？先核对归档中的资产边界。",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1041,7 +1044,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md"
+    "review_companion": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md"
   },
   "current_task_ids": [
     "F01",
@@ -1052,7 +1055,7 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261225_write_start_gpu_v2",
-    "status": "partial_development_three_final_874_B_interrupted",
+    "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
     "prior_experiment": "experiments/20261224_write_start_gpu_v1",
     "prior_review": {
       "path": "experiments/20261224_write_start_gpu_v1/reports/20261224_delivery/review.md",
@@ -1547,6 +1550,14 @@
     "write_start_three_run_execution": {
       "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/execution.json",
       "sha256": "d45ad4bc54a8e7c1ecbf4443ed65e05dd6854c04cef2a2bd715d2f427b0b844c"
+    },
+    "write_start_retrain_guide": {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
+      "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
+    },
+    "write_start_retrain_manifest": {
+      "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
+      "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
     }
   },
   "document_policy": {
@@ -2695,12 +2706,13 @@
     {
       "stage": 156,
       "deliverable": "写入初值对照三路末评已核，第四路欠费中断。复核价格、局部影线、误报和先后读取。",
-      "status": "partial_development_three_final_874_B_interrupted",
+      "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
       "review": "experiments/20261225_write_start_gpu_v2/reports/20261225_delivery/review.md",
       "implementation": "experiments/20261225_write_start_gpu_v2",
       "preflight_review": "experiments/20261225_write_start_gpu_v2/reports/20261225_preflight_74e0a312/review.md",
       "interim_review": "experiments/20261225_write_start_gpu_v2/reports/20261226_seed873_interim/review.md",
-      "partial_review": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md"
+      "partial_review": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
+      "archive": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md"
     }
   ],
   "execution_gates": {
@@ -2710,18 +2722,18 @@
     "promotion": false,
     "holdout": false,
     "requires": [
-      "retain_export_and_checkpoint",
-      "verify_off_instance_backups"
+      "separately_authorized_retraining_if_needed",
+      "original_assets_required_for_exact_resume"
     ]
   },
   "current_plan": {
-    "status": "partial_development_three_final_874_B_interrupted",
+    "status": "archived_three_final_one_interrupted_original_weights_not_backed_up",
     "roadmap_anchor": "write-start-stability",
     "formal_implementation": true,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留三路导出包与 874-B 现场。建议无卡备份及复核，不为本轮选型续跑。四路未完成，不改判据，不晋升，不开留出。",
+    "decision": "按用户决定保存配方和结论，暂停下载大包，不续训。原权重、断点和逐窗明细离机未核，保留原件。以后如需补训以本档案为准，单独登记新运行。",
     "implementation": [
       "experiments/20261225_write_start_gpu_v2"
     ],
@@ -2910,6 +2922,43 @@
       },
       "conclusion": "两个短人工种子的价格内容配正确尺度比原价线性读取更准。额外回传后，换题问最大有序上涨下跌的均方误差上升 4.35% 和 3.41%，实体力度差上升 2.20% 和 2.07%。两种子未通过保护和迁移。",
       "decision": "保留原架构和按问题使用尺度的读法。结束按累计活动回看的辅助回传方案，不加步、不调权、不排新 GPU。原四路不动，等真实复核包。"
+    },
+    "archive": {
+      "experiment": "20261225_write_start_gpu_v2",
+      "code_commit": "d97bb74c24848c8b7d67e8645d91dfebe32fccb6",
+      "partial_review_commit": "8c57bde2afe55a27ab00884f3b6765cea71fe506",
+      "manifest": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/manifest.json",
+        "sha256": "2c1bde3d17a7d5da4b0b5bc5932fb79b1c73bcf8c751d3f9dbb8e3fab1115ecc"
+      },
+      "guide": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_retrain_archive/review.md",
+        "sha256": "597fc007cc2f7e6d9894c188063a7fbae8524e220b75f3431b95ed8d47e9d0c6"
+      },
+      "local_archive": {
+        "path": "artifacts/babel-write-start-v2-20261226-archive.zip",
+        "bytes": 311946425,
+        "sha256": "58fc330c74f4222166c60410765bdda02becd58e44720d93f6a59e63741ee1e6"
+      },
+      "archive_members": 79,
+      "partial_return": {
+        "name": "write-start-partial.qQMtQ50U.tar.gz",
+        "sha256": "4090337050f13db36c47c9859d42cd5023b7b58ce8ba424b19004f44aa88323f",
+        "bytes": 828893
+      },
+      "complete_arms": [
+        "873-A",
+        "873-B",
+        "874-A"
+      ],
+      "last_logged_step_874B": 4320,
+      "checkpoint_pointer_874B": 4096,
+      "weights_backed_up": false,
+      "server_assets_removed": false,
+      "server_accessed": false,
+      "new_training_queued": false,
+      "holdout": false,
+      "promotion": false
     }
   },
   "review": {
