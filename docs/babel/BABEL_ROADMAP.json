@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261226_write_start_seed873_interim",
+  "current_iteration": "20261226_price_context_screen",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "种子 873 正式开发汇总初读。核对逐价、转折与跨段先后，等双种子完整复核。",
+  "current_iteration_scope": "种子 873 正式开发汇总初读。核对逐价、转折与跨段先后，等双种子完整复核。 并行完成训练区同期成交与按当前价回看的出题筛查。",
   "current_work_mode": {
     "mode": "partial_development_873_summary_874_in_progress_at_last_log",
     "training_code": "experiments/20261225_write_start_gpu_v2",
@@ -2743,6 +2743,48 @@
         "evidence": "原目录仅追加轻量记录，未启用本机神经计算。",
         "remaining": "未收到服务器完整包、SHA 及离机回执。"
       }
+    },
+    "parallel_research": {
+      "roadmap_anchor": "price-context-screen",
+      "implementation": "arithmetic_only",
+      "execution": "screen_completed",
+      "report": {
+        "path": "docs/babel/KLINE_PRICE_CONTEXT.md",
+        "sha256": "59e757dec0245e771c297448f2b7959ff4a88c871937549407b1326fefe60dcf"
+      },
+      "reviews": [
+        {
+          "path": "experiments/20261226_context_activity_v1/reports/20261226_local/review.md",
+          "sha256": "72fe6c640ab901ef30dbfa73f096670c0d8ee50473dfc19194b6f0900325afbb"
+        },
+        {
+          "path": "experiments/20261226_price_revisit_v1/reports/20261226_local/review.md",
+          "sha256": "6cbfd4458465bf1ac0ad997a6dddb4143f1bf96468b24ba8a4f1a64ea5385286"
+        }
+      ],
+      "facts": {
+        "experiments": [
+          "20261226_context_activity_v1",
+          "20261226_price_revisit_v1"
+        ],
+        "phase": "local_screen_only",
+        "neural_execution": false,
+        "development_read": false,
+        "holdout": false,
+        "windows": 39681,
+        "period_minutes": 1,
+        "volume": {
+          "far": "stop",
+          "near": "candidate_only"
+        },
+        "far_hit": 464781,
+        "far_always_no": 0.9542463450706887,
+        "far_quartets": 1376,
+        "formal_run_changed": false
+      },
+      "conclusion": "同期成交仅保留近处候选。末收与远处区间的四格题有 1,376 个训练底稿，但包含关系可由三个价格直接计算。保价后能否迁移未验证。",
+      "decision": "原四路继续，不换判据、不选模型。等待完整复核包。只提出受价格约束的关系写入和按当前价回看训练，未安排新 GPU。",
+      "training_authorized": false
     }
   },
   "review": {
