@@ -1,0 +1,280 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "neural",
+  "id": "20261228_seven_layer_gpu_v1",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": true,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": false,
+  "neural_inputs_synthetic_only": false,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11",
+    "F06",
+    "F09"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "train": "src/rank.py",
+    "evaluate": "src/cli.py",
+    "export": "src/delivery.py",
+    "verify": "src/verify.py",
+    "preflight": "src/preflight.py",
+    "session": "scripts/session.sh",
+    "offline": "scripts/offline.py",
+    "data": "src/tape.py",
+    "forecast": "src/forecast.py",
+    "future_score": "src/skill.py"
+  },
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/offline.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/cli.py",
+    "src/decision.py",
+    "src/delivery.py",
+    "src/frozen.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/model.py",
+    "src/preflight.py",
+    "src/price.py",
+    "src/questions.py",
+    "src/rank.py",
+    "src/readout.py",
+    "src/runtime.py",
+    "src/tape.py",
+    "src/trials.py",
+    "src/verify.py",
+    "tests/test_guard.py",
+    "tests/test_transfer.py",
+    "src/standalone.py",
+    "src/heldout.py",
+    "tests/test_standalone.py",
+    "src/blind.py",
+    "tests/test_blind.py",
+    "src/horizon.py",
+    "src/forecast.py",
+    "src/skill.py",
+    "tests/test_future.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/coverage.json",
+    "configs/order-support.json",
+    "configs/panels.json",
+    "configs/parents.json",
+    "configs/protocol.json",
+    "configs/tape.json",
+    "configs/horizons.json"
+  ],
+  "predecessor": {
+    "commit": "785c4a18b0dffdd3ba8f737048e5ad9389e68526",
+    "copied": [
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/offline.py",
+        "sha256": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/delivery.py",
+        "sha256": "b066e376810bc09f0ff4af3242665d0cfb4c75bc0b713ce1ba609da25f97f08a",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/frozen.py",
+        "sha256": "1ffca8711d29ae927e2a89a200c8c58e1a7cfe92d3659564d89b6e5b1698b3d2",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/coverage.json",
+        "sha256": "519d3ac24b80e3e7995239fd37a58a35d8a90519307c3973d6d8b87e6fd98fd4",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/order-support.json",
+        "sha256": "eb389b4c5a8f457e6da9596d2f38021dd041ecb70555c9b72426f581fa21fa7b",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/parents.json",
+        "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/cli.py",
+        "sha256": "7543444f973c534c6d52925b1b626679a7c839f489f4914eaef2638eea5a9920",
+        "delta": "Retain stage, publish, lock and approval pattern. New stages, plan and artifacts."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/inference.py",
+        "sha256": "0e5bad526bf872444a405f410b707e3f467548dcd51b09d2089dbc3c03a4f1f3",
+        "delta": "Remove unused composed read_batch."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/identity.py",
+        "sha256": "6a340beb2aecda26a93f4bc6fb0e14a6dcc5a8ce57ad0d46e94f9da360607f59",
+        "delta": "New release ID."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/verify.py",
+        "sha256": "bdf25a8a379cc027f368dc53c63f25dfe8829806570a7ba7d70070d039d9453d",
+        "delta": "Authenticate all 3 old native result files independently of period evaluated."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/tape.py",
+        "sha256": "be638c604157869150b8eacac17440953c8364d99b6e3f4746d65a96e874540c",
+        "delta": "Bind only one-minute windows; add hashed fit subset, split and address checks."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/design.py",
+        "sha256": "68d310cdd989913f97b8716544035f583fef47b994aadc062389385e3f7f9556",
+        "delta": "Only scale copied into price.py."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/price.py",
+        "sha256": "111b4b7cbc8e4c42b9f9e32858a3cbd69b25de08187e83ef71f5ecd4f3e282dd",
+        "delta": "Keep original error/turn calculations; replay during native readout."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/runtime.py",
+        "sha256": "0e9937760a4a8a05c145f5a23d4035035085457e852be3c24528a0237d7f4fe2",
+        "delta": "New preflight minimum free memory."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/tests/test_frozen.py",
+        "sha256": "3fac9b6d58e84945f3773837ac55ded6b156fef921466027b6cc65c8e8a98b1d",
+        "delta": "Keep artificial generator, blob, parent witness, archive and stage tests in test_guard.py."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/session.sh",
+        "sha256": "ba548df25223bffc03e50f806c41bdd37773df9b77578b37b60ee46c9c631917",
+        "delta": "Independent work/log paths and task name."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/autodl.sh",
+        "sha256": "3ea9009276cfcdf896b561de02df2e2ca4b5405a41c33c979e2057118ea15bb2",
+        "delta": "Independent work directory."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/protocol.json",
+        "sha256": "a3e63a0a8b93c70e1d7f4552a5a50278a717a0ad4c9875660adf571026c0cde1",
+        "delta": "Preserve parent replay tolerances, new task-specific thresholds and fit budget."
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/src/questions.py",
+        "sha256": "72456b34740805d0200006cea085ec06a0f2c9f3a2f53a41cbc1751316c6bd34",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/src/measure.py",
+        "sha256": "481cc7f474789dbd50d76434da58f8f06e4ad2051125086137435118b52e2d11",
+        "delta": "Retain locate, grid and count4 in trials.py; blocked paired inference in decision.py."
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/src/artificial.py",
+        "sha256": "dd7dda6b192ad5146003b33e00b7f1c2b91447574e44fb099f40afd9a5465474",
+        "delta": "Adapt same convex loss in rank.py to CUDA with explicit convergence checks and detached inputs."
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/gpu.md",
+        "sha256": "6338a12a0a89eb31af779d13fe7ecb7f386ec405761362cbda10dd1d471192dc",
+        "delta": "Implement fixed proposal; lock 1373 by address from 1724. See DECISION.md."
+      }
+    ]
+  },
+  "operator": "user on AutoDL CUDA",
+  "task": "Frozen history checks plus separate fixed-library short-horizon probability, price and volatility diagnostics. No gradients into parents.",
+  "prior_release": {
+    "path": "experiments/20261227_address_transfer_gpu_v5/release.json",
+    "sha256": "c4ccdd9b837753a4e173edb2e040351d4537db9671a133549a0e3744c6e84474",
+    "commit": "0c229c60ab15c533605280161a1dda1f5e19fe8d",
+    "files": {
+      "DECISION.md": "c8454c387961c841d1f7a4982b3eb50f9ce6ceaaff197aab0a48ec9023e0b8ce",
+      "README.md": "30156c2072b4e299511175bcd96d015fb02f4278edd1b4bd6ccca993bc16e821",
+      "configs/binding.json": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b",
+      "configs/coverage.json": "519d3ac24b80e3e7995239fd37a58a35d8a90519307c3973d6d8b87e6fd98fd4",
+      "configs/order-support.json": "eb389b4c5a8f457e6da9596d2f38021dd041ecb70555c9b72426f581fa21fa7b",
+      "configs/panels.json": "e761793a9fb065beaabeefd91c6f353e0bf6c8ac9113294c1f7a051e5562d6ea",
+      "configs/parents.json": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac",
+      "configs/protocol.json": "7f5443f5c436723d7ea5444741da50c9a59edb8dac8c736009ec3ca7c391178d",
+      "configs/tape.json": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+      "experiment.json": "0e361d5bc626ea4c2f05b03d78573e4183d35ddeb65d6b0f2c43246cc1f43a94",
+      "requirements.lock": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+      "scripts/audit_cpu.py": "fa315d27ea1f8f2471789f7398872fa52208b6bf5ea8393616bd2d58a5472bb2",
+      "scripts/autodl.sh": "bd844974d12320081fce9f9760b4ebe6feea7059e00f8b72bc0f4181859f99d7",
+      "scripts/offline.py": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887",
+      "scripts/session.sh": "061d4fb58114641f82db8221c1797dd74b52d79c8a3dc7b3ac9155c9940e5842",
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/blind.py": "82301bb71844a144072cc7f560453a9a30e7ecd8193b31c6f105dd7a877b8d0c",
+      "src/cli.py": "51e5ec2b069859627ab1bce41a8e69a648d0dde2c4a686beef4de20cc21ef692",
+      "src/decision.py": "cbcfc192d20f724582d8635cb8cbb0ef364a4920e5033b4ad9ac14d014216648",
+      "src/delivery.py": "b066e376810bc09f0ff4af3242665d0cfb4c75bc0b713ce1ba609da25f97f08a",
+      "src/frozen.py": "1ffca8711d29ae927e2a89a200c8c58e1a7cfe92d3659564d89b6e5b1698b3d2",
+      "src/heldout.py": "d06de3ac2139354abffd507f22059663904109dcc78b7c989971f98628547099",
+      "src/identity.py": "adf3cff26ec47f855c37c97596fd348e0707be5a768314effcd5771d45470d87",
+      "src/inference.py": "c7f8698b8da32205a9da1c2d900cfcad538498acff2c313b9784caee00a0fca5",
+      "src/model.py": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+      "src/preflight.py": "7a66661624d5eb841d68297ca47beca047acb222ab0cbdd522c943a80791fad3",
+      "src/price.py": "f82300cd3a90b241f7cc9e5c630ca477993f3293029c8c16d8daa78cd97fccb5",
+      "src/questions.py": "72456b34740805d0200006cea085ec06a0f2c9f3a2f53a41cbc1751316c6bd34",
+      "src/rank.py": "853cf225c9bb9dfaa10636aadb55c90aebc17338bf62ad718c98e6744ee751d0",
+      "src/readout.py": "70dc0814b5d578d7ad05da9c397bb3b72a6f9faaad7e60b8b2d67513e7f3bdf6",
+      "src/runtime.py": "2ec14c88f53cb4cf74c960e9239359df8ef574aceaa2d94fa4c9fc283b710326",
+      "src/standalone.py": "e934dc971e1e87b02e21bd78b1636829cd337ddfe4a2812d5deb9a0d2f955eec",
+      "src/tape.py": "b3dd307ac189a6b0dd2053865178b42b5d80359e4f6fb2375882acaa31f6ba6a",
+      "src/trials.py": "2477c5f36910078b4a7034d69f513299a2bd9a325542a111bf9c1f7423cda14e",
+      "src/verify.py": "ec282c2785e1f3a3541b204a0dd3f7c05ae2affbc7c130bc1ed6c12fb6285072",
+      "tests/test_blind.py": "36179b2734ac0916a898e8416dff1433fcbf8cc1369919edd993108ca478a44b",
+      "tests/test_guard.py": "9c1ea4d6f219c4dd1ad864014294fa18e3d0d76319de945ee331edb61adc9cfe",
+      "tests/test_standalone.py": "36bccd3978f347eb755908eb01eca77e2fc8b712a8ba038154a4d63362575ed1",
+      "tests/test_transfer.py": "0da43d13263f847783e0832138e0bcc789faedf41bb6731ea98f69b1fac49211"
+    },
+    "impact": "Historical questions and criteria fixed. Add natural-state cache and separate prediction and scoring stages. No dependency on prior diagnostic work."
+  },
+  "support_source": {
+    "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261228_future_support/coverage.json",
+    "sha256": "03af7e71ff5112c14dd744cf0ec9997fa25a3a082b31e6b4e7b1454a444ba02e",
+    "commit": "4d95d161bc6034288429a1a061db4d4ce8e5c4cf"
+  }
+}
