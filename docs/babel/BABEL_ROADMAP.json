@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
+  "current_iteration_scope": "三路冻结诊断完成。位置相关误差可重复，A 双种子未满足价格泛化恶化条件。价格可解码，但先后关系直接读取无增益，双位置探针连原始价格对照也未能可靠读取。",
   "current_work_mode": {
-    "mode": "released_pending_server_verification",
+    "mode": "three_frozen_parents_reviewed_no_selection",
     "training_code": "experiments/20261227_frozen_price_diagnosis_v1",
     "formal_training_code": false,
     "probe_fit_only": true,
@@ -861,17 +861,18 @@
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "market_arithmetic_only": true,
-    "all_neural_inputs_synthetic": true
+    "market_arithmetic_only": false,
+    "all_neural_inputs_synthetic": false,
+    "user_completed_frozen_diagnosis": true
   },
-  "active_phase": "released_pending_server_verification",
+  "active_phase": "three_frozen_parents_reviewed_no_selection",
   "active_order": [],
   "active_training_budget": {
     "status": "not_scheduled",
     "automatic_runs": 0
   },
   "next_after_active": {
-    "action": "由用户在原 AutoDL 先无卡核对三包，再上卡预检、核对估时并单独执行冻结诊断。只回传小复核包和对应回执。",
+    "action": "保留价格模型与原评分。先研究给定位置能否在原始价格上读出局部事实，再用同一道题判断向量是否提供额外帮助。没有新训练排队。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1055,13 +1056,18 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261227_frozen_price_diagnosis_v1",
-    "status": "released_pending_server_verification",
+    "status": "three_frozen_parents_reviewed_no_selection",
     "prior_experiment": "experiments/20261225_write_start_gpu_v2",
     "prior_review": {
       "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/review.md",
       "sha256": "399feb985c523f3b092e73426bd2499e4e19b543459fde4a2402aa8971831a20"
     },
     "review": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
+      "sha256": "67149f9873ad5f8245c7ec3a985556c78c0d02abae3419a05302d8f9596536d9",
+      "bytes": 12147
+    },
+    "delivery_review": {
       "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
       "sha256": "f12fd709430211bf676b55dfc4a055a3fcbf28ad1cc62de16392322d10f09062"
     }
@@ -2223,9 +2229,11 @@
     {
       "stage": 157,
       "deliverable": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
-      "status": "released_pending_server_verification",
-      "review": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
-      "implementation": "experiments/20261227_frozen_price_diagnosis_v1"
+      "status": "three_frozen_parents_reviewed_no_selection",
+      "review": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
+      "implementation": "experiments/20261227_frozen_price_diagnosis_v1",
+      "delivery_review": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
+      "outcome": "三路冻结诊断完成。位置相关误差可重复，A 双种子未满足价格泛化恶化条件。价格可解码，但先后关系直接读取无增益，双位置探针连原始价格对照也未能可靠读取。"
     }
   ],
   "execution_gates": {
@@ -2240,19 +2248,19 @@
     ]
   },
   "current_plan": {
-    "status": "released_pending_server_verification",
+    "status": "three_frozen_parents_reviewed_no_selection",
     "roadmap_anchor": "frozen-price-diagnosis",
     "formal_implementation": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "由用户在原 AutoDL 先无卡核对三包，再上卡预检、核对估时并单独执行冻结诊断。只回传小复核包和对应回执。",
+    "decision": "保留价格模型与原评分。先研究给定位置能否在原始价格上读出局部事实，再用同一道题判断向量是否提供额外帮助。没有新训练排队。",
     "implementation": [
       "experiments/20261227_frozen_price_diagnosis_v1"
     ],
     "execution": "frozen_parents_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "只读 873-A、873-B、874-A 原包。按同根换位、训练与开发配对、冻结内容直接读取三条证据诊断。原四路仍未完成，尚无此次 GPU 结果。",
+    "conclusion": "三路冻结诊断完成。位置相关误差可重复，A 双种子未满足价格泛化恶化条件。价格可解码，但先后关系直接读取无增益，双位置探针连原始价格对照也未能可靠读取。",
     "verified_facts": {
       "experiment": "20261227_frozen_price_diagnosis_v1",
       "code_commit": "3f67f53c962464531a16c9f7e46d49e9e417d2a3",
@@ -2297,8 +2305,69 @@
       "original_parameter_updates": 0
     },
     "review": {
-      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_delivery/review.md",
-      "sha256": "f12fd709430211bf676b55dfc4a055a3fcbf28ad1cc62de16392322d10f09062"
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
+      "sha256": "67149f9873ad5f8245c7ec3a985556c78c0d02abae3419a05302d8f9596536d9",
+      "bytes": 12147
+    },
+    "diagnostic_facts": {
+      "experiment": "20261227_frozen_price_diagnosis_v1",
+      "code_commit": "3f67f53c962464531a16c9f7e46d49e9e417d2a3",
+      "release": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/release.json",
+        "sha256": "6c212ca607a54700c1ed087df9a6ca4340847f02f49bd3137d7ab9f75c9ad89e",
+        "bytes": 3542
+      },
+      "plan": {
+        "bytes": 5394,
+        "sha256": "ec44f86b1d4987a40c3ea5c18eabcf0e28ad2ae7d1d8cb38a9a0540cbde38fcb"
+      },
+      "source": {
+        "bytes": 1246055,
+        "members": 33,
+        "name": "frozen-price-review.tar.gz",
+        "sha256": "32be12cbfa8beafc8109a0544a8aa11b276b119366c09a249b9991513f94247e"
+      },
+      "receipt": {
+        "path": "artifacts/32be12cb-frozen-price-review.tar.gz.json",
+        "sha256": "9ffa52e79a29d94353f5184b7c7ac24df38b81ebb38b4259c91c843eb658952e",
+        "bytes": 150
+      },
+      "stages_verified": 15,
+      "seconds": 7755.609378032386,
+      "input_plan_identity": "c963dffe4bcb5ea0d74a4240acf525534d3ba91c867870e15636d4959f688b6c",
+      "prior": {
+        "path": "experiments/20261225_write_start_gpu_v2/reports/20261226_partial_40903370/observations.json",
+        "sha256": "aa54b2a6412f54665045d6c5fabc008c54dba6c58f6754c1e1f77547ca188272",
+        "bytes": 121484
+      },
+      "parent_arms": [
+        "873-A",
+        "873-B",
+        "874-A"
+      ],
+      "peak_preflight_gib": 2.326171875,
+      "original_weights_updated": false,
+      "all_panels_replayed": true,
+      "holdout": false,
+      "promotion": false,
+      "official_scores_unchanged": true,
+      "archive_full_offline_verified": false,
+      "one_tick_hits": 18432,
+      "slots": [
+        464,
+        76,
+        512
+      ],
+      "observations": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/observations.json",
+        "sha256": "ccaaba6895e93d53352cf6da03197d9a8f5616cd1094407d8a1406e40e887063",
+        "bytes": 757268
+      },
+      "chart": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/positions-and-order.svg",
+        "sha256": "074024788227d370b448eba861224856e74f4f5f242dc87d62216d9c35047c4b",
+        "bytes": 57063
+      }
     }
   },
   "review": {
