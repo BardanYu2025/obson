@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-27　[四种读取方式同轮验证](./20261227_address_transfer_gpu_v3/README.md) · [审查](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md) · [离线命令](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/autodl.md)。仅运行此版，已包含下方第二版，另加独立读头和条件余弦检索。未上卡。
+2026-12-28　[独立读头与全库余弦](./20261227_address_transfer_gpu_v5/README.md) · [审查结果](./20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md) · [离线命令](./20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/autodl.md)。只运行第五版。第三版未上机，[第四版人工集成故障](./20261227_address_transfer_gpu_v4/reports/20261227_test_failure/review.md)已独立记录。
+
+2026-12-27　[四种读取方式同轮验证](./20261227_address_transfer_gpu_v3/README.md) · [审查](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md) · [离线命令](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/autodl.md)。已由第五版接替，已包含下方第二版，另加独立读头和条件余弦检索。未上卡。
 
 2026-12-27　[按位置读取的三路冻结验证](./20261227_address_transfer_gpu_v2/README.md) · [审查](./20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md) · [AutoDL 操作](./20261227_address_transfer_gpu_v2/reports/20261227_delivery/autodl.md)。主模型只读，已交付离线包，等待用户核对权重与预检。[初版测试绑定错误](./20261227_address_transfer_gpu_v1/reports/20261227_test_failure/review.md)已封存。
 
