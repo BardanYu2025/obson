@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-28　[七层冻结验证](./20261228_seven_layer_gpu_v1/README.md) · [逐项复审](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/autodl.md)。只运行这一版，复用三份价格模型，自然窗口同时用于四层历史验证和三项预测。待用户在 AutoDL 核验。
+2026-12-28　[七层验证与预测学习曲线](./20261228_seven_layer_gpu_v2/README.md) · [复审记录](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/autodl.md)。只运行第二版，三份权重冻结，三档训练独立读头。待用户在 AutoDL 预检。
+
+2026-12-28　[七层冻结验证](./20261228_seven_layer_gpu_v1/README.md) · [逐项复审](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/autodl.md)。已由第二版接替。原版复用三份价格模型，自然窗口同时用于四层历史验证和三项预测。
 
 2026-12-28　[独立读头与全库余弦](./20261227_address_transfer_gpu_v5/README.md) · [审查结果](./20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md) · [离线命令](./20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/autodl.md)。第五版已纳入七层验证。第三版未上机，[第四版人工集成故障](./20261227_address_transfer_gpu_v4/reports/20261227_test_failure/review.md)已独立记录。
 
