@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261227_address_transfer_gpu_v2",
+  "current_iteration": "20261227_address_transfer_gpu_v3",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,10 +851,10 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
+  "current_iteration_scope": "同一次冻结验证保留原价重放和按位置读取，加入独立线性读头、无拟合的余弦排序。两项新增主分共用 4,433 个开发窗，四格等权。原模型没有新增更新，尚未获得真实分数。",
   "current_work_mode": {
-    "mode": "frozen_address_gpu_pending_autodl_preflight",
-    "training_code": "experiments/20261227_address_transfer_gpu_v2",
+    "mode": "frozen_transfer_and_geometry_pending_autodl",
+    "training_code": "experiments/20261227_address_transfer_gpu_v3",
     "formal_training_code": false,
     "probe_fit_only": true,
     "remote_operation": false,
@@ -864,7 +864,7 @@
     "market_arithmetic_only": false,
     "all_neural_inputs_synthetic": false
   },
-  "active_phase": "frozen_address_gpu_pending_autodl_preflight",
+  "active_phase": "frozen_transfer_and_geometry_pending_autodl",
   "active_order": [],
   "active_training_budget": {
     "status": "frozen_diagnostic_user_only",
@@ -872,10 +872,12 @@
     "original_weight_updates": 0,
     "fit_windows": 1373,
     "optimizer_iterations_max": 80,
-    "per_arm_windows": 33498
+    "per_arm_windows": 33498,
+    "independent_affine": "fixed weighted ridge on calibration only",
+    "geometry_fits": 0
   },
   "next_after_active": {
-    "action": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。",
+    "action": "只用第三版离线包在原机核对三包和预检，通过后另行运行一次。第二版未上机，保留发布记录。四项分别判定，不补跑 874-B，不自动训练或开启留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1058,28 +1060,28 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261227_address_transfer_gpu_v2",
-    "status": "frozen_address_gpu_pending_autodl_preflight",
-    "prior_experiment": "experiments/20261227_address_transfer_v1",
+    "current_experiment": "experiments/20261227_address_transfer_gpu_v3",
+    "status": "frozen_transfer_and_geometry_pending_autodl",
+    "prior_experiment": "experiments/20261227_address_transfer_gpu_v2",
     "prior_review": {
-      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
-      "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
-      "bytes": 10524
-    },
-    "review": {
       "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
       "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
       "bytes": 5385
     },
+    "review": {
+      "path": "experiments/20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md",
+      "sha256": "89b53882bd2c7661787565365c17344f0567f1db230416544ef24552096096ee",
+      "bytes": 4969
+    },
     "protocol": {
-      "path": "experiments/20261227_address_transfer_gpu_v2/DECISION.md",
-      "sha256": "e9d5adfcee051e06371f41ad159346c121473310f48fa72bd98c7c00097853e9",
-      "bytes": 7227
+      "path": "experiments/20261227_address_transfer_gpu_v3/DECISION.md",
+      "sha256": "0a7c9dc23387a2405de2111b3f79f23d3f01e606513e6a0a86e19ef2e364bb15",
+      "bytes": 12530
     },
     "commands": {
-      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/autodl.md",
-      "sha256": "03dbb4cb97bcf3bbdaaffd92c5a34fe1c9b74a93cb8a70b55c2787c1dfd8afa9",
-      "bytes": 2192
+      "path": "experiments/20261227_address_transfer_gpu_v3/reports/20261227_delivery/autodl.md",
+      "sha256": "0eefdfde0ca8083e0dbfba349b4d024e99443bc4a93e0147c978ba9cfa0c96f6",
+      "bytes": 2222
     }
   },
   "document_policy": {
@@ -2260,6 +2262,14 @@
       "review": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
       "implementation": "experiments/20261227_address_transfer_gpu_v2",
       "outcome": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。"
+    },
+    {
+      "stage": 160,
+      "deliverable": "同窗判断完整解码、位置展开、独立读取和原向量排序。",
+      "status": "frozen_transfer_and_geometry_pending_autodl",
+      "review": "experiments/20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md",
+      "implementation": "experiments/20261227_address_transfer_gpu_v3",
+      "outcome": "同一次冻结验证保留原价重放和按位置读取，加入独立线性读头、无拟合的余弦排序。两项新增主分共用 4,433 个开发窗，四格等权。原模型没有新增更新，尚未获得真实分数。"
     }
   ],
   "execution_gates": {
@@ -2274,60 +2284,60 @@
     ]
   },
   "current_plan": {
-    "status": "frozen_address_gpu_pending_autodl_preflight",
-    "roadmap_anchor": "address-transfer-gpu",
+    "status": "frozen_transfer_and_geometry_pending_autodl",
+    "roadmap_anchor": "joint-transfer-gpu",
     "formal_implementation": true,
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。",
+    "decision": "只用第三版离线包在原机核对三包和预检，通过后另行运行一次。第二版未上机，保留发布记录。四项分别判定，不补跑 874-B，不自动训练或开启留出。",
     "implementation": [
-      "experiments/20261227_address_transfer_gpu_v2"
+      "experiments/20261227_address_transfer_gpu_v3"
     ],
     "execution": "frozen_parents_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
+    "conclusion": "同一次冻结验证保留原价重放和按位置读取，加入独立线性读头、无拟合的余弦排序。两项新增主分共用 4,433 个开发窗，四格等权。原模型没有新增更新，尚未获得真实分数。",
     "verified_facts": {
-      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/execution.json",
-      "sha256": "d5b87e58ee825dc67502d94119b9fdea4cd2437b4901af4b4815ea73ab89b2f5",
-      "bytes": 4791
+      "path": "experiments/20261227_address_transfer_gpu_v3/reports/20261227_delivery/execution.json",
+      "sha256": "65cbe8e66124adb156e9acebeba3f1455315f80877243167ef21bc23c0257391",
+      "bytes": 5978
     },
     "review": {
-      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
-      "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
-      "bytes": 5385
+      "path": "experiments/20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md",
+      "sha256": "89b53882bd2c7661787565365c17344f0567f1db230416544ef24552096096ee",
+      "bytes": 4969
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "按位置读出高低先后与换背景复用分开判断。",
-      "remaining": "不推断自主定位、技术形态或未来。"
+      "evidence": "把独立复用和无参数检索放入同一次三路冻结验证。",
+      "remaining": "只说明特定读取任务和距离。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "model.py 与原始冻结诊断字节一致，主读只用 4093 维和原写入参数，在八个位置核对内积。",
-      "remaining": "原始见证和权重指纹待服务器重放。"
+      "evidence": "模型和原判据字节未变，新增纯数组读取只取学习内容。",
+      "remaining": "实际冻结权重与精度需上机核查。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "原始参数更新次数为零。校准只取 1373 窗的中间相邻比较，拟合每个来源的两条线性方向。",
-      "remaining": "真实方向未拟合，证书不合格不下结论。"
+      "evidence": "原始参数零更新。独立读头在校准窗学习，检索无拟合。",
+      "remaining": "第三项有目标监督，不能与第二项直接相减。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "11 项测试通过并在离线包复测，人工 19 阶段含重入、结果打包。旧测试接线错误单独封存。",
-      "remaining": "原价检查和真实输出待用户上机。"
+      "evidence": "源码和离线包各通过 18 项本机测试，含打乱配对、强制趋势对照、模拟三路、恢复、输出。",
+      "remaining": "真实效果未知，旧开发集不能充当独立确认。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "真实输入摘要、地址与题量重算。校准自检和拟合重合 669 窗。开发 14110 窗不参与拟合。",
-      "remaining": "开发区以前用过，不能当独立确认。"
+      "evidence": "真实数据只核地址和题量。外部复核脚本的两格预期顺序纠正后，原始四价算术与程序一致。",
+      "remaining": "4,433 窗为有两类候选的子集，校准库固定。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "发布提交已推送，离线包校验及空目录复测通过，脚本和命令语法检查通过。",
-      "remaining": "无卡核对和 CUDA 预检另行执行。"
+      "evidence": "已推送独立实现，离线包来源校验和 221 目录守卫通过。",
+      "remaining": "尚待 AutoDL 预检、正式运行、回执及独立资产备份。"
     }
   },
   "design_rationale": {
@@ -41218,6 +41228,113 @@
     "active_training_budget": {
       "status": "not_scheduled",
       "automatic_runs": 0
+    }
+  },
+  "archive_20261227_before_joint_transfer": {
+    "current_plan": {
+      "status": "frozen_address_gpu_pending_autodl_preflight",
+      "roadmap_anchor": "address-transfer-gpu",
+      "formal_implementation": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。",
+      "implementation": [
+        "experiments/20261227_address_transfer_gpu_v2"
+      ],
+      "execution": "frozen_parents_only",
+      "operator": "user_AutoDL_CUDA_only",
+      "conclusion": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
+      "verified_facts": {
+        "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/execution.json",
+        "sha256": "d5b87e58ee825dc67502d94119b9fdea4cd2437b4901af4b4815ea73ab89b2f5",
+        "bytes": 4791
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
+        "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
+        "bytes": 5385
+      }
+    },
+    "current_iteration_scope": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
+    "current_iteration": "20261227_address_transfer_gpu_v2",
+    "current_work_mode": {
+      "mode": "frozen_address_gpu_pending_autodl_preflight",
+      "training_code": "experiments/20261227_address_transfer_gpu_v2",
+      "formal_training_code": false,
+      "probe_fit_only": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "market_arithmetic_only": false,
+      "all_neural_inputs_synthetic": false
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261227_address_transfer_gpu_v2",
+      "status": "frozen_address_gpu_pending_autodl_preflight",
+      "prior_experiment": "experiments/20261227_address_transfer_v1",
+      "prior_review": {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
+        "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
+        "bytes": 10524
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
+        "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
+        "bytes": 5385
+      },
+      "protocol": {
+        "path": "experiments/20261227_address_transfer_gpu_v2/DECISION.md",
+        "sha256": "e9d5adfcee051e06371f41ad159346c121473310f48fa72bd98c7c00097853e9",
+        "bytes": 7227
+      },
+      "commands": {
+        "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/autodl.md",
+        "sha256": "03dbb4cb97bcf3bbdaaffd92c5a34fe1c9b74a93cb8a70b55c2787c1dfd8afa9",
+        "bytes": 2192
+      }
+    },
+    "active_phase": "frozen_address_gpu_pending_autodl_preflight",
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "按位置读出高低先后与换背景复用分开判断。",
+        "remaining": "不推断自主定位、技术形态或未来。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "model.py 与原始冻结诊断字节一致，主读只用 4093 维和原写入参数，在八个位置核对内积。",
+        "remaining": "原始见证和权重指纹待服务器重放。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "原始参数更新次数为零。校准只取 1373 窗的中间相邻比较，拟合每个来源的两条线性方向。",
+        "remaining": "真实方向未拟合，证书不合格不下结论。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "11 项测试通过并在离线包复测，人工 19 阶段含重入、结果打包。旧测试接线错误单独封存。",
+        "remaining": "原价检查和真实输出待用户上机。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "真实输入摘要、地址与题量重算。校准自检和拟合重合 669 窗。开发 14110 窗不参与拟合。",
+        "remaining": "开发区以前用过，不能当独立确认。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "发布提交已推送，离线包校验及空目录复测通过，脚本和命令语法检查通过。",
+        "remaining": "无卡核对和 CUDA 预检另行执行。"
+      }
+    },
+    "active_training_budget": {
+      "status": "frozen_diagnostic_user_only",
+      "automatic_runs": 0,
+      "original_weight_updates": 0,
+      "fit_windows": 1373,
+      "optimizer_iterations_max": 80,
+      "per_arm_windows": 33498
     }
   }
 }

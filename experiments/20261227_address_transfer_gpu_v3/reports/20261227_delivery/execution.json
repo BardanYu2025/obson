@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-27",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "experiment": "20261227_address_transfer_gpu_v3",
+    "code_commit": "5a946a78aca35ded6a7671cc11f60a0147c8fd87",
+    "release": {
+      "path": "experiments/20261227_address_transfer_gpu_v3/release.json",
+      "sha256": "1632afd17b1450ee8361ab68221d9126cd5654065542433802c9fc09a9105f3d",
+      "bytes": 3447
+    },
+    "offline": {
+      "name": "babel-address-transfer-v3.tar.gz",
+      "sha256": "f0a1b451ff802ace64a21d9a93bcc99eb4f0fe1ad6ddec75566de3e70a11815e",
+      "bytes": 59068,
+      "local_only": true
+    },
+    "prior": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/execution.json",
+      "sha256": "d5b87e58ee825dc67502d94119b9fdea4cd2437b4901af4b4815ea73ab89b2f5",
+      "bytes": 4791
+    },
+    "parents": {
+      "path": "experiments/20261227_address_transfer_gpu_v3/configs/parents.json",
+      "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac",
+      "bytes": 3378
+    },
+    "counts": {
+      "design": {
+        "fit": "1268fe569b47e2b59e0acdd3ff6d345b661ac9f58d7dc6be3f6de7ffe1fa300b",
+        "fit_count": 1373,
+        "panels": {
+          "calibration": {
+            "n": 1724,
+            "mothers": 826,
+            "rows": "51f904518785b15ad09948d4e3e804e33c9b037ab8b54a995d668efa594d65c9",
+            "chosen": "f85caa73e9479931d010749a28e713162738a84b84e327549b78664eb785bc76"
+          },
+          "development": {
+            "n": 14110,
+            "mothers": 6005,
+            "rows": "ef196d1ddd71d15357d5f568bae9c1bf73ef0c356c2a0d17ae2e244c817118de",
+            "chosen": "9c3ced377b54a745d7a5b6e7e757849e3fec12e494be896bbbb2c8098cc71e85"
+          }
+        },
+        "gate_fit_overlap": 669
+      },
+      "extra": {
+        "k": 32,
+        "ridge": 0.01,
+        "gallery": 1373,
+        "calibration_cells": [
+          333,
+          50,
+          34,
+          348
+        ],
+        "natural_cells": [
+          3061,
+          412,
+          437,
+          3136
+        ],
+        "shared_cells": [
+          1882,
+          408,
+          416,
+          1727
+        ],
+        "ids": "83f97f9c93563bae5f29b90d447758c38fe4d87cfa6f21c6e74498b3ab0c3c0b",
+        "query_truth": "ac3a42a7121531263a6ed425e9849fe54601a5d844ace20752617ecd3e8d6764",
+        "gallery_truth": "f009526bfbe1feba5e41ceaf385e03f0f18a2f7bc3735245e4c4e6429d330193"
+      },
+      "release": "1632afd17b1450ee8361ab68221d9126cd5654065542433802c9fc09a9105f3d",
+      "commit": "5a946a78aca35ded6a7671cc11f60a0147c8fd87",
+      "natural_nonflat": 7046,
+      "unique": 7113,
+      "direction_hits": 6197
+    },
+    "support_by_order_direction": [
+      [
+        -1,
+        -1,
+        3061,
+        1882,
+        25.600815311668786
+      ],
+      [
+        -1,
+        1,
+        437,
+        416,
+        24.30561797752809
+      ],
+      [
+        1,
+        -1,
+        412,
+        408,
+        25.10012062726176
+      ],
+      [
+        1,
+        1,
+        3136,
+        1727,
+        25.756085976562836
+      ]
+    ],
+    "synthetic_only": {
+      "artificial_only": true,
+      "calibration": 1373,
+      "width": 4093,
+      "queries": 14110,
+      "solver_error": 3.617917084908247e-15,
+      "auc": 0.5018318545297907,
+      "vs_chance": {
+        "delta": 0.001831854529790733,
+        "ci": [
+          -0.0010372771359161731,
+          0.004517612874364818
+        ]
+      }
+    },
+    "code_tests_passed": 18,
+    "clean_offline_tests_passed": 18,
+    "synthetic_stages": 19,
+    "code_guard_experiments": 221,
+    "real_weights_executed": false,
+    "real_network_updated": false,
+    "holdout_open": false
+  },
+  "conclusion": "同一次冻结验证保留原价重放和按位置读取，加入独立线性读头、无拟合的余弦排序。两项新增主分共用 4,433 个开发窗，四格等权。原模型没有新增更新，尚未获得真实分数。",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "把独立复用和无参数检索放入同一次三路冻结验证。",
+      "remaining": "只说明特定读取任务和距离。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "模型和原判据字节未变，新增纯数组读取只取学习内容。",
+      "remaining": "实际冻结权重与精度需上机核查。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "原始参数零更新。独立读头在校准窗学习，检索无拟合。",
+      "remaining": "第三项有目标监督，不能与第二项直接相减。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "源码和离线包各通过 18 项本机测试，含打乱配对、强制趋势对照、模拟三路、恢复、输出。",
+      "remaining": "真实效果未知，旧开发集不能充当独立确认。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "真实数据只核地址和题量。外部复核脚本的两格预期顺序纠正后，原始四价算术与程序一致。",
+      "remaining": "4,433 窗为有两类候选的子集，校准库固定。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "已推送独立实现，离线包来源校验和 221 目录守卫通过。",
+      "remaining": "尚待 AutoDL 预检、正式运行、回执及独立资产备份。"
+    }
+  },
+  "run_id": "20261227_delivery",
+  "experiment": "20261227_address_transfer_gpu_v3",
+  "status": "frozen_transfer_and_geometry_pending_autodl",
+  "next_action": "只用第三版离线包在原机核对三包和预检，通过后另行运行一次。第二版未上机，保留发布记录。四项分别判定，不补跑 874-B，不自动训练或开启留出。"
+}

@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-27　[四种读取方式同轮验证](./20261227_address_transfer_gpu_v3/README.md) · [审查](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/review.md) · [离线命令](./20261227_address_transfer_gpu_v3/reports/20261227_delivery/autodl.md)。仅运行此版，已包含下方第二版，另加独立读头和条件余弦检索。未上卡。
+
 2026-12-27　[按位置读取的三路冻结验证](./20261227_address_transfer_gpu_v2/README.md) · [审查](./20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md) · [AutoDL 操作](./20261227_address_transfer_gpu_v2/reports/20261227_delivery/autodl.md)。主模型只读，已交付离线包，等待用户核对权重与预检。[初版测试绑定错误](./20261227_address_transfer_gpu_v1/reports/20261227_test_failure/review.md)已封存。
 
 2026-12-27　[按位置读取与顺序迁移](./20261227_address_transfer_v1/README.md) · [本地复核](./20261227_address_transfer_v1/reports/20261227_cpu/review.md) · [冻结验证建议](./20261227_address_transfer_v1/reports/20261227_cpu/gpu.md)。人工小模型、满宽构造和真实训练区算术均通过本地检查。真实权重没有运行，无正式启动入口。
