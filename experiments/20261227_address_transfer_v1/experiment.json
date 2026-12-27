@@ -1,0 +1,89 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "neural",
+  "id": "20261227_address_transfer_v1",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "neural_inputs_synthetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "train": "src/artificial.py",
+    "evaluate": "src/short.py",
+    "export": "src/measure.py",
+    "data": "src/market.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/artificial.py",
+    "src/joint.py",
+    "src/market.py",
+    "src/measure.py",
+    "src/questions.py",
+    "src/short.py",
+    "src/short_model.py",
+    "tests/test_transfer.py"
+  ],
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/synthetic.json"
+  ],
+  "predecessor": {
+    "commit": "03fbc21175f6691b629a80ff3c1986408371c208",
+    "copied": [
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "delta": "joint.py keeps only Joint and its direct dependencies, without training or data."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/questions.py",
+        "sha256": "8318967fe58d2077f7aaf142863f6bd4d7423a433fb469f2a4d90385a0d09c6a",
+        "delta": "Only candidates, switched, choose, facts, variant."
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "delta": "identical"
+      },
+      {
+        "path": "experiments/20261226_scale_history_v2/src/model.py",
+        "sha256": "daad9b733a134a958b71bfb61347226d276822a04249cd9f4fa4470cd001dc9a",
+        "delta": "identical in short_model.py"
+      },
+      {
+        "path": "experiments/20261226_scale_history_v2/src/trial.py",
+        "sha256": "3c199169221d77fade5e287fbc49629a20f17f957db59ba7fefdb3d0eef6b51c",
+        "delta": "Only synthetic generator, raw, norm and checksum. Rename low."
+      },
+      {
+        "path": "experiments/20261226_scale_history_v2/src/market.py",
+        "sha256": "e445a203fc1128ca19f92ed12fbbdc1345bb3e17fc6805e220b2c1085a3979d9",
+        "delta": "Reused tape binding and training-only sampling logic. All questions replaced."
+      }
+    ]
+  }
+}
