@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-27　[按位置读取与顺序迁移](./20261227_address_transfer_v1/README.md) · [本地复核](./20261227_address_transfer_v1/reports/20261227_cpu/review.md) · [冻结验证建议](./20261227_address_transfer_v1/reports/20261227_cpu/gpu.md)。人工小模型、满宽构造和真实训练区算术均通过本地检查。真实权重没有运行，无正式启动入口。
+
 2026-12-27　[三路末步冻结诊断](./20261227_frozen_price_diagnosis_v1/README.md)。[复核](./20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md)。三路冻结诊断完成。位置相关误差可重复，A 双种子未满足价格泛化恶化条件。价格可解码，但先后关系直接读取无增益，双位置探针连原始价格对照也未能可靠读取。
 
 2026-12-26　[保留架构的尺度与历史自监督研究](./20261226_scale_history_v2/reports/20261226_cpu/review.md) · [数学推导](../docs/babel/KLINE_SCALE_HISTORY.md) · [初版本地测试纠错](./20261226_scale_history_v1/reports/20261226_expected_sign/review.md)。本地缩小版人工双种子和真实训练区算术完成。按累计波动回看没有换题收益，本配方关闭。没有新 GPU 入口。

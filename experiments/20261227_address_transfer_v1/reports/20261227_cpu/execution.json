@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-27",
+  "status": "synthetic_address_controls_passed_real_readout_unverified",
+  "run_id": "20261227_cpu",
+  "facts": {
+    "experiment": "20261227_address_transfer_v1",
+    "code_commit": "4a1b47ba4f33bbf07a38958c8683f4047adad2bd",
+    "release": {
+      "path": "experiments/20261227_address_transfer_v1/release.json",
+      "sha256": "1a60fbc1fc26ffbfea9e322402e8ca58d6bf0f735c84e87bf1f3ce702d15c0f7",
+      "bytes": 1414
+    },
+    "primary_parent": {
+      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
+      "sha256": "67149f9873ad5f8245c7ec3a985556c78c0d02abae3419a05302d8f9596536d9",
+      "bytes": 12147
+    },
+    "prespecified_local_gate": "pass",
+    "real_weights_loaded": false,
+    "real_weight_updates": 0,
+    "gpu_hours": 0,
+    "synthetic_neural_only": true,
+    "train_market_windows": [
+      39681,
+      6101,
+      1498
+    ],
+    "real_market_minutes": [
+      1,
+      5,
+      15
+    ],
+    "within_chart_four_way_eligible": [
+      15586,
+      4452,
+      1243
+    ],
+    "context_grid_8_one_minute": [
+      6463,
+      6521
+    ],
+    "context_close_no_flip_one_minute": [
+      494,
+      526
+    ],
+    "short_shared_mothers": 512,
+    "short_strict_counts": {
+      "1205": {
+        "decoded": 494,
+        "raw": 491,
+        "before": 495,
+        "unpack": 493,
+        "wrong": 0,
+        "3": 491,
+        "6": 489,
+        "initial": 5
+      },
+      "1206": {
+        "decoded": 493,
+        "raw": 491,
+        "before": 494,
+        "unpack": 496,
+        "wrong": 0,
+        "3": 491,
+        "6": 492,
+        "initial": 20
+      }
+    },
+    "synthetic_witnesses": {
+      "1205": {
+        "file": "experiments/20261226_scale_history_v2/runs/1205/stop.pt",
+        "sha256": "4214cbc6c4b303c8d1f300f0a2757a5394fbeaf575652b6f7e12c15094d123b4",
+        "net": "15e9bf0108300f100756c1c613cda022ee079362f088a1d8aaf61bcb321abac9"
+      },
+      "1206": {
+        "file": "experiments/20261226_scale_history_v2/runs/1206/stop.pt",
+        "sha256": "0a88c25962726314db09cb68c3982c7daf2dc4566e50f5e09ce6912ccc21c17e",
+        "net": "0a96c8e7fa5829e1921c008403126b8b4d3ab4089c0b9d3f950a563810c812df"
+      }
+    },
+    "synthetic_head_files": [
+      {
+        "path": "experiments/20261227_address_transfer_v1/runs/screen/probes-71.npz",
+        "sha256": "617acfdd623fa718dfa012a93acae39b1acf0224119604fee9b190c166ddec8b",
+        "bytes": 29484
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/runs/screen/probes-89.npz",
+        "sha256": "2de3b6976f6a78f405246a340c041224998e787c9fa366d55119d69ff6a0041c",
+        "bytes": 29484
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/runs/screen/short-1205.npz",
+        "sha256": "4ea591f310e591ab5f24289836c4fed75c4cb749f56bab3a92ddabfe26d51d95",
+        "bytes": 4086
+      },
+      {
+        "path": "experiments/20261227_address_transfer_v1/runs/screen/short-1206.npz",
+        "sha256": "c7c49dfc94e721f5a4c5641a2d754b2b803deb5dcd554608e0efc6e763a19252",
+        "bytes": 4086
+      }
+    ],
+    "test_count": 7,
+    "actual_neural_training_queued": false
+  },
+  "conclusion": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。",
+  "decision_impact": "保留三份正式权重、4096 维记录和原价格解码器。建议一次冻结验证，主判只用写入矩阵和两个共用比较方向读取局部高低顺序，另测同一读法能否利用不同历史。未安排真实运行，不改主干或追加损失。",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "一次预先锁定的本地检查区分读取失败和内容缺失。门槛均满足。",
+      "remaining": "真实 512 根尚无新读法的结果。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "满窗只使用原转置展开与共用线性方向，另给保信息但方向相反的反例。人工小模型从内容字节展开，未回取原行情。",
+      "remaining": "依赖原写入权重。可读高低次序不等于裸向量自发组织出形态。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两份人工 stop 末步与原包、参数摘要相符。只拟合两个方向，中间片段提供相邻比较符号，测试只问两端，末值报告。",
+      "remaining": "价格模型参数无更新。若继续需核实真实读头在原价上的有效性。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "人工两种子共用 512 组换题，原价 491，初值 5、20，展开 493、496，完整解码 494、493，错址均零。满宽对照与实际原模型分开。",
+      "remaining": "未作等价性或优于原价的断言。背景题额外需要收盘和实体参照，开发已多次使用。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "只对真实训练区三种原生周期做 NumPy 算术，按连续有效段不重叠取 39681、6101、1498 个满窗。输入摘要通过。",
+      "remaining": "不接触真实权重，未用真实校准与开发重拟合，最终留出封存。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "独立目录先封存推送，守卫 218 项，代码检查及 7 项测试通过，三条入口完成。两套方向回读，来源及输出摘要复核。",
+      "remaining": "小模型人工权重留在本地，非离机备份。原三份服务器权重完整包离机仍未核。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
+      "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
+      "bytes": 10524
+    },
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/gpu.md",
+      "sha256": "6338a12a0a89eb31af779d13fe7ecb7f386ec405761362cbda10dd1d471192dc",
+      "bytes": 6916
+    },
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/address.svg",
+      "sha256": "22f21c430924c4ab80102c870f9a995fed971d218f255a1170ee1afd7630249d",
+      "bytes": 7263
+    },
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/market.json",
+      "sha256": "d50cd9d3d38b90fa0e5b80e0310237de201f477d498e967ba135de3e47aea40f",
+      "bytes": 11188
+    },
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/artificial.json",
+      "sha256": "fc048c011de4439571190c71232ef4564fd90a78bcde81f2e544a3542fe50f78",
+      "bytes": 8968
+    },
+    {
+      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/short.json",
+      "sha256": "07b0979d88e4d11552cc31b379f566358fdd34a8452792ff535b88e91a457253",
+      "bytes": 5547
+    }
+  ]
+}
