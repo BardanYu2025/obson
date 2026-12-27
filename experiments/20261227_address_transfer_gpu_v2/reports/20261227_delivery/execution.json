@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-27",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "facts": {
+    "experiment": "20261227_address_transfer_gpu_v2",
+    "code_commit": "7a5c2e1de163d51c3fe4510f68339b29cfc0d019",
+    "release": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/release.json",
+      "sha256": "be223a233a76fb59c5cb79cb255faac547f6b175adc397bce8e15ddb1f9b64e4",
+      "bytes": 3164
+    },
+    "offline": {
+      "name": "babel-address-transfer-v2.tar.gz",
+      "sha256": "22bf76ba7fb83c94cc693f2818cf9e45be0e51fe9e5f73b847c6133d240aa0f3",
+      "bytes": 48382,
+      "local_only": true
+    },
+    "prior_fixture": {
+      "path": "experiments/20261227_address_transfer_gpu_v1/reports/20261227_test_failure/execution.json",
+      "sha256": "9fc8f1666bee21b15bec2faa897534ca87dc30da649355d1d2f5206e4793e44a",
+      "bytes": 1787
+    },
+    "parents": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/configs/parents.json",
+      "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac",
+      "bytes": 3378
+    },
+    "design": {
+      "fit": "1268fe569b47e2b59e0acdd3ff6d345b661ac9f58d7dc6be3f6de7ffe1fa300b",
+      "fit_count": 1373,
+      "panels": {
+        "calibration": {
+          "n": 1724,
+          "mothers": 826,
+          "rows": "51f904518785b15ad09948d4e3e804e33c9b037ab8b54a995d668efa594d65c9",
+          "chosen": "f85caa73e9479931d010749a28e713162738a84b84e327549b78664eb785bc76"
+        },
+        "development": {
+          "n": 14110,
+          "mothers": 6005,
+          "rows": "ef196d1ddd71d15357d5f568bae9c1bf73ef0c356c2a0d17ae2e244c817118de",
+          "chosen": "9c3ced377b54a745d7a5b6e7e757849e3fec12e494be896bbbb2c8098cc71e85"
+        }
+      },
+      "gate_fit_overlap": 669
+    },
+    "support": {
+      "calibration_products": 39,
+      "swap": {
+        "n": 6005,
+        "blocks": 27,
+        "effective": 25.87542991143089
+      },
+      "high": {
+        "n": 2347,
+        "blocks": 27,
+        "effective": 26.054711778144615,
+        "hard": 158
+      },
+      "low": {
+        "n": 2368,
+        "blocks": 27,
+        "effective": 25.877870486598244,
+        "hard": 161
+      }
+    },
+    "code_tests_passed": 11,
+    "clean_offline_tests_passed": 11,
+    "synthetic_stages": 19,
+    "code_guard_experiments": 220,
+    "real_weights_executed": false,
+    "real_network_updated": false,
+    "holdout_open": false
+  },
+  "conclusion": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "按位置读出高低先后与换背景复用分开判断。",
+      "remaining": "不推断自主定位、技术形态或未来。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "model.py 与原始冻结诊断字节一致，主读只用 4093 维和原写入参数，在八个位置核对内积。",
+      "remaining": "原始见证和权重指纹待服务器重放。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "原始参数更新次数为零。校准只取 1373 窗的中间相邻比较，拟合每个来源的两条线性方向。",
+      "remaining": "真实方向未拟合，证书不合格不下结论。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "11 项测试通过并在离线包复测，人工 19 阶段含重入、结果打包。旧测试接线错误单独封存。",
+      "remaining": "原价检查和真实输出待用户上机。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "真实输入摘要、地址与题量重算。校准自检和拟合重合 669 窗。开发 14110 窗不参与拟合。",
+      "remaining": "开发区以前用过，不能当独立确认。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "发布提交已推送，离线包校验及空目录复测通过，脚本和命令语法检查通过。",
+      "remaining": "无卡核对和 CUDA 预检另行执行。"
+    }
+  },
+  "experiment": "20261227_address_transfer_gpu_v2",
+  "run_id": "20261227_delivery",
+  "status": "frozen_address_gpu_pending_autodl_preflight",
+  "next_action": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "experiment": "20261227_address_transfer_gpu_v1",
+  "run_id": "20261227_test_failure",
+  "status": "stopped_test_fixture_error",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "code_commit": "3bc17b3558bf3fab08368869529dc3b5c659d2d1",
+  "release_sha256": "ce7fb62fed8a7f616ee81f3b3adfae4c53f40870b3d7e67875bb3a506c8d9761",
+  "facts": {
+    "local_log_sha256": "6a558e96b067a2f50e583f7d2ffecd5e40874d6c4ae31dced2f3ef9a29839668",
+    "error": "AttributeError: 'Linear' object has no attribute 'joint'",
+    "passed": 10,
+    "failed": 1,
+    "real_weight_execution": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "交付前本地人工流程失败，暂停使用该版。",
+      "remaining": "修正版重新检查。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "完整随机原宽度展开、字节隔离和初值重放通过。",
+      "remaining": "修正版重新检查。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "人工拟合阶段结束后在替身对象处停止。",
+      "remaining": "修正版重新检查。"
+    },
+    "validation": {
+      "status": "blocked",
+      "evidence": "10 项通过，1 项测试替换函数错误。",
+      "remaining": "修正版重新检查。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "未运行真实权重。",
+      "remaining": "修正版重新检查。"
+    },
+    "engineering": {
+      "status": "blocked",
+      "evidence": "在 rank 模块绑定 matrices 的地方修复测试，另行封存。",
+      "remaining": "修正版重新检查。"
+    }
+  },
+  "correction": "experiments/20261227_address_transfer_gpu_v2"
+}

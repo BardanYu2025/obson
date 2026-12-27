@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261227_address_transfer_v1",
+  "current_iteration": "20261227_address_transfer_gpu_v2",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,27 +851,31 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。",
+  "current_iteration_scope": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
   "current_work_mode": {
-    "mode": "synthetic_address_controls_passed_real_readout_unverified",
-    "training_code": "experiments/20261227_address_transfer_v1",
+    "mode": "frozen_address_gpu_pending_autodl_preflight",
+    "training_code": "experiments/20261227_address_transfer_gpu_v2",
     "formal_training_code": false,
     "probe_fit_only": true,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "market_arithmetic_only": true,
-    "all_neural_inputs_synthetic": true
+    "market_arithmetic_only": false,
+    "all_neural_inputs_synthetic": false
   },
-  "active_phase": "synthetic_address_controls_passed_real_readout_unverified",
+  "active_phase": "frozen_address_gpu_pending_autodl_preflight",
   "active_order": [],
   "active_training_budget": {
-    "status": "not_scheduled",
-    "automatic_runs": 0
+    "status": "frozen_diagnostic_user_only",
+    "automatic_runs": 0,
+    "original_weight_updates": 0,
+    "fit_windows": 1373,
+    "optimizer_iterations_max": 80,
+    "per_arm_windows": 33498
   },
   "next_after_active": {
-    "action": "保留三份正式权重、4096 维记录和原价格解码器。建议一次冻结验证，主判只用写入矩阵和两个共用比较方向读取局部高低顺序，另测同一读法能否利用不同历史。未安排真实运行，不改主干或追加损失。",
+    "action": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1054,23 +1058,28 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261227_address_transfer_v1",
-    "status": "synthetic_address_controls_passed_real_readout_unverified",
-    "prior_experiment": "experiments/20261227_frozen_price_diagnosis_v1",
+    "current_experiment": "experiments/20261227_address_transfer_gpu_v2",
+    "status": "frozen_address_gpu_pending_autodl_preflight",
+    "prior_experiment": "experiments/20261227_address_transfer_v1",
     "prior_review": {
-      "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
-      "sha256": "67149f9873ad5f8245c7ec3a985556c78c0d02abae3419a05302d8f9596536d9",
-      "bytes": 12147
-    },
-    "review": {
       "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
       "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
       "bytes": 10524
     },
-    "proposal": {
-      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/gpu.md",
-      "sha256": "6338a12a0a89eb31af779d13fe7ecb7f386ec405761362cbda10dd1d471192dc",
-      "bytes": 6916
+    "review": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
+      "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
+      "bytes": 5385
+    },
+    "protocol": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/DECISION.md",
+      "sha256": "e9d5adfcee051e06371f41ad159346c121473310f48fa72bd98c7c00097853e9",
+      "bytes": 7227
+    },
+    "commands": {
+      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/autodl.md",
+      "sha256": "03dbb4cb97bcf3bbdaaffd92c5a34fe1c9b74a93cb8a70b55c2787c1dfd8afa9",
+      "bytes": 2192
     }
   },
   "document_policy": {
@@ -2243,6 +2252,14 @@
       "review": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
       "implementation": "experiments/20261227_address_transfer_v1",
       "outcome": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。"
+    },
+    {
+      "stage": 159,
+      "deliverable": "冻结三路，核对能否跳过原价格解码器读出指定位置的顺序并换背景复用。",
+      "status": "frozen_address_gpu_pending_autodl_preflight",
+      "review": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
+      "implementation": "experiments/20261227_address_transfer_gpu_v2",
+      "outcome": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。"
     }
   ],
   "execution_gates": {
@@ -2257,60 +2274,60 @@
     ]
   },
   "current_plan": {
-    "status": "synthetic_address_controls_passed_real_readout_unverified",
-    "roadmap_anchor": "address-transfer",
-    "formal_implementation": false,
-    "preflight_allowed": false,
+    "status": "frozen_address_gpu_pending_autodl_preflight",
+    "roadmap_anchor": "address-transfer-gpu",
+    "formal_implementation": true,
+    "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "保留三份正式权重、4096 维记录和原价格解码器。建议一次冻结验证，主判只用写入矩阵和两个共用比较方向读取局部高低顺序，另测同一读法能否利用不同历史。未安排真实运行，不改主干或追加损失。",
+    "decision": "用户在原机依次核对三包、预检，核对估时后单独启动。原价对照失败就停，两个 A 各自判断，B 仅补充。无自动训练、晋升或开启最终留出。",
     "implementation": [
-      "experiments/20261227_address_transfer_v1"
+      "experiments/20261227_address_transfer_gpu_v2"
     ],
-    "execution": "synthetic_cpu_and_train_tape_arithmetic",
-    "operator": "user_AutoDL_CUDA_only_for_real_models",
-    "conclusion": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。",
+    "execution": "frozen_parents_only",
+    "operator": "user_AutoDL_CUDA_only",
+    "conclusion": "发布三路冻结验证。原模型不更新，用同一组高低比较方向在指定位置读出早晚顺序，再检查换历史能否改变答案。源码及离线包各通过 11 项本地检查，6,005 组先后题和两类背景题有足够样本。真实读取能力待 AutoDL 核对和验证。",
     "verified_facts": {
-      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/execution.json",
-      "sha256": "48819f3020f7cbd35d71505c461d2026dec5a38d40b8c981d951debd305ce1da",
-      "bytes": 7019
+      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/execution.json",
+      "sha256": "d5b87e58ee825dc67502d94119b9fdea4cd2437b4901af4b4815ea73ab89b2f5",
+      "bytes": 4791
     },
     "review": {
-      "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
-      "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
-      "bytes": 10524
+      "path": "experiments/20261227_address_transfer_gpu_v2/reports/20261227_delivery/review.md",
+      "sha256": "e15d74a359d8b87c25311d0c0794e0e92ebd88815b7f33f7b194f7c2467b61bd",
+      "bytes": 5385
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "一次预先锁定的本地检查区分读取失败和内容缺失。门槛均满足。",
-      "remaining": "真实 512 根尚无新读法的结果。"
+      "evidence": "按位置读出高低先后与换背景复用分开判断。",
+      "remaining": "不推断自主定位、技术形态或未来。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "满窗只使用原转置展开与共用线性方向，另给保信息但方向相反的反例。人工小模型从内容字节展开，未回取原行情。",
-      "remaining": "依赖原写入权重。可读高低次序不等于裸向量自发组织出形态。"
+      "evidence": "model.py 与原始冻结诊断字节一致，主读只用 4093 维和原写入参数，在八个位置核对内积。",
+      "remaining": "原始见证和权重指纹待服务器重放。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "两份人工 stop 末步与原包、参数摘要相符。只拟合两个方向，中间片段提供相邻比较符号，测试只问两端，末值报告。",
-      "remaining": "价格模型参数无更新。若继续需核实真实读头在原价上的有效性。"
+      "evidence": "原始参数更新次数为零。校准只取 1373 窗的中间相邻比较，拟合每个来源的两条线性方向。",
+      "remaining": "真实方向未拟合，证书不合格不下结论。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "人工两种子共用 512 组换题，原价 491，初值 5、20，展开 493、496，完整解码 494、493，错址均零。满宽对照与实际原模型分开。",
-      "remaining": "未作等价性或优于原价的断言。背景题额外需要收盘和实体参照，开发已多次使用。"
+      "evidence": "11 项测试通过并在离线包复测，人工 19 阶段含重入、结果打包。旧测试接线错误单独封存。",
+      "remaining": "原价检查和真实输出待用户上机。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "只对真实训练区三种原生周期做 NumPy 算术，按连续有效段不重叠取 39681、6101、1498 个满窗。输入摘要通过。",
-      "remaining": "不接触真实权重，未用真实校准与开发重拟合，最终留出封存。"
+      "evidence": "真实输入摘要、地址与题量重算。校准自检和拟合重合 669 窗。开发 14110 窗不参与拟合。",
+      "remaining": "开发区以前用过，不能当独立确认。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "独立目录先封存推送，守卫 218 项，代码检查及 7 项测试通过，三条入口完成。两套方向回读，来源及输出摘要复核。",
-      "remaining": "小模型人工权重留在本地，非离机备份。原三份服务器权重完整包离机仍未核。"
+      "evidence": "发布提交已推送，离线包校验及空目录复测通过，脚本和命令语法检查通过。",
+      "remaining": "无卡核对和 CUDA 预检另行执行。"
     }
   },
   "design_rationale": {
@@ -41103,6 +41120,104 @@
         "evidence": "原目录仅追加轻量记录，未启用本机神经计算。",
         "remaining": "未收到服务器完整包、SHA 及离机回执。"
       }
+    }
+  },
+  "archive_20261227_before_gpu_transfer": {
+    "current_plan": {
+      "status": "synthetic_address_controls_passed_real_readout_unverified",
+      "roadmap_anchor": "address-transfer",
+      "formal_implementation": false,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "保留三份正式权重、4096 维记录和原价格解码器。建议一次冻结验证，主判只用写入矩阵和两个共用比较方向读取局部高低顺序，另测同一读法能否利用不同历史。未安排真实运行，不改主干或追加损失。",
+      "implementation": [
+        "experiments/20261227_address_transfer_v1"
+      ],
+      "execution": "synthetic_cpu_and_train_tape_arithmetic",
+      "operator": "user_AutoDL_CUDA_only_for_real_models",
+      "conclusion": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。",
+      "verified_facts": {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/execution.json",
+        "sha256": "48819f3020f7cbd35d71505c461d2026dec5a38d40b8c981d951debd305ce1da",
+        "bytes": 7019
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
+        "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
+        "bytes": 10524
+      }
+    },
+    "current_iteration_scope": "按位置读取通过本地筛查。两份人工价格小模型跳过六层解码，在同一批 512 组两段顺序题分别全对 493、496 组。真实 512 根只查训练区价格算术，真实模型未换读法，尚无语义晋升。",
+    "current_iteration": "20261227_address_transfer_v1",
+    "current_work_mode": {
+      "mode": "synthetic_address_controls_passed_real_readout_unverified",
+      "training_code": "experiments/20261227_address_transfer_v1",
+      "formal_training_code": false,
+      "probe_fit_only": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "market_arithmetic_only": true,
+      "all_neural_inputs_synthetic": true
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261227_address_transfer_v1",
+      "status": "synthetic_address_controls_passed_real_readout_unverified",
+      "prior_experiment": "experiments/20261227_frozen_price_diagnosis_v1",
+      "prior_review": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/reports/20261227_review_32be12cb/review.md",
+        "sha256": "67149f9873ad5f8245c7ec3a985556c78c0d02abae3419a05302d8f9596536d9",
+        "bytes": 12147
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/review.md",
+        "sha256": "3831f4bb8b3c6a506cdc86dd0d01173ef434dd2caeab0406e184efd1b235e013",
+        "bytes": 10524
+      },
+      "proposal": {
+        "path": "experiments/20261227_address_transfer_v1/reports/20261227_cpu/gpu.md",
+        "sha256": "6338a12a0a89eb31af779d13fe7ecb7f386ec405761362cbda10dd1d471192dc",
+        "bytes": 6916
+      }
+    },
+    "active_phase": "synthetic_address_controls_passed_real_readout_unverified",
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "一次预先锁定的本地检查区分读取失败和内容缺失。门槛均满足。",
+        "remaining": "真实 512 根尚无新读法的结果。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "满窗只使用原转置展开与共用线性方向，另给保信息但方向相反的反例。人工小模型从内容字节展开，未回取原行情。",
+        "remaining": "依赖原写入权重。可读高低次序不等于裸向量自发组织出形态。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "两份人工 stop 末步与原包、参数摘要相符。只拟合两个方向，中间片段提供相邻比较符号，测试只问两端，末值报告。",
+        "remaining": "价格模型参数无更新。若继续需核实真实读头在原价上的有效性。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "人工两种子共用 512 组换题，原价 491，初值 5、20，展开 493、496，完整解码 494、493，错址均零。满宽对照与实际原模型分开。",
+        "remaining": "未作等价性或优于原价的断言。背景题额外需要收盘和实体参照，开发已多次使用。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "只对真实训练区三种原生周期做 NumPy 算术，按连续有效段不重叠取 39681、6101、1498 个满窗。输入摘要通过。",
+        "remaining": "不接触真实权重，未用真实校准与开发重拟合，最终留出封存。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "独立目录先封存推送，守卫 218 项，代码检查及 7 项测试通过，三条入口完成。两套方向回读，来源及输出摘要复核。",
+        "remaining": "小模型人工权重留在本地，非离机备份。原三份服务器权重完整包离机仍未核。"
+      }
+    },
+    "active_training_budget": {
+      "status": "not_scheduled",
+      "automatic_runs": 0
     }
   }
 }
