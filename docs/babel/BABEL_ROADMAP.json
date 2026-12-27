@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261227_address_transfer_gpu_v5",
+  "current_iteration": "20261228_seven_layer_gpu_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,10 +851,10 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第三项增加按时间留出和更强收缩的独立读头，第四项先对全部 1,373 个向量打分。保留原判断。人工随机输入能被宽读头记住，旧筛选距离单独可得 52.19%。真实向量的增益待验证。",
+  "current_iteration_scope": "四层历史验证和三项预测共用三份冻结权重，先写出全部 14,110 个自然窗口的预测，三路核验后再按期限评分。人工测试和地址核对通过，真实预测能力待验证。",
   "current_work_mode": {
-    "mode": "frozen_blind_audit_pending_autodl",
-    "training_code": "experiments/20261227_address_transfer_gpu_v5",
+    "mode": "seven_layer_frozen_validation_pending_autodl",
+    "training_code": "experiments/20261228_seven_layer_gpu_v1",
     "formal_training_code": false,
     "probe_fit_only": true,
     "remote_operation": false,
@@ -864,7 +864,7 @@
     "market_arithmetic_only": false,
     "all_neural_inputs_synthetic": false
   },
-  "active_phase": "frozen_blind_audit_pending_autodl",
+  "active_phase": "seven_layer_frozen_validation_pending_autodl",
   "active_order": [],
   "active_training_budget": {
     "status": "frozen_diagnostic_user_only",
@@ -875,10 +875,16 @@
     "per_arm_windows": 33498,
     "independent_affine": "fixed and bounded weighted ridge, purged time-block calibration checks",
     "geometry_fits": 0,
-    "extra_cpu_time_reserve_minutes": 20
+    "extra_cpu_time_reserve_minutes": 20,
+    "forecast_horizons": [
+      1,
+      5,
+      15
+    ],
+    "forecast_cpu": "Synthetic pilot estimate x 1.35 + 5 min"
   },
   "next_after_active": {
-    "action": "只用第五版离线包在 AutoDL 核验三份权重并预检，核对预计用时后由用户另行运行。第四版人工集成测试失败，未交付。原判断和更严格的检查分别报告。不补训、不选模型、不开最终留出。",
+    "action": "只用七层离线包。用户在原机无卡核验三路权重与输入，再上卡预检，核对预计用时后单独运行。保留原权重和完整导出，回传复核包与回执。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1058,31 +1064,33 @@
     "F02",
     "F03",
     "F05",
-    "F11"
+    "F11",
+    "F06",
+    "F09"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261227_address_transfer_gpu_v5",
-    "status": "frozen_blind_audit_pending_autodl",
-    "prior_experiment": "experiments/20261227_address_transfer_gpu_v4",
+    "current_experiment": "experiments/20261228_seven_layer_gpu_v1",
+    "status": "seven_layer_frozen_validation_pending_autodl",
+    "prior_experiment": "experiments/20261227_address_transfer_gpu_v5",
     "prior_review": {
-      "path": "experiments/20261227_address_transfer_gpu_v4/reports/20261227_test_failure/review.md",
-      "sha256": "039cc38b8abfb66fb384acf1608140dd484977acde5a30f4c7ed04f8ac045e9d",
-      "bytes": 608
-    },
-    "review": {
       "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md",
       "sha256": "61adebe3d5cf0d59ea90b8f96840126384401370c437593cf8161091755bc459",
       "bytes": 6390
     },
+    "review": {
+      "path": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md",
+      "sha256": "66b106b680c3626d84302ab6dced544f34aed89624c8063ba07944943b9df48c",
+      "bytes": 5046
+    },
     "protocol": {
-      "path": "experiments/20261227_address_transfer_gpu_v5/DECISION.md",
-      "sha256": "c8454c387961c841d1f7a4982b3eb50f9ce6ceaaff197aab0a48ec9023e0b8ce",
-      "bytes": 16765
+      "path": "experiments/20261228_seven_layer_gpu_v1/DECISION.md",
+      "sha256": "4bebe719b42e1599cf1fa96f2e1076833c34b6eb816a105fe2ed197e8be27937",
+      "bytes": 23720
     },
     "commands": {
-      "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/autodl.md",
-      "sha256": "cbcd99c35e20699db1aba1e50e08a7026df1450a1605ada51c1858893d25d94b",
-      "bytes": 2222
+      "path": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/autodl.md",
+      "sha256": "99d231acbc1cb999e91c01c85195df9636d7abd1cf7e020bb804d8aac06241b2",
+      "bytes": 3453
     }
   },
   "document_policy": {
@@ -2279,6 +2287,14 @@
       "review": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md",
       "implementation": "experiments/20261227_address_transfer_gpu_v5",
       "outcome": "第三项增加按时间留出和更强收缩的独立读头，第四项先对全部 1,373 个向量打分。保留原判断。人工随机输入能被宽读头记住，旧筛选距离单独可得 52.19%。真实向量的增益待验证。"
+    },
+    {
+      "stage": 162,
+      "deliverable": "在同一批历史向量上区分历史记忆、独立读取、直接检索与预测用途。",
+      "status": "seven_layer_frozen_validation_pending_autodl",
+      "review": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md",
+      "implementation": "experiments/20261228_seven_layer_gpu_v1",
+      "outcome": "四层历史验证和三项预测共用三份冻结权重，先写出全部 14,110 个自然窗口的预测，三路核验后再按期限评分。人工测试和地址核对通过，真实预测能力待验证。"
     }
   ],
   "execution_gates": {
@@ -2293,60 +2309,60 @@
     ]
   },
   "current_plan": {
-    "status": "frozen_blind_audit_pending_autodl",
-    "roadmap_anchor": "blind-audit",
+    "status": "seven_layer_frozen_validation_pending_autodl",
+    "roadmap_anchor": "seven-layer-gpu",
     "formal_implementation": true,
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "只用第五版离线包在 AutoDL 核验三份权重并预检，核对预计用时后由用户另行运行。第四版人工集成测试失败，未交付。原判断和更严格的检查分别报告。不补训、不选模型、不开最终留出。",
+    "decision": "只用七层离线包。用户在原机无卡核验三路权重与输入，再上卡预检，核对预计用时后单独运行。保留原权重和完整导出，回传复核包与回执。",
     "implementation": [
-      "experiments/20261227_address_transfer_gpu_v5"
+      "experiments/20261228_seven_layer_gpu_v1"
     ],
     "execution": "frozen_parents_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "第三项增加按时间留出和更强收缩的独立读头，第四项先对全部 1,373 个向量打分。保留原判断。人工随机输入能被宽读头记住，旧筛选距离单独可得 52.19%。真实向量的增益待验证。",
+    "conclusion": "四层历史验证和三项预测共用三份冻结权重，先写出全部 14,110 个自然窗口的预测，三路核验后再按期限评分。人工测试和地址核对通过，真实预测能力待验证。",
     "verified_facts": {
-      "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/execution.json",
-      "sha256": "1505b4fe23f93dd3ebbba4cc759c560e37cc6e51b282d09c6b719d1173117694",
-      "bytes": 9708
+      "path": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/execution.json",
+      "sha256": "2baee90acad21a0968b4af0f41102f8b0e5ad943e2982cf3fe15454c78ee29c9",
+      "bytes": 8670
     },
     "review": {
-      "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md",
-      "sha256": "61adebe3d5cf0d59ea90b8f96840126384401370c437593cf8161091755bc459",
-      "bytes": 6390
+      "path": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md",
+      "sha256": "66b106b680c3626d84302ab6dced544f34aed89624c8063ba07944943b9df48c",
+      "bytes": 5046
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "区分能从价格解码、按位置读取、外部读头复用和直接排序。",
-      "remaining": "仅验证指定先后及背景关系。"
+      "evidence": "原四层另判，新增涨平跌、收盘与未来波动。",
+      "remaining": "开发结果仅决定是否值得后续独立确认。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "沿用三套冻结价格模型。独立读头与全库余弦只取末 4093 个学习值。",
-      "remaining": "原权重和指纹需在服务器核对。"
+      "evidence": "原三份价格模型和初值只读，预测仅用自然窗。学习通道、额外尺度及仅尺度分开。",
+      "remaining": "AutoDL 重放权重与初值。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "原模型零更新。读头用校准区拟合，增加分块留出及收缩。",
-      "remaining": "强约束也不能消除高维过拟合。"
+      "evidence": "校准库仅用 2022 年第四季度，前向留出剔除历史和标签重叠。固定近邻和限制自由度的读头。",
+      "remaining": "前向留出样本少，不据此调参。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "固定人工输入替换原价、显式字段、旧名单，独立读头和全库概率不变。保留原判据并加严解释。",
-      "remaining": "开发集已反复使用，校准库固定。"
+      "evidence": "三个模型预测回执全部固定后才评分。主项分十二个比较，按时间块校正。两个 A 各自判定。",
+      "remaining": "原开发时段已复用，最终留出保持封存。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "时间边界、全库与原四格覆盖、筛选距离和简单比例均重新复算。",
-      "remaining": "唯一极值和方向限制适用范围。"
+      "evidence": "原四层地址、校准折和三个期限可评分地址摘要均逐项匹配。保留持平，遇时间或合约断点停止。",
+      "remaining": "只覆盖指定的连续分钟。"
     },
     "engineering": {
       "status": "pass_for_scope",
-      "evidence": "第四版缺少两种对照已封存。第五版源码和解压包各通过 24 项检查。",
-      "remaining": "CUDA 时间、内存与真实模型重放待核。"
+      "evidence": "源目录和解压目录各通过 32 项测试。人工集成检查覆盖 25 个阶段和拒绝被修改的预测。",
+      "remaining": "用户在 AutoDL 上核对原包、显存、耗时及独立导出。"
     }
   },
   "design_rationale": {
@@ -41470,6 +41486,124 @@
     "frozen_experiment": "20261227_address_transfer_gpu_v5",
     "implementation": false,
     "queued": false,
-    "model_scores": false
+    "model_scores": false,
+    "incorporated_into": "20261228_seven_layer_gpu_v1"
+  },
+  "archive_20261228_before_seven_layer": {
+    "current_plan": {
+      "status": "frozen_blind_audit_pending_autodl",
+      "roadmap_anchor": "blind-audit",
+      "formal_implementation": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "只用第五版离线包在 AutoDL 核验三份权重并预检，核对预计用时后由用户另行运行。第四版人工集成测试失败，未交付。原判断和更严格的检查分别报告。不补训、不选模型、不开最终留出。",
+      "implementation": [
+        "experiments/20261227_address_transfer_gpu_v5"
+      ],
+      "execution": "frozen_parents_only",
+      "operator": "user_AutoDL_CUDA_only",
+      "conclusion": "第三项增加按时间留出和更强收缩的独立读头，第四项先对全部 1,373 个向量打分。保留原判断。人工随机输入能被宽读头记住，旧筛选距离单独可得 52.19%。真实向量的增益待验证。",
+      "verified_facts": {
+        "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/execution.json",
+        "sha256": "1505b4fe23f93dd3ebbba4cc759c560e37cc6e51b282d09c6b719d1173117694",
+        "bytes": 9708
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md",
+        "sha256": "61adebe3d5cf0d59ea90b8f96840126384401370c437593cf8161091755bc459",
+        "bytes": 6390
+      }
+    },
+    "current_iteration_scope": "第三项增加按时间留出和更强收缩的独立读头，第四项先对全部 1,373 个向量打分。保留原判断。人工随机输入能被宽读头记住，旧筛选距离单独可得 52.19%。真实向量的增益待验证。",
+    "current_iteration": "20261227_address_transfer_gpu_v5",
+    "current_work_mode": {
+      "mode": "frozen_blind_audit_pending_autodl",
+      "training_code": "experiments/20261227_address_transfer_gpu_v5",
+      "formal_training_code": false,
+      "probe_fit_only": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "market_arithmetic_only": false,
+      "all_neural_inputs_synthetic": false
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261227_address_transfer_gpu_v5",
+      "status": "frozen_blind_audit_pending_autodl",
+      "prior_experiment": "experiments/20261227_address_transfer_gpu_v4",
+      "prior_review": {
+        "path": "experiments/20261227_address_transfer_gpu_v4/reports/20261227_test_failure/review.md",
+        "sha256": "039cc38b8abfb66fb384acf1608140dd484977acde5a30f4c7ed04f8ac045e9d",
+        "bytes": 608
+      },
+      "review": {
+        "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/review.md",
+        "sha256": "61adebe3d5cf0d59ea90b8f96840126384401370c437593cf8161091755bc459",
+        "bytes": 6390
+      },
+      "protocol": {
+        "path": "experiments/20261227_address_transfer_gpu_v5/DECISION.md",
+        "sha256": "c8454c387961c841d1f7a4982b3eb50f9ce6ceaaff197aab0a48ec9023e0b8ce",
+        "bytes": 16765
+      },
+      "commands": {
+        "path": "experiments/20261227_address_transfer_gpu_v5/reports/20261227_pre_gpu/autodl.md",
+        "sha256": "cbcd99c35e20699db1aba1e50e08a7026df1450a1605ada51c1858893d25d94b",
+        "bytes": 2222
+      }
+    },
+    "active_phase": "frozen_blind_audit_pending_autodl",
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "区分能从价格解码、按位置读取、外部读头复用和直接排序。",
+        "remaining": "仅验证指定先后及背景关系。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "沿用三套冻结价格模型。独立读头与全库余弦只取末 4093 个学习值。",
+        "remaining": "原权重和指纹需在服务器核对。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "原模型零更新。读头用校准区拟合，增加分块留出及收缩。",
+        "remaining": "强约束也不能消除高维过拟合。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "固定人工输入替换原价、显式字段、旧名单，独立读头和全库概率不变。保留原判据并加严解释。",
+        "remaining": "开发集已反复使用，校准库固定。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "时间边界、全库与原四格覆盖、筛选距离和简单比例均重新复算。",
+        "remaining": "唯一极值和方向限制适用范围。"
+      },
+      "engineering": {
+        "status": "pass_for_scope",
+        "evidence": "第四版缺少两种对照已封存。第五版源码和解压包各通过 24 项检查。",
+        "remaining": "CUDA 时间、内存与真实模型重放待核。"
+      }
+    },
+    "active_training_budget": {
+      "status": "frozen_diagnostic_user_only",
+      "automatic_runs": 0,
+      "original_weight_updates": 0,
+      "fit_windows": 1373,
+      "optimizer_iterations_max": 80,
+      "per_arm_windows": 33498,
+      "independent_affine": "fixed and bounded weighted ridge, purged time-block calibration checks",
+      "geometry_fits": 0,
+      "extra_cpu_time_reserve_minutes": 20
+    },
+    "current_task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ]
   }
 }
