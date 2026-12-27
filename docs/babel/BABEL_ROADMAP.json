@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261228_seven_layer_gpu_v2",
+  "current_iteration": "20261228_seven_layer_gpu_v3",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,10 +851,10 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "四层历史验证与同档预测对照保留。三档训练遍数相同，下一分钟分别更新 48、1,248 和 9,216 次。相同步数仅有校准记录，当前开发曲线无法单独归因于扩库。",
+  "current_iteration_scope": "保留历史四项和三档 16 遍选轮，固定每步样本数并补齐三个期限的读头对照。另设同历史加密组。无真实模型新成绩。",
   "current_work_mode": {
-    "mode": "prediction_budget_audited_attribution_unresolved",
-    "training_code": "experiments/20261228_seven_layer_gpu_v2",
+    "mode": "matched_reader_budget_ready_for_user_preflight",
+    "training_code": "experiments/20261228_seven_layer_gpu_v3",
     "formal_training_code": false,
     "probe_fit_only": true,
     "remote_operation": false,
@@ -864,7 +864,7 @@
     "market_arithmetic_only": false,
     "all_neural_inputs_synthetic": false
   },
-  "active_phase": "prediction_budget_audited_attribution_unresolved",
+  "active_phase": "matched_reader_budget_ready_for_user_preflight",
   "active_order": [],
   "active_training_budget": {
     "status": "frozen_diagnostic_user_only",
@@ -895,10 +895,39 @@
       8,
       16
     ],
-    "forecast_capacity": "additional measured training encoding, supervised heads and retrieval"
+    "forecast_capacity": "shared training encodings, actual supervised and fixed-step reader pilots, full-bank search and scoring estimate",
+    "forecast_original_updates": 734800,
+    "forecast_matched_additional_updates": 1933200,
+    "forecast_total_paired_updates": 2668000,
+    "forecast_matched_pools": [
+      "small",
+      "medium",
+      "interior",
+      "large"
+    ],
+    "fixed_steps": {
+      "1": [
+        48,
+        576,
+        2304,
+        9216
+      ],
+      "5": [
+        48,
+        550,
+        2200,
+        8800
+      ],
+      "15": [
+        48,
+        485,
+        1940,
+        7760
+      ]
+    }
   },
   "next_after_active": {
-    "action": "建议在上卡前补齐同更新数、同批量、同开发题的预算对照。第二版保持封存，本次只做审查，未发布新训练版本。",
+    "action": "用户使用第三版独立离线包核对父资产、CUDA 预检，核对预算后单独运行。只用原大档双 A 作预测主判。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1083,28 +1112,28 @@
     "F09"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261228_seven_layer_gpu_v2",
-    "status": "prediction_budget_audited_attribution_unresolved",
-    "prior_experiment": "experiments/20261228_seven_layer_gpu_v1",
+    "current_experiment": "experiments/20261228_seven_layer_gpu_v3",
+    "status": "matched_reader_budget_ready_for_user_preflight",
+    "prior_experiment": "experiments/20261228_seven_layer_gpu_v2",
     "prior_review": {
-      "path": "experiments/20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md",
-      "sha256": "66b106b680c3626d84302ab6dced544f34aed89624c8063ba07944943b9df48c",
-      "bytes": 5046
+      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
+      "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
+      "bytes": 8823
     },
     "review": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_delivery/review.md",
-      "sha256": "dd7b911c2e67862b02847655cda949933cbba1f4b08e69302105ec6e48620fc5",
-      "bytes": 4823
+      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
+      "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
+      "bytes": 6037
     },
     "protocol": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/DECISION.md",
-      "sha256": "891e7979aa746c33fd73f93bface054ccd79e1ff293fd7cc0d0da3b0f9a3ede0",
-      "bytes": 25291
+      "path": "experiments/20261228_seven_layer_gpu_v3/DECISION.md",
+      "sha256": "e3032e326319c6e12f53023b28fb1d39edaeae0f2f434d1ae909ea43b82ff4de",
+      "bytes": 29881
     },
     "commands": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_delivery/autodl.md",
-      "sha256": "02d52f99f91b90c854a78bb01069e65dc29dfd15f31d05fab939616b96f3fb9d",
-      "bytes": 3692
+      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/autodl.md",
+      "sha256": "00a7b76285cde959cdc04ccb16dda68a183bf28705122f9ac66f49fb45981737",
+      "bytes": 4203
     },
     "budget_audit": {
       "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
@@ -2323,6 +2352,14 @@
       "implementation": "experiments/20261228_seven_layer_gpu_v2",
       "outcome": "四层历史验证与同档预测对照保留。三档训练遍数相同，下一分钟分别更新 48、1,248 和 9,216 次。相同步数仅有校准记录，当前开发曲线无法单独归因于扩库。",
       "budget_audit": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md"
+    },
+    {
+      "stage": 164,
+      "deliverable": "同一批开发题上分开比较非重叠历史、预测起点密度和持续优化。",
+      "status": "matched_reader_budget_ready_for_user_preflight",
+      "review": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
+      "implementation": "experiments/20261228_seven_layer_gpu_v3",
+      "outcome": "保留历史四项和三档 16 遍选轮，固定每步样本数并补齐三个期限的读头对照。另设同历史加密组。无真实模型新成绩。"
     }
   ],
   "execution_gates": {
@@ -2337,28 +2374,28 @@
     ]
   },
   "current_plan": {
-    "status": "prediction_budget_audited_attribution_unresolved",
-    "roadmap_anchor": "prediction-curves",
+    "status": "matched_reader_budget_ready_for_user_preflight",
+    "roadmap_anchor": "prediction-fixed-budget",
     "formal_implementation": true,
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "建议在上卡前补齐同更新数、同批量、同开发题的预算对照。第二版保持封存，本次只做审查，未发布新训练版本。",
+    "decision": "用户使用第三版独立离线包核对父资产、CUDA 预检，核对预算后单独运行。只用原大档双 A 作预测主判。",
     "implementation": [
-      "experiments/20261228_seven_layer_gpu_v2"
+      "experiments/20261228_seven_layer_gpu_v3"
     ],
     "execution": "frozen_parents_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "四层历史验证与同档预测对照保留。三档训练遍数相同，下一分钟分别更新 48、1,248 和 9,216 次。相同步数仅有校准记录，当前开发曲线无法单独归因于扩库。",
+    "conclusion": "保留历史四项和三档 16 遍选轮，固定每步样本数并补齐三个期限的读头对照。另设同历史加密组。无真实模型新成绩。",
     "verified_facts": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_delivery/execution.json",
-      "sha256": "d2d4865d283bcdc56a1dbf951f83c142e44aa2f109f6d18ad4f1584f27f75671",
-      "bytes": 20020
+      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/execution.json",
+      "sha256": "8f84f76b0c83162c2c2caca1e30c9656da24395166ce72dd6d4ddd33456ec899",
+      "bytes": 30998
     },
     "review": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_delivery/review.md",
-      "sha256": "dd7b911c2e67862b02847655cda949933cbba1f4b08e69302105ec6e48620fc5",
-      "bytes": 4823
+      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
+      "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
+      "bytes": 6037
     },
     "budget_audit": {
       "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
@@ -2373,34 +2410,34 @@
   },
   "review": {
     "purpose": {
-      "status": "limited",
-      "evidence": "可问固定大档下的预测增量，当前三档曲线不能分清训练预算与数据。",
-      "remaining": "同预算拟合和独立开发预测未实现。"
+      "status": "implemented",
+      "evidence": "三档同预算、固定库随步数变化和原 16 遍选轮分开展示。",
+      "remaining": "扩充非重叠窗口同时增加标签，不能拆出纯日历跨度效应。"
     },
     "architecture": {
       "status": "unchanged",
-      "evidence": "三份冻结记录。只给学习部分与显式附加尺度两种读法分开记录。线性、非线性分头，余弦无梯度。",
-      "remaining": "输入维数不同，不能说所有读头参数量相等。"
+      "evidence": "三路第 17,661 步网络、历史四层和同宽初值保持冻结。线性和 32 宽 GELU 预测读头独立。",
+      "remaining": "真实权重需在 AutoDL 核对和重放。"
     },
     "training": {
-      "status": "confounded_across_sizes",
-      "evidence": "下一分钟三档跑满为 48、1248、9216 步。候选更新次数没有交集。",
-      "remaining": "同批量、同更新数、同检查点的独立比较。"
+      "status": "checked",
+      "evidence": "逐批核对 12 条 CPU 样本序列。合成数据下原候选权重和预测一致。大档复用原轨迹。",
+      "remaining": "CUDA 预检独立重放。小库在长预算下会大量重复。"
     },
     "validation": {
-      "status": "limited",
-      "evidence": "选轮在校准前段，末段仅复核。32 和 768 步只有前段误差，没有对应开发期预测。",
-      "remaining": "校准与开发分开，比较同预算逐题差值，不用开发分数选步。"
+      "status": "locked",
+      "evidence": "新增 36 份快照预测，合计 72 份全部提交后评分。新对照仅作诊断，大档原 18 项保持原判据。",
+      "remaining": "区间不含重新拟合和多重比较，开发区复用，留出封存。"
     },
     "data": {
-      "status": "audited",
-      "evidence": "独立复核地址、标签、时间和文件区间。中到大档下一分钟题数增至 7.47 倍，去重历史只增 4.92%。",
-      "remaining": "训练输入相关，采样密度也变。"
+      "status": "checked",
+      "evidence": "真实时间与地址复核通过。下一分钟中档和加密子集同为 20,194,304 根输入。",
+      "remaining": "重叠窗有相关性，新增题数不能视为独立样本数。"
     },
     "engineering": {
       "status": "cpu_only",
-      "evidence": "发布源码与校验表一致，39 项合成测试通过，重复样本反例及预算交叉试验可复算。",
-      "remaining": "未加载真实权重或执行 CUDA，未改正式代码和离线包。"
+      "evidence": "双份可复现离线包。源码和解压包各 51 项通过，合成完整链路 54 阶段。",
+      "remaining": "实际时间、磁盘占用和峰值显存以预检及实机为准。"
     }
   },
   "design_rationale": {

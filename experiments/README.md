@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-28　[七层验证与预测学习曲线](./20261228_seven_layer_gpu_v2/README.md) · [复审记录](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/autodl.md)。只运行第二版，三份权重冻结，三档训练独立读头。待用户在 AutoDL 预检。
+2026-12-28　[七层冻结验证和同预算曲线](./20261228_seven_layer_gpu_v3/README.md) · [逐项复审](./20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v3/reports/20261228_delivery/autodl.md)。只运行第三版。原三档 16 遍和历史四项保留，固定步数及同历史加密对照独立计分。待用户核对权重及预检。
+
+2026-12-28　[七层验证与预测学习曲线](./20261228_seven_layer_gpu_v2/README.md) · [复审记录](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v2/reports/20261228_delivery/autodl.md)。未上机，第三版已纳入本版并补齐预算对照。
 
 2026-12-28　[七层冻结验证](./20261228_seven_layer_gpu_v1/README.md) · [逐项复审](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v1/reports/20261228_delivery/autodl.md)。已由第二版接替。原版复用三份价格模型，自然窗口同时用于四层历史验证和三项预测。
 
