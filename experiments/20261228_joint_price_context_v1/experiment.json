@@ -1,0 +1,78 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261228_joint_price_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "predecessor": {
+    "commit": "da8d114e5f30ca7bc4cfda74ff98316b19c23898",
+    "copied": [
+      {
+        "path": "experiments/20261228_path_context_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "identical source manifest"
+      },
+      {
+        "path": "experiments/20261228_path_context_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "same local environment"
+      },
+      {
+        "path": "experiments/20261228_path_context_v1/src/support.py",
+        "sha256": "b70c031a62e84fb30024f1b205cccc7b7932f749a1d47358f45458cc3683b7a8",
+        "use": "hash, input check, address list and effective blocks"
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "use": "paired toy with N=D=32, two layers per side, four heads; preserve stable path and QR algorithm"
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/train.py",
+        "sha256": "06429430ca2dc24b6e026d5ad4bc268d3685753c7ee6279f5949e470a8f44bc4",
+        "use": "original reconstruction loss arithmetic and AdamW reference"
+      },
+      {
+        "path": "experiments/20261224_auxiliary_ceiling_v1/src/tape.py",
+        "sha256": "fd096997dfecf81c3ca99a61db5fe1affbb6c7d7d53df059eae9a24782ef1c4c",
+        "use": "artificial random walk, use eight drift blocks for N=32"
+      }
+    ]
+  },
+  "source_files": [
+    "src/checks.py",
+    "src/market.py",
+    "src/model.py",
+    "src/trial.py",
+    "src/study.py",
+    "src/test_design.py"
+  ],
+  "entrypoints": {
+    "market": "src/market.py",
+    "synthetic": "src/study.py"
+  },
+  "data_manifests": [
+    "configs/tape.json"
+  ]
+}
