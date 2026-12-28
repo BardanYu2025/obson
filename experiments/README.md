@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-28　[单用价区的限制](./20261228_price_overlap_v1/reports/20261228_screen/review.md) · [格内过程和背景](./20261228_path_context_v1/reports/20261228_screen/review.md) · [GPU 验证建议](./20261228_path_context_v1/reports/20261228_screen/decision.md)。只跑训练区价格算术和人工模型。保留原价，建议限定验证关系写入，未排队。
+2026-12-28　[从零联合学习](./20261228_joint_price_context_v1/reports/20261228_audit/review.md) · [价区与跨度定位](./20261228_relation_scope_v1/reports/20261228_audit/review.md) · [4093 维数学核对](./20261228_coordinate_geometry_v1/reports/20261228_proof/review.md) · [真实精度检查的前提](./20261228_coordinate_geometry_v1/reports/20261228_proof/decision.md)。停止这份联合配方，撤回原冻结分区写入建议。只做了人工训练、市场算术和代数验证。未启动 GPU。
+
+2026-12-28　[单用价区的限制](./20261228_price_overlap_v1/reports/20261228_screen/review.md) · [格内过程和背景](./20261228_path_context_v1/reports/20261228_screen/review.md) · [GPU 验证建议](./20261228_path_context_v1/reports/20261228_screen/decision.md)。只跑训练区价格算术和人工模型。保留原价，当时建议限定验证关系写入，已被后续复核取代。
 
 2026-12-28　[七层验证开发结论](./20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md) · [四种行情的检索与先后](./20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/order.png)。按位置读取通过。独立读头与余弦有信号，未证明超过对照。双 A 预测 0/18。无新增训练。
 

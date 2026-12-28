@@ -1,0 +1,165 @@
+{
+  "run_id": "20261228_joint_price_context_v1_audit",
+  "stage": 167,
+  "date": "2026-12-28",
+  "commit": "6e2cce886c5dc9fb4c2d9564ca8d18a220e07369",
+  "release": {
+    "path": "experiments/20261228_joint_price_context_v1/release.json",
+    "sha256": "616feac5c02b098ee3440d51c8500c6e7a20265a76161c11f03d7d60228e51ba",
+    "bytes": 1032
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "status": "closed_joint_price_and_transfer_failed",
+  "complete": true,
+  "decision": "关闭这份联合配方和原附加写入提案。只定位一次所教关系与实际问题间的覆盖缺口。",
+  "scope": {
+    "kind": "paired_synthetic_from_scratch",
+    "steps_per_arm": 3072,
+    "seeds": [
+      1811,
+      1812
+    ],
+    "batch": 32,
+    "training_bars": 32,
+    "real_training_windows_arithmetic": 39681,
+    "real_network": false,
+    "real_weight_updates": 0,
+    "development": false,
+    "holdout": false,
+    "extra_exploratory": "concentration.json"
+  },
+  "checks": {
+    "tests": 7,
+    "ruff": "passed",
+    "guard": "Experiment guard passed: 233 experiment(s); no experiment code executed.",
+    "new_remote_run": false
+  },
+  "facts": {
+    "gates": {
+      "1811": {
+        "guard": true,
+        "price": false,
+        "learned": true,
+        "transfer": false,
+        "diagnostic": true
+      },
+      "1812": {
+        "guard": true,
+        "price": false,
+        "learned": true,
+        "transfer": false,
+        "diagnostic": true
+      }
+    },
+    "mae_ratios": {
+      "1811": [
+        1.0493686323715692,
+        1.0179055007892461,
+        1.057647855853618
+      ],
+      "1812": [
+        1.1461333616961156,
+        1.220557588551854,
+        1.0858069928169019
+      ]
+    },
+    "transfer_points": [
+      0.5247708622585945,
+      1.0482150523127953
+    ],
+    "market_train": 24012,
+    "posthoc_largest_process_share_512": 0.08212328977573638,
+    "real_weight_updates": 0
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "两组从零训练，原题和交互改善，两个人工种子都未保住所有区段连续价格误差，换题增量仅 0.52、1.05 点。",
+      "remaining": "关闭这份联合配方和原附加写入提案。只定位一次所教关系与实际问题间的覆盖缺口。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "缩小同一套时价注意力、路径和正交写入，单一记录 253+3。",
+      "remaining": "不外推到 4096 维和六层。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子各两路初值和训练序列相同。实测一阶保护内积。",
+      "remaining": "额外步不保证连续误差。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "全体、前八、末八与按档转折，末步换题与四问全对。",
+      "remaining": "均衡增量均低于两点，无现实泛化。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "人工数据独立。39,681 个训练窗仅做算术。",
+      "remaining": "单个跨休市样本影响过程能量。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "源码、依赖来源和记录哈希核对，单态字节重载。",
+      "remaining": "未执行实际 GPU 权重，旧资产不动。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/1811.json",
+      "sha256": "bb8207cd70bf33f9bf13ca64177eaa1b95dd3a7acff15188c5bbc4b2a8500f10",
+      "bytes": 65453
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/1812.json",
+      "sha256": "195d60f1e02d0d73dde1ea3fa0970e80efcf49ba4295789ac5acf2f07a607489",
+      "bytes": 65129
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/concentration.json",
+      "sha256": "4477d9d62c9b25945c6216e7dff5e91446545a7baec86274d41f708ad7a5fb7b",
+      "bytes": 6083
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/market.json",
+      "sha256": "a3dab01dd102dded46598f0373095d59b8fb33f5891cfa40b49bdc71610c73ed",
+      "bytes": 4333
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/market.md",
+      "sha256": "1ff3e548d1857a84bfc014f2dd9e85633c0c517cbf993eb340e56f811dd37681",
+      "bytes": 5460
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/math.md",
+      "sha256": "0fc5d6862d9e54e4dac9e99fb8c0ac7c45a884ab34b999f4f3d0155e38b371a6",
+      "bytes": 8092
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/paired.json",
+      "sha256": "b0c969dcd9694f3791a9420a1c70feda57c0156de3c7b75bdac28b9ee82058d7",
+      "bytes": 4302
+    },
+    {
+      "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/review.md",
+      "sha256": "359f897bc7f00d66c5fe1322b5b9c492bcadd4cca1e5993d4815d0b3a347e043",
+      "bytes": 5484
+    }
+  ],
+  "limitations": "仅本地机制研究，未载入父模型。涉及真实训练区时只做价格算术，无真实网络结果。"
+}

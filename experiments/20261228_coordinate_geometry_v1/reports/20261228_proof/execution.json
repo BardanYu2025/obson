@@ -1,0 +1,134 @@
+{
+  "run_id": "20261228_coordinate_geometry_v1_audit",
+  "stage": 169,
+  "date": "2026-12-28",
+  "commit": "82edc4410927cf013f689a17c5340f9659d949a3",
+  "release": {
+    "path": "experiments/20261228_coordinate_geometry_v1/release.json",
+    "sha256": "41dd8ab6fd90b55526e4bc3230ff155e160cd299f88114f9ead5d1a7bda8fd8b",
+    "bytes": 584
+  },
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "status": "closed_algebra_only_real_signal_gate_before_any_training",
+  "complete": true,
+  "decision": "结束一阶保价和固定题表的联合配方。建议一次带停止条件的 GPU 机制验证，先核真实记录保价和小信号，满足条件才考虑只学习最终写入方向。未授权开训，未排队，不开留出。",
+  "scope": {
+    "kind": "analytic_coordinates_only",
+    "neural": false,
+    "training": false,
+    "synthetic_width": 4093,
+    "market": false,
+    "real_weight_updates": 0,
+    "development": false,
+    "holdout": false
+  },
+  "checks": {
+    "tests": 4,
+    "ruff": "passed",
+    "guard": "Experiment guard passed: 235 experiment(s); no experiment code executed.",
+    "new_remote_run": false
+  },
+  "facts": {
+    "checks": {
+      "stable": true,
+      "contrast": true,
+      "example": true,
+      "small_signal_risk": true
+    },
+    "roundtrip_max": 1.6989026873525064e-06,
+    "interaction_relative_median": {
+      "0.01": 4.254753099572179,
+      "0.1": 0.07669902907576019,
+      "1": 0.001796789222402137
+    },
+    "synthetic_only": true,
+    "prior_joint_status": {
+      "1811": {
+        "guard": true,
+        "price": false,
+        "learned": true,
+        "transfer": false,
+        "diagnostic": true
+      },
+      "1812": {
+        "guard": true,
+        "price": false,
+        "learned": true,
+        "transfer": false,
+        "diagnostic": true
+      }
+    },
+    "prior_localization_pass": false,
+    "real_weight_updates": 0
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "4093 维人工坐标可逆回读通过，随机平滑写入也能产生共同响应。最弱人工档位的共同响应相对偏差中位数约 425%，必须先查真实量级。",
+      "remaining": "结束一阶保价和固定题表的联合配方。建议一次带停止条件的 GPU 机制验证，先核真实记录保价和小信号，满足条件才考虑只学习最终写入方向。未授权开训，未排队，不开留出。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "正交与严格单调写入有逆和有界拉伸，三个已知量完整保留。",
+      "remaining": "只约束坐标，不保证解码精度和真实交互。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "单次代数检查，没有学习、调参和真实样本。",
+      "remaining": "若只训练写入仅能证明易读性。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "三个幅度、五种输入倍率，单精度读回，双精度作参照。",
+      "remaining": "最小幅度触发精度风险，不能套真实报价。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "人工坐标和存在性例题。",
+      "remaining": "不能推算真实内容分布。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "源码与产物核对，四项合成测试。",
+      "remaining": "没有 GPU 运行入口，尚未验证真实权重。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261228_coordinate_geometry_v1/reports/20261228_proof/decision.md",
+      "sha256": "5f372ed11b12bdb1f64e94a83b039e4459f32aa9d7228724d7785638e8aedd3a",
+      "bytes": 7855
+    },
+    {
+      "path": "experiments/20261228_coordinate_geometry_v1/reports/20261228_proof/math.md",
+      "sha256": "89c78a7d2d536aec235666b42366256984c808326a8cde9cb3f73734afa6ef6e",
+      "bytes": 6001
+    },
+    {
+      "path": "experiments/20261228_coordinate_geometry_v1/reports/20261228_proof/proof.json",
+      "sha256": "4e8ca5027ded1fb49e753409082c81a86536ae74c3d0b113f6e47ff1eba80317",
+      "bytes": 1528
+    },
+    {
+      "path": "experiments/20261228_coordinate_geometry_v1/reports/20261228_proof/review.md",
+      "sha256": "b977ee7dbd245c531ddd1e6e79f0defc618551d67e8226a788734a340e971196",
+      "bytes": 4592
+    }
+  ],
+  "limitations": "仅本地机制研究，未载入父模型。涉及真实训练区时只做价格算术，无真实网络结果。"
+}

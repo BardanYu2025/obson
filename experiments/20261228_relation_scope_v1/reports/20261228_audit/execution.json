@@ -1,0 +1,161 @@
+{
+  "run_id": "20261228_relation_scope_v1_audit",
+  "stage": 168,
+  "date": "2026-12-28",
+  "commit": "b101bf27ee9e038c18cfe19bd9c7ba4edaf663d9",
+  "release": {
+    "path": "experiments/20261228_relation_scope_v1/release.json",
+    "sha256": "68bbe5e6786ed0c5d990fdf889cc6d013dccedc9724612fcb074b5eca722ffeb",
+    "bytes": 852
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "status": "closed_scope_alignment_insufficient",
+  "complete": true,
+  "decision": "仅有的一轮定位结束，既不加固定跨度也不继续训练旧配方。有限变换能否保护价格另作数学核对。",
+  "scope": {
+    "kind": "finite_location_and_analytic_readout",
+    "seeds": [
+      1811,
+      1812,
+      1813,
+      1814
+    ],
+    "new_neural_training": false,
+    "market_train_only": 39681,
+    "fit_and_score_disjoint_synthetic": 4096,
+    "real_network": false,
+    "real_weight_updates": 0,
+    "development": false,
+    "holdout": false
+  },
+  "checks": {
+    "tests": 4,
+    "ruff": "passed",
+    "guard": "Experiment guard passed: 234 experiment(s); no experiment code executed.",
+    "new_remote_run": false
+  },
+  "facts": {
+    "original_unasked_fraction": {
+      "96": 0.0020560275555329493,
+      "192": 0.2924262679569818,
+      "384": 0.06231045807378082
+    },
+    "aligned_gains": {
+      "1811": {
+        "short_aligned": {
+          "accuracy_points": 0.5569166156828564,
+          "board_points": 0.9779957064793149
+        },
+        "long_aligned": {
+          "accuracy_points": 0.46741979269082634,
+          "board_points": 1.80087984647411
+        }
+      },
+      "1812": {
+        "short_aligned": {
+          "accuracy_points": 0.3198054990655841,
+          "board_points": 2.8994816317331473
+        },
+        "long_aligned": {
+          "accuracy_points": 0.2827261443105078,
+          "board_points": 3.1017579445571264
+        }
+      },
+      "1813": {
+        "short_aligned": {
+          "accuracy_points": 0.49980491996990395,
+          "board_points": 2.977163502216812
+        },
+        "long_aligned": {
+          "accuracy_points": 0.32903417611285235,
+          "board_points": 0.5476521228120396
+        }
+      },
+      "1814": {
+        "short_aligned": {
+          "accuracy_points": 0.2668401865180803,
+          "board_points": 0.5730957590913799
+        },
+        "long_aligned": {
+          "accuracy_points": 0.1666962403392036,
+          "board_points": 0.9018759018759009
+        }
+      }
+    },
+    "collisions": 3,
+    "original_training_windows": 39681,
+    "matched_all_pass": false,
+    "real_weight_updates": 0
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "三个跨度均有旧题完全看不见的交换。192 根自然交叉题四问都没问到的窗内平均比例 29.24%。八次同宽改跨度增益 0.17 至 0.56 点，均不达标。",
+      "remaining": "仅有的一轮定位结束，既不加固定跨度也不继续训练旧配方。有限变换能否保护价格另作数学核对。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "反例证明关系题表对合法交换不充分。",
+      "remaining": "不能推断注意力无法看到。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "人工岭回归，原两档和两种替换同宽。",
+      "remaining": "没有进行第二次神经训练。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "三档合法反例和八个同宽比较均核对。",
+      "remaining": "不外推到真实题目。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "训练期价格算术，母窗等权。",
+      "remaining": "八品种是子集。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "冻结清单和两份结果一致，复核前两个种子的题数。",
+      "remaining": "数学上可读并不保证模型精度。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261228_relation_scope_v1/reports/20261228_audit/design.md",
+      "sha256": "15f96df1f885153fc80d67c809924baebda4c6b84be67881e76652004f50fd24",
+      "bytes": 4176
+    },
+    {
+      "path": "experiments/20261228_relation_scope_v1/reports/20261228_audit/ideal.json",
+      "sha256": "445e6bbe76b21f81cd695e0f0f2061fd2a4c9d02d7696cb26c4fdb03918ba75c",
+      "bytes": 5353
+    },
+    {
+      "path": "experiments/20261228_relation_scope_v1/reports/20261228_audit/market.json",
+      "sha256": "44009d24159194eb9aa0f6ba522ecf7e14ad0fc6479c0dce32afae8498b36e7c",
+      "bytes": 8054
+    },
+    {
+      "path": "experiments/20261228_relation_scope_v1/reports/20261228_audit/review.md",
+      "sha256": "57a7eed2664c0adcb71c589c7a48ae63b42ff3eb15eae1c69487d57b149427a2",
+      "bytes": 5509
+    }
+  ],
+  "limitations": "仅本地机制研究，未载入父模型。涉及真实训练区时只做价格算术，无真实网络结果。"
+}
