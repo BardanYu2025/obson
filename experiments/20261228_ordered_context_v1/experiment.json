@@ -1,0 +1,101 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261228_ordered_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "predecessor": {
+    "commit": "b8be4d7d13405b3e1d1a96ef536791e83cd270f7",
+    "copied": [
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "same synthetic parent / scoring"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/trial.py",
+        "sha256": "ebf876138ac50d39be6023ecb2f0a9f92ffe9eefaccc19233cccf5d65dc4299c",
+        "use": "same synthetic parent / scoring"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/model.py",
+        "sha256": "dd2d4cde28336031b9689de4e61933fc89b917cf0256e434340753c1fd3e0d8f",
+        "use": "same synthetic parent / scoring"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/study.py",
+        "sha256": "6d82cae52379ea2b687f2f45dc18aa7b36a8117e66b7cdf48f369f5094f23d24",
+        "use": "same synthetic parent / scoring"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/market.py",
+        "sha256": "9cbee8b157243f1af2361af71fd483474def00633ada54defa08585076efd63e",
+        "use": "price addresses and hashes"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "local environment"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "same train market"
+      },
+      {
+        "path": "experiments/20261228_coordinate_geometry_v1/src/chart.py",
+        "sha256": "1d285ee6dd4b4a1ca9f8b7ceb4785272a9c1640ef26c950bf0bc38e85724f403",
+        "use": "smooth map and inverse rewritten in torch"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/1811.json",
+        "sha256": "bb8207cd70bf33f9bf13ca64177eaa1b95dd3a7acff15188c5bbc4b2a8500f10",
+        "use": "replay checks only"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/reports/20261228_audit/1812.json",
+        "sha256": "195d60f1e02d0d73dde1ea3fa0970e80efcf49ba4295789ac5acf2f07a607489",
+        "use": "replay checks only"
+      }
+    ]
+  },
+  "source_files": [
+    "src/checks.py",
+    "src/market.py",
+    "src/measure.py",
+    "src/model.py",
+    "src/score.py",
+    "src/synthetic.py",
+    "src/test_protocol.py",
+    "src/trial.py"
+  ],
+  "entrypoints": {
+    "synthetic": "src/synthetic.py",
+    "market": "src/market.py"
+  },
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/parent.json"
+  ]
+}
