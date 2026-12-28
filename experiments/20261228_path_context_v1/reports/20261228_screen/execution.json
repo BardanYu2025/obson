@@ -1,0 +1,204 @@
+{
+  "run_id": "20261228_path_context_v1_screen",
+  "stage": 166,
+  "date": "2026-12-28",
+  "commit": "0cbfada8860be5cd305da3f93f7dffb91a1046d8",
+  "release": {
+    "path": "experiments/20261228_path_context_v1/release.json",
+    "sha256": "a623da7fa55af59a521214e9ef11475b2849a74ae64c22f0b1433423ff9da8b0",
+    "bytes": 759
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "status": "cpu_path_screen_pass_gpu_mechanism_only",
+  "complete": true,
+  "decision": "值得一次冻结两份 A 的有限机制验证。先核保价、原样与跨背景迁移。未发布 GPU 版，无自动开训、晋升或开留出。",
+  "scope": {
+    "windows": 39681,
+    "period_minutes": 1,
+    "bars": 512,
+    "products": 39,
+    "writer_excluded": [
+      "AP",
+      "IM",
+      "SR",
+      "au",
+      "eg",
+      "jd",
+      "nr",
+      "sc"
+    ],
+    "dates": [
+      "2016-01-04",
+      "2022-09-30"
+    ],
+    "spans": [
+      64,
+      128,
+      512
+    ],
+    "shared_panel": true,
+    "development_opened": false,
+    "holdout_opened": false,
+    "market_arithmetic_only": true,
+    "real_models_executed": false,
+    "real_weight_updates": 0,
+    "synthetic_only": true,
+    "synthetic_seeds": [
+      761,
+      762
+    ],
+    "synthetic_steps_per_arm": 1024,
+    "arms": [
+      "frozen",
+      "sum",
+      "pair"
+    ],
+    "synthetic_bars": 64,
+    "synthetic_batch": 32,
+    "versions": 4
+  },
+  "checks": {
+    "tests": 10,
+    "ruff": "passed",
+    "guard": "Experiment guard passed: 232 experiment(s); no experiment code executed.",
+    "new_remote_run": false
+  },
+  "facts": {
+    "complex_windows": [
+      5409,
+      9983,
+      10066
+    ],
+    "support_pass": true,
+    "synthetic_pass": true,
+    "synthetic_delta_points": [
+      3.6253176115605132,
+      5.081018687878708
+    ],
+    "stress": {
+      "words": 524288,
+      "correct_factor_mismatch": 0,
+      "float32_mismatch": 63243,
+      "inverse_off_by_1e_6": 524152
+    },
+    "real_weight_updates": 0,
+    "natural_zone_nse": [
+      1.7940483450855818,
+      1.4555997605320776
+    ],
+    "posthoc_raw_mean": [
+      0.7134803396228859,
+      0.7128646694306313
+    ],
+    "posthoc_background": {
+      "96": 2814,
+      "192": 2887,
+      "384": 2889
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "隔离格内时序与价区关系，检验新增写入和换题。",
+      "remaining": "值得一次冻结两份 A 的有限机制验证。先核保价、原样与跨背景迁移。未发布 GPU 版，无自动开训、晋升或开留出。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "原架构不动。只在正交列合成父映射上验证一份向量可逆改写和单次仿射读取。",
+      "remaining": "额外 6.25% 存储，须复算相同乘数。未证实真实展开和反算。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子三组同批同初值人工任务。四版本同时监督，价格靠可逆约束保护。",
+      "remaining": "无真实网络训练。相加组也有非线性。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "同一份内容可在人工试验中通过受约束写入改善过程读取。真实训练区有足够多的复杂过程题。原样价区误差仍高于答零，人工换题不及原价均值法。真实迁移未验证。",
+      "remaining": "真实开发效果与独立验证未取得。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "锁定清单，39 品种 39,681 个满窗，整品种分开盘点，28 日块重抽。",
+      "remaining": "两个筛查共享训练区。窗口重叠的子问题不能重复计证据。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "封存后运行。已核发行哈希、输入、两份结果和逐位压力。事后三段算术复算一致。",
+      "remaining": "未运行服务器权重，未改变原模型资产或备份状态。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/audit.md",
+      "sha256": "3af9908e4b33fd251c01232cfd088b89d379bd0252da90cd87b1d24aa0585735",
+      "bytes": 8222
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/background.json",
+      "sha256": "e4c659c8419b4fe55c01dde95c261596dfb0bbf20eeae4d24754697de0018012",
+      "bytes": 2695
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/decision.md",
+      "sha256": "6291935bdc383e4b807be0f94595ee12cb2466ea80010f8ee05e4d84fc9d69d7",
+      "bytes": 9326
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/example.json",
+      "sha256": "492ff232394b5eaef588703064452ee4e535191e7de63dcbe5267d152123963b",
+      "bytes": 469
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/example.png",
+      "sha256": "3ebd12bfee01fae4c5fdf9c4665396376a3b5a94e36f0b173c65b62018bd3ad1",
+      "bytes": 80446
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/example.svg",
+      "sha256": "08322682f183999c8ca7ac4d700f0d28c580de4a725563a70ec69becd4f26f3e",
+      "bytes": 25212
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/interpretation.json",
+      "sha256": "7c1d3a2da19ecec6f431f7b40d4e8a6573628132cf371072ad52246411e2e6a4",
+      "bytes": 2002
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/market.json",
+      "sha256": "749cc74f456efcef7b98db4904c4766cff9e342df81945e69922323c24db168d",
+      "bytes": 32612
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/review.md",
+      "sha256": "42e61338f926b6157b5aa46de7b46f0a87723d67dd1092c1b8cb2057b88c98df",
+      "bytes": 7883
+    },
+    {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/toy.json",
+      "sha256": "4cb2047082caaddaf41208c596ff8c69696974673a0c2f4fc3856b34fe7c9b6e",
+      "bytes": 10605
+    }
+  ],
+  "limitations": "同一研究集上的探索。未载入父模型。第一项未过，本次定位不回改前项。",
+  "posthoc": [
+    "interpretation.json",
+    "background.json",
+    "example.json"
+  ]
+}

@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-28　[单用价区的限制](./20261228_price_overlap_v1/reports/20261228_screen/review.md) · [格内过程和背景](./20261228_path_context_v1/reports/20261228_screen/review.md) · [GPU 验证建议](./20261228_path_context_v1/reports/20261228_screen/decision.md)。只跑训练区价格算术和人工模型。保留原价，建议限定验证关系写入，未排队。
+
 2026-12-28　[七层验证开发结论](./20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md) · [四种行情的检索与先后](./20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/order.png)。按位置读取通过。独立读头与余弦有信号，未证明超过对照。双 A 预测 0/18。无新增训练。
 
 2026-12-28　[多尺度先后与价格保护](./20261228_order_interaction_v1/reports/20261228_audit/review.md) · [同品种配对定位](./20261228_order_dependence_v1/reports/20261228_control/review.md)。真实训练期算术与合成反例。关闭自然排列训练提案，保留四格检查。原七层协议不变。

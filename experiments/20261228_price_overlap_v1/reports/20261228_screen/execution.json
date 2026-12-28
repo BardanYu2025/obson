@@ -1,0 +1,157 @@
+{
+  "run_id": "20261228_price_overlap_v1_screen",
+  "stage": 165,
+  "date": "2026-12-28",
+  "commit": "4fe3698b21dd5469bc7d46ec90e7bc88c330c9f0",
+  "release": {
+    "path": "experiments/20261228_price_overlap_v1/release.json",
+    "sha256": "5dba98ed8dce74974c81acf8c77859b3647159f0a46ac96591080ee65cabc896",
+    "bytes": 760
+  },
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "status": "closed_zone_only_low_support",
+  "complete": true,
+  "decision": "单独价区配方结案，保留价格保护与比较方法。只另做一次格内时序定位，不更改本次指标。",
+  "scope": {
+    "windows": 39681,
+    "period_minutes": 1,
+    "bars": 512,
+    "products": 39,
+    "writer_excluded": [
+      "AP",
+      "IM",
+      "SR",
+      "au",
+      "eg",
+      "jd",
+      "nr",
+      "sc"
+    ],
+    "dates": [
+      "2016-01-04",
+      "2022-09-30"
+    ],
+    "spans": [
+      64,
+      128,
+      512
+    ],
+    "shared_panel": true,
+    "development_opened": false,
+    "holdout_opened": false,
+    "market_arithmetic_only": true,
+    "real_models_executed": false,
+    "real_weight_updates": 0,
+    "synthetic_only": true,
+    "synthetic_seeds": [
+      761,
+      762
+    ],
+    "synthetic_steps_per_arm": 1024,
+    "arms": [
+      "frozen",
+      "sum",
+      "pair"
+    ],
+    "synthetic_bars": 16,
+    "synthetic_batch": 32,
+    "versions": 4
+  },
+  "checks": {
+    "tests": 6,
+    "ruff": "passed",
+    "guard": "Experiment guard passed: 231 experiment(s); no experiment code executed.",
+    "new_remote_run": false
+  },
+  "facts": {
+    "complex_windows": [
+      114,
+      142,
+      200
+    ],
+    "support_pass": false,
+    "synthetic_pass": true,
+    "synthetic_delta_points": [
+      7.801436436990278,
+      6.9709572579453205
+    ],
+    "stress": {
+      "words": 524288,
+      "correct_factor_mismatch": 0,
+      "float32_mismatch": 63243,
+      "inverse_off_by_1e_6": 524152
+    },
+    "real_weight_updates": 0
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "核验价区重合能否对复杂时间关系形成约束。",
+      "remaining": "单独价区配方结案，保留价格保护与比较方法。只另做一次格内时序定位，不更改本次指标。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "原架构不动。只在正交列合成父映射上验证一份向量可逆改写和单次仿射读取。",
+      "remaining": "额外 6.25% 存储，须复算相同乘数。未证实真实展开和反算。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子三组同批同初值人工任务。四版本同时监督，价格靠可逆约束保护。",
+      "remaining": "无真实网络训练。相加组也有非线性。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "价区单用筛查失败。三档分别只有 114、142、200 窗需要较复杂的乘法，门槛每档 1,000。人工换题相加组优于内积组。",
+      "remaining": "真实开发效果与独立验证未取得。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "锁定清单，39 品种 39,681 个满窗，整品种分开盘点，28 日块重抽。",
+      "remaining": "两个筛查共享训练区。窗口重叠的子问题不能重复计证据。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "封存后运行。已核发行哈希、输入、两份结果和逐位压力。",
+      "remaining": "未运行服务器权重，未改变原模型资产或备份状态。"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/market.json",
+      "sha256": "caddf889bf8d567749536ce02c342c5df9cc915bb892a87a3b74ed8d5c2cb784",
+      "bytes": 25956
+    },
+    {
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/method.md",
+      "sha256": "a99f3ddab3be42513e72e0b2d1031962c9256b6b4115cc922342d3bd33b86e73",
+      "bytes": 8370
+    },
+    {
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/review.md",
+      "sha256": "e86f2215d0832aee43a3cccdf080aadb678bf2a521a493a567aa6bedb77a68b9",
+      "bytes": 3186
+    },
+    {
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/toy.json",
+      "sha256": "c382d9b62a0d41a26ddc6975f46d6e706f5f6c0c4653c22d39e40f30de44650c",
+      "bytes": 9909
+    }
+  ],
+  "limitations": "同一研究集上的探索。未载入父模型。第一项未过，本次定位不回改前项。",
+  "posthoc": []
+}

@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261228_seven_layer_gpu_v3",
+  "current_iteration": "20261228_path_context_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,83 +851,30 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "冻结验证完成。两份 A 均支持按位置读取局部顺序及指定区间的历史比较。独立读取与余弦有信号，未证明超过各项对照。大档预测双 A 通过 0/18，874-A 单独通过带尺度线性波动一项。",
+  "current_iteration_scope": "同一份内容可在人工试验中通过受约束写入改善过程读取。真实训练区有足够多的复杂过程题。原样价区误差仍高于答零，人工换题不及原价均值法。真实迁移未验证。",
   "current_work_mode": {
-    "mode": "completed_frozen_accessible_history_no_increment_established",
-    "training_code": "experiments/20261228_seven_layer_gpu_v3",
+    "mode": "cpu_path_screen_pass_gpu_mechanism_only",
+    "training_code": null,
     "formal_training_code": false,
-    "probe_fit_only": true,
+    "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "user_AutoDL_CUDA_only",
-    "market_arithmetic_only": false,
-    "all_neural_inputs_synthetic": false
+    "operator": "user_AutoDL_CUDA_only_for_real_networks",
+    "market_arithmetic_only": true,
+    "all_neural_inputs_synthetic": true
   },
-  "active_phase": "completed_frozen_accessible_history_no_increment_established",
+  "active_phase": "cpu_path_screen_pass_gpu_mechanism_only",
   "active_order": [],
   "active_training_budget": {
-    "status": "completed_frozen_diagnostic_no_repeat",
+    "status": "cpu_screen_closed_no_remote_budget",
     "automatic_runs": 0,
     "original_weight_updates": 0,
-    "fit_windows": 1373,
-    "optimizer_iterations_max": 80,
-    "per_arm_windows": 33498,
-    "independent_affine": "fixed and bounded weighted ridge, purged time-block calibration checks",
-    "geometry_fits": 0,
-    "extra_cpu_time_reserve_minutes": 20,
-    "forecast_horizons": [
-      1,
-      5,
-      15
-    ],
-    "forecast_cpu": "Synthetic pilot estimate x 1.35 + 5 min",
-    "forecast_windows": [
-      1373,
-      39681,
-      298135
-    ],
-    "readout_epochs": 16,
-    "reader_marks": [
-      1,
-      2,
-      4,
-      8,
-      16
-    ],
-    "forecast_capacity": "shared training encodings, actual supervised and fixed-step reader pilots, full-bank search and scoring estimate",
-    "forecast_original_updates": 734800,
-    "forecast_matched_additional_updates": 1933200,
-    "forecast_total_paired_updates": 2668000,
-    "forecast_matched_pools": [
-      "small",
-      "medium",
-      "interior",
-      "large"
-    ],
-    "fixed_steps": {
-      "1": [
-        48,
-        576,
-        2304,
-        9216
-      ],
-      "5": [
-        48,
-        550,
-        2200,
-        8800
-      ],
-      "15": [
-        48,
-        485,
-        1940,
-        7760
-      ]
-    }
+    "synthetic_per_screen": 1024,
+    "gpu_protocol_locked": false
   },
   "next_after_active": {
-    "action": "结束本次读头预算比较。保留价格模型和位置读法。后续先检查多尺度关系在复杂行情上的可辨识性与跨品种迁移条件，不扩预测读头、不自动开训或开留出。",
+    "action": "值得一次冻结两份 A 的有限机制验证。先核保价、原样与跨背景迁移。未发布 GPU 版，无自动开训、晋升或开留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1105,45 +1052,37 @@
   "current_task_ids": [
     "F01",
     "F02",
-    "F03",
     "F05",
-    "F11",
-    "F06",
-    "F09"
+    "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261228_seven_layer_gpu_v3",
-    "status": "completed_frozen_accessible_history_no_increment_established",
-    "prior_experiment": "experiments/20261228_seven_layer_gpu_v2",
+    "current_experiment": "experiments/20261228_path_context_v1",
+    "status": "cpu_path_screen_pass_gpu_mechanism_only",
+    "prior_experiment": "experiments/20261228_price_overlap_v1",
     "prior_review": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
-      "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
-      "bytes": 8823
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/review.md",
+      "sha256": "e86f2215d0832aee43a3cccdf080aadb678bf2a521a493a567aa6bedb77a68b9",
+      "bytes": 3186
     },
     "review": {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/review.md",
+      "sha256": "42e61338f926b6157b5aa46de7b46f0a87723d67dd1092c1b8cb2057b88c98df",
+      "bytes": 7883
+    },
+    "evidence": {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/execution.json",
+      "sha256": "c4ea6ef0c646bb38a2c782a1c3d30c8783f7980c0619638eb70c317dbe359820",
+      "bytes": 6491
+    },
+    "decision": {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/decision.md",
+      "sha256": "6291935bdc383e4b807be0f94595ee12cb2466ea80010f8ee05e4d84fc9d69d7",
+      "bytes": 9326
+    },
+    "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
       "bytes": 17482,
       "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
-    },
-    "protocol": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/DECISION.md",
-      "sha256": "e3032e326319c6e12f53023b28fb1d39edaeae0f2f434d1ae909ea43b82ff4de",
-      "bytes": 29881
-    },
-    "commands": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/autodl.md",
-      "sha256": "00a7b76285cde959cdc04ccb16dda68a183bf28705122f9ac66f49fb45981737",
-      "bytes": 4203
-    },
-    "budget_audit": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
-      "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
-      "bytes": 8823
-    },
-    "delivery_review": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
-      "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
-      "bytes": 6037
     }
   },
   "document_policy": {
@@ -2366,204 +2305,132 @@
       "implementation": "experiments/20261228_seven_layer_gpu_v3",
       "outcome": "冻结验证完成。两份 A 均支持按位置读取局部顺序及指定区间的历史比较。独立读取与余弦有信号，未证明超过各项对照。大档预测双 A 通过 0/18，874-A 单独通过带尺度线性波动一项。",
       "delivery_review": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md"
+    },
+    {
+      "stage": 165,
+      "deliverable": "检查价区重合能否支持复杂背景关系。",
+      "status": "closed_zone_only_low_support",
+      "review": "experiments/20261228_price_overlap_v1/reports/20261228_screen/review.md",
+      "implementation": "experiments/20261228_price_overlap_v1",
+      "outcome": "价区单用筛查失败。三档分别只有 114、142、200 窗需要较复杂的乘法，门槛每档 1,000。人工换题相加组优于内积组。"
+    },
+    {
+      "stage": 166,
+      "deliverable": "增加格内过程，验证代价和新问题。",
+      "status": "cpu_path_screen_pass_gpu_mechanism_only",
+      "review": "experiments/20261228_path_context_v1/reports/20261228_screen/review.md",
+      "implementation": "experiments/20261228_path_context_v1",
+      "outcome": "同一份内容可在人工试验中通过受约束写入改善过程读取。真实训练区有足够多的复杂过程题。原样价区误差仍高于答零，人工换题不及原价均值法。真实迁移未验证。"
     }
   ],
   "execution_gates": {
-    "implementation": true,
+    "implementation": false,
     "preflight": false,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
-      "separately_authorized_retraining_if_needed",
-      "original_assets_required_for_exact_resume"
+      "separate_gpu_release_and_authorization",
+      "locked_controls_and_coverage",
+      "byte_exact_cuda_replay",
+      "user_launch"
     ]
   },
   "current_plan": {
-    "status": "completed_frozen_accessible_history_no_increment_established",
-    "roadmap_anchor": "prediction-fixed-budget",
-    "formal_implementation": true,
+    "status": "cpu_path_screen_pass_gpu_mechanism_only",
+    "roadmap_anchor": "path-context",
+    "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "结束本次读头预算比较。保留价格模型和位置读法。后续先检查多尺度关系在复杂行情上的可辨识性与跨品种迁移条件，不扩预测读头、不自动开训或开留出。",
+    "decision": "值得一次冻结两份 A 的有限机制验证。先核保价、原样与跨背景迁移。未发布 GPU 版，无自动开训、晋升或开留出。",
     "implementation": [
-      "experiments/20261228_seven_layer_gpu_v3"
+      "experiments/20261228_price_overlap_v1",
+      "experiments/20261228_path_context_v1"
     ],
-    "execution": "frozen_parents_only",
-    "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "冻结验证完成。两份 A 均支持按位置读取局部顺序及指定区间的历史比较。独立读取与余弦有信号，未证明超过各项对照。大档预测双 A 通过 0/18，874-A 单独通过带尺度线性波动一项。",
+    "execution": "completed_local_synthetic_and_price_arithmetic_only",
+    "operator": "user_AutoDL_CUDA_only_for_real_networks",
+    "conclusion": "同一份内容可在人工试验中通过受约束写入改善过程读取。真实训练区有足够多的复杂过程题。原样价区误差仍高于答零，人工换题不及原价均值法。真实迁移未验证。",
+    "review": "experiments/20261228_path_context_v1/reports/20261228_screen/review.md",
     "verified_facts": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/execution.json",
-      "bytes": 15141,
-      "sha256": "301df18cdb57968c8fcb5f2dafad5e1a522925b7e1801aed57be8e4ad6832e0a"
-    },
-    "review": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
-      "bytes": 17482,
-      "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
-    },
-    "budget_audit": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
-      "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
-      "bytes": 8823
-    },
-    "budget_evidence": {
-      "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/execution.json",
-      "sha256": "e2dea177f971902795fe50efd34b01cf89ea701c7b01f20364444dfab030b03d",
-      "bytes": 19680
-    },
-    "user_preflight": {
-      "peak_gib": 10.31,
-      "guarded_minutes": 1104.9,
-      "source": "user_provided_log",
-      "development_results_received": true
-    },
-    "structure_screen": {
-      "roadmap_anchor": "structure-evidence",
-      "reports": [
-        {
-          "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/review.md",
-          "sha256": "26de481b9fa2acb81ccc228695b3cfeed506169ff750b93c80db971fdea5c2a7",
-          "bytes": 7001
-        },
-        {
-          "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/review.md",
-          "sha256": "00149b802f4a859d82572d58c0d4f6b771ebf24c2e016a9a2168e5e380f8baa4",
-          "bytes": 7464
-        }
+      "complex_windows": [
+        5409,
+        9983,
+        10066
       ],
-      "evidence": [
-        {
-          "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/execution.json",
-          "sha256": "9a185cf5761e94444e12eeb59f09dc3b36a1f66bb3b9db59b58d485fd7eb7565",
-          "bytes": 4509
-        },
-        {
-          "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/execution.json",
-          "sha256": "1b9a92d7bc02fc43ef845b7b6bcd65f34fcaa8a436a02bad805929543e8f827d",
-          "bytes": 3770
-        }
+      "support_pass": true,
+      "synthetic_pass": true,
+      "synthetic_delta_points": [
+        3.6253176115605132,
+        5.081018687878708
       ],
-      "scope": "synthetic constructive proof plus parent training prices arithmetic only",
-      "decision": "价格损失可被逐坐标读写满足。高低先后有粗轮廓线索。保留原协议，完整语义仍未证实。",
-      "automatic_training": false
-    },
-    "order_interaction_audit": {
-      "roadmap_anchor": "order-interaction",
-      "screen": {
-        "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/execution.json",
-        "sha256": "d5e06f2f9f87ec359872650fec4b04f46edfa4a2d4d5f4fb6d492521c5de5d66",
-        "bytes": 5183
+      "stress": {
+        "words": 524288,
+        "correct_factor_mismatch": 0,
+        "float32_mismatch": 63243,
+        "inverse_off_by_1e_6": 524152
       },
-      "control": {
-        "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/execution.json",
-        "sha256": "14466daf0ecbe9ca330c7cc5347369b3ebc2964744d73f68172252922664f816",
-        "bytes": 4494
-      },
-      "derivation": {
-        "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/method.md",
-        "sha256": "6e428214c72f609cdf6eb1a361a6fd8eaa24b8a46759429ccab50ebd1ad43e61",
-        "bytes": 13590
-      },
-      "reports": [
-        {
-          "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/review.md",
-          "sha256": "7beb46e6498eca2cebbef033c85e51d202cab6dbb6ace4d67b1287318c73598f",
-          "bytes": 4124
-        },
-        {
-          "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/review.md",
-          "sha256": "9c2b6dc8576a54b28da1a6f26e999a49f397720626732344ffebd0f39265f55b",
-          "bytes": 6644
-        }
+      "real_weight_updates": 0,
+      "natural_zone_nse": [
+        1.7940483450855818,
+        1.4555997605320776
       ],
-      "support_only": [
-        4669,
-        6810,
-        2800
+      "posthoc_raw_mean": [
+        0.7134803396228859,
+        0.7128646694306313
       ],
-      "matched_pairs": [
-        1554,
-        2374,
-        773
-      ],
-      "repeated_path_support": [
-        false,
-        false,
-        false
-      ],
-      "decision": "结束猜自然排列的思路。四格监督仍需排除简单符号相乘和外部读头代算。",
-      "new_gpu": false
+      "posthoc_background": {
+        "96": 2814,
+        "192": 2887,
+        "384": 2889
+      }
     },
-    "delivery_review": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
-      "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
-      "bytes": 6037
-    },
-    "delivery_facts": {
-      "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/execution.json",
-      "sha256": "8f84f76b0c83162c2c2caca1e30c9656da24395166ce72dd6d4ddd33456ec899",
-      "bytes": 30998
+    "zone_screen": {
+      "path": "experiments/20261228_price_overlap_v1/reports/20261228_screen/execution.json",
+      "sha256": "fcc7dc0a17683c149b4dd5ede4a681a206dbc48571f98f75ca203c3c3490ee36",
+      "bytes": 4729
     },
     "result": {
-      "run": "20261228_review_740faffc",
-      "receipt": {
-        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review-receipt.json",
-        "bytes": 153,
-        "sha256": "ecc00c32b0b3cde3357a527582f749d16ce49e939376d39803774aad209c3e9d"
-      },
-      "summary": {
-        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/summary.json",
-        "bytes": 3295,
-        "sha256": "a61533a1d8dd58542832e0afd29abf7370e63f4d3fecebdd7bf8b341fff95fc9"
-      },
-      "primary": [
-        "873-A",
-        "874-A"
-      ],
-      "sensitivity_only": "873-B",
-      "local": "accessible",
-      "context": "supported",
-      "independent": "signal_only",
-      "cosine": "signal_only",
-      "predictive_established": 0,
-      "predictive_primary": 18,
-      "full_off_instance_verified": false,
-      "promotion": false,
-      "holdout_open": false
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/execution.json",
+      "sha256": "c4ea6ef0c646bb38a2c782a1c3d30c8783f7980c0619638eb70c317dbe359820",
+      "bytes": 6491
+    },
+    "proposal": {
+      "path": "experiments/20261228_path_context_v1/reports/20261228_screen/decision.md",
+      "sha256": "6291935bdc383e4b807be0f94595ee12cb2466ea80010f8ee05e4d84fc9d69d7",
+      "bytes": 9326
     }
   },
   "review": {
     "purpose": {
       "status": "pass_for_scope",
-      "evidence": "按原判据拆开价格、位置读取、独立读头、余弦和预测。873-A、874-A 为主，873-B 单列。",
-      "remaining": "跨品种复杂行情的可迁移结构仍未确认。"
+      "evidence": "隔离格内时序与价区关系，检验新增写入和换题。",
+      "remaining": "值得一次冻结两份 A 的有限机制验证。先核保价、原样与跨背景迁移。未发布 GPU 版，无自动开训、晋升或开留出。"
     },
     "architecture": {
       "status": "pass_for_scope",
-      "evidence": "三份父模型冻结。主位置读取只看 4093 个内容值，借原写入矩阵转置和两个共享方向。独立读头不借原模型参数。",
-      "remaining": "展开和比较包含运算，不能归为向量已直接编码相应结论。"
+      "evidence": "原架构不动。只在正交列合成父映射上验证一份向量可逆改写和单次仿射读取。",
+      "remaining": "额外 6.25% 存储，须复算相同乘数。未证实真实展开和反算。"
     },
     "training": {
       "status": "pass_for_scope",
-      "evidence": "复算预测 2668000 次配对更新预算，检查 2106 个选轮索引，固定预算对齐各期限批次摘要及累计样本量。父模型零更新。",
-      "remaining": "仅有一套预测读头初始化和样本顺序。原始轨迹依赖服务器完整包。"
+      "evidence": "两种子三组同批同初值人工任务。四版本同时监督，价格靠可逆约束保护。",
+      "remaining": "无真实网络训练。相加组也有非线性。"
     },
     "validation": {
       "status": "pass_for_scope",
-      "evidence": "从表内计数、分数与配对下界复核判据，复算 25704 个固定预算差值及 432 个大档对照增益。预测主判 0/18。",
-      "remaining": "小包不含逐样本输出，不能独立重抽区间。2023–2024 年开发行情多次使用。"
+      "evidence": "同一份内容可在人工试验中通过受约束写入改善过程读取。真实训练区有足够多的复杂过程题。原样价区误差仍高于答零，人工换题不及原价均值法。真实迁移未验证。",
+      "remaining": "真实开发效果与独立验证未取得。"
     },
     "data": {
       "status": "pass_for_scope",
-      "evidence": "真实月份一分钟窗。核对预检绑定和跨路真值、对照、顺序摘要。按时间前后隔离，同历史加密保持历史覆盖。",
-      "remaining": "本机没有重跑远端行情与未来真值生成。合格自然先后题不涵盖并列高低、同根两极、净变化为零等情况。"
+      "evidence": "锁定清单，39 品种 39,681 个满窗，整品种分开盘点，28 日块重抽。",
+      "remaining": "两个筛查共享训练区。窗口重叠的子问题不能重复计证据。"
     },
     "engineering": {
-      "status": "open",
-      "evidence": "核对复核包、发布提交中的清单、58 个发布文件、父包身份、计划及 54 项回执。",
-      "remaining": "完整包、完整包回执、complete.json 和三份原模型未随复核包回传，不确认离机备份。"
+      "status": "pass_for_scope",
+      "evidence": "封存后运行。已核发行哈希、输入、两份结果和逐位压力。事后三段算术复算一致。",
+      "remaining": "未运行服务器权重，未改变原模型资产或备份状态。"
     }
   },
   "design_rationale": {
@@ -41931,5 +41798,325 @@
       "F06",
       "F09"
     ]
+  },
+  "archive_20261228_before_price_overlap": {
+    "current_plan": {
+      "status": "completed_frozen_accessible_history_no_increment_established",
+      "roadmap_anchor": "prediction-fixed-budget",
+      "formal_implementation": true,
+      "preflight_allowed": false,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "结束本次读头预算比较。保留价格模型和位置读法。后续先检查多尺度关系在复杂行情上的可辨识性与跨品种迁移条件，不扩预测读头、不自动开训或开留出。",
+      "implementation": [
+        "experiments/20261228_seven_layer_gpu_v3"
+      ],
+      "execution": "frozen_parents_only",
+      "operator": "user_AutoDL_CUDA_only",
+      "conclusion": "冻结验证完成。两份 A 均支持按位置读取局部顺序及指定区间的历史比较。独立读取与余弦有信号，未证明超过各项对照。大档预测双 A 通过 0/18，874-A 单独通过带尺度线性波动一项。",
+      "verified_facts": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/execution.json",
+        "bytes": 15141,
+        "sha256": "301df18cdb57968c8fcb5f2dafad5e1a522925b7e1801aed57be8e4ad6832e0a"
+      },
+      "review": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
+        "bytes": 17482,
+        "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
+      },
+      "budget_audit": {
+        "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
+        "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
+        "bytes": 8823
+      },
+      "budget_evidence": {
+        "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/execution.json",
+        "sha256": "e2dea177f971902795fe50efd34b01cf89ea701c7b01f20364444dfab030b03d",
+        "bytes": 19680
+      },
+      "user_preflight": {
+        "peak_gib": 10.31,
+        "guarded_minutes": 1104.9,
+        "source": "user_provided_log",
+        "development_results_received": true
+      },
+      "structure_screen": {
+        "roadmap_anchor": "structure-evidence",
+        "reports": [
+          {
+            "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/review.md",
+            "sha256": "26de481b9fa2acb81ccc228695b3cfeed506169ff750b93c80db971fdea5c2a7",
+            "bytes": 7001
+          },
+          {
+            "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/review.md",
+            "sha256": "00149b802f4a859d82572d58c0d4f6b771ebf24c2e016a9a2168e5e380f8baa4",
+            "bytes": 7464
+          }
+        ],
+        "evidence": [
+          {
+            "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/execution.json",
+            "sha256": "9a185cf5761e94444e12eeb59f09dc3b36a1f66bb3b9db59b58d485fd7eb7565",
+            "bytes": 4509
+          },
+          {
+            "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/execution.json",
+            "sha256": "1b9a92d7bc02fc43ef845b7b6bcd65f34fcaa8a436a02bad805929543e8f827d",
+            "bytes": 3770
+          }
+        ],
+        "scope": "synthetic constructive proof plus parent training prices arithmetic only",
+        "decision": "价格损失可被逐坐标读写满足。高低先后有粗轮廓线索。保留原协议，完整语义仍未证实。",
+        "automatic_training": false
+      },
+      "order_interaction_audit": {
+        "roadmap_anchor": "order-interaction",
+        "screen": {
+          "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/execution.json",
+          "sha256": "d5e06f2f9f87ec359872650fec4b04f46edfa4a2d4d5f4fb6d492521c5de5d66",
+          "bytes": 5183
+        },
+        "control": {
+          "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/execution.json",
+          "sha256": "14466daf0ecbe9ca330c7cc5347369b3ebc2964744d73f68172252922664f816",
+          "bytes": 4494
+        },
+        "derivation": {
+          "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/method.md",
+          "sha256": "6e428214c72f609cdf6eb1a361a6fd8eaa24b8a46759429ccab50ebd1ad43e61",
+          "bytes": 13590
+        },
+        "reports": [
+          {
+            "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/review.md",
+            "sha256": "7beb46e6498eca2cebbef033c85e51d202cab6dbb6ace4d67b1287318c73598f",
+            "bytes": 4124
+          },
+          {
+            "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/review.md",
+            "sha256": "9c2b6dc8576a54b28da1a6f26e999a49f397720626732344ffebd0f39265f55b",
+            "bytes": 6644
+          }
+        ],
+        "support_only": [
+          4669,
+          6810,
+          2800
+        ],
+        "matched_pairs": [
+          1554,
+          2374,
+          773
+        ],
+        "repeated_path_support": [
+          false,
+          false,
+          false
+        ],
+        "decision": "结束猜自然排列的思路。四格监督仍需排除简单符号相乘和外部读头代算。",
+        "new_gpu": false
+      },
+      "delivery_review": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
+        "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
+        "bytes": 6037
+      },
+      "delivery_facts": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/execution.json",
+        "sha256": "8f84f76b0c83162c2c2caca1e30c9656da24395166ce72dd6d4ddd33456ec899",
+        "bytes": 30998
+      },
+      "result": {
+        "run": "20261228_review_740faffc",
+        "receipt": {
+          "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review-receipt.json",
+          "bytes": 153,
+          "sha256": "ecc00c32b0b3cde3357a527582f749d16ce49e939376d39803774aad209c3e9d"
+        },
+        "summary": {
+          "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/summary.json",
+          "bytes": 3295,
+          "sha256": "a61533a1d8dd58542832e0afd29abf7370e63f4d3fecebdd7bf8b341fff95fc9"
+        },
+        "primary": [
+          "873-A",
+          "874-A"
+        ],
+        "sensitivity_only": "873-B",
+        "local": "accessible",
+        "context": "supported",
+        "independent": "signal_only",
+        "cosine": "signal_only",
+        "predictive_established": 0,
+        "predictive_primary": 18,
+        "full_off_instance_verified": false,
+        "promotion": false,
+        "holdout_open": false
+      }
+    },
+    "current_iteration_scope": "冻结验证完成。两份 A 均支持按位置读取局部顺序及指定区间的历史比较。独立读取与余弦有信号，未证明超过各项对照。大档预测双 A 通过 0/18，874-A 单独通过带尺度线性波动一项。",
+    "current_iteration": "20261228_seven_layer_gpu_v3",
+    "current_work_mode": {
+      "mode": "completed_frozen_accessible_history_no_increment_established",
+      "training_code": "experiments/20261228_seven_layer_gpu_v3",
+      "formal_training_code": false,
+      "probe_fit_only": true,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only",
+      "market_arithmetic_only": false,
+      "all_neural_inputs_synthetic": false
+    },
+    "current_reference": {
+      "current_experiment": "experiments/20261228_seven_layer_gpu_v3",
+      "status": "completed_frozen_accessible_history_no_increment_established",
+      "prior_experiment": "experiments/20261228_seven_layer_gpu_v2",
+      "prior_review": {
+        "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
+        "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
+        "bytes": 8823
+      },
+      "review": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
+        "bytes": 17482,
+        "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
+      },
+      "protocol": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/DECISION.md",
+        "sha256": "e3032e326319c6e12f53023b28fb1d39edaeae0f2f434d1ae909ea43b82ff4de",
+        "bytes": 29881
+      },
+      "commands": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/autodl.md",
+        "sha256": "00a7b76285cde959cdc04ccb16dda68a183bf28705122f9ac66f49fb45981737",
+        "bytes": 4203
+      },
+      "budget_audit": {
+        "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
+        "sha256": "aac9aba3d25459834d0aaa0a5a8dabb49f2ef5c34140b1c96cbd660b43d11344",
+        "bytes": 8823
+      },
+      "delivery_review": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
+        "sha256": "d4d5a8496f5638a63cc0c6baae7b514ddc00b3a6f2988ada630db9f9f8e6b9f0",
+        "bytes": 6037
+      }
+    },
+    "active_phase": "completed_frozen_accessible_history_no_increment_established",
+    "review": {
+      "purpose": {
+        "status": "pass_for_scope",
+        "evidence": "按原判据拆开价格、位置读取、独立读头、余弦和预测。873-A、874-A 为主，873-B 单列。",
+        "remaining": "跨品种复杂行情的可迁移结构仍未确认。"
+      },
+      "architecture": {
+        "status": "pass_for_scope",
+        "evidence": "三份父模型冻结。主位置读取只看 4093 个内容值，借原写入矩阵转置和两个共享方向。独立读头不借原模型参数。",
+        "remaining": "展开和比较包含运算，不能归为向量已直接编码相应结论。"
+      },
+      "training": {
+        "status": "pass_for_scope",
+        "evidence": "复算预测 2668000 次配对更新预算，检查 2106 个选轮索引，固定预算对齐各期限批次摘要及累计样本量。父模型零更新。",
+        "remaining": "仅有一套预测读头初始化和样本顺序。原始轨迹依赖服务器完整包。"
+      },
+      "validation": {
+        "status": "pass_for_scope",
+        "evidence": "从表内计数、分数与配对下界复核判据，复算 25704 个固定预算差值及 432 个大档对照增益。预测主判 0/18。",
+        "remaining": "小包不含逐样本输出，不能独立重抽区间。2023–2024 年开发行情多次使用。"
+      },
+      "data": {
+        "status": "pass_for_scope",
+        "evidence": "真实月份一分钟窗。核对预检绑定和跨路真值、对照、顺序摘要。按时间前后隔离，同历史加密保持历史覆盖。",
+        "remaining": "本机没有重跑远端行情与未来真值生成。合格自然先后题不涵盖并列高低、同根两极、净变化为零等情况。"
+      },
+      "engineering": {
+        "status": "open",
+        "evidence": "核对复核包、发布提交中的清单、58 个发布文件、父包身份、计划及 54 项回执。",
+        "remaining": "完整包、完整包回执、complete.json 和三份原模型未随复核包回传，不确认离机备份。"
+      }
+    },
+    "active_training_budget": {
+      "status": "completed_frozen_diagnostic_no_repeat",
+      "automatic_runs": 0,
+      "original_weight_updates": 0,
+      "fit_windows": 1373,
+      "optimizer_iterations_max": 80,
+      "per_arm_windows": 33498,
+      "independent_affine": "fixed and bounded weighted ridge, purged time-block calibration checks",
+      "geometry_fits": 0,
+      "extra_cpu_time_reserve_minutes": 20,
+      "forecast_horizons": [
+        1,
+        5,
+        15
+      ],
+      "forecast_cpu": "Synthetic pilot estimate x 1.35 + 5 min",
+      "forecast_windows": [
+        1373,
+        39681,
+        298135
+      ],
+      "readout_epochs": 16,
+      "reader_marks": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forecast_capacity": "shared training encodings, actual supervised and fixed-step reader pilots, full-bank search and scoring estimate",
+      "forecast_original_updates": 734800,
+      "forecast_matched_additional_updates": 1933200,
+      "forecast_total_paired_updates": 2668000,
+      "forecast_matched_pools": [
+        "small",
+        "medium",
+        "interior",
+        "large"
+      ],
+      "fixed_steps": {
+        "1": [
+          48,
+          576,
+          2304,
+          9216
+        ],
+        "5": [
+          48,
+          550,
+          2200,
+          8800
+        ],
+        "15": [
+          48,
+          485,
+          1940,
+          7760
+        ]
+      }
+    },
+    "current_task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11",
+      "F06",
+      "F09"
+    ],
+    "execution_gates": {
+      "implementation": true,
+      "preflight": false,
+      "launch": false,
+      "promotion": false,
+      "holdout": false,
+      "requires": [
+        "separately_authorized_retraining_if_needed",
+        "original_assets_required_for_exact_resume"
+      ]
+    },
+    "active_order": []
   }
 }
