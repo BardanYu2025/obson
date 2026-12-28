@@ -1,0 +1,69 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261228_path_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "predecessor": {
+    "commit": "4fe3698b21dd5469bc7d46ec90e7bc88c330c9f0",
+    "copied": [
+      {
+        "path": "experiments/20261228_price_overlap_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "same frozen train tape"
+      },
+      {
+        "path": "experiments/20261228_price_overlap_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "same environment"
+      },
+      {
+        "path": "experiments/20261228_price_overlap_v1/src/support.py",
+        "sha256": "ee984a5e437c92d5cc0c03c70f48da2db8ca7a806926db28cfac2caf5f1ce504",
+        "use": "market gates and sampling, replace target for new question"
+      },
+      {
+        "path": "experiments/20261228_price_overlap_v1/src/toy.py",
+        "sha256": "0b98c16a1c3a9535e9a00a027e1b545866e96c3514e3ffe160b02db7d83bde71",
+        "use": "protected write, optimization and controls with new synthetic paths"
+      },
+      {
+        "path": "experiments/20261228_price_overlap_v1/src/test_screen.py",
+        "sha256": "8faeb95e43e240c31ea70c5eca3130f6562004f1856e22fe3bf610b7c37bcc21",
+        "use": "preserve gate and algebra tests, add path checks"
+      }
+    ]
+  },
+  "source_files": [
+    "src/support.py",
+    "src/toy.py",
+    "src/test_screen.py"
+  ],
+  "entrypoints": {
+    "market": "src/support.py",
+    "synthetic": "src/toy.py"
+  },
+  "data_manifests": [
+    "configs/tape.json"
+  ]
+}
