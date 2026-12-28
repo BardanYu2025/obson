@@ -1,0 +1,49 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261228_price_overlap_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "predecessor": {
+    "commit": "a733ad57685a443012973b82a3f475cb09158245",
+    "copied": [
+      {
+        "path": "experiments/20261228_order_interaction_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact frozen tape manifest only"
+      }
+    ]
+  },
+  "source_files": [
+    "src/support.py",
+    "src/toy.py",
+    "src/test_screen.py"
+  ],
+  "entrypoints": {
+    "market": "src/support.py",
+    "synthetic": "src/toy.py"
+  },
+  "data_manifests": [
+    "configs/tape.json"
+  ]
+}
