@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261228_ordered_context_gpu_v1",
+  "current_iteration": "20261228_ordered_budget_audit_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,42 +851,39 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+  "current_iteration_scope": "冻结价格记忆后，96 次写入更新能否区分训练不足、过拟合与换题迁移失败。",
   "current_work_mode": {
-    "mode": "ordered_context_gpu_published_awaiting_user_preflight",
-    "training_code": "experiments/20261228_ordered_context_gpu_v1",
-    "formal_training_code": true,
+    "mode": "ordered_context_budget_audited_recommend_hold",
+    "training_code": null,
+    "formal_training_code": false,
     "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only_for_real_networks",
-    "market_arithmetic_only": false,
-    "all_neural_inputs_synthetic": false
+    "market_arithmetic_only": true,
+    "all_neural_inputs_synthetic": true
   },
-  "active_phase": "ordered_context_gpu_published_awaiting_user_preflight",
+  "active_phase": "ordered_context_budget_audited_recommend_hold",
   "active_order": [],
   "active_training_budget": {
-    "status": "locked_awaiting_preflight",
-    "updates_per_arm": 96,
-    "passes": 96,
-    "windows_per_step": 24012,
-    "arms": [
-      "fixed",
-      "shuffled",
-      "trained",
-      "raw_trained"
-    ],
-    "seeds": [
-      873,
-      874
-    ],
-    "gpu": "96 GiB single card",
-    "wallclock": "estimate_only",
-    "auto_start": false
+    "status": "no_new_gpu_protocol",
+    "v1_full_batch_passes": 96,
+    "v1_adam_updates_per_seed": {
+      "fixed": 0,
+      "shuffled": 96,
+      "trained": 96,
+      "raw_trained": 96
+    },
+    "real_training": false,
+    "auto_start": false,
+    "proposed_not_locked": [
+      96,
+      384
+    ]
   },
   "next_after_active": {
-    "action": "新目录与离线包已经发布。用户先核文件，再做 AutoDL 单卡预检。价格、单档响应与恢复通过后由用户单独启动。不开留出，不自动晋升。",
+    "action": "建议暂缓第 171 步 GPU 预检与开训。保留价格保护和判据，在独立版本补等步日程对照、同题泛化与分层读头曲线，再由用户预检。无自动排队。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1063,19 +1060,17 @@
   },
   "current_task_ids": [
     "F01",
-    "F02",
-    "F03",
     "F05",
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261228_ordered_context_gpu_v1",
-    "status": "ordered_context_gpu_published_awaiting_user_preflight",
-    "prior_experiment": "experiments/20261228_ordered_context_v1",
+    "current_experiment": "experiments/20261228_ordered_budget_audit_v1",
+    "status": "ordered_context_budget_audited_recommend_hold",
+    "prior_experiment": "experiments/20261228_ordered_context_gpu_v1",
     "prior_review": {
-      "path": "experiments/20261228_ordered_context_v1/reports/20261228_screen/review.md",
-      "bytes": 7976,
-      "sha256": "73e1d55f29570fae485f9113d4076f354404c26c47e45eded9c4052e59bac649"
+      "path": "experiments/20261228_ordered_context_gpu_v1/reports/20261228_release/execution.json",
+      "sha256": "00b6e7b3b39afe54c1de4b43822a5c0435cc5fcea4b958fb2320968183ab838b",
+      "bytes": 7190
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1083,19 +1078,19 @@
       "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
     },
     "decision": {
-      "path": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
-      "bytes": 11170,
-      "sha256": "a8c9e345fe882ad5a14578d46327dead706e880b9576e7875dc5d66bb3e3759c"
+      "path": "experiments/20261228_ordered_budget_audit_v1/reports/20261228_pre_gpu/review.md",
+      "sha256": "c8a6ff72dc92edcd08669ea424528b7757aeff8761757c4d624e90154aca2e30",
+      "bytes": 10939
     },
     "code": {
-      "path": "experiments/20261228_ordered_context_gpu_v1/release.json",
-      "bytes": 2873,
-      "sha256": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b"
+      "path": "experiments/20261228_ordered_budget_audit_v1/release.json",
+      "sha256": "455f6d138abaaab71e2726d60420ef8f5d7569b93e64f5e2723bcf2a4f59905d",
+      "bytes": 1039
     },
     "evidence": {
-      "path": "experiments/20261228_ordered_context_gpu_v1/reports/20261228_release/execution.json",
-      "bytes": 7190,
-      "sha256": "00b6e7b3b39afe54c1de4b43822a5c0435cc5fcea4b958fb2320968183ab838b"
+      "path": "experiments/20261228_ordered_budget_audit_v1/reports/20261228_pre_gpu/execution.json",
+      "sha256": "ae869403a1bd16997c254cc122c9d05bdc9301611cdc1ac9efe426f6918bdc97",
+      "bytes": 9290
     }
   },
   "document_policy": {
@@ -2374,221 +2369,237 @@
       "review": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
       "implementation": "experiments/20261228_ordered_context_gpu_v1",
       "outcome": "新目录与离线包已经发布。用户先核文件，再做 AutoDL 单卡预检。价格、单档响应与恢复通过后由用户单独启动。不开留出，不自动晋升。"
+    },
+    {
+      "stage": 172,
+      "deliverable": "冻结价格记忆后，96 次写入更新能否区分训练不足、过拟合与换题迁移失败。",
+      "status": "ordered_context_budget_audited_recommend_hold",
+      "review": "experiments/20261228_ordered_budget_audit_v1/reports/20261228_pre_gpu/review.md",
+      "implementation": "experiments/20261228_ordered_budget_audit_v1",
+      "outcome": "建议暂缓第 171 步 GPU 预检与开训。保留价格保护和判据，在独立版本补等步日程对照、同题泛化与分层读头曲线，再由用户预检。无自动排队。"
     }
   ],
   "execution_gates": {
-    "implementation": true,
-    "preflight": true,
+    "implementation": false,
+    "preflight": false,
     "launch": false,
     "promotion": false,
     "holdout": false,
     "requires": [
+      "independent_budget_protocol",
       "user_AutoDL_CUDA",
       "preflight_receipt",
       "separate_user_run"
     ]
   },
   "current_plan": {
-    "status": "ordered_context_gpu_published_awaiting_user_preflight",
-    "roadmap_anchor": "ordered-context-gpu",
-    "formal_implementation": true,
-    "preflight_allowed": true,
+    "status": "ordered_context_budget_audited_recommend_hold",
+    "roadmap_anchor": "ordered-budget-audit",
+    "formal_implementation": false,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "新目录与离线包已经发布。用户先核文件，再做 AutoDL 单卡预检。价格、单档响应与恢复通过后由用户单独启动。不开留出，不自动晋升。",
+    "decision": "建议暂缓第 171 步 GPU 预检与开训。保留价格保护和判据，在独立版本补等步日程对照、同题泛化与分层读头曲线，再由用户预检。无自动排队。",
     "implementation": [
-      "experiments/20261228_ordered_context_gpu_v1"
+      "experiments/20261228_ordered_budget_audit_v1"
     ],
-    "execution": "local_synthetic_and_market_support_only",
+    "execution": "cpu_synthetic_only_and_market_address_arithmetic",
     "operator": "user_AutoDL_CUDA_only_for_real_networks",
-    "conclusion": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
-    "review": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
+    "conclusion": "原版只支持短日程配方判断。人工模型原地延长后新窗同题误差下降 3.52% 和 4.03%，错配后反升 1.26% 和 1.46%。真实模型是否同样受限未知。",
+    "review": "experiments/20261228_ordered_budget_audit_v1/reports/20261228_pre_gpu/review.md",
     "verified_facts": {
-      "stage": 171,
-      "commit": "5090f56646c3aa521a8acd5344872bfdefc06dc6",
-      "release": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b",
-      "offline": {
-        "path": "experiments/20261228_ordered_context_gpu_v1/runs/babel-ordered-context-v1.tar.gz",
-        "bytes": 52368,
-        "sha256": "86d3261f8f2037c58075e6b164f9d370d708b1b509cc82561d9bc520af740e21"
+      "stage": 172,
+      "reviewed_release": {
+        "path": "experiments/20261228_ordered_context_gpu_v1/release.json",
+        "sha256": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b",
+        "bytes": 2873
       },
-      "protocol": {
-        "arms": [
-          "873-A",
-          "874-A"
-        ],
-        "steps": 17661,
-        "panel_batch": 16,
-        "drift_bp": 0.001,
-        "fp32_relative": 1e-05,
-        "write": [
-          "fixed",
-          "shuffled",
-          "trained",
-          "raw_trained"
-        ],
-        "epochs": 96,
-        "every": 8,
-        "training_spans": [
-          64,
-          128,
-          512
-        ],
-        "transfer_spans": [
-          96,
-          192,
-          384
-        ],
-        "reserved": [
-          "AP",
-          "IM",
-          "SR",
-          "au",
-          "eg",
-          "jd",
-          "nr",
-          "sc"
-        ],
-        "min_disk_gib": 32,
-        "lr": 0.00075,
-        "ridge": 0.001,
-        "min_lr": 3.75e-05,
-        "block_days": 28,
-        "curve": [
-          0,
-          8,
-          32,
-          64,
-          96
-        ],
-        "bootstrap": 2000
-      },
-      "ready_for_user_verify": true,
+      "prior_commit": "5090f56646c3aa521a8acd5344872bfdefc06dc6",
+      "synthetic_commit": "9542c707a2e5eac7dab651974f6b4c7f881822ec",
       "preflight_ran": false,
       "real_weight_updates": 0,
       "holdout_open": false,
-      "tests": 12,
-      "checks": {
-        "addresses": {
-          "dev": {
-            "addresses": "9170465c9d5682301acaae86ed70424c5b69d49773cc6b3bf8a550d20e3ca1a1",
-            "n": 14110
+      "original_untouched": true,
+      "synthetic_updates": 3072,
+      "source_lines_reviewed": 3148,
+      "tests": {
+        "original": 12,
+        "synthetic_audit": 1
+      },
+      "samples": {
+        "write": 1484,
+        "probe": 612,
+        "test": 4096
+      },
+      "real_probe_products": [
+        8,
+        20,
+        31
+      ],
+      "changes_percent_decrease_or_pp": {
+        "1811": {
+          "trained": {
+            "floor_extension": {
+              "objective": 11.885621593783046,
+              "train": 14.533235390297284,
+              "evaluation": 3.5216652482031985,
+              "remote": 4.7678118500065985,
+              "board_gain_pp": 1.0704721101176151
+            },
+            "schedule_at_96": {
+              "objective": 12.593471395615074,
+              "train": 15.04067835736198,
+              "evaluation": 4.146864372860215,
+              "remote": 5.96982490675666,
+              "board_gain_pp": 1.301181522103212
+            },
+            "slow_384_vs_short": {
+              "objective": 30.121119392015483,
+              "train": 35.78153957537482,
+              "evaluation": 12.202099957515145,
+              "remote": 15.84527350607562,
+              "board_gain_pp": 3.3374980496353013
+            },
+            "slow_384_vs_96": {
+              "objective": 20.053019238108828,
+              "train": 24.412696355150445,
+              "evaluation": 8.403726734604788,
+              "remote": 10.502424981689284,
+              "board_gain_pp": 2.0363165275320894
+            }
           },
-          "dev15": {
-            "addresses": "4e096e3c9ffe7a100f53253d1cae042e86e35241e66f6435e9ec161ec717c0da",
-            "n": 541
-          },
-          "dev5": {
-            "addresses": "e2b2cdad91a374691f9f0f8e9f48b86f4bc2f825c565a1c0b815e458ebca25bc",
-            "n": 2178
-          },
-          "read": {
-            "addresses": "13fa79a5046ff2f5b674e5758d6e49c655d8a2dd0b462f0e6d17f5539849afc1",
-            "n": 9901
-          },
-          "train15": {
-            "addresses": "e6a1a652736a5cd4596326413c566bd172142d9d5adb32c4034e38fee95887b3",
-            "n": 865
-          },
-          "train5": {
-            "addresses": "94ed1316dedcfc1d2c47ac1f183bac2a23f5a4eddac4aadae0bfecc54b4c308b",
-            "n": 3634
-          },
-          "transfer": {
-            "addresses": "04a68838ee5166f7628cb5c5d1b0311f83827eb7a2257ce4eacc17d1ba6f3a60",
-            "n": 5737
-          },
-          "witness": {
-            "addresses": "fc858f1541219f0620b9388320aa78e0a0bdfcea3ab2d3b692d9f01ef41f9f21",
-            "n": 4
-          },
-          "write": {
-            "addresses": "cf47c43b6d189bc3056c51994d2588e53c978a459e90d1ae32ae0a8f77a85c5a",
-            "n": 24012
+          "shuffled": {
+            "floor_extension": {
+              "objective": 11.115255617854869,
+              "train": 14.559489053288576,
+              "evaluation": -1.2638305288484641,
+              "remote": -1.0901302917278421,
+              "board_gain_pp": 8.771461653678259e-05
+            },
+            "schedule_at_96": {
+              "objective": 11.954374980822724,
+              "train": 14.852505028549256,
+              "evaluation": -1.0209392321995248,
+              "remote": -0.576924162609127,
+              "board_gain_pp": -0.02575395612861575
+            },
+            "slow_384_vs_short": {
+              "objective": 27.5270395063511,
+              "train": 35.12342775305266,
+              "evaluation": -2.2817809726349614,
+              "remote": -2.256416173541864,
+              "board_gain_pp": -0.10432538520400714
+            },
+            "slow_384_vs_96": {
+              "objective": 17.687039557202855,
+              "train": 23.80683393128602,
+              "evaluation": -1.248099403963554,
+              "remote": -1.6698581955214564,
+              "board_gain_pp": -0.07857142907539139
+            }
           }
         },
-        "coverage": {
-          "held-192": {
-            "boards": 1503,
-            "effective": 25.88914356441317,
-            "n": 2898,
-            "products": 8
+        "1812": {
+          "trained": {
+            "floor_extension": {
+              "objective": 11.708881513940629,
+              "train": 14.386101855524391,
+              "evaluation": 4.030642636225023,
+              "remote": 3.136816981570889,
+              "board_gain_pp": 0.5568160930078392
+            },
+            "schedule_at_96": {
+              "objective": 13.518578262723324,
+              "train": 16.12277530414272,
+              "evaluation": 5.308723734350229,
+              "remote": 4.774540746319866,
+              "board_gain_pp": 1.0382555359135126
+            },
+            "slow_384_vs_short": {
+              "objective": 30.462299187351892,
+              "train": 36.238798902897784,
+              "evaluation": 13.828703117156715,
+              "remote": 15.171104700796967,
+              "board_gain_pp": 4.081649065689897
+            },
+            "slow_384_vs_96": {
+              "objective": 19.592324668415117,
+              "train": 23.982700514587474,
+              "evaluation": 8.99763919001817,
+              "remote": 10.917840707683757,
+              "board_gain_pp": 3.0433935297763837
+            }
           },
-          "held-384": {
-            "boards": 1553,
-            "effective": 25.76746546437462,
-            "n": 2898,
-            "products": 8
-          },
-          "held-96": {
-            "boards": 1463,
-            "effective": 25.9737758631151,
-            "n": 2898,
-            "products": 8
-          },
-          "seen-192": {
-            "boards": 5720,
-            "effective": 25.95268955035877,
-            "n": 11212,
-            "products": 31
-          },
-          "seen-384": {
-            "boards": 5843,
-            "effective": 26.024275903914774,
-            "n": 11212,
-            "products": 31
-          },
-          "seen-96": {
-            "boards": 5347,
-            "effective": 26.147141643414425,
-            "n": 11212,
-            "products": 31
+          "shuffled": {
+            "floor_extension": {
+              "objective": 11.089834410180554,
+              "train": 14.637782465414196,
+              "evaluation": -1.4562326770209522,
+              "remote": 0.27727479530837984,
+              "board_gain_pp": -0.049798272553736034
+            },
+            "schedule_at_96": {
+              "objective": 10.978918763293311,
+              "train": 13.683799454508206,
+              "evaluation": -1.4184698211128,
+              "remote": 1.1562746413631086,
+              "board_gain_pp": -0.1385496046521384
+            },
+            "slow_384_vs_short": {
+              "objective": 26.08314330331162,
+              "train": 33.315270080383875,
+              "evaluation": -3.1144159619932,
+              "remote": 0.9780313766997062,
+              "board_gain_pp": -0.07766081268643088
+            },
+            "slow_384_vs_96": {
+              "objective": 16.9670198678628,
+              "train": 22.743668629771495,
+              "evaluation": -1.6722261180550202,
+              "remote": -0.1803283557116897,
+              "board_gain_pp": 0.06088879196570751
+            }
           }
-        },
-        "dev_triples": 4286,
-        "neutral_cells": 16,
-        "ticks": 2656,
-        "transfer_max": 0.0
+        }
       }
     },
     "result": {
-      "path": "experiments/20261228_ordered_context_gpu_v1/reports/20261228_release/execution.json",
-      "bytes": 7190,
-      "sha256": "00b6e7b3b39afe54c1de4b43822a5c0435cc5fcea4b958fb2320968183ab838b"
+      "path": "experiments/20261228_ordered_budget_audit_v1/reports/20261228_pre_gpu/execution.json",
+      "sha256": "ae869403a1bd16997c254cc122c9d05bdc9301611cdc1ac9efe426f6918bdc97",
+      "bytes": 9290
     },
-    "prior_weights_executed": false,
-    "pending_real_signal_check": true
+    "prior_real_weights_executed": false
   },
   "review": {
     "purpose": {
-      "status": "reviewed_before_cuda",
-      "evidence": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
-      "remaining": "不能证明价格主干自主涌现语义。"
+      "status": "audited",
+      "evidence": "冻结价格记忆后，96 次写入更新能否区分训练不足、过拟合与换题迁移失败。",
+      "remaining": "证据仅用于决定是否值得按原版上 GPU。"
     },
     "architecture": {
-      "status": "reviewed_before_cuda",
-      "evidence": "与原价格主干逐字节同源。4093 个学习值整体正交、单调写入。合成 4096 维回读已核。",
-      "remaining": "实价的最弱一档与价格精度仍需 CUDA 预检。"
+      "status": "audited",
+      "evidence": "两份 A 冻结，正交和单调变换复核。正式模型源码与父版本 SHA 一致。",
+      "remaining": "人工测试为 253 维，真实写入为 4093 维。"
     },
     "training": {
-      "status": "reviewed_before_cuda",
-      "evidence": "同种子共用写入初值，固定、错配、正确、原始相对价同预算。每组 96 次全批求解。合成核对梯度、错配和续跑。",
-      "remaining": "完整 24012 行求解耗时与内存待实测。"
+      "status": "audited",
+      "evidence": "双人工种子，保留 96 步状态续到 384 步，另配慢衰减和错配，按更新后权重复算。",
+      "remaining": "不能把 384 步当作真实收敛保证。"
     },
     "validation": {
-      "status": "reviewed_before_cuda",
-      "evidence": "先按地址作答，另期拟合读头，保留单列品种和困难四问。交叉计数逐项枚举复核。",
-      "remaining": "独立读头有监督，开发期沿用，不能视作终验。"
+      "status": "audited",
+      "evidence": "原版只支持短日程配方判断。人工模型原地延长后新窗同题误差下降 3.52% 和 4.03%，错配后反升 1.26% 和 1.46%。真实模型是否同样受限未知。",
+      "remaining": "原曲线缺同题泛化诊断，裸余弦冲突全对率恒零。"
     },
     "data": {
-      "status": "reviewed_before_cuda",
-      "evidence": "复核输入文件哈希与各段地址，开发期仅清点题量。静态报价档位合格的写入期窗口 2656 个。",
-      "remaining": "未运行任何真实权重，档位表按原协议只作对齐检查。"
+      "status": "audited",
+      "evidence": "按既有清单复核真实地址。原三档有 8、20、31 个品种，按品种与季度嵌套分层可均覆盖 31 个品种。",
+      "remaining": "未对真实行情做任何模型打分。"
     },
     "engineering": {
-      "status": "reviewed_before_cuda",
-      "evidence": "发布守卫 237 目录，12 个合成测试在原目录与解包副本均通过。断点恢复、校验失败与重复启动已测。",
-      "remaining": "AutoDL 和干净 CUDA 恢复待用户执行，真实资产离机回执未获。"
+      "status": "audited",
+      "evidence": "12 项原测试和 1 项审计测试通过，校验发布和原离线包身份，人工协议推送后执行。",
+      "remaining": "真实 CUDA 运行、精度、恢复与离机回执未验。"
     }
   },
   "design_rationale": {
@@ -42959,6 +42970,295 @@
         "separate_gpu_release_and_authorization",
         "locked_controls_and_coverage",
         "user_launch"
+      ]
+    },
+    "active_order": [],
+    "current_task_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F05",
+      "F11"
+    ]
+  },
+  "archive_20261228_before_ordered_budget_audit": {
+    "current_reference": {
+      "current_experiment": "experiments/20261228_ordered_context_gpu_v1",
+      "status": "ordered_context_gpu_published_awaiting_user_preflight",
+      "prior_experiment": "experiments/20261228_ordered_context_v1",
+      "prior_review": {
+        "path": "experiments/20261228_ordered_context_v1/reports/20261228_screen/review.md",
+        "bytes": 7976,
+        "sha256": "73e1d55f29570fae485f9113d4076f354404c26c47e45eded9c4052e59bac649"
+      },
+      "retained_parent_results": {
+        "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
+        "bytes": 17482,
+        "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
+      },
+      "decision": {
+        "path": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
+        "bytes": 11170,
+        "sha256": "a8c9e345fe882ad5a14578d46327dead706e880b9576e7875dc5d66bb3e3759c"
+      },
+      "code": {
+        "path": "experiments/20261228_ordered_context_gpu_v1/release.json",
+        "bytes": 2873,
+        "sha256": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b"
+      },
+      "evidence": {
+        "path": "experiments/20261228_ordered_context_gpu_v1/reports/20261228_release/execution.json",
+        "bytes": 7190,
+        "sha256": "00b6e7b3b39afe54c1de4b43822a5c0435cc5fcea4b958fb2320968183ab838b"
+      }
+    },
+    "current_iteration": "20261228_ordered_context_gpu_v1",
+    "current_iteration_scope": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+    "active_phase": "ordered_context_gpu_published_awaiting_user_preflight",
+    "current_work_mode": {
+      "mode": "ordered_context_gpu_published_awaiting_user_preflight",
+      "training_code": "experiments/20261228_ordered_context_gpu_v1",
+      "formal_training_code": true,
+      "probe_fit_only": false,
+      "remote_operation": false,
+      "assistant_started_real_training": false,
+      "new_training_queued": false,
+      "operator": "user_AutoDL_CUDA_only_for_real_networks",
+      "market_arithmetic_only": false,
+      "all_neural_inputs_synthetic": false
+    },
+    "current_plan": {
+      "status": "ordered_context_gpu_published_awaiting_user_preflight",
+      "roadmap_anchor": "ordered-context-gpu",
+      "formal_implementation": true,
+      "preflight_allowed": true,
+      "launch_allowed_now": false,
+      "no_automatic_followup": true,
+      "decision": "新目录与离线包已经发布。用户先核文件，再做 AutoDL 单卡预检。价格、单档响应与恢复通过后由用户单独启动。不开留出，不自动晋升。",
+      "implementation": [
+        "experiments/20261228_ordered_context_gpu_v1"
+      ],
+      "execution": "local_synthetic_and_market_support_only",
+      "operator": "user_AutoDL_CUDA_only_for_real_networks",
+      "conclusion": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+      "review": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
+      "verified_facts": {
+        "stage": 171,
+        "commit": "5090f56646c3aa521a8acd5344872bfdefc06dc6",
+        "release": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b",
+        "offline": {
+          "path": "experiments/20261228_ordered_context_gpu_v1/runs/babel-ordered-context-v1.tar.gz",
+          "bytes": 52368,
+          "sha256": "86d3261f8f2037c58075e6b164f9d370d708b1b509cc82561d9bc520af740e21"
+        },
+        "protocol": {
+          "arms": [
+            "873-A",
+            "874-A"
+          ],
+          "steps": 17661,
+          "panel_batch": 16,
+          "drift_bp": 0.001,
+          "fp32_relative": 1e-05,
+          "write": [
+            "fixed",
+            "shuffled",
+            "trained",
+            "raw_trained"
+          ],
+          "epochs": 96,
+          "every": 8,
+          "training_spans": [
+            64,
+            128,
+            512
+          ],
+          "transfer_spans": [
+            96,
+            192,
+            384
+          ],
+          "reserved": [
+            "AP",
+            "IM",
+            "SR",
+            "au",
+            "eg",
+            "jd",
+            "nr",
+            "sc"
+          ],
+          "min_disk_gib": 32,
+          "lr": 0.00075,
+          "ridge": 0.001,
+          "min_lr": 3.75e-05,
+          "block_days": 28,
+          "curve": [
+            0,
+            8,
+            32,
+            64,
+            96
+          ],
+          "bootstrap": 2000
+        },
+        "ready_for_user_verify": true,
+        "preflight_ran": false,
+        "real_weight_updates": 0,
+        "holdout_open": false,
+        "tests": 12,
+        "checks": {
+          "addresses": {
+            "dev": {
+              "addresses": "9170465c9d5682301acaae86ed70424c5b69d49773cc6b3bf8a550d20e3ca1a1",
+              "n": 14110
+            },
+            "dev15": {
+              "addresses": "4e096e3c9ffe7a100f53253d1cae042e86e35241e66f6435e9ec161ec717c0da",
+              "n": 541
+            },
+            "dev5": {
+              "addresses": "e2b2cdad91a374691f9f0f8e9f48b86f4bc2f825c565a1c0b815e458ebca25bc",
+              "n": 2178
+            },
+            "read": {
+              "addresses": "13fa79a5046ff2f5b674e5758d6e49c655d8a2dd0b462f0e6d17f5539849afc1",
+              "n": 9901
+            },
+            "train15": {
+              "addresses": "e6a1a652736a5cd4596326413c566bd172142d9d5adb32c4034e38fee95887b3",
+              "n": 865
+            },
+            "train5": {
+              "addresses": "94ed1316dedcfc1d2c47ac1f183bac2a23f5a4eddac4aadae0bfecc54b4c308b",
+              "n": 3634
+            },
+            "transfer": {
+              "addresses": "04a68838ee5166f7628cb5c5d1b0311f83827eb7a2257ce4eacc17d1ba6f3a60",
+              "n": 5737
+            },
+            "witness": {
+              "addresses": "fc858f1541219f0620b9388320aa78e0a0bdfcea3ab2d3b692d9f01ef41f9f21",
+              "n": 4
+            },
+            "write": {
+              "addresses": "cf47c43b6d189bc3056c51994d2588e53c978a459e90d1ae32ae0a8f77a85c5a",
+              "n": 24012
+            }
+          },
+          "coverage": {
+            "held-192": {
+              "boards": 1503,
+              "effective": 25.88914356441317,
+              "n": 2898,
+              "products": 8
+            },
+            "held-384": {
+              "boards": 1553,
+              "effective": 25.76746546437462,
+              "n": 2898,
+              "products": 8
+            },
+            "held-96": {
+              "boards": 1463,
+              "effective": 25.9737758631151,
+              "n": 2898,
+              "products": 8
+            },
+            "seen-192": {
+              "boards": 5720,
+              "effective": 25.95268955035877,
+              "n": 11212,
+              "products": 31
+            },
+            "seen-384": {
+              "boards": 5843,
+              "effective": 26.024275903914774,
+              "n": 11212,
+              "products": 31
+            },
+            "seen-96": {
+              "boards": 5347,
+              "effective": 26.147141643414425,
+              "n": 11212,
+              "products": 31
+            }
+          },
+          "dev_triples": 4286,
+          "neutral_cells": 16,
+          "ticks": 2656,
+          "transfer_max": 0.0
+        }
+      },
+      "result": {
+        "path": "experiments/20261228_ordered_context_gpu_v1/reports/20261228_release/execution.json",
+        "bytes": 7190,
+        "sha256": "00b6e7b3b39afe54c1de4b43822a5c0435cc5fcea4b958fb2320968183ab838b"
+      },
+      "prior_weights_executed": false,
+      "pending_real_signal_check": true
+    },
+    "active_training_budget": {
+      "status": "locked_awaiting_preflight",
+      "updates_per_arm": 96,
+      "passes": 96,
+      "windows_per_step": 24012,
+      "arms": [
+        "fixed",
+        "shuffled",
+        "trained",
+        "raw_trained"
+      ],
+      "seeds": [
+        873,
+        874
+      ],
+      "gpu": "96 GiB single card",
+      "wallclock": "estimate_only",
+      "auto_start": false
+    },
+    "review": {
+      "purpose": {
+        "status": "reviewed_before_cuda",
+        "evidence": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+        "remaining": "不能证明价格主干自主涌现语义。"
+      },
+      "architecture": {
+        "status": "reviewed_before_cuda",
+        "evidence": "与原价格主干逐字节同源。4093 个学习值整体正交、单调写入。合成 4096 维回读已核。",
+        "remaining": "实价的最弱一档与价格精度仍需 CUDA 预检。"
+      },
+      "training": {
+        "status": "reviewed_before_cuda",
+        "evidence": "同种子共用写入初值，固定、错配、正确、原始相对价同预算。每组 96 次全批求解。合成核对梯度、错配和续跑。",
+        "remaining": "完整 24012 行求解耗时与内存待实测。"
+      },
+      "validation": {
+        "status": "reviewed_before_cuda",
+        "evidence": "先按地址作答，另期拟合读头，保留单列品种和困难四问。交叉计数逐项枚举复核。",
+        "remaining": "独立读头有监督，开发期沿用，不能视作终验。"
+      },
+      "data": {
+        "status": "reviewed_before_cuda",
+        "evidence": "复核输入文件哈希与各段地址，开发期仅清点题量。静态报价档位合格的写入期窗口 2656 个。",
+        "remaining": "未运行任何真实权重，档位表按原协议只作对齐检查。"
+      },
+      "engineering": {
+        "status": "reviewed_before_cuda",
+        "evidence": "发布守卫 237 目录，12 个合成测试在原目录与解包副本均通过。断点恢复、校验失败与重复启动已测。",
+        "remaining": "AutoDL 和干净 CUDA 恢复待用户执行，真实资产离机回执未获。"
+      }
+    },
+    "execution_gates": {
+      "implementation": true,
+      "preflight": true,
+      "launch": false,
+      "promotion": false,
+      "holdout": false,
+      "requires": [
+        "user_AutoDL_CUDA",
+        "preflight_receipt",
+        "separate_user_run"
       ]
     },
     "active_order": [],
