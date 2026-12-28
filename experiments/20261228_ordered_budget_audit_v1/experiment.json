@@ -1,0 +1,73 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "task_ids": [
+    "F01",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "id": "20261228_ordered_budget_audit_v1",
+  "operator": "CPU synthetic only, no market data or real model weights",
+  "predecessor": {
+    "commit": "0d57ab65c8cbdc3920a4357ac51be8919d443a6d",
+    "copied": [
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "copied unchanged"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/model.py",
+        "sha256": "dd2d4cde28336031b9689de4e61933fc89b917cf0256e434340753c1fd3e0d8f",
+        "use": "copied unchanged"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/trial.py",
+        "sha256": "ebf876138ac50d39be6023ecb2f0a9f92ffe9eefaccc19233cccf5d65dc4299c",
+        "use": "synthetic walk, inputs and label only"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "copied unchanged"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_gpu_v1/src/writer.py",
+        "sha256": "695f936f2c1029dea811f3b798eb1b55e554152b9a59e2d8c73d0633863c920f",
+        "use": "exact train_step, axis, transforms and solver; local config, unused public IO removed"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_gpu_v1/configs/protocol.json",
+        "sha256": "2620817b2fd000d68c6a55391453dee775665cbd9f7e27e3447922ab342fd6a2",
+        "use": "scaled to proxy, two schedules with shared terminal value"
+      }
+    ]
+  },
+  "entrypoints": {
+    "audit": "src/audit.py"
+  },
+  "source_files": [
+    "src/checks.py",
+    "src/model.py",
+    "src/trial.py",
+    "src/writer.py",
+    "src/audit.py"
+  ],
+  "data_manifests": [
+    "configs/protocol.json"
+  ]
+}
