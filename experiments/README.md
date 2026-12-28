@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-28　[冻结价格后学习关系写入](./20261228_ordered_context_gpu_v1/README.md) · [研究边界与停线](./20261228_ordered_context_gpu_v1/DECISION.md)。两份 A 各四组同预算，96 次全批，独立读取和新跨度开发判定。已发布，等待用户 AutoDL 预检。
+
 2026-12-28　[按观察范围读取同一份行情](./20261228_ordered_context_v1/reports/20261228_screen/review.md) · [真实行情比较](./20261228_ordered_context_v1/reports/20261228_screen/market.md) · [上机前提](./20261228_ordered_context_v1/reports/20261228_screen/decision.md)。两个 32 根人工模型通过预定筛查，复杂负例仍弱。真实价格只做算术核对，建议准备一次限定验证，先查原权重的价格精度。未启动 GPU。
 
 2026-12-28　[从零联合学习](./20261228_joint_price_context_v1/reports/20261228_audit/review.md) · [价区与跨度定位](./20261228_relation_scope_v1/reports/20261228_audit/review.md) · [4093 维数学核对](./20261228_coordinate_geometry_v1/reports/20261228_proof/review.md) · [真实精度检查的前提](./20261228_coordinate_geometry_v1/reports/20261228_proof/decision.md)。停止这份联合配方，撤回原冻结分区写入建议。只做了人工训练、市场算术和代数验证。未启动 GPU。

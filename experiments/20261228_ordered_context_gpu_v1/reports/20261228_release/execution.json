@@ -1,0 +1,232 @@
+{
+  "event_id": "20261228_ordered_context_gpu_v1_release",
+  "date": "2026-12-28",
+  "type": "code_release",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261228_ordered_context_gpu_v1/release.json",
+      "bytes": 2873,
+      "sha256": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b"
+    },
+    {
+      "path": "experiments/20261228_ordered_context_gpu_v1/README.md",
+      "bytes": 3713,
+      "sha256": "737a5ee862c9f27c6c6da9958014037bd13555d10a1092169b82c7fd79cc2720"
+    },
+    {
+      "path": "experiments/20261228_ordered_context_gpu_v1/DECISION.md",
+      "bytes": 11170,
+      "sha256": "a8c9e345fe882ad5a14578d46327dead706e880b9576e7875dc5d66bb3e3759c"
+    },
+    {
+      "path": "experiments/20261228_ordered_context_gpu_v1/configs/windows.json",
+      "bytes": 1569,
+      "sha256": "d3873226a45f5dc33ba680d6f560a54121c9834e83c303cb308f3764b09585a1"
+    },
+    {
+      "path": "experiments/20261228_ordered_context_gpu_v1/experiment.json",
+      "bytes": 8262,
+      "sha256": "39f9c56485bb1c7c31a9ef7cb33e050617965c656069d4d8858e0c541c55ad6d"
+    }
+  ],
+  "facts": {
+    "stage": 171,
+    "commit": "5090f56646c3aa521a8acd5344872bfdefc06dc6",
+    "release": "bc1c6ff7ac706985939165f759dd9a9ad9183bb3bd7b2db2af033419a4ba6e6b",
+    "offline": {
+      "path": "experiments/20261228_ordered_context_gpu_v1/runs/babel-ordered-context-v1.tar.gz",
+      "bytes": 52368,
+      "sha256": "86d3261f8f2037c58075e6b164f9d370d708b1b509cc82561d9bc520af740e21"
+    },
+    "protocol": {
+      "arms": [
+        "873-A",
+        "874-A"
+      ],
+      "steps": 17661,
+      "panel_batch": 16,
+      "drift_bp": 0.001,
+      "fp32_relative": 1e-05,
+      "write": [
+        "fixed",
+        "shuffled",
+        "trained",
+        "raw_trained"
+      ],
+      "epochs": 96,
+      "every": 8,
+      "training_spans": [
+        64,
+        128,
+        512
+      ],
+      "transfer_spans": [
+        96,
+        192,
+        384
+      ],
+      "reserved": [
+        "AP",
+        "IM",
+        "SR",
+        "au",
+        "eg",
+        "jd",
+        "nr",
+        "sc"
+      ],
+      "min_disk_gib": 32,
+      "lr": 0.00075,
+      "ridge": 0.001,
+      "min_lr": 3.75e-05,
+      "block_days": 28,
+      "curve": [
+        0,
+        8,
+        32,
+        64,
+        96
+      ],
+      "bootstrap": 2000
+    },
+    "ready_for_user_verify": true,
+    "preflight_ran": false,
+    "real_weight_updates": 0,
+    "holdout_open": false,
+    "tests": 12,
+    "checks": {
+      "addresses": {
+        "dev": {
+          "addresses": "9170465c9d5682301acaae86ed70424c5b69d49773cc6b3bf8a550d20e3ca1a1",
+          "n": 14110
+        },
+        "dev15": {
+          "addresses": "4e096e3c9ffe7a100f53253d1cae042e86e35241e66f6435e9ec161ec717c0da",
+          "n": 541
+        },
+        "dev5": {
+          "addresses": "e2b2cdad91a374691f9f0f8e9f48b86f4bc2f825c565a1c0b815e458ebca25bc",
+          "n": 2178
+        },
+        "read": {
+          "addresses": "13fa79a5046ff2f5b674e5758d6e49c655d8a2dd0b462f0e6d17f5539849afc1",
+          "n": 9901
+        },
+        "train15": {
+          "addresses": "e6a1a652736a5cd4596326413c566bd172142d9d5adb32c4034e38fee95887b3",
+          "n": 865
+        },
+        "train5": {
+          "addresses": "94ed1316dedcfc1d2c47ac1f183bac2a23f5a4eddac4aadae0bfecc54b4c308b",
+          "n": 3634
+        },
+        "transfer": {
+          "addresses": "04a68838ee5166f7628cb5c5d1b0311f83827eb7a2257ce4eacc17d1ba6f3a60",
+          "n": 5737
+        },
+        "witness": {
+          "addresses": "fc858f1541219f0620b9388320aa78e0a0bdfcea3ab2d3b692d9f01ef41f9f21",
+          "n": 4
+        },
+        "write": {
+          "addresses": "cf47c43b6d189bc3056c51994d2588e53c978a459e90d1ae32ae0a8f77a85c5a",
+          "n": 24012
+        }
+      },
+      "coverage": {
+        "held-192": {
+          "boards": 1503,
+          "effective": 25.88914356441317,
+          "n": 2898,
+          "products": 8
+        },
+        "held-384": {
+          "boards": 1553,
+          "effective": 25.76746546437462,
+          "n": 2898,
+          "products": 8
+        },
+        "held-96": {
+          "boards": 1463,
+          "effective": 25.9737758631151,
+          "n": 2898,
+          "products": 8
+        },
+        "seen-192": {
+          "boards": 5720,
+          "effective": 25.95268955035877,
+          "n": 11212,
+          "products": 31
+        },
+        "seen-384": {
+          "boards": 5843,
+          "effective": 26.024275903914774,
+          "n": 11212,
+          "products": 31
+        },
+        "seen-96": {
+          "boards": 5347,
+          "effective": 26.147141643414425,
+          "n": 11212,
+          "products": 31
+        }
+      },
+      "dev_triples": 4286,
+      "neutral_cells": 16,
+      "ticks": 2656,
+      "transfer_max": 0.0
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "reviewed_before_cuda",
+      "evidence": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+      "remaining": "不能证明价格主干自主涌现语义。"
+    },
+    "architecture": {
+      "status": "reviewed_before_cuda",
+      "evidence": "与原价格主干逐字节同源。4093 个学习值整体正交、单调写入。合成 4096 维回读已核。",
+      "remaining": "实价的最弱一档与价格精度仍需 CUDA 预检。"
+    },
+    "training": {
+      "status": "reviewed_before_cuda",
+      "evidence": "同种子共用写入初值，固定、错配、正确、原始相对价同预算。每组 96 次全批求解。合成核对梯度、错配和续跑。",
+      "remaining": "完整 24012 行求解耗时与内存待实测。"
+    },
+    "validation": {
+      "status": "reviewed_before_cuda",
+      "evidence": "先按地址作答，另期拟合读头，保留单列品种和困难四问。交叉计数逐项枚举复核。",
+      "remaining": "独立读头有监督，开发期沿用，不能视作终验。"
+    },
+    "data": {
+      "status": "reviewed_before_cuda",
+      "evidence": "复核输入文件哈希与各段地址，开发期仅清点题量。静态报价档位合格的写入期窗口 2656 个。",
+      "remaining": "未运行任何真实权重，档位表按原协议只作对齐检查。"
+    },
+    "engineering": {
+      "status": "reviewed_before_cuda",
+      "evidence": "发布守卫 237 目录，12 个合成测试在原目录与解包副本均通过。断点恢复、校验失败与重复启动已测。",
+      "remaining": "AutoDL 和干净 CUDA 恢复待用户执行，真实资产离机回执未获。"
+    }
+  },
+  "conclusion": "冻结 873-A、874-A。用同一份价格记忆学习不同历史范围的相对高低和距离。只判断更容易读出哪些关系。",
+  "decision_impact": "新目录与离线包已经发布。用户先核文件，再做 AutoDL 单卡预检。价格、单档响应与恢复通过后由用户单独启动。不开留出，不自动晋升。",
+  "next_task_ids": []
+}
