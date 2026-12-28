@@ -853,7 +853,7 @@
   },
   "current_iteration_scope": "保留历史四项和三档 16 遍选轮，固定每步样本数并补齐三个期限的读头对照。另设同历史加密组。无真实模型新成绩。",
   "current_work_mode": {
-    "mode": "matched_reader_budget_ready_for_user_preflight",
+    "mode": "matched_reader_budget_user_reported_running_awaiting_review",
     "training_code": "experiments/20261228_seven_layer_gpu_v3",
     "formal_training_code": false,
     "probe_fit_only": true,
@@ -864,7 +864,7 @@
     "market_arithmetic_only": false,
     "all_neural_inputs_synthetic": false
   },
-  "active_phase": "matched_reader_budget_ready_for_user_preflight",
+  "active_phase": "matched_reader_budget_user_reported_running_awaiting_review",
   "active_order": [],
   "active_training_budget": {
     "status": "frozen_diagnostic_user_only",
@@ -927,7 +927,7 @@
     }
   },
   "next_after_active": {
-    "action": "用户使用第三版独立离线包核对父资产、CUDA 预检，核对预算后单独运行。只用原大档双 A 作预测主判。",
+    "action": "用户反馈第三版预检已过、验证已启动。待回传结果核验，按锁定的四项历史与三项预测协议报告，仅原大档双 A 作预测主判。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1113,7 +1113,7 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261228_seven_layer_gpu_v3",
-    "status": "matched_reader_budget_ready_for_user_preflight",
+    "status": "matched_reader_budget_user_reported_running_awaiting_review",
     "prior_experiment": "experiments/20261228_seven_layer_gpu_v2",
     "prior_review": {
       "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/review.md",
@@ -2356,7 +2356,7 @@
     {
       "stage": 164,
       "deliverable": "同一批开发题上分开比较非重叠历史、预测起点密度和持续优化。",
-      "status": "matched_reader_budget_ready_for_user_preflight",
+      "status": "matched_reader_budget_user_reported_running_awaiting_review",
       "review": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md",
       "implementation": "experiments/20261228_seven_layer_gpu_v3",
       "outcome": "保留历史四项和三档 16 遍选轮，固定每步样本数并补齐三个期限的读头对照。另设同历史加密组。无真实模型新成绩。"
@@ -2374,13 +2374,13 @@
     ]
   },
   "current_plan": {
-    "status": "matched_reader_budget_ready_for_user_preflight",
+    "status": "matched_reader_budget_user_reported_running_awaiting_review",
     "roadmap_anchor": "prediction-fixed-budget",
     "formal_implementation": true,
     "preflight_allowed": true,
     "launch_allowed_now": false,
     "no_automatic_followup": true,
-    "decision": "用户使用第三版独立离线包核对父资产、CUDA 预检，核对预算后单独运行。只用原大档双 A 作预测主判。",
+    "decision": "用户反馈第三版预检已过、验证已启动。待回传结果核验，按锁定的四项历史与三项预测协议报告，仅原大档双 A 作预测主判。",
     "implementation": [
       "experiments/20261228_seven_layer_gpu_v3"
     ],
@@ -2406,6 +2406,42 @@
       "path": "experiments/20261228_seven_layer_gpu_v2/reports/20261228_budget_audit/execution.json",
       "sha256": "e2dea177f971902795fe50efd34b01cf89ea701c7b01f20364444dfab030b03d",
       "bytes": 19680
+    },
+    "user_preflight": {
+      "peak_gib": 10.31,
+      "guarded_minutes": 1104.9,
+      "source": "user_provided_log",
+      "development_results_received": false
+    },
+    "structure_screen": {
+      "roadmap_anchor": "structure-evidence",
+      "reports": [
+        {
+          "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/review.md",
+          "sha256": "26de481b9fa2acb81ccc228695b3cfeed506169ff750b93c80db971fdea5c2a7",
+          "bytes": 7001
+        },
+        {
+          "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/review.md",
+          "sha256": "00149b802f4a859d82572d58c0d4f6b771ebf24c2e016a9a2168e5e380f8baa4",
+          "bytes": 7464
+        }
+      ],
+      "evidence": [
+        {
+          "path": "experiments/20261228_price_identity_v1/reports/20261228_proof/execution.json",
+          "sha256": "9a185cf5761e94444e12eeb59f09dc3b36a1f66bb3b9db59b58d485fd7eb7565",
+          "bytes": 4509
+        },
+        {
+          "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/execution.json",
+          "sha256": "1b9a92d7bc02fc43ef845b7b6bcd65f34fcaa8a436a02bad805929543e8f827d",
+          "bytes": 3770
+        }
+      ],
+      "scope": "synthetic constructive proof plus parent training prices arithmetic only",
+      "decision": "价格损失可被逐坐标读写满足。高低先后有粗轮廓线索。保留原协议，完整语义仍未证实。",
+      "automatic_training": false
     }
   },
   "review": {

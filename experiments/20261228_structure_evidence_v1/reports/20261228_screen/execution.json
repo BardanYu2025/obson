@@ -1,0 +1,122 @@
+{
+  "event_id": "20261228_structure_evidence_v1_review",
+  "type": "algebra_and_data_audit",
+  "date": "2026-12-28",
+  "task_ids": [
+    "F01",
+    "F03",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "用两个无需训练的简化解限制结论。",
+      "remaining": "需独立于公式的语义判断。"
+    },
+    "architecture": {
+      "status": "not_applicable",
+      "evidence": "未运行编码器，八段均值不含影线。",
+      "remaining": "不可同冻结读头直接比分。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "无训练、参数或调参。",
+      "remaining": "不改写原训练。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "整窗高低先后按四格等权，位置反向按同一末尾的两个范围，打乱反例已核。",
+      "remaining": "没有开展盲评。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "文件身份、39 品种、同月一分训练区、无重叠地址核验。",
+      "remaining": "未评开发、保留期或未见品种。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "三项合成测试与发布哈希通过，汇总和分品种表已记录。",
+      "remaining": "无权重或新模型资产。"
+    }
+  },
+  "conclusion": "只用八段收盘均值即可在训练期高低先后题达到四格均权 82.23%。短长背景反向覆盖充足，但该项对旧收盘的排列不敏感。不能据此验收语义。",
+  "artifacts": [
+    {
+      "path": "experiments/20261228_structure_evidence_v1/release.json",
+      "sha256": "94b5a969939e34c9d6f88813d1bd0feeedb987daec3bb9655a4c5d2f327da677",
+      "bytes": 680
+    },
+    {
+      "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/review.md",
+      "sha256": "00149b802f4a859d82572d58c0d4f6b771ebf24c2e016a9a2168e5e380f8baa4",
+      "bytes": 7464
+    },
+    {
+      "path": "experiments/20261228_structure_evidence_v1/reports/20261228_screen/results.json",
+      "sha256": "bec73f641a822af8361878d2225b10c587676c87a1b6d29b1fbd380c6b2c4591",
+      "bytes": 119114
+    }
+  ],
+  "facts": {
+    "all": {
+      "windows": 39681,
+      "products": 39,
+      "blocks": 89,
+      "effective": 84.57697251646265
+    },
+    "eligible": {
+      "windows": 20107,
+      "products": 39,
+      "blocks": 89,
+      "effective": 81.34736643648947
+    },
+    "cells": [
+      8493,
+      1199,
+      1310,
+      9105
+    ],
+    "coarse": {
+      "correct": 18466,
+      "n": 20107,
+      "rate": 0.9183866315213607,
+      "by_cell": [
+        0.9486636053220299,
+        0.6930775646371977,
+        0.6954198473282442,
+        0.9518945634266887
+      ],
+      "balanced": 0.8222638951785401,
+      "tied": 32
+    },
+    "flip": {
+      "windows": 13802,
+      "products": 39,
+      "blocks": 89,
+      "effective": 84.5368656579974
+    },
+    "rows_sha256": "0e86b480dee1229cea692090da44fc9ccdd80f9b55464fe97cab1df87043e2e9"
+  },
+  "next_task_ids": [],
+  "decision_impact": "第三版七层冻结验证继续按原协议。没有新增训练、选模、评分门槛或留出访问。",
+  "question": "高低顺序能否排除只靠大体轮廓的回答，固定末尾是否有足够的跨尺度位置差异？",
+  "experiment": "20261228_structure_evidence_v1",
+  "release_commit": "df990347ef9aa1e6b733787b88fdbd9eb3085cba",
+  "device": "CPU",
+  "gpu_hours": 0,
+  "real_weights_loaded": false,
+  "training_updates": 0,
+  "code": "sealed",
+  "execution": "completed",
+  "scientific_acceptance": "bounded_counterexample_only"
+}
