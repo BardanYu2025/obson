@@ -1,0 +1,152 @@
+{
+  "event_id": "20261228_order_dependence_v1_audit",
+  "date": "2026-12-28",
+  "type": "synthetic_math_and_training_arithmetic",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261228_order_dependence_v1/release.json",
+      "sha256": "0e94728d5b7aa0c57b9a4b9a2a71212e869c7483b87fbcade228cb155143fad1",
+      "bytes": 762
+    },
+    {
+      "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/review.md",
+      "sha256": "9c2b6dc8576a54b28da1a6f26e999a49f397720626732344ffebd0f39265f55b",
+      "bytes": 6644
+    },
+    {
+      "path": "experiments/20261228_order_dependence_v1/reports/20261228_control/results.json",
+      "sha256": "e77dc6d199248c0b0aee90b455461f9e59970f8f7638f547b4550926ea32ae98",
+      "bytes": 4112
+    }
+  ],
+  "facts": {
+    "panels": {
+      "64": {
+        "pairs": 1554,
+        "range": {
+          "real": 0.5072393822393823,
+          "swapped": 0.5164092664092664,
+          "delta": -0.00916988416988417,
+          "ci": [
+            -0.030324421750616757,
+            0.00971903198347283
+          ]
+        },
+        "path": {
+          "inner": 3.273258439197509e-05,
+          "cosine": 0.09665355383147416,
+          "ci": [
+            -9.456829910204689e-05,
+            0.0001639006164009742
+          ]
+        },
+        "candidate": false
+      },
+      "128": {
+        "pairs": 2374,
+        "range": {
+          "real": 0.5482308340353833,
+          "swapped": 0.5445450716090986,
+          "delta": 0.0036857624262847536,
+          "ci": [
+            -0.015917751583391978,
+            0.022997958104053487
+          ]
+        },
+        "path": {
+          "inner": 1.1464518397218587e-05,
+          "cosine": 0.05175745005887197,
+          "ci": [
+            -6.771558106345413e-05,
+            8.780682738695424e-05
+          ]
+        },
+        "candidate": false
+      },
+      "512": {
+        "pairs": 773,
+        "range": {
+          "real": 0.6895213454075032,
+          "swapped": 0.6759379042690815,
+          "delta": 0.013583441138421734,
+          "ci": [
+            -0.005732484076433123,
+            0.03342531302986824
+          ]
+        },
+        "path": {
+          "inner": 8.932557153589081e-06,
+          "cosine": 0.010770633143870592,
+          "ci": [
+            -0.00026802207404814476,
+            0.0002541740006899705
+          ]
+        },
+        "candidate": false
+      }
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "一次解释性定位，检查原搭配有无额外证据。",
+      "remaining": "保留价格用途。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "未改原架构。对联合标签的线性读取推导下界。",
+      "remaining": "不声称自然语义。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "无学习，只算价格与组间关系。",
+      "remaining": "下一设想未立项。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "同批真实搭配与换窗搭配，早晚两时段配对矩阵及重抽区间。",
+      "remaining": "不排除更高阶关系和统计功效不足。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "训练区固定三档，按品种和 28 日块配对，不重叠。",
+      "remaining": "不保证精确同盘中时间。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "3 项单元测试、两条内积计算核对、地址哈希复算。",
+      "remaining": "未运行真实模型。"
+    }
+  },
+  "conclusion": "三档固定位置四价先后关联都未通过跨时期复现门槛。512 根同品种同时块振幅差 1.36 个百分点，区间含零。",
+  "decision_impact": "按预定规则结束猜自然排列的思路。观察事实的四格监督仅作数学候选。等当前七层验证回执，不开新 GPU。",
+  "next_task_ids": [],
+  "release_commit": "034845d7976645eed8a695b778a5a6d4138344bb",
+  "id": "20261228_order_dependence_v1",
+  "code": "sealed",
+  "execution": "complete",
+  "scientific_scope": "mechanism screening only",
+  "real_neural_runs": 0,
+  "training_steps": 0,
+  "gpu_hours": 0,
+  "holdout": false,
+  "market_scope": "training only",
+  "new_training_queued": false
+}

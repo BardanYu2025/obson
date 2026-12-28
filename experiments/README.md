@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-28　[多尺度先后与价格保护](./20261228_order_interaction_v1/reports/20261228_audit/review.md) · [同品种配对定位](./20261228_order_dependence_v1/reports/20261228_control/review.md)。真实训练期算术与合成反例。关闭自然排列训练提案，保留四格检查。七层验证不变。
+
 2026-12-28　[价格损失能否决定相似性](./20261228_price_identity_v1/reports/20261228_proof/review.md) · [多尺度背景与先后题的捷径](./20261228_structure_evidence_v1/reports/20261228_screen/review.md)。手工参数合成反例和真实训练期价格算术分别封存。保持在跑的七层验证不变。
 
 2026-12-28　[七层冻结验证和同预算曲线](./20261228_seven_layer_gpu_v3/README.md) · [逐项复审](./20261228_seven_layer_gpu_v3/reports/20261228_delivery/review.md) · [离线命令](./20261228_seven_layer_gpu_v3/reports/20261228_delivery/autodl.md)。只运行第三版。原三档 16 遍和历史四项保留，固定步数及同历史加密对照独立计分。用户已回传预检并反馈验证在跑，待结果。

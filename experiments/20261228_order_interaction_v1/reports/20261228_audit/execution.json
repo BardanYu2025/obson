@@ -1,0 +1,179 @@
+{
+  "event_id": "20261228_order_interaction_v1_audit",
+  "date": "2026-12-28",
+  "type": "synthetic_math_and_training_arithmetic",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261228_order_interaction_v1/release.json",
+      "sha256": "5500023718447898bd7d013b82c5c78c15f12735b8406fac391fa13c7c6bf456",
+      "bytes": 675
+    },
+    {
+      "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/review.md",
+      "sha256": "7beb46e6498eca2cebbef033c85e51d202cab6dbb6ace4d67b1287318c73598f",
+      "bytes": 4124
+    },
+    {
+      "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/results.json",
+      "sha256": "3d5387651223655881478171296cdd8686207965fb980f1f7005fa3628dbffbb",
+      "bytes": 10972
+    },
+    {
+      "path": "experiments/20261228_order_interaction_v1/reports/20261228_audit/method.md",
+      "sha256": "6e428214c72f609cdf6eb1a361a6fd8eaa24b8a46759429ccab50ebd1ad43e61",
+      "bytes": 13590
+    }
+  ],
+  "facts": {
+    "address_hash": "0e86b480dee1229cea692090da44fc9ccdd80f9b55464fe97cab1df87043e2e9",
+    "panels": {
+      "64": 4669,
+      "128": 6810,
+      "512": 2800
+    },
+    "long_amplitude": {
+      "p": 0.6903571428571429,
+      "lo": 0.6730953336173977,
+      "hi": 0.7066864495448798,
+      "ties": 8,
+      "flag": true
+    },
+    "precision": {
+      "bytes_mixed": 24572,
+      "f32": {
+        "words": 521985,
+        "different": 3117,
+        "nonfinite": 1013
+      },
+      "mixed": {
+        "words": 521985,
+        "different": 0,
+        "nonfinite": 0
+      },
+      "different_inverse": {
+        "words": 521985,
+        "different": 521863,
+        "nonfinite": 0
+      }
+    },
+    "counterexamples": {
+      "independent": {
+        "initial_gradient": 6.245004513516506e-17,
+        "numerical_gradient": 0.0,
+        "p": [
+          [
+            0.04,
+            0.16
+          ],
+          [
+            0.16,
+            0.64
+          ]
+        ],
+        "same_probability": 0.68,
+        "log_interaction": 9.71445146547012e-17,
+        "gain_nats": -2.2204460492503136e-16
+      },
+      "interaction": {
+        "initial_gradient": -0.6000000000000001,
+        "numerical_gradient": -0.5999999999950489,
+        "p": [
+          [
+            0.4,
+            0.1
+          ],
+          [
+            0.1,
+            0.4
+          ]
+        ],
+        "same_probability": 0.8,
+        "log_interaction": 0.6931471805599452,
+        "gain_nats": 0.19274475702175753
+      },
+      "both": {
+        "initial_gradient": -0.31999999999999995,
+        "numerical_gradient": -0.3199999999980996,
+        "p": [
+          [
+            0.2,
+            0.1
+          ],
+          [
+            0.2,
+            0.5
+          ]
+        ],
+        "same_probability": 0.7,
+        "log_interaction": 0.402359478108525,
+        "gain_nats": 0.06326870451113253
+      },
+      "additive_norm": 0.0,
+      "normalize_before_cross": 0.10156491129491335,
+      "multiply": 1.0
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分记住价格、额外利用两处关系、语义复用。",
+      "remaining": "无真实模型新成绩。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保持父主干不动，提出保存前的可撤销有界写入，核对位宽与变换方向。",
+      "remaining": "约增加一半存储，要求能重现系数。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "人工三种概率核验独立点梯度，写入参数给出存在性导数。",
+      "remaining": "无实际优化，不代表真实分布。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "四格相消、归一化和乘法反例，三个跨度同时查接点与均值线索。",
+      "remaining": "需独立自然题，不能按训练题晋升。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "核对 39681 个一分钟月份母窗、训练区地址和同价回返。",
+      "remaining": "反复回访样本不代表单边行情。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "5 项测试、哈希校验、CPU 计算。",
+      "remaining": "无真实网络或导出。"
+    }
+  },
+  "conclusion": "三档都有真实交换样本。简单振幅顺序可解释大量得分，拒绝把真假排列直接作为语义。仅验证有界乘法改写的合成往返。",
+  "decision_impact": "允许一次按品种与相近日期配对定位。价格主干、记录协议和七层验证不变。",
+  "next_task_ids": [],
+  "release_commit": "60f2cf72e030948818b28c9ce5a52f28d66a172c",
+  "id": "20261228_order_interaction_v1",
+  "code": "sealed",
+  "execution": "complete",
+  "scientific_scope": "mechanism screening only",
+  "real_neural_runs": 0,
+  "training_steps": 0,
+  "gpu_hours": 0,
+  "holdout": false,
+  "market_scope": "training only",
+  "new_training_queued": false
+}
