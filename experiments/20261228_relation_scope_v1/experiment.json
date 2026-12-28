@@ -1,0 +1,76 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261228_relation_scope_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "predecessor": {
+    "commit": "6e2cce886c5dc9fb4c2d9564ca8d18a220e07369",
+    "copied": [
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "same release hash checks"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/market.py",
+        "sha256": "9cbee8b157243f1af2361af71fd483474def00633ada54defa08585076efd63e",
+        "use": "scope and exact CDF table arithmetic"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/study.py",
+        "sha256": "6d82cae52379ea2b687f2f45dc18aa7b36a8117e66b7cdf48f369f5094f23d24",
+        "use": "identical fixed independent linear probe and numerators"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/src/trial.py",
+        "sha256": "ebf876138ac50d39be6023ecb2f0a9f92ffe9eefaccc19233cccf5d65dc4299c",
+        "use": "identical artificial walk, new question and relative units"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "same data"
+      },
+      {
+        "path": "experiments/20261228_joint_price_context_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "same environment"
+      }
+    ]
+  },
+  "source_files": [
+    "src/ideal.py",
+    "src/checks.py",
+    "src/coverage.py",
+    "src/test_ideal.py"
+  ],
+  "entrypoints": {
+    "synthetic": "src/ideal.py",
+    "market": "src/coverage.py"
+  },
+  "data_manifests": [
+    "configs/tape.json"
+  ]
+}
