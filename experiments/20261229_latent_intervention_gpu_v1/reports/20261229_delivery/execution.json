@@ -1,0 +1,138 @@
+{
+  "event_id": "20261229_latent_intervention_gpu_v1_delivery",
+  "date": "2026-12-29",
+  "type": "frozen_diagnostic_delivery",
+  "run_id": "20261229_delivery",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/release.json",
+      "bytes": 3254,
+      "sha256": "5b6c2499622dae6dd0afd0be5cfc99f50974aa44ad18c8735d1270c409a8a59c"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/experiment.json",
+      "bytes": 6933,
+      "sha256": "ae0ed9d19091f082b0a73a2fa28967e854db335b5335e0a0d2b869a6ea5f050b"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/README.md",
+      "bytes": 4422,
+      "sha256": "bf04dbd8ea04516c189bf133087af8ec674962cf18032fd26bee4a34235b48c3"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/DECISION.md",
+      "bytes": 6480,
+      "sha256": "cc8e95e0703145c7915fb91085724c9acad94af3939f82caff9a8c3d4ed6606c"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/reports/20261229_delivery/review.md",
+      "bytes": 3850,
+      "sha256": "8d877ba19dbc92b5e9ea9aa2d8f0577091a4bdf1035d64df700cf69d99069169"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/reports/20261229_delivery/delivery.json",
+      "bytes": 466,
+      "sha256": "a9af400cf30c93e6f5e90fcd2ac5cff31ccf0b38b8e566e484f9043c3f37ba4b"
+    },
+    {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/reports/20261229_delivery/audit.json",
+      "bytes": 1046,
+      "sha256": "deffc2a77dd1bc2d9cf5a26ca5a51a5b4e1b9452410015fe60ae4f5d3cae1d75"
+    }
+  ],
+  "facts": {
+    "stage": 188,
+    "release": {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/release.json",
+      "bytes": 3254,
+      "sha256": "5b6c2499622dae6dd0afd0be5cfc99f50974aa44ad18c8735d1270c409a8a59c"
+    },
+    "release_commit": "e2c307380d6659db954560869a8a988ae6cfd4ab",
+    "arithmetic": {
+      "path": "experiments/20261229_latent_intervention_gpu_v1/reports/20261229_delivery/audit.json",
+      "bytes": 1046,
+      "sha256": "deffc2a77dd1bc2d9cf5a26ca5a51a5b4e1b9452410015fe60ae4f5d3cae1d75"
+    },
+    "models": [
+      "873-A",
+      "874-A",
+      "873-B"
+    ],
+    "real_weight_updates": 0,
+    "development_responses": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false,
+    "offline": {
+      "branch": "codex/babel-next",
+      "commit": "e2c307380d6659db954560869a8a988ae6cfd4ab",
+      "folder": "20261229_latent_intervention_gpu_v1",
+      "package": {
+        "bytes": 71513,
+        "name": "babel-latent-v1.tar.gz",
+        "sha256": "a5b48ef8f2deff3f49d4ca46d63ac255b239c83c6dda2fbf3f7292e3c416b29e"
+      },
+      "release": "5b6c2499622dae6dd0afd0be5cfc99f50974aa44ad18c8735d1270c409a8a59c",
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 37
+    }
+  },
+  "conclusion": "准备完三份原模型的冻结诊断，检查历史关系何时形成、是否进入保存内容、能否直接迁移到单条新行情，以及原解码器对改动是否敏感。代码与合成验证通过，未执行真实权重。",
+  "decision_impact": "先由用户无卡核对父包，通过后在 AutoDL 做预检，再单独启动冻结诊断。只按已封存的双种子判据解释局部关系，不启动训练、预测或最终留出。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F11 检验两段局部极值的相对关系能否从同一条内容向量直接读出。",
+      "remaining": "单项成立仍不能推广到一般语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 原模型源码逐字节匹配，检查输入、逐根投影、六层和内容写入的混合差与线性误差。",
+      "remaining": "需真实 CUDA 复核，手改向量可能不可达。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "原权重与初值只读，零更新、无新增读头。",
+      "remaining": "三份父模型的真实校验、原见证复现仍在服务器。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F03 先封三路分数后配对。单段、换答、未换答、同构初值、等范数与供价控制各自保留，双 A 判据固定。",
+      "remaining": "开发支持和效应量待查，既往开发集非独立留出。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 训练区两期各六格，换答全部匹配，最少 60 对。",
+      "remaining": "不同跨度与方向共享母窗，完整档位不足时按档指标单列。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "20 项测试原目录与离线包均通过，254 个实验通过守卫。",
+      "remaining": "真实 GPU 速度、显存和离机回执待核。"
+    }
+  }
+}
