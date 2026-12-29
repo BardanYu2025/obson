@@ -1,0 +1,129 @@
+{
+  "event_id": "20261229_boundary_read_gpu_v1_release_7da3d79f",
+  "date": "2026-12-29",
+  "type": "gpu_release",
+  "run_id": "20261229_release",
+  "task_ids": [
+    "F11",
+    "F02",
+    "F05"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/release.json",
+      "bytes": 3444,
+      "sha256": "7da3d79fd158b3a351c85ccfb80be75a474a5ee185f61ea851d130afa9fee4f8"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/experiment.json",
+      "bytes": 10858,
+      "sha256": "f11ce2cff9d33d0a6953d1f2953b6ebba06157555dbfbd74735f8395a0079a6f"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/README.md",
+      "bytes": 4151,
+      "sha256": "5bb237debf4f08d2362890894b46e3bb8217cc42c01213b8e6ad905558fff850"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/DECISION.md",
+      "bytes": 7731,
+      "sha256": "75774921c7836192e6e640fb31a705b8d5445b5c85418de9aee74e902f96f3bb"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/configs/ordered.json",
+      "bytes": 7038,
+      "sha256": "879dc04e62a86dedd63beb40bb1da607b4daf5df20b909bea805b12ed42db1d2"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/reports/20261229_release/delivery.json",
+      "bytes": 435,
+      "sha256": "64b0a32b92bb5af3a81b52d02b1bb1a9e298058b06eccefefe76e8a58ec6a5ba"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/reports/20261229_release/audit.md",
+      "bytes": 5106,
+      "sha256": "5dc7978e7f06d75661aa3ddeb5a80545606dbbbc3102bc3bf94711637440672c"
+    },
+    {
+      "path": "experiments/20261229_boundary_read_gpu_v1/reports/20261229_release/arithmetic.txt",
+      "bytes": 1865,
+      "sha256": "5239b1a0628d7170a92dc8692a3cfd06d4fc8efbcddbbdb30e5da5eec7ef745b"
+    }
+  ],
+  "facts": {
+    "stage": 177,
+    "release": {
+      "branch": "codex/babel-next",
+      "commit": "9770f9330a3510e844e9e756a5b5d3770acd9cf2",
+      "folder": "20261229_boundary_read_gpu_v1",
+      "package": {
+        "bytes": 55840,
+        "name": "babel-boundary-read-v1.tar.gz",
+        "sha256": "1463a93f16b1eb65b6ebe31e5b9a863174f103eee156a0780437b309e986174c"
+      },
+      "release": "7da3d79fd158b3a351c85ccfb80be75a474a5ee185f61ea851d130afa9fee4f8",
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 39
+    },
+    "tests": 15,
+    "real_weight_execution": false,
+    "cuda_started": false,
+    "primary_rows": 9901,
+    "dev_rows": 14110,
+    "dev_hard_rectangles": 627924,
+    "groups": 8,
+    "head_fits": 224,
+    "updates": 384,
+    "holdout": false,
+    "promotion": false
+  },
+  "conclusion": "冻结两个价格模型和关系写入，交付双条件与均值读取的等预算验证。代码已发布，尚无真实读头结果。",
+  "decision_impact": "先在无卡模式核对两份 ordered-v2 原包，再由用户在 AutoDL 预检并单独决定正式启动。保留已有价格与基础关系结论。",
+  "next_task_ids": [
+    "F11",
+    "F02",
+    "F05"
+  ],
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "F11 冻结价格模型与关系写入，分开判断读法改善和表征额外收益。",
+      "remaining": "不据此判断通用语义或预测。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "F05 原价格模型源码逐字节相同。三项辅助值在写入前隔离。只读 4,093 维，八种输入，端点和解码对照独立。",
+      "remaining": "F02 服务器两份真实价格回放待执行。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "相同初始化、独立 AdamW、同批同目标，只有双分数合并不同。合成 384 步并排与单训一致。",
+      "remaining": "对齐更新次数，样本档之间总曝光不同。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "核对两模型六种旧逐窗统计与汇总。全档末步判定。曲线与 2,000 次分组重抽，首尾时期与另列品种分开。",
+      "remaining": "真实拟合泛化差距和旧权重逐窗复现待查，研究开发集非独立验收。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "固定月份行情、9,901 拟合及 14,110 开发窗的原地址、预算分层、物理去重和全题口径通过。",
+      "remaining": "限一分钟满窗，八品种仅相对写入与读头留出。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "15 项本地测试、读头配对及隔离、缩小矩阵恢复、静态实验冻结、离线空目录校验。",
+      "remaining": "原包保留、CUDA 预检、正式执行、独立进程恢复和离机备份待用户核对。"
+    }
+  }
+}

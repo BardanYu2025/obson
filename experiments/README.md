@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[冻结价格和关系写入，验证双条件读取](./20261229_boundary_read_gpu_v1/README.md) · [判定与停止条件](./20261229_boundary_read_gpu_v1/DECISION.md) · [审计](./20261229_boundary_read_gpu_v1/reports/20261229_release/audit.md)。保留两份 ordered-v2 原包。已交付，待用户核对与预检。
+
 2026-12-29　[前收参照、监督与读取](./20261229_adjacent_reference_v1/reports/20261229_screen/review.md) · [读头样本压力](./20261229_reader_ratio_v1/reports/20261229_limit/review.md) · [GPU 验证范围](./20261229_reader_ratio_v1/reports/20261229_limit/gpu.md)。保留价格主干。只支持准备冻结权重的独立读取验证。未启动真实训练。
 
 2026-12-28　[历史关系写入与训练预算](./20261228_ordered_context_gpu_v2/README.md) · [判据与诊断](./20261228_ordered_context_gpu_v2/DECISION.md)。384 步主实验，保留独立 96 步参照，按品种和季度分层。[开发复核](./20261228_ordered_context_gpu_v2/reports/20261229_review_b11a3bd6/review.md)确认价格保留和基础关系迁移，复杂配对未通过，本配方结案。
