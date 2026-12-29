@@ -1,0 +1,135 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "data_audit",
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "id": "20261229_order_identification_v1",
+  "status": "released",
+  "ready_for_execution": true,
+  "entrypoints": {
+    "synthetic": "src/synthetic.py",
+    "arithmetic": "src/market.py",
+    "schedule": "src/rotation.py",
+    "test": "src/test_design.py"
+  },
+  "source_files": [
+    "src/artificial.py",
+    "src/bridge.py",
+    "src/checks.py",
+    "src/forward.py",
+    "src/geometry.py",
+    "src/market.py",
+    "src/model.py",
+    "src/order.py",
+    "src/pairs.py",
+    "src/rotation.py",
+    "src/synthetic.py",
+    "src/test_design.py"
+  ],
+  "data_manifests": [
+    "configs/assets.json",
+    "configs/old.json",
+    "configs/tape.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "6b3071244950251b37d061d567389e02c89e2338",
+    "copied": [
+      {
+        "path": "experiments/20261229_cross_path_v1/src/model.py",
+        "sha256": "8964fb247781334fa893296198637671b6dc843296742fc11eda78a24bd1b840",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/src/artificial.py",
+        "sha256": "d869cd4352646c937f70262d73f4f7adba01789887408218099acb99bc08d297",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/src/screen.py",
+        "sha256": "272dd69aa5be515853ebdce1a0a251d03fe9dd1573a8130afed367776a3ae34a",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/src/geometry.py",
+        "sha256": "04b05dc9a43c76856fa204467b608e9900226e57dd855aafaf4b4a58ebe1f024",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/src/pairs.py",
+        "sha256": "5be79595e2699d1df03769fc245feac5d2c0b91cdb0536ee757c5fbc3e25ed05",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_v1/configs/assets.json",
+        "sha256": "e60b3745f63a458391bfc2aca291bcdb6d36d8e50099697fcf77ab79c6f0afd6",
+        "use": "frozen synthetic assets and query math"
+      },
+      {
+        "path": "experiments/20261229_cross_path_gpu_v1/configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "market bindings, scheduling and adversarial arithmetic"
+      },
+      {
+        "path": "experiments/20261229_cross_path_gpu_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "market bindings, scheduling and adversarial arithmetic"
+      },
+      {
+        "path": "experiments/20261229_cross_path_gpu_v1/src/questions.py",
+        "sha256": "cd6c286341efd8d55d3b3d63224d59bffe08a0fb4ba07c727a4b146c28fa4722",
+        "use": "market bindings, scheduling and adversarial arithmetic"
+      },
+      {
+        "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/check_arithmetic.py",
+        "sha256": "16c910cf3e78572c6fda4324f17a13db92b313de1717b840645d2dbd6df0a9a2",
+        "use": "market bindings, scheduling and adversarial arithmetic"
+      },
+      {
+        "path": "experiments/20261229_path_capacity_v1/src/audit.py",
+        "sha256": "334564927ac5ae2e603d3d1b0d1151b8bcfee4ffae7aeceb4dc1e38ce5572cd8",
+        "use": "historical tape split"
+      },
+      {
+        "path": "experiments/20261228_seven_layer_gpu_v3/src/horizon.py",
+        "sha256": "74f338fd357ac18d2b91d6d39571b17b9cb6be875a94837c53522e3092fc4c79",
+        "use": "conditional forecast targets, pooled neighbors and controls"
+      },
+      {
+        "path": "experiments/20261228_seven_layer_gpu_v3/src/forecast.py",
+        "sha256": "ea876f30fd6cf3a4736a170aa09e03b6d1779433c89c3957e15ed79778990daa",
+        "use": "conditional forecast targets, pooled neighbors and controls"
+      },
+      {
+        "path": "experiments/20261228_seven_layer_gpu_v3/DECISION.md",
+        "sha256": "e3032e326319c6e12f53023b28fb1d39edaeae0f2f434d1ae909ea43b82ff4de",
+        "use": "conditional forecast targets, pooled neighbors and controls"
+      }
+    ]
+  },
+  "scope": "Paired identifiability. No real network execution, no optimization or development scoring. Independent forecast arithmetic on the training era."
+}
