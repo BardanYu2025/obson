@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[第 190 步，三份原模型联合冻结验证](./20261229_geometry_transfer_gpu_v1/README.md) · [判据](./20261229_geometry_transfer_gpu_v1/DECISION.md) · [审计](./20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/review.md)。保留第 188 步诊断，增加无示范检索、价格对照和写入定位。只跑本包，待用户在 AutoDL 核对。
+
 2026-12-29　[第 189 步，原价格几何与训练净增益](./20261229_geometry_transfer_v1/reports/20261229_screen/review.md) · [数学边界](./20261229_geometry_transfer_v1/reports/20261229_screen/mechanism.md) · [一次冻结验证与训练选择](./20261229_geometry_transfer_v1/reports/20261229_screen/decision.md)。训练区价格算术与反例完成，不启用 GPU。
 
 2026-12-29　[第 188 步，冻结原模型，直接检查跨段关系](./20261229_latent_intervention_gpu_v1/README.md) · [判据](./20261229_latent_intervention_gpu_v1/DECISION.md) · [交付审计](./20261229_latent_intervention_gpu_v1/reports/20261229_delivery/review.md)。原模型不变，无读头训练。第 189 步已暂停单独启动。

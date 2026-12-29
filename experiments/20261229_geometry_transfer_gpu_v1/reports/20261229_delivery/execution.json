@@ -1,0 +1,143 @@
+{
+  "event_id": "20261229_geometry_transfer_gpu_v1_delivery",
+  "date": "2026-12-29",
+  "type": "frozen_diagnostic_delivery",
+  "run_id": "20261229_delivery",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/release.json",
+      "bytes": 3992,
+      "sha256": "11d0b783173745e10f5b5af108891ee2c6428e2e9995232d9ccccc3afa1dec5e"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/experiment.json",
+      "bytes": 10807,
+      "sha256": "26064579c120c29539ab1eeb85633df660d6427782146ecbcf1214e2a2ebea52"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/README.md",
+      "bytes": 3774,
+      "sha256": "e4fc4a8c2124987a14c29455d49ba168bbe56227e9d15baeff9d4e7e80975aee"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/DECISION.md",
+      "bytes": 7259,
+      "sha256": "cb70b6d7aa33cc1cc7a57fa8f0a1fd5cc626569dc0e3d97cba890688dbbb4a31"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/LEGACY.md",
+      "bytes": 6480,
+      "sha256": "cc8e95e0703145c7915fb91085724c9acad94af3939f82caff9a8c3d4ed6606c"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/review.md",
+      "bytes": 4804,
+      "sha256": "01a8bb1a2fb3879fc89dfce2d5ab39f45c6558a19eb046162fcd78510799e1f1"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/delivery.json",
+      "bytes": 475,
+      "sha256": "996f6c5f3913f5a02f4da2e2322433be3b6af6ab52914f3ec8799e76421f65e2"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/audit.json",
+      "bytes": 2141,
+      "sha256": "8ded2c9a45200ebf8c067c116e2863f155644bbaef2c9845a0c1ebc450d1417d"
+    }
+  ],
+  "facts": {
+    "stage": 190,
+    "release": {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/release.json",
+      "bytes": 3992,
+      "sha256": "11d0b783173745e10f5b5af108891ee2c6428e2e9995232d9ccccc3afa1dec5e"
+    },
+    "release_commit": "f2d4d8ac4623212ade381822b43a79e5506e4f6c",
+    "arithmetic": {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/audit.json",
+      "bytes": 2141,
+      "sha256": "8ded2c9a45200ebf8c067c116e2863f155644bbaef2c9845a0c1ebc450d1417d"
+    },
+    "models": [
+      "873-A",
+      "874-A",
+      "873-B"
+    ],
+    "real_weight_updates": 0,
+    "development_responses": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false,
+    "offline": {
+      "branch": "codex/babel-next",
+      "commit": "f2d4d8ac4623212ade381822b43a79e5506e4f6c",
+      "folder": "20261229_geometry_transfer_gpu_v1",
+      "package": {
+        "bytes": 89186,
+        "name": "babel-geometry-transfer-v1.tar.gz",
+        "sha256": "4c159305ac5d2b94befcbd67ace76e7ac2acde151cc533dd3b4bc25ba2f75c2a"
+      },
+      "release": "11d0b783173745e10f5b5af108891ee2c6428e2e9995232d9ccccc3afa1dec5e",
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 45
+    }
+  },
+  "conclusion": "合并自然行情无示范检索和原跨段诊断。冻结三份价格模型和各自初值，核对价格、写入前后和不同价格算法。已封存程序，未执行真实权重。",
+  "decision_impact": "仅由用户在 AutoDL 先核对三包，再预检和正式冻结验证。第 188 步无须单跑。按两份 A 相对各自初值和七个价格对照的配对增益决定后续方向。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F11 主问题限定为保存内容能否改善历史直接排序。",
+      "remaining": "能计算价格关系不证明普遍语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 原训练模型源码相同，单次前向比较末层与 4093 维写入，元数据和解码结果不参与主分。",
+      "remaining": "写入改变角度不能单独证明信息遗失。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "三路冻结推理与同源初值，零更新、无新增读头。",
+      "remaining": "需在服务器复核训练见证和初值指纹。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F03 先封三路与对照分，再按九题判自然检索，保留原干预判据和两套价差。",
+      "remaining": "开发区用过，工具覆盖、判据及真实效应待验证。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 训练区 123 项对照复算一致，开发区仅核地址。跨品种、严格更早、候选同块同品种。",
+      "remaining": "候选有复用，按查询时间块重抽。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "33 项测试工作树与离线包各通过一遍，256 个实验通过守卫。",
+      "remaining": "真实 CUDA 开销及父包离机确认待核。"
+    }
+  }
+}
