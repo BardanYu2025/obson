@@ -1,0 +1,143 @@
+{
+  "event_id": "20261229_geometry_transfer_gpu_v1_20261229_review_8013ffca",
+  "date": "2026-12-29",
+  "type": "frozen_development_review",
+  "run_id": "20261229_review_8013ffca",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/release.json",
+      "bytes": 3992,
+      "sha256": "11d0b783173745e10f5b5af108891ee2c6428e2e9995232d9ccccc3afa1dec5e"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/DECISION.md",
+      "bytes": 7259,
+      "sha256": "cb70b6d7aa33cc1cc7a57fa8f0a1fd5cc626569dc0e3d97cba890688dbbb4a31"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/LEGACY.md",
+      "bytes": 6480,
+      "sha256": "cc8e95e0703145c7915fb91085724c9acad94af3939f82caff9a8c3d4ed6606c"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/parents.json",
+      "bytes": 3378,
+      "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/receipt.json",
+      "bytes": 159,
+      "sha256": "d8f5f9824f0ed88b7b9bb0cf6092a83a204693f294d5211b1f06b45f752d523a"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/verification.json",
+      "bytes": 616579,
+      "sha256": "210d1e922e0df5e0731c614b59ca1b9c9ec3f089f3527238601a150045ca2a99"
+    },
+    {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
+      "bytes": 8080,
+      "sha256": "6f1ffaaa56b0af8c5e7e45920452893203152f903a7193499cfa311a4b4ec542"
+    }
+  ],
+  "facts": {
+    "stage": 192,
+    "question_step": 190,
+    "package": {
+      "bytes": 59974981,
+      "members": 28,
+      "name": "geometry-transfer-v1-review.tar.gz",
+      "sha256": "8013ffcaba0af49a0ab8bce414063d88a064ace8ef2d3c7b7d8619d163fa5aef"
+    },
+    "shared_run": "20261229_geometry_transfer_gpu_v1_20261229_review_8013ffca",
+    "user_autodl_cuda": true,
+    "new_gpu_jobs": 1,
+    "neural_execution_local": false,
+    "training_updates": 0,
+    "fit_probes": false,
+    "holdout": false,
+    "model_promotion": false,
+    "offsite_full_assets_verified": false,
+    "commit": "f2d4d8ac4623212ade381822b43a79e5506e4f6c",
+    "plan_sha256": "4a0901d29215440b34b32acc2d1bff34c259f7dd7c94bf188b6a456458b8244b",
+    "score_seal": "6d0fd2c20dda75454e864399145a1b38cc140c8f21e816db90674da9ef478b60",
+    "parents": [
+      {
+        "bytes": 685984221,
+        "members": 66,
+        "name": "write-start-873-A.tar.gz",
+        "sha256": "de6bfe9b671d578d87a4119d94b8c3f70bdb45398cffeb785043e41295cf2d34"
+      },
+      {
+        "bytes": 686006281,
+        "members": 66,
+        "name": "write-start-874-A.tar.gz",
+        "sha256": "4a293da35cec3f04d56a255344e35c13e93a963705bed74d829f2f1edf06425d"
+      },
+      {
+        "bytes": 686385196,
+        "members": 66,
+        "name": "write-start-873-B.tar.gz",
+        "sha256": "e9df9e0de0ee5092c112f2b9cc3bf4fbd95ee1478f1b00e16a25c52d26e40969"
+      }
+    ],
+    "steps_per_parent": 17661,
+    "decision": "no_replicated_average_claim",
+    "legacy": "no_joint_claim",
+    "conflict": 0.9492710337146907,
+    "queries": 14110,
+    "no_repeat": true
+  },
+  "conclusion": "两份 A 的四价半档命中率为 99.912% 和 99.786%。写入前后都没有观察到训练使九题平均排序变好。内容相对初值低 0.196 和 0.154 个百分点。三路先解码再算极值，六题配对全部正确。浮点原价不保证合法价序。",
+  "decision_impact": "保留原价格记录和解码器，关闭本次固定余弦和示范方向验证。先讨论不同问题需要何种相似关系，再决定跨历史自监督是否立项。无新训练排队，不开留出。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F11 检查价格训练相对原始初值和价格算法对直接历史排序的贡献。",
+      "remaining": "使用过的开发集只做机制复核。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 沿用三份价格权重。主检验只用 4093 维内容余弦，另列同次前向写入前结果与原解码器。",
+      "remaining": "直接检索不覆盖所有可能读法。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "第 17661 步的三份权重均冻结。无更新，无新读头，无预测。",
+      "remaining": "不能估计新自监督目标的收益。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "两份 A 的四价半档命中率为 99.912% 和 99.786%。写入前后都没有观察到训练使九题平均排序变好。内容相对初值低 0.196 和 0.154 个百分点。三路先解码再算极值，六题配对全部正确。浮点原价不保证合法价序。",
+      "remaining": "不能用规则定义的个别任务成绩证明普遍语义。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 同一月份有效段。2021 年以前的 24012 个图库窗，2023–2024 年 14110 条查询。39 个品种，27 个时间块。",
+      "remaining": "候选重复与跨块相关限制外推。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "28 个成员、计划、封分、参数见证和价格回放通过。复算 53227 个数值比较，最大差低于 1.12e-16。",
+      "remaining": "完整包及权重离机回执仍待单独核对。"
+    }
+  }
+}
