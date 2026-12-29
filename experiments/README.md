@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[双条件读头与表征贡献复核](./20261229_boundary_read_gpu_v1/reports/20261229_review_1497b273/review.md) · [学习曲线](./20261229_boundary_read_gpu_v1/reports/20261229_review_1497b273/curves.svg)。冻结验证完成。保留读法，表征额外收益未过。
+
 2026-12-29　[冻结价格和关系写入，验证双条件读取](./20261229_boundary_read_gpu_v1/README.md) · [判定与停止条件](./20261229_boundary_read_gpu_v1/DECISION.md) · [审计](./20261229_boundary_read_gpu_v1/reports/20261229_release/audit.md)。保留两份 ordered-v2 原包。已交付，待用户核对与预检。
 
 2026-12-29　[前收参照、监督与读取](./20261229_adjacent_reference_v1/reports/20261229_screen/review.md) · [读头样本压力](./20261229_reader_ratio_v1/reports/20261229_limit/review.md) · [GPU 验证范围](./20261229_reader_ratio_v1/reports/20261229_limit/gpu.md)。保留价格主干。只支持准备冻结权重的独立读取验证。未启动真实训练。
