@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-29　[第 188 步，冻结原模型，直接检查跨段关系](./20261229_latent_intervention_gpu_v1/README.md) · [判据](./20261229_latent_intervention_gpu_v1/DECISION.md) · [交付审计](./20261229_latent_intervention_gpu_v1/reports/20261229_delivery/review.md)。独立诊断入口，原模型不变，无读头训练，待用户预检。
+2026-12-29　[第 189 步，原价格几何与训练净增益](./20261229_geometry_transfer_v1/reports/20261229_screen/review.md) · [数学边界](./20261229_geometry_transfer_v1/reports/20261229_screen/mechanism.md) · [一次冻结验证与训练选择](./20261229_geometry_transfer_v1/reports/20261229_screen/decision.md)。训练区价格算术与反例完成，不启用 GPU。
+
+2026-12-29　[第 188 步，冻结原模型，直接检查跨段关系](./20261229_latent_intervention_gpu_v1/README.md) · [判据](./20261229_latent_intervention_gpu_v1/DECISION.md) · [交付审计](./20261229_latent_intervention_gpu_v1/reports/20261229_delivery/review.md)。原模型不变，无读头训练。第 189 步已暂停单独启动。
 
 2026-12-29　[第 187 步，潜空间干预与结构响应的数学边界](./20261229_latent_intervention_v1/reports/20261229_screen/mechanism.md) · [输入检查与两期题源](./20261229_latent_intervention_v1/reports/20261229_screen/review.md)。直接改变影线会影响价格尺度。交换已有报价消除输入交互，真实权重未执行。
 
