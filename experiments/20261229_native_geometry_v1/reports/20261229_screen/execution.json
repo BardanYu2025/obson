@@ -1,0 +1,72 @@
+{
+  "facts": {
+    "code_commit": "dde7b9e5cd8a6e26ad6b790f956806958c7bc710",
+    "summary_commit": "77eb0932f63486272f4f8f1fd37263ddc59d66ae",
+    "synthetic_seeds": [
+      1811,
+      1812
+    ],
+    "steps_each": 1536,
+    "arms_per_seed": 4,
+    "independent_win_pct": [
+      53.04,
+      52.99,
+      52.34,
+      53.14
+    ],
+    "eligible": false,
+    "real_updates": 0,
+    "prices_protected": true,
+    "historical_windows_1024": 11090
+  },
+  "inputs": {
+    "release": "e972a23f478ecb433aa73420a69e7074f7e1be311c07eb6ff9868a0635566bbf",
+    "files": {
+      "market.json": "133960bfb91f7cd27538fc8d037d7c763441de4d1a54db6e41ebc06908a7766e",
+      "1811/scores.npz": "1b034ea2b299f368cf59ce51262103b5d97a80997d3c1078115151753b105c8e",
+      "1811/results.json": "2dcfe29231c8c500eacc67bce882ff56f293d89602f1ddf9643f1030773b6449",
+      "1812/scores.npz": "d41a0e07001f0569e33df4c8b3c172b43af2bc6c721670a6139322aa8e497493",
+      "1812/results.json": "66af2f3d1aebc4290dde2a97cc7e44df27dee836c0eecd7f058e10a9e9bb658e"
+    }
+  },
+  "release": "e972a23f478ecb433aa73420a69e7074f7e1be311c07eb6ff9868a0635566bbf",
+  "repair": "65fb24d166df6d266cdd9c56768e6a48b9ec378dc981045c6803c2f615a19e01",
+  "tests": "3 math, 1 summary test, both guards --base HEAD passed",
+  "results": "13b80115a9a67b4e30db53c80da0b9be8d94a21df025afb0a095b3bd7f73e9da",
+  "issues": [
+    "v1 scalar/list mismatch",
+    "v2 needs byte-identical market.json copy in own runs"
+  ],
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "F01、F11 检查不拟合读头的直接内积。主考失败结案。",
+      "remaining": "不等同于一般语义能力。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "F02、F05 原人工模型与两层可逆写入，候选只用一份 253 个学习值。",
+      "remaining": "提问还需四份编码。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "双种子四组，逐种子地址一致，1,536 步，原价不更新。",
+      "remaining": "同源辨认允许相邻采样相似性。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "原窗口与跳价窗口价格保护均过，独立三窗未达线。",
+      "remaining": "极值先后与提问符号不兼容。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "固定月合约训练区 31 品种算术，24,012 个 512 窗。",
+      "remaining": "无真实网络执行。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "锁定训练，三项类型由独立汇总脚本复核，市场文件逐字复制后完成。",
+      "remaining": "合成资产为本地记录，非服务器权重备份。"
+    }
+  }
+}

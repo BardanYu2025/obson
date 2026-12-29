@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[直接比较与同源局限](./20261229_native_geometry_v1/reports/20261229_screen/review.md) · [原理](./20261229_native_geometry_v1/reports/20261229_screen/math.md)。停止同源辨认，保留四格相消和价格保护。只用独立人工样本检验换问法与训练来源，未运行真实模型。
+
 2026-12-29　[双条件读头与表征贡献复核](./20261229_boundary_read_gpu_v1/reports/20261229_review_1497b273/review.md) · [学习曲线](./20261229_boundary_read_gpu_v1/reports/20261229_review_1497b273/curves.svg)。冻结验证完成。保留读法，表征额外收益未过。
 
 2026-12-29　[冻结价格和关系写入，验证双条件读取](./20261229_boundary_read_gpu_v1/README.md) · [判定与停止条件](./20261229_boundary_read_gpu_v1/DECISION.md) · [审计](./20261229_boundary_read_gpu_v1/reports/20261229_release/audit.md)。保留两份 ordered-v2 原包。已交付，待用户核对与预检。
