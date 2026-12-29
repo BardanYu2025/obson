@@ -1,0 +1,82 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "data_audit",
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "id": "20261229_cross_path_v1",
+  "status": "released",
+  "ready_for_execution": true,
+  "entrypoints": {
+    "screen": "src/screen.py",
+    "test": "src/test_pairs.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/artificial.py",
+    "src/checks.py",
+    "src/decision.py",
+    "src/geometry.py",
+    "src/model.py",
+    "src/pairs.py",
+    "src/screen.py",
+    "src/test_pairs.py"
+  ],
+  "data_manifests": [
+    "configs/assets.json"
+  ],
+  "predecessor": {
+    "commit": "dde7b9e5cd8a6e26ad6b790f956806958c7bc710",
+    "copied": [
+      {
+        "path": "experiments/20261229_native_geometry_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "hash checks"
+      },
+      {
+        "path": "experiments/20261229_native_geometry_v1/src/artificial.py",
+        "sha256": "d869cd4352646c937f70262d73f4f7adba01789887408218099acb99bc08d297",
+        "use": "generator and invertible model"
+      },
+      {
+        "path": "experiments/20261229_native_geometry_v1/src/model.py",
+        "sha256": "8964fb247781334fa893296198637671b6dc843296742fc11eda78a24bd1b840",
+        "use": "frozen model"
+      },
+      {
+        "path": "experiments/20261229_native_geometry_v1/src/geometry.py",
+        "sha256": "04b05dc9a43c76856fa204467b608e9900226e57dd855aafaf4b4a58ebe1f024",
+        "use": "evaluation and prompts"
+      },
+      {
+        "path": "experiments/20261229_native_geometry_v1/src/screen.py",
+        "sha256": "12518b90fb742e816b020db7d35847123e1939edfdb45f136b090cd5650c59fa",
+        "use": "input generation, parent bridge and price audit"
+      },
+      {
+        "path": "experiments/20261229_native_geometry_v1/configs/assets.json",
+        "sha256": "e60b3745f63a458391bfc2aca291bcdb6d36d8e50099697fcf77ab79c6f0afd6",
+        "use": "synthetic bindings"
+      }
+    ]
+  },
+  "scope": "Paired example ranking on independent synthetic windows. No reader fitting, no market execution."
+}
