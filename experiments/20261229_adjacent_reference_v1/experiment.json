@@ -1,0 +1,94 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "data_audit",
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "operator": "CPU with separate synthetic and market arithmetic entrypoints",
+  "id": "20261229_adjacent_reference_v1",
+  "status": "released",
+  "ready_for_execution": true,
+  "entrypoints": {
+    "screen": "src/screen.py",
+    "audit": "src/market.py",
+    "tests": "src/test_contract.py"
+  },
+  "source_files": [
+    "src/checks.py",
+    "src/market.py",
+    "src/measure.py",
+    "src/model.py",
+    "src/probe.py",
+    "src/score.py",
+    "src/screen.py",
+    "src/test_contract.py",
+    "src/trial.py"
+  ],
+  "data_manifests": [
+    "configs/parent.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "cc838b9f188224e38c762164c310027a38328cc5",
+    "copied": [
+      {
+        "path": "experiments/20261228_ordered_context_v1/configs/parent.json",
+        "sha256": "4c74accb4d9a6d318c0185f10f7f54162e7ffd50d9af1cffbf0598b164e388eb",
+        "use": "local copy, same synthetic price control and data binding"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "local copy, same synthetic price control and data binding"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "local copy, same synthetic price control and data binding"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/market.py",
+        "sha256": "620d7d0277663bf5aaaf3e3a1c14e29a7ae4a52d405b09e96cf86f76f3fe0c8b",
+        "use": "extend opening/previous closing coordinates"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/measure.py",
+        "sha256": "06bd87ccb9963fd3aa3d437d970768de54957cf5a44b6f8c15166db775d84c5b",
+        "use": "local copy, same synthetic price control and data binding"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/model.py",
+        "sha256": "dd2d4cde28336031b9689de4e61933fc89b917cf0256e434340753c1fd3e0d8f",
+        "use": "extend opening/previous closing coordinates"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/score.py",
+        "sha256": "8938cde5c3fa3699d2237c1d7411c61147b9a80a649c22ed731caccae1419cfc",
+        "use": "local copy, same synthetic price control and data binding"
+      },
+      {
+        "path": "experiments/20261228_ordered_context_v1/src/trial.py",
+        "sha256": "ebf876138ac50d39be6023ecb2f0a9f92ffe9eefaccc19233cccf5d65dc4299c",
+        "use": "local copy, same synthetic price control and data binding"
+      }
+    ]
+  },
+  "scope": "synthetic training and train-split quote arithmetic only; no real weights"
+}
