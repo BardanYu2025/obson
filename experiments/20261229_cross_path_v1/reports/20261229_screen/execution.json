@@ -1,0 +1,79 @@
+{
+  "facts": {
+    "code_commit": "040d5ebc0fbcdc11f767f806aed089aa29f58822",
+    "capacity_commit": "75c683e6d5e9acf17a33d93061c9512f10fedd1e",
+    "synthetic_seeds": [
+      1811,
+      1812
+    ],
+    "steps_each": 1536,
+    "arms_per_seed": 4,
+    "extrema_pct": [
+      62.58,
+      62.56,
+      62.29,
+      61.47
+    ],
+    "shape_pct": [
+      54.41,
+      54.32,
+      54.09,
+      54.33
+    ],
+    "passed": {
+      "bow": false,
+      "extrema": true
+    },
+    "prices_protected": true,
+    "real_training_triples_arithmetic_only": 7136,
+    "projection_upper_dimension": 2947,
+    "new_readers": 0,
+    "real_updates": 0
+  },
+  "release": "b45e6d8ba9c87c0d3c30ca91a9683e47de5a87b28b26774b31ce8fc453a97fae",
+  "capacity_release": "a9bc2e0ccead9afacf5f2947e0d740afce00e66b3bc028c1372031aa964365f6",
+  "scores_sha256": {
+    "1811": "ea1bba111184a7ed86d931e4cdaafbb34d5d37643a3ed0cf5f537116b25e7958",
+    "1812": "f11e4600a6719a41758075a7405b5fe5fa9be2fa7e0fe3370a27fde54e10755b"
+  },
+  "checked_sha256": {
+    "1811.json": "696ba7c4d3d836d991350ef6bfb984a53bf7cee89b1fc43795fa710ed3079b54",
+    "1812.json": "6a6cbc29b8d1f1aa373994734a8acde132ce0c8cbbae64afbd6ec50bab8427cc",
+    "capacity.json": "80ab14f1d476852ca3f820707543a354849e6f05938a78ae3c57c11136ed045d",
+    "decision.json": "6b49e4f35fedefecf83752671b83c0f93058d1af58ec800296db0a9f298eeeef",
+    "hard.json": "fda8ebd0f8c338d75c06120cb47e2287186675a04c7d46f123b9d86ab35733b5"
+  },
+  "posthoc": "Recreated each 1536-draw OHLC batch at offset=3300000+100000*(seed-1811)+1000*shock+100+100*scale_index+batch. Checked labels & net scores. Candidate-sign matching uses two individual net signs. 2048 stratified resamples at seed+17730; walk then shock, matched, tied, net correct, net wrong, opposite; each 12,24,28. No new networks.",
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "F01、F11 仅先后问题达标，未改价格目标。",
+      "remaining": "形状未过，未证明通用语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "F02、F05 仍用原人工主干和两层可逆写入，提问与候选同编码器，无新读头。",
+      "remaining": "候选不需原价，提问需要原行情或预先准备的方向。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子四组各 1,536 次，同序，相关损失只训练写入。",
+      "remaining": "原价写入强，未排除净方向和其他易用线索。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "三档及重抽按事前规则，逐题重新核分。相同方向与误导为事后定位。",
+      "remaining": "仅人工筛选，真实困难组把握度须先核。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "月合约训练期独立价格算术，24,012 窗抽 7,136 组跨品种三窗，未读取真实权重。",
+      "remaining": "构造性近似不保证神经网络实现。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "三项数学检查、一项容量计算检查、两次 --base HEAD、输出哈希与地址复核。",
+      "remaining": "合成输出保留本地，真实 GPU 未实施。"
+    }
+  }
+}
