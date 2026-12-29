@@ -1,0 +1,121 @@
+{
+  "event_id": "20261229_transfer_tests_v1_screen",
+  "date": "2026-12-29",
+  "type": "research_screen",
+  "run_id": "20261229_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_transfer_tests_v1/release.json",
+      "bytes": 1975,
+      "sha256": "59eaf79c63ed00753d2ff33b25aa0ac1abf76edcc24921b81c74d358390da2f1"
+    },
+    {
+      "path": "experiments/20261229_transfer_tests_v1/experiment.json",
+      "bytes": 4554,
+      "sha256": "2e90073a722df8c72c47280af3e9eb1441815d2899c9f261b6f9e87ed6f9a7d5"
+    },
+    {
+      "path": "experiments/20261229_transfer_tests_v1/README.md",
+      "bytes": 6009,
+      "sha256": "129320a1fdc37ed42597e6122a9e97dd5bd5ebbfdb3d8a0b47e22fd57dd39fd9"
+    },
+    {
+      "path": "experiments/20261229_transfer_tests_v1/reports/20261229_screen/audit.json",
+      "bytes": 12568,
+      "sha256": "05cf60cc0a631778c7c849c1bef65c47babaa762c60ed283872b13f4e274b906"
+    },
+    {
+      "path": "experiments/20261229_transfer_tests_v1/reports/20261229_screen/counter.json",
+      "bytes": 439,
+      "sha256": "ffaab0d0937703d77992f6b47168f003343eabe74b6e76c87a5ede67a9fbbcdd"
+    },
+    {
+      "path": "experiments/20261229_transfer_tests_v1/reports/20261229_screen/review.md",
+      "bytes": 7007,
+      "sha256": "9087869e6db3b279b6a148f282bb702f3db037ad8f63a29fdabc2e59f5cf033f"
+    }
+  ],
+  "facts": {
+    "stage": 191,
+    "release": {
+      "path": "experiments/20261229_transfer_tests_v1/release.json",
+      "bytes": 1975,
+      "sha256": "59eaf79c63ed00753d2ff33b25aa0ac1abf76edcc24921b81c74d358390da2f1"
+    },
+    "release_commit": "0c0607f9a756363527b89731eed6bb1275da33a1",
+    "primary_gpu": {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/release.json",
+      "bytes": 3992,
+      "sha256": "11d0b783173745e10f5b5af108891ee2c6428e2e9995232d9ccccc3afa1dec5e"
+    },
+    "arithmetic": {
+      "path": "experiments/20261229_transfer_tests_v1/reports/20261229_screen/audit.json",
+      "bytes": 12568,
+      "sha256": "05cf60cc0a631778c7c849c1bef65c47babaa762c60ed283872b13f4e274b906"
+    },
+    "development_scores": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false,
+    "extra_forwards": 0,
+    "synthetic_tests": 9
+  },
+  "conclusion": "训练期 9901 条查询上，归一化收盘路径在变速压力题已达 91.78%，简单分段波动对成交量分布达 78.59%。涨跌符号相乘可解全部两段延续题。新增检查只作解释，不能由高分直接认定普遍语义。真实模型尚未运行。",
+  "decision_impact": "保留第 190 步为唯一 GPU 入口。用户跑完发回原复核包和回执，按同一张表复核三项补充。无需重跑网络，不改变原判据。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "同一排序对形状、两段关系、量仓的复用。",
+      "remaining": "只支持指定问题下的直接使用。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "原模型和 GPU 程序均未修改。",
+      "remaining": "不能用现有分数推断新输入经过严格变速后向量是否不变。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "没有训练、拟合或真实权重执行。",
+      "remaining": "没有未见组合专用训练划分。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "九项合成与完整性测试。原题之外四个独立读数，保留对时钟和简易公式的检验。",
+      "remaining": "工具结果不能代替两份 A 的真实比较。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "同一月份合约窗口按分钟和四价核对量仓，训练区地址同第 189 步。",
+      "remaining": "开发区未评分。时段关联等共同原因尚存。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "独立封存 CPU 分析，不改变 GPU 开销。",
+      "remaining": "待原离线包的服务器验收与导出。"
+    }
+  }
+}
