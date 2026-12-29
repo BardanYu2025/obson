@@ -1,0 +1,132 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261229_transfer_tests_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "CPU arithmetic, training quotes and synthetic only until sealed GPU review is received",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/check_transfer.py",
+    "test": "src/test_transfer.py"
+  },
+  "source_files": [
+    "src/__init__.py",
+    "src/check_transfer.py",
+    "src/checks.py",
+    "src/criteria.py",
+    "src/data.py",
+    "src/evaluate.py",
+    "src/geometry.py",
+    "src/identity.py",
+    "src/review.py",
+    "src/tape.py",
+    "src/test_transfer.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/gallery.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz",
+    "configs/tape.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "e9d222549d7707ab5f59c97619f8745b99a727d5",
+    "copied": [
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/__init__.py",
+        "target": "src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/data.py",
+        "target": "src/data.py",
+        "sha256": "96ca1d4274c6dcffaa5569ca6428cd5cc92eaf62bc977a4530610c788ef33ebd",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/geometry.py",
+        "target": "src/geometry.py",
+        "sha256": "832185f3e39796b5a20f54d7ade1f8cca504078b5866efe5e834987818e5fc2e",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/identity.py",
+        "target": "src/identity.py",
+        "sha256": "a5416f67f88bc38bbe84b562c7dcffb6e83c872557e23c72bc5f74313551055d",
+        "use": "adapted offline validation or raw data reference"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_v1/src/checks.py",
+        "target": "src/checks.py",
+        "sha256": "3ffdc4e8874b7b91ec16eb78b9f1299ed805969c777bfc0b8c88a16fa810d900",
+        "use": "adapted offline validation or raw data reference"
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/raw.py",
+        "target": "src/tape.py",
+        "sha256": "ef71a3802a354b503fc47b6cf98f8a38ad81e97a295f84f880874977d3abbf34",
+        "use": "adapted offline validation or raw data reference"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_delivery/delivery.json",
+        "target": "configs/binding.json",
+        "sha256": "996f6c5f3913f5a02f4da2e2322433be3b6af6ab52914f3ec8799e76421f65e2",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/gallery.json",
+        "target": "configs/gallery.json",
+        "sha256": "382b2a7c352362a8ac8b424dfad2a937ddc5002d6ea5bcb2ffd75bdf2363644a",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/protocol.json",
+        "target": "configs/protocol.json",
+        "sha256": "56a63eb737d336c0acea0fe20687bf9968077a0e168065e0395025c59a8b93a7",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/configs/sources.json.gz",
+        "target": "configs/sources.json.gz",
+        "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact local copy"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "exact local copy"
+      }
+    ]
+  },
+  "stage": 191,
+  "question": "What abstraction, composition and external reuse checks can be run without another neural call?"
+}
