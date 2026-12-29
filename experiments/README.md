@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-2026-12-28　[历史关系写入与训练预算](./20261228_ordered_context_gpu_v2/README.md) · [判据与诊断](./20261228_ordered_context_gpu_v2/DECISION.md)。384 步主实验，保留独立 96 步参照，按品种和季度分层，用户单独执行预检与正式训练。
+2026-12-28　[历史关系写入与训练预算](./20261228_ordered_context_gpu_v2/README.md) · [判据与诊断](./20261228_ordered_context_gpu_v2/DECISION.md)。384 步主实验，保留独立 96 步参照，按品种和季度分层。[开发复核](./20261228_ordered_context_gpu_v2/reports/20261229_review_b11a3bd6/review.md)确认价格保留和基础关系迁移，复杂配对未通过，本配方结案。
 
 2026-12-28　[冻结价格后学习关系写入](./20261228_ordered_context_gpu_v1/README.md) · [研究边界与停线](./20261228_ordered_context_gpu_v1/DECISION.md)。两份 A 各四组同预算，96 次全批，独立读取和新跨度开发判定。已由第 173 步取代，原目录封存。
 
