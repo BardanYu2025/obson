@@ -1,0 +1,158 @@
+{
+  "event_id": "20261229_cross_path_gpu_v1_audit_522f2e4e",
+  "date": "2026-12-29",
+  "type": "preflight_audit",
+  "run_id": "20261229_preflight_audit",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/release.json",
+      "bytes": 3421,
+      "sha256": "522f2e4e02798a3aa251c33b45764a23a1a87dd3ce3fd29fdeb8270d9ee5e103"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/DECISION.md",
+      "bytes": 8825,
+      "sha256": "a545ffb14f4e752b3ef2913ed90bf2ab4838a3e7c22f7b42e2510d019df7dab0"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/protocol.json",
+      "bytes": 727,
+      "sha256": "7bdf7789601b3e15016e33452d82213aa8f36f844ae46678d27b241727971428"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/support.json",
+      "bytes": 3378,
+      "sha256": "fe78c5e584e38b7d41f8caeae99fd6491572bf47fa8312e08505f13ae44898ca"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/extra.json",
+      "bytes": 3264,
+      "sha256": "ae852e86a021095ab166dae8de1c212a815fdab16d7b01ed569f248c72c06092"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/audit.md",
+      "bytes": 10566,
+      "sha256": "869c22643178d88d8dd85401dc811e4907ac56665e6147e48ef38142054e6d45"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/check_arithmetic.py",
+      "bytes": 7025,
+      "sha256": "16c910cf3e78572c6fda4324f17a13db92b313de1717b840645d2dbd6df0a9a2"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/numbers.json",
+      "bytes": 4983,
+      "sha256": "096e467bf7e8e256c0e05cbf2af707c4fe9ba77d8a5cae948e46c8927121ebe3"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/babel-cache-dedup.py",
+      "bytes": 5749,
+      "sha256": "f2bcd0dc3a1243eb10f30b29460046b47d12a3b176e3768c72a81d9a0a3fd7a6"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/verify_cache.py",
+      "bytes": 2624,
+      "sha256": "a9cb57caa788a9fc9d4d7703429f751bc7441e140a8d1c6173508763537333fc"
+    }
+  ],
+  "facts": {
+    "stage": 181,
+    "release": "522f2e4e02798a3aa251c33b45764a23a1a87dd3ce3fd29fdeb8270d9ee5e103",
+    "preflight_interrupted_at": "disk_check_before_pilot",
+    "free_gib": 9.624813079833984,
+    "required_gib": 16,
+    "server_modified_by_assistant": false,
+    "cuda_pilot": false,
+    "formal_updates": 0,
+    "real_weights_executed": false,
+    "tests": 27,
+    "guard_count": 247,
+    "training_panel": 24012,
+    "monitor_panel": 9901,
+    "monitor_triples": 2916,
+    "monitor_arithmetic": {
+      "all": {
+        "net": 0.6748669519554128,
+        "formula": 0.7494723117406822,
+        "ramp": 0.787192221949605,
+        "quarter": 0.731718489961036
+      },
+      "same": {
+        "net": 0.5,
+        "formula": 0.7614378781068697,
+        "ramp": 0.7899789732541861,
+        "quarter": 0.7089939709551928
+      },
+      "adverse": {
+        "net": 0.0,
+        "formula": 0.6006581351500853,
+        "ramp": 0.6575718196893162,
+        "quarter": 0.6223502283849869
+      }
+    },
+    "plain_lower_bounds": [
+      0.2961519959695086,
+      0.2962298752732009
+    ],
+    "development_model_scores": false,
+    "holdout_open": false
+  },
+  "conclusion": "复审第 181 步。普通组两题共用一个答案，简单趋势在训练期监测窗同向题约 79%。预检止于磁盘保护，无模型新成绩。",
+  "decision_impact": "建议暂缓当前版正式训练。保留原始代码、价格证据、预算和判据。新对照需独立登记，分开趋势、先后与优化预算。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "limited",
+      "evidence": "F11 辨认两个半段极值先后是否一致。",
+      "remaining": "无法区分同时翻转两半的情况。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "F05 保留两份 A 已有逐价证据。关系路径仅读取 4093 维，提问仍需原例子。",
+      "remaining": "真实权重未参与本次算术，未验证写入后保真。"
+    },
+    "training": {
+      "status": "limited",
+      "evidence": "两份完整排程复算。初值、地址、优化器配置和预算一致。普通组预测相同而目标不同，平均损失下界约 0.296。",
+      "remaining": "每窗仅接触约 367 个不同候选，公式曲线不能替代先后曲线或收敛对照。"
+    },
+    "validation": {
+      "status": "limited",
+      "evidence": "F02/F03 只算训练期监测窗，趋势投影在同向题等权约 79%，并验证三档趋势相同而先后不同的反例。",
+      "remaining": "原判据未能单独排除趋势。不得当作新模型分数或修改开发口径。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "F01 对照行情和窗口摘要。未发现候选原价或开发标签回流更新。",
+      "remaining": "八品种只对新写入留出。补充题与原表有交集。"
+    },
+    "engineering": {
+      "status": "blocked",
+      "evidence": "预检在 9.6248 GiB 可用时触发 16 GiB 磁盘保护，未开始试更新。27 项合成测试和 247 个目录的守卫通过。",
+      "remaining": "只在临时目录验证硬链接工具，服务器并未清理。"
+    }
+  }
+}

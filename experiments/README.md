@@ -1,6 +1,8 @@
 # 每个实验独立，发布后不改
 
-2026-12-29　[跨行情提问与直接比较](./20261229_cross_path_gpu_v1/README.md) · [判定书](./20261229_cross_path_gpu_v1/DECISION.md) · [审计](./20261229_cross_path_gpu_v1/reports/20261229_release/audit.md)。两份 A 冻结，四组独立重学可逆写入，不增加读头。待用户在 AutoDL 核对权重与预检。
+2026-12-29　[第 181 步开训前复审](./20261229_cross_path_gpu_v1/reports/20261229_preflight_audit/audit.md)。预检触发磁盘保护。趋势反例与对照限制已记录，建议暂缓原版正式训练。
+
+2026-12-29　[跨行情提问与直接比较](./20261229_cross_path_gpu_v1/README.md) · [判定书](./20261229_cross_path_gpu_v1/DECISION.md) · [审计](./20261229_cross_path_gpu_v1/reports/20261229_release/audit.md)。两份 A 冻结，四组独立重学可逆写入，不增加读头。发布时状态见原审计，后续判断见上方复审。
 
 2026-12-29　[不用额外网络比较不同历史](./20261229_cross_path_v1/reports/20261229_screen/review.md) · [原理](./20261229_cross_path_v1/reports/20261229_screen/math.md)。只建议准备先后关系的 GPU 机制验证，保留形状作为失败对照。候选只读一个向量，提问须有行情例子。未证明超出相对四价或净方向，不晋升，未运行真实模型。
 
