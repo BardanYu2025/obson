@@ -1,0 +1,165 @@
+{
+  "event_id": "20261229_cross_path_gpu_v1_release_522f2e4e",
+  "date": "2026-12-29",
+  "type": "gpu_release",
+  "run_id": "20261229_release",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/release.json",
+      "bytes": 3421,
+      "sha256": "522f2e4e02798a3aa251c33b45764a23a1a87dd3ce3fd29fdeb8270d9ee5e103"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/experiment.json",
+      "bytes": 13274,
+      "sha256": "2527a9691253c7bfa6d768af201e92f8c0a26bb404c1826da5f9f09820e657a3"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/README.md",
+      "bytes": 5552,
+      "sha256": "dbc43d5bf6145c7afea9db498fbd7c6493be66547e62c574ef446b339cf084ee"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/DECISION.md",
+      "bytes": 8825,
+      "sha256": "a545ffb14f4e752b3ef2913ed90bf2ab4838a3e7c22f7b42e2510d019df7dab0"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/ordered.json",
+      "bytes": 7038,
+      "sha256": "879dc04e62a86dedd63beb40bb1da607b4daf5df20b909bea805b12ed42db1d2"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/support.json",
+      "bytes": 3378,
+      "sha256": "fe78c5e584e38b7d41f8caeae99fd6491572bf47fa8312e08505f13ae44898ca"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/configs/extra.json",
+      "bytes": 3264,
+      "sha256": "ae852e86a021095ab166dae8de1c212a815fdab16d7b01ed569f248c72c06092"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_release/delivery.json",
+      "bytes": 429,
+      "sha256": "74813aab888848883089b01bce54c35494de0f3b5ef9c307593947d6ddd3e244"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_release/audit.md",
+      "bytes": 3689,
+      "sha256": "787578721f1c3ccdec141c0de2780312d31cbc92575210d7449fc51c48cafa5f"
+    },
+    {
+      "path": "experiments/20261229_cross_path_gpu_v1/reports/20261229_release/arithmetic.txt",
+      "bytes": 1363,
+      "sha256": "7bcfd7ca4de022adb5d7722d7c0c65a0e34eac2f0ac17a8fef556af5848b480e"
+    }
+  ],
+  "facts": {
+    "stage": 181,
+    "release": {
+      "branch": "codex/babel-next",
+      "commit": "2e58b5b23b173b50908ad4116527065c1a0489eb",
+      "folder": "20261229_cross_path_gpu_v1",
+      "package": {
+        "bytes": 61315,
+        "name": "babel-cross-path-v1.tar.gz",
+        "sha256": "4edf93e17f32ce15725bb8448d82779faa8191032d208d1c9e2871efece1b3ae"
+      },
+      "release": "522f2e4e02798a3aa251c33b45764a23a1a87dd3ce3fd29fdeb8270d9ee5e103",
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 39
+    },
+    "synthetic_tests": 27,
+    "reviewed_sources": 32,
+    "real_weight_execution": false,
+    "cuda_started": false,
+    "training_windows": 24012,
+    "monitor_windows": 9901,
+    "development_windows": 14110,
+    "updates_per_arm": 3000,
+    "parents": [
+      "873-A",
+      "874-A"
+    ],
+    "same_direction": {
+      "seen": [
+        230,
+        224,
+        247
+      ],
+      "held": [
+        59,
+        67,
+        67
+      ],
+      "held_supplement": [
+        206,
+        197,
+        241
+      ]
+    },
+    "backfilled_index_only": [
+      179,
+      180
+    ]
+  },
+  "conclusion": "保留原价格模型，在同一份向量中重学关系写入。公开四组等预算、无新增读头的 GPU 代码，尚无真实结果。",
+  "decision_impact": "先核对 ordered-v2 两份完整归档，再由用户在 AutoDL 预检、确认费用、单独启动。原表另列八品种覆盖不足，不合并补充题，不晋升，不开启留出。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "F11 只给例子做变化，候选仅交一份存量记录，不拟合读取网络。",
+      "remaining": "限定先后机制，形状同时训练，独立分报。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "F05 两份 A 原价格模型 43361380 参数冻结，复用原两层 33513484 参数写入起点。",
+      "remaining": "实际 FP32 内容逆变换和价格保护待 CUDA。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "四组共用地址日程、初始参数、学习率、步数。每组训练 3000 步，曲线分开同跨度和换跨度。",
+      "remaining": "尚无真实优化结果。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "F02、F03 价格保护、重载、弱响应、同向、误导、跨跨度换答案、两类重抽分开。",
+      "remaining": "原表八品种同向和误导最短档各 59 和 58，证据不足。独列补充题，不能合并或替代。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "F01 核实行情身份、24012 写入窗、9901 后期窗、14110 开发窗、1042632 个变换。",
+      "remaining": "只做历史算术，开发集有过使用，最终留出封存。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "27 项合成检查和离线重测，32 项来源，247 个实验目录隔离检查，39 个交付文件。",
+      "remaining": "两份旧完整包和 CUDA 待用户核对，正式导出和离机校验未发生。"
+    }
+  }
+}

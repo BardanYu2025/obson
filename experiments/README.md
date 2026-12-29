@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[跨行情提问与直接比较](./20261229_cross_path_gpu_v1/README.md) · [判定书](./20261229_cross_path_gpu_v1/DECISION.md) · [审计](./20261229_cross_path_gpu_v1/reports/20261229_release/audit.md)。两份 A 冻结，四组独立重学可逆写入，不增加读头。待用户在 AutoDL 核对权重与预检。
+
 2026-12-29　[不用额外网络比较不同历史](./20261229_cross_path_v1/reports/20261229_screen/review.md) · [原理](./20261229_cross_path_v1/reports/20261229_screen/math.md)。只建议准备先后关系的 GPU 机制验证，保留形状作为失败对照。候选只读一个向量，提问须有行情例子。未证明超出相对四价或净方向，不晋升，未运行真实模型。
 
 2026-12-29　[直接比较与同源局限](./20261229_native_geometry_v1/reports/20261229_screen/review.md) · [原理](./20261229_native_geometry_v1/reports/20261229_screen/math.md)。停止同源辨认，保留四格相消和价格保护。只用独立人工样本检验换问法与训练来源，未运行真实模型。
