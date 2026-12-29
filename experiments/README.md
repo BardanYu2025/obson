@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[第 187 步，潜空间干预与结构响应的数学边界](./20261229_latent_intervention_v1/reports/20261229_screen/mechanism.md) · [输入检查与两期题源](./20261229_latent_intervention_v1/reports/20261229_screen/review.md)。直接改变影线会影响价格尺度。交换已有报价消除输入交互，真实权重未执行。
+
 2026-12-29　[第 186 步，去掉趋势捷径后的无读头检验](./20261229_conditional_geometry_v1/reports/20261229_screen/review.md) · [单段与组合关系的数学边界](./20261229_conditional_geometry_v1/reports/20261229_screen/meaning.md)。人工两种子各七组。价格保护通过，结构比较未达到事前要求，关闭此训练配方。
 
 2026-12-29　[第 185 步，冻结定位训练奖励](./20261229_supervision_gap_v1/reports/20261229_screen/review.md)。旧人工权重冻结，真实训练区只做算术。换配对的影响小，方向符号可以拿高分。
