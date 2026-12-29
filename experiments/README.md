@@ -1,5 +1,11 @@
 # 每个实验独立，发布后不改
 
+2026-12-29　[第 186 步，去掉趋势捷径后的无读头检验](./20261229_conditional_geometry_v1/reports/20261229_screen/review.md) · [单段与组合关系的数学边界](./20261229_conditional_geometry_v1/reports/20261229_screen/meaning.md)。人工两种子各七组。价格保护通过，结构比较未达到事前要求，关闭此训练配方。
+
+2026-12-29　[第 185 步，冻结定位训练奖励](./20261229_supervision_gap_v1/reports/20261229_screen/review.md)。旧人工权重冻结，真实训练区只做算术。换配对的影响小，方向符号可以拿高分。
+
+2026-12-29　[第 184 步，跨范围提问和直接余弦上限](./20261229_single_record_screen_v1/reports/20261229_screen/review.md)。人工 512 根同批能拟合，新行情不能稳定辨认。未执行真实模型。
+
 2026-12-29　[第 183 步，同一份向量跨长度提问](./20261229_span_compatibility_v1/reports/20261229_screen/review.md) · [结构与独立预测的判定设计](./20261229_span_compatibility_v1/reports/20261229_screen/next.md)。扩展候选域相容性检查与构造。优先验证截取例子。未运行真实模型。
 
 2026-12-29　[第 182 步，去掉趋势捷径后的先后题与原行情预测](./20261229_order_identification_v1/reports/20261229_screen/review.md)。两期训练区算术和人工权重复查。原跨行情上机版保持暂停。

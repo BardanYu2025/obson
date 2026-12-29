@@ -1,0 +1,186 @@
+{
+  "event_id": "20261229_conditional_geometry_v1_screen",
+  "date": "2026-12-29",
+  "type": "research_screen",
+  "run_id": "20261229_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/release.json",
+      "bytes": 1677,
+      "sha256": "e7824ef92d6b1977c32c056334f97d50f328b3c08baec76ebbdded0b1b406db6"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/experiment.json",
+      "bytes": 5624,
+      "sha256": "3e611a3d9b17eb8033d59f72a9f5ac81b871a63766f440fc6b0fe319a077904e"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/README.md",
+      "bytes": 4110,
+      "sha256": "a3c481e2258ace2efaeb8167e4b2d9710eacaf03780c043c7a40baf4c254834c"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/artificial-1811.json",
+      "bytes": 170297,
+      "sha256": "ea75c01aa171564e5e137147d91162070af18461de527a26549bac54fa20befb"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/artificial-1812.json",
+      "bytes": 170474,
+      "sha256": "913fb8cca9953fecf2458cd5133e93934a3cdbe2759981b4e2e06953b5ae8c87"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/checks.json",
+      "bytes": 52967,
+      "sha256": "1de802db02bd256207a4f11a5dad3adc7ef9ec97840d55e3cfc909ea561bbe85"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/meaning.md",
+      "bytes": 4205,
+      "sha256": "722002d972af46750fc536ad3cd825b5ebdbd5adbf43b40e12d15a98530721f4"
+    },
+    {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/review.md",
+      "bytes": 6222,
+      "sha256": "bcd5ba28d9a25f7623a4f1cf453c0b138e952de76a762fd13dd027c097edb8f4"
+    }
+  ],
+  "facts": {
+    "seeds": [
+      1811,
+      1812
+    ],
+    "steps": 768,
+    "epochs": 24,
+    "train_windows": 6144,
+    "test_per_distribution": 4096,
+    "arms": [
+      "D",
+      "residual",
+      "plain",
+      "mismatch",
+      "raw_joint",
+      "cosine",
+      "raw_cosine"
+    ],
+    "refit": {
+      "1811": 0.0,
+      "1812": 0.0
+    },
+    "price": {
+      "relative": [
+        3.092642941737722e-08,
+        3.9734782575351346e-08
+      ],
+      "max_drift": [
+        4.0903688045546005e-05,
+        7.086992263793945e-05
+      ],
+      "joint": [
+        0.890594482421875,
+        0.927581787109375
+      ],
+      "post": [
+        0.890594482421875,
+        0.927581787109375
+      ],
+      "turn_changes": [
+        0,
+        0
+      ],
+      "added": [
+        0.0,
+        0.0
+      ],
+      "passed": [
+        true,
+        true
+      ]
+    },
+    "query_range": [
+      0.4866573725531233,
+      0.515889810648669
+    ],
+    "cosine_range": [
+      0.48748839865781396,
+      0.5097030918051929
+    ],
+    "pass_query": false,
+    "pass_cosine": false,
+    "summary": {
+      "path": "experiments/20261229_conditional_geometry_v1/reports/20261229_screen/checks.json",
+      "bytes": 52967,
+      "sha256": "1de802db02bd256207a4f11a5dad3adc7ef9ec97840d55e3cfc909ea561bbe85"
+    },
+    "prediction_executed": false,
+    "stage": 186,
+    "release": {
+      "path": "experiments/20261229_conditional_geometry_v1/release.json",
+      "bytes": 1677,
+      "sha256": "e7824ef92d6b1977c32c056334f97d50f328b3c08baec76ebbdded0b1b406db6"
+    },
+    "release_commit": "27c3d65a83ee3cee6c9df59dc87547006a764507",
+    "development_accessed": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false
+  },
+  "conclusion": "人工两种子、普通和跳价长影线均未通过。新跨度的直接余弦为 48.75% 至 50.97%，带问题比较为 48.67% 至 51.59%。存盘后相对原人工解码未新增四价错误或转折改变。",
+  "decision_impact": "关闭以两半同序为核心的写入训练，不启动原跨行情 GPU 版，不加步数。保留现有逐价模型与同一份保存记录。重新立题须分开单段过程、组合关系和需要历史背景的独立增量。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F11 去掉指定方向捷径，检验同一份记录在没有额外读取网络时的跨范围先后能力。",
+      "remaining": "没有验证一般盘面语义与交易能力。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 不改价格主干，公式分解原样与三次时间变换。交互量不区分两半同时颠倒。",
+      "remaining": "储存内容和取用方式必须分别核验，人工分段编码不同于整窗。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "两个种子每种七组，在相同日程更新 768 步，旧组 24 轮轨迹复现差为零。",
+      "remaining": "去趋势与归一化一起改变，先后拟合仍弱。不可归因为容量不足。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F03 新三档正对照和价格核验通过，直接余弦与带问题比较均未达标。",
+      "remaining": "训练范围外的结果仍是合成筛查，无跨品种推广结论。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 每种子人工训练 6144 窗，两种独立人工分布各 4096 窗。",
+      "remaining": "未运行真实网络，无新增预测或留出结论。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "8 个测试和 252 个实验目录守卫通过。两种子全部写入层、训练状态与定标文件已核 SHA。",
+      "remaining": "未产生新真实权重，既有离机备份状态保持。"
+    }
+  }
+}
