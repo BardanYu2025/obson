@@ -1,0 +1,185 @@
+{
+  "schema": "babel.experiment.v1",
+  "kind": "neural",
+  "status": "released",
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "ready_for_execution": true,
+  "id": "20261229_latent_intervention_gpu_v1",
+  "stage": 188,
+  "real_network_execution": true,
+  "operator": "user on AutoDL CUDA only",
+  "weight_updates": 0,
+  "fit_probes": false,
+  "holdout": false,
+  "training": false,
+  "entrypoints": {
+    "train": "src/cli.py",
+    "evaluate": "src/cli.py",
+    "export": "src/delivery.py",
+    "verify": "src/verify.py",
+    "preflight": "src/cli.py",
+    "session": "scripts/session.sh",
+    "offline": "scripts/offline.py",
+    "replay": "src/frozen.py",
+    "data": "src/data.py"
+  },
+  "train_entry": "schema only, no train command",
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/offline.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/cli.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/effects.py",
+    "src/engine.py",
+    "src/frozen.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/model.py",
+    "src/panels.py",
+    "src/runtime.py",
+    "src/scoring.py",
+    "src/storage.py",
+    "src/switches.py",
+    "src/trace.py",
+    "src/verify.py",
+    "tests/test_frozen.py",
+    "tests/test_protocol.py"
+  ],
+  "data_manifests": [
+    "configs/binding.json",
+    "configs/design.json",
+    "configs/matches.json",
+    "configs/parents.json",
+    "configs/protocol.json",
+    "configs/screen.json",
+    "configs/tape.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "c15d872adb0925bef55b2b6f52f703d93aa713b7",
+    "parent": "experiments/20261225_write_start_gpu_v2",
+    "basis": "experiments/20261229_latent_intervention_v1",
+    "copied": {
+      "src/__init__.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "use": "unchanged"
+      },
+      "src/identity.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/identity.py",
+        "sha256": "6a340beb2aecda26a93f4bc6fb0e14a6dcc5a8ce57ad0d46e94f9da360607f59",
+        "use": "update release identity"
+      },
+      "src/verify.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/verify.py",
+        "sha256": "bdf25a8a379cc027f368dc53c63f25dfe8829806570a7ba7d70070d039d9453d",
+        "use": "unchanged"
+      },
+      "src/runtime.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/runtime.py",
+        "sha256": "0e9937760a4a8a05c145f5a23d4035035085457e852be3c24528a0237d7f4fe2",
+        "use": "unchanged"
+      },
+      "src/model.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "use": "unchanged"
+      },
+      "src/frozen.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/frozen.py",
+        "sha256": "1ffca8711d29ae927e2a89a200c8c58e1a7cfe92d3659564d89b6e5b1698b3d2",
+        "use": "unchanged"
+      },
+      "src/inference.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/inference.py",
+        "sha256": "0e5bad526bf872444a405f410b707e3f467548dcd51b09d2089dbc3c03a4f1f3",
+        "use": "unchanged"
+      },
+      "src/delivery.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/src/delivery.py",
+        "sha256": "b066e376810bc09f0ff4af3242665d0cfb4c75bc0b713ce1ba609da25f97f08a",
+        "use": "unchanged"
+      },
+      "scripts/offline.py": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/offline.py",
+        "sha256": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887",
+        "use": "unchanged"
+      },
+      "scripts/session.sh": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/session.sh",
+        "sha256": "ba548df25223bffc03e50f806c41bdd37773df9b77578b37b60ee46c9c631917",
+        "use": "new paths, session receipt"
+      },
+      "scripts/autodl.sh": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/scripts/autodl.sh",
+        "sha256": "3ea9009276cfcdf896b561de02df2e2ca4b5405a41c33c979e2057118ea15bb2",
+        "use": "new paths, session receipt"
+      },
+      "configs/binding.json": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/binding.json",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b",
+        "use": "unchanged"
+      },
+      "configs/parents.json": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/parents.json",
+        "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac",
+        "use": "unchanged"
+      },
+      "configs/tape.json": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      "requirements.lock": {
+        "path": "experiments/20261227_frozen_price_diagnosis_v1/requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+        "use": "unchanged"
+      },
+      "configs/windows.json": {
+        "path": "experiments/20261229_latent_intervention_v1/configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "unchanged"
+      },
+      "configs/screen.json": {
+        "path": "experiments/20261229_latent_intervention_v1/reports/20261229_screen/audit.json",
+        "sha256": "fd22e57f08a646d1765bd352f967325f36bdf5ba36f29c28291fee5bd1fadf5a",
+        "use": "unchanged"
+      },
+      "src/data.py": {
+        "path": "experiments/20261229_cross_path_gpu_v1/src/data.py",
+        "sha256": "45512c216bfe0a56e496f3f26b0816e7e6b2119384ae2d7b41cad3bad39f221c",
+        "use": "sealed panel and time checks only"
+      },
+      "src/switches.py": {
+        "path": "experiments/20261229_latent_intervention_v1/src/diagnose.py",
+        "sha256": "deff93e3e1f233533ff71ace69a0e0472f6f58f35fb989fb0f2e3998dd8a91a5",
+        "use": "unchanged site, design, intervention, input and support functions"
+      }
+    }
+  },
+  "derived": {
+    "matches": "Training arithmetic only. Recompute eligible rows and apply panels.nearest within the frozen switch and separated masks.",
+    "design": "Address hashes, training covariate balance and effective-block counts."
+  },
+  "question": "Does the fixed content vector directly transfer two-interval relations across products and time?",
+  "scope": "Frozen diagnostic on development only. Three trained checkpoints plus respective untrained initializations. No model selection."
+}
