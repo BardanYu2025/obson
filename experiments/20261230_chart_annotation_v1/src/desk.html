@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Babel · 盘面观察室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f0;color:#1b2b33;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1370px,96vw);margin:auto;padding:24px 0}header,nav,.line,.tags,.action{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.line{justify-content:space-between}
+h1{font-size:22px;margin:0}small,.dim{color:#5d6b71;font-size:13px}.brand{font:bold 14px monospace;letter-spacing:2px;color:#22655e;margin-right:14px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #cdd4d2;background:#fff;border-radius:7px;padding:7px 13px}button{cursor:pointer}button:hover{background:#e7efed}button.on{background:#19594f;border-color:#19594f;color:#fff}button:disabled{opacity:.45;cursor:default}
+nav{border-block:1px solid #d7dedb;margin:16px 0;padding:10px 0}#jump{width:78px;text-align:center}#meter{margin-left:auto;color:#637278;font:14px monospace}
+section{background:white;border-radius:12px;border:1px solid #dfe4e0;padding:14px;margin-top:12px}
+label{font-size:14px}strong.letter{font:bold 15px ui-monospace,monospace;background:#e8f1ed;border-radius:6px;color:#235f4f;padding:3px 10px}
+canvas{display:block;width:100%;height:166px;touch-action:pan-y;cursor:crosshair}.single canvas{height:min(50vh,470px)}
+.chart{position:relative}#note{width:100%;resize:vertical;margin:8px 0}#sample{background:#eaf2ee;border-color:#ccded4}#sample p{margin:6px 0}
+#status{margin-left:auto;font-size:13px;color:#557361}h2{font-size:18px;margin:10px 0}#desc{margin-top:6px}#why{font-size:14px;color:#3e5854}
+body.print{background:white}body.print main{width:100%;padding:0 12px}body.print section{margin:2px 0;padding:6px 8px;border-radius:0}body.print .line{font-size:13px}body.print canvas{height:173px}
+@media(max-width:700px){main{padding:14px 0}.brand{display:block}section{padding:9px}button{padding:6px 8px}.line{gap:4px}#meter{margin-left:0}}
+</style>
+<main id="page">
+<header><h1><span class="brand">BABEL / 197</span><span id="title">盘面判断</span></h1><div class="action"><button id="output">导出我的记录</button><button id="input">恢复记录</button><input id="file" type="file" accept=".json" hidden></div></header>
+<nav><button id="prev">← 上一组</button><input id="jump" type="number" min="1" aria-label="序号"><span id="count"></span><button id="next">下一组 →</button><span>　</span><button id="short">尾部 64 根</button><button id="long">整窗 512 根</button><span id="meter"></span></nav>
+<div class="line"><h2 id="question"></h2><small><b style="color:#b44332">● 涨</b>　<b style="color:#087568">● 跌</b>　各图纵轴独立，横轴为原窗栏号</small></div>
+<div id="why"></div>
+<div id="plots"></div>
+<section id="sample" hidden></section>
+<section id="entry"><div class="action"><div class="tags" id="choices"></div><button id="reset">清除证据区间</button><span id="status"></span></div>
+<textarea id="note" rows="2" placeholder="请写下判断依据。可在图中依次点击起点和终点，记录你依据的区间。"></textarea>
+<div class="dim">仅本机使用。浏览器会尝试自动暂存，离开前请导出。原始行情、标注和导出文件都不应公开上传。候选意见未经独立复核。</div>
+</section>
+</main>
+<script>
+const D=@@DATA@@;
+const $=id=>document.getElementById(id), single=D.type==='single',example=!!D.notes;
+const order=single?{full:D.keys.map(k=>[k]),tail:D.keys.map(k=>[k])}:D.order;
+const count=order.full.length, view=new URLSearchParams(location.search);
+let mode=view.get('scope')==='64'?'tail':(example||single||view.get('scope')==='512'?'full':'tail');
+let index=Math.max(0,Math.min(count-1,Math.trunc(Number(view.get('q'))||1)-1)),records={},draws=[];
+const edition='babel197-'+(single?'cards':example?'reference':'blind')+'-'+order.full[0][0];
+try{records=JSON.parse(localStorage.getItem(edition)||'{}')||{}}catch(e){}
+const row=()=>order[mode][index], key=()=>mode+'-'+(index+1);
+function current(){return records[key()]||{id:row().join('/'),choice:'',note:'',bars:{}}}
+function save(o){records[key()]=o;update();try{localStorage.setItem(edition,JSON.stringify(records));$('status').textContent='已在本机暂存'}catch(e){$('status').textContent='请导出保存'}}
+function update(){$('meter').textContent='本视图已记录 '+Object.keys(records).filter(k=>k.startsWith(mode+'-')&&(records[k].choice||records[k].note)).length+' / '+count}
+const names={B:'B 更相似',C:'C 更相似',tie:'难分高下',skip:'依据不足'};
+function plot(id,pos,serial,print){
+ const start=mode==='tail'?448:0, data=D.records[id].slice(start);
+ const box=document.createElement('section'), head=document.createElement('div'), canvas=document.createElement('canvas'), tag=document.createElement('strong'), hover=document.createElement('small'), rng=document.createElement('small');
+ head.className='line';tag.className='letter';head.append(tag,hover,rng);box.append(head,canvas);$('plots').append(box);
+ const who=single?'K':'ABC'[pos];tag.textContent=(print?'#'+serial+'   ':'')+who+(!single&&pos===0?'  基准':'');
+ const lo=Math.min(...data.map(i=>i[2])),hi=Math.max(...data.map(i=>i[1]));
+ const span=hi-lo||1;let focus=-1;
+ function paint(){
+   const w=canvas.clientWidth,h=canvas.clientHeight,S=window.devicePixelRatio||1;
+   canvas.width=Math.round(w*S);canvas.height=Math.round(h*S);
+   const c=canvas.getContext('2d');c.scale(S,S);
+   const step=(w-32)/data.length,X=i=>16+step*(i+.5),Y=v=>9+(h-42)*(hi-v)/span;
+   function line(x,y,u,v,color,width=1){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+   for(let i=0;i<5;i++){const y=9+(h-42)*i/4;line(16,y,w-16,y,'#e6ebe9')}
+   c.font='12px ui-monospace,monospace';c.textAlign='center';c.fillStyle='#637878';
+   for(let i=0;i<=8;i++){let k=Math.max(0,Math.round(i*data.length/8)-1);line(X(k),8,X(k),h-30,'#e9eeec');c.fillText(start+k+1,X(k),h-7)}
+   if(!start){c.fillStyle='#ecf2f6';c.fillRect(X(448)-step/2,7,64*step,h-36)}
+   const evidence=print?null:current().bars[who];
+   function region(seg,col){if(!seg)return;let a=seg[0]-1-start,b=(seg[1]||seg[0])-1-start;c.fillStyle=col;c.fillRect(X(a)-step/2,7,Math.max(2,(b-a+1)*step),h-36)}
+   if(!print&&example&&pos===0) region(D.notes[mode][index].bars,'#fae7b9');
+   region(evidence,'#aed8e0aa');
+   rng.textContent=evidence?'证据 '+evidence.join('–')+' 根':(!print&&example&&pos===0?'淡黄为候选依据':'');
+   data.forEach(([o,high,low,cl],i)=>{
+     let col=cl>o?'#b23d2d':cl<o?'#06766a':'#586b76';let x=X(i);
+     line(x,Y(high),x,Y(low),col,Math.min(1.3,Math.max(.68,step*.46)));
+     let b=Math.max(.85,step*.73);c.fillStyle=col;c.fillRect(x-b*.5,Math.min(Y(o),Y(cl)),b,Math.max(1,Math.abs(Y(o)-Y(cl))));
+   });
+   if(focus>=0){line(X(focus),5,X(focus),h-28,'#3e5877');const [o,H,L,cl]=data[focus];hover.textContent='第 '+(focus+1+start)+' 根　'+(cl===o?'平收':cl>o?'收涨':'收跌')+'　收盘位于图内区间 '+(hi===lo?'—':((cl-lo)*100/span).toFixed(1)+'%')}else hover.textContent='';
+ }
+ function at(e){return Math.max(0,Math.min(data.length-1,Math.floor((e.clientX-canvas.getBoundingClientRect().left-16)*data.length/(canvas.clientWidth-32))))}
+ canvas.onpointermove=e=>{focus=at(e);paint()};canvas.onpointerleave=()=>{focus=-1;paint()};
+ canvas.onclick=e=>{if(print)return;let t=current(),a=t.bars[who],i=at(e)+start+1;t.bars[who]=a&&a.length===1?[a[0],i].sort((x,y)=>x-y):[i];save(t);paint()};
+ draws.push(paint);paint()
+}
+function show(){
+ draws=[];$('plots').replaceChildren();$('choices').replaceChildren();
+ $('title').textContent=single?'行情观察卡':(example?'盘面关系 · 候选标注':'盘面关系 · 盲审');
+ $('page').className=single?'single':'';$('jump').value=index+1;$('jump').max=count;$('count').textContent='/ '+count;
+ $('prev').disabled=index===0;$('next').disabled=index===count-1;
+ $('short').className=mode==='tail'?'on':'';$('long').className=mode==='full'?'on':'';
+ $('question').textContent=single?'这段行情经历了什么？请指出关键位置。':mode==='tail'?'只看最后 64 根，B、C 哪一条更像 A？':'看主要波段的先后和当前所处位置，B、C 哪一条更像 A？';
+ $('why').textContent=single?'前 240 张优先复核。周期与品种已隐藏，保留不确定判断。':(example?'可在两个视图中查看同一题的候选解释。蓝灰底为末尾 64 根。':'两遍组序与候选顺序独立打乱。请先完成尾部再看整窗。');
+ row().forEach((k,j)=>plot(k,j,index+1,false));
+ $('sample').hidden=!example;
+ if(example){
+   let a=D.notes[mode][index];$('sample').replaceChildren();
+   for(const label of ['助手初判　'+names[a.choice]+'　·　A 的依据区间 '+a.bars.join('–'),a.note,...(a.a?['A　'+a.a,'B　'+a.b,'C　'+a.c]:[])]){
+     let t=document.createElement('p');t.textContent=label;$('sample').append(t)
+   }
+ }
+ if(!single)for(const [id,text] of Object.entries(names)){
+   let b=document.createElement('button');b.textContent=text;b.className=current().choice===id?'on':'';b.onclick=()=>{let o=current();o.choice=id;save(o);show()};$('choices').append(b)
+ }
+ $('note').value=current().note;$('status').textContent='';update()
+}
+$('prev').onclick=()=>{index=Math.max(0,index-1);show()};$('next').onclick=()=>{index=Math.min(count-1,index+1);show()};
+$('jump').onchange=e=>{index=Math.max(0,Math.min(count-1,Math.floor(Number(e.target.value)||1)-1));show()};
+$('short').onclick=()=>{mode='tail';show()};$('long').onclick=()=>{mode='full';show()};
+$('note').oninput=e=>{let o=current();o.note=e.target.value;save(o)};
+$('reset').onclick=()=>{let o=current();o.bars={};save(o);show()};
+$('output').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({edition,records},null,2)],{type:'application/json'}));link.download='babel197-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+$('input').onclick=()=>$('file').click();$('file').onchange=async e=>{
+ try{let d=JSON.parse(await e.target.files[0].text());if(d.edition!==edition||!d.records||typeof d.records!=='object'||Array.isArray(d.records))throw Error();
+ for(const [k,v] of Object.entries(d.records)){let [s,n]=k.split('-');if(!/^(tail|full)-[1-9][0-9]*$/.test(k)||!order[s][n-1]||v.id!==order[s][n-1].join('/')||typeof v.note!=='string'||!['','B','C','skip','tie'].includes(v.choice)||!v.bars||!Object.values(v.bars).every(a=>Array.isArray(a)&&a.length>0&&a.length<=2&&a.every(i=>Number.isInteger(i)&&i<513&&i>=(s==='tail'?449:1))))throw Error()}
+ if(Object.keys(records).length&&!confirm('合并记录时，同题将以导入内容为准。继续吗？'))return;
+ records={...records,...d.records};show();try{localStorage.setItem(edition,JSON.stringify(records))}catch(e){}$('status').textContent='导入完成'
+ }catch(err){alert('记录格式或页面版本不符。')}finally{e.target.value=''}
+};
+window.onresize=()=>draws.forEach(f=>f());
+if(view.has('sheet')&&!single){
+ document.body.className='print';$('page').replaceChildren($('plots'));const i=(Number(view.get('sheet'))-1)*2;
+ for(let k=i;k<i+2;k++)order[mode][k].forEach((id,j)=>plot(id,j,k+1,true));
+}else show();
+</script></html>
