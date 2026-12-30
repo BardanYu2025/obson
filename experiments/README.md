@@ -1,6 +1,6 @@
 # 每个实验独立，发布后不改
 
-2026-12-30　[第 209 步，五组直接检索和三项补充](./20261230_gallery_gpu_v2/README.md) · [判据](./20261230_gallery_gpu_v2/DECISION.md) · [交付复核](./20261230_gallery_gpu_v2/reports/20261230_delivery/review.md)。覆盖第 208 步，保持原主判。单独冻结目录，由用户在 AutoDL 执行。
+2026-12-30　[第 209 步，五组直接检索和三项补充](./20261230_gallery_gpu_v2/README.md) · [判据](./20261230_gallery_gpu_v2/DECISION.md) · [交付复核](./20261230_gallery_gpu_v2/reports/20261230_delivery/review.md)。覆盖第 208 步，保持原主判。[结果复核](./20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md)已完成。保留价格复原，结束这套直接余弦检索验证。
 
 2026-12-30　[第 208 步，同库直接检索](./20261230_gallery_gpu_v1/README.md) · [判据](./20261230_gallery_gpu_v1/DECISION.md) · [发布审查](./20261230_gallery_gpu_v1/reports/20261230_delivery/review.md)。两份 A 及初值直接比较，另核原价与匿名引用。只由用户在 AutoDL 运行。
 

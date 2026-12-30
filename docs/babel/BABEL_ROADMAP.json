@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "原五组和判据保持。另在同一次冻结验证中比较九种价格算术、段内四项及未见图库与配平库。实机预检和模型结果待用户执行。",
+  "current_iteration_scope": "价格回读保持。全体和复杂往返的八项主比较都下降，两个种子相对初值和相对四价的校正上界均小于零。局部峰谷对应有增益，未超过四价逐根差分。",
   "current_work_mode": {
-    "mode": "frozen_gallery_extended_pending_user_cuda",
+    "mode": "frozen_gallery_extended_review_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -861,20 +861,20 @@
     "assistant_started_real_training": false,
     "new_training_queued": false,
     "operator": "user_AutoDL_CUDA_only",
-    "market_arithmetic_only": true,
-    "all_neural_inputs_synthetic": true,
-    "neural_forward_passes": "synthetic_only",
+    "market_arithmetic_only": false,
+    "all_neural_inputs_synthetic": false,
+    "neural_forward_passes": "user_AutoDL_frozen_only",
     "local_real_weights_executed": false
   },
-  "active_phase": "frozen_gallery_extended_pending_user_cuda",
+  "active_phase": "frozen_gallery_extended_review_closed",
   "active_order": [],
   "active_training_budget": {
-    "status": "frozen_diagnostic_only",
+    "status": "diagnosis_closed_no_updates",
     "auto_start": false,
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。",
+    "action": "保留两份 A 的价格记录和原解码器，结束整窗学习值直接余弦检索的本次验证。若另行立项，聚焦相似轮廓下的不同过程和拒绝引用。无自动训练、晋升、预测或留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1051,7 +1051,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。",
+    "research_question_if_reopened": "相似轮廓下能否选出过程更对应的历史，且在没有合适历史时拒绝引用？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1080,7 +1080,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261230_gallery_gpu_v2/DECISION.md",
+    "review_companion": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1121,7 +1121,7 @@
   ],
   "current_reference": {
     "current_experiment": "experiments/20261230_gallery_gpu_v2",
-    "status": "frozen_gallery_extended_pending_user_cuda",
+    "status": "frozen_gallery_extended_review_closed",
     "prior_experiment": "experiments/20261230_gallery_gpu_v1",
     "prior_review": {
       "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md",
@@ -1134,9 +1134,9 @@
       "sha256": "b9752f9f080ad99a285d6be89260ecf7450c48f09de0c11ac4a5657c77ad80fe"
     },
     "last_real": {
-      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
-      "bytes": 8080,
-      "sha256": "6f1ffaaa56b0af8c5e7e45920452893203152f903a7193499cfa311a4b4ec542"
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
+      "bytes": 8477,
+      "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
       "path": "experiments/20261230_gallery_gpu_v2/release.json",
@@ -1144,16 +1144,26 @@
       "sha256": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71"
     },
     "evidence": {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/execution.json",
+      "bytes": 7489,
+      "sha256": "7336a2f63eb68c6387de70b3bbb3e5b41de5cc03c49b1f30187ae4dcaeaa1f4d"
+    },
+    "review": {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
+      "bytes": 8477,
+      "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
+    },
+    "decision": "保留两份 A 的价格记录和原解码器，结束整窗学习值直接余弦检索的本次验证。若另行立项，聚焦相似轮廓下的不同过程和拒绝引用。无自动训练、晋升、预测或留出。",
+    "delivery": {
       "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/execution.json",
       "bytes": 5879,
       "sha256": "2fadd75b1df9071f19a096dd41b3f7e382b551b467ef6272992909931d9e539e"
     },
-    "review": {
-      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/review.md",
-      "bytes": 4184,
-      "sha256": "c3b0b92477c797b67cac1cd6c75ed943980c7e0b75b50d1a8ade5463cb3aceb2"
-    },
-    "decision": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。"
+    "previous_real": {
+      "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
+      "bytes": 8080,
+      "sha256": "6f1ffaaa56b0af8c5e7e45920452893203152f903a7193499cfa311a4b4ec542"
+    }
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -2749,62 +2759,63 @@
     {
       "stage": 209,
       "deliverable": "五组直接检索与价格、段内及换库复核",
-      "status": "frozen_gallery_extended_pending_user_cuda",
-      "review": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/review.md",
+      "status": "frozen_gallery_extended_review_closed",
+      "review": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
       "implementation": "experiments/20261230_gallery_gpu_v2",
-      "outcome": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。"
+      "outcome": "价格回读保持。全体和复杂往返的八项主比较都下降，两个种子相对初值和相对四价的校正上界均小于零。局部峰谷对应有增益，未超过四价逐根差分。 保留两份 A 的价格记录和原解码器，结束整窗学习值直接余弦检索的本次验证。若另行立项，聚焦相似轮廓下的不同过程和拒绝引用。无自动训练、晋升、预测或留出。",
+      "delivery": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/review.md"
     }
   ],
   "execution_gates": {
     "implementation": true,
-    "preflight": true,
+    "preflight": false,
     "launch": false,
     "promotion": false,
     "holdout": false
   },
   "current_plan": {
-    "status": "frozen_gallery_extended_pending_user_cuda",
+    "status": "frozen_gallery_extended_review_closed",
     "roadmap_anchor": "gallery-expanded",
     "formal_implementation": true,
-    "preflight_allowed": true,
+    "preflight_allowed": false,
     "launch_allowed_now": false,
-    "launch_after_user_preflight": true,
+    "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。",
+    "decision": "保留两份 A 的价格记录和原解码器，结束整窗学习值直接余弦检索的本次验证。若另行立项，聚焦相似轮廓下的不同过程和拒绝引用。无自动训练、晋升、预测或留出。",
     "implementation": "experiments/20261230_gallery_gpu_v2",
-    "execution": "frozen_inference_only",
+    "execution": "all_scores_returned_full_archive_unverified",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "原五组和判据保持。另在同一次冻结验证中比较九种价格算术、段内四项及未见图库与配平库。实机预检和模型结果待用户执行。",
+    "conclusion": "价格回读保持。全体和复杂往返的八项主比较都下降，两个种子相对初值和相对四价的校正上界均小于零。局部峰谷对应有增益，未超过四价逐根差分。",
     "review": {
       "purpose": {
-        "status": "reviewed_for_scope",
-        "evidence": "F03、F11 原问题与三项补充同批验证。",
-        "remaining": "补充不能翻转主判或证明普遍语义。"
+        "status": "closed",
+        "evidence": "F03、F11 原主判八项均为下降，补充不改变主判。",
+        "remaining": "分段方向不能替代全部行情语义。"
       },
       "architecture": {
-        "status": "reviewed_for_scope",
-        "evidence": "F02、F05 原模型、冻结恢复和 4093 维直接余弦保持。",
-        "remaining": "实机指纹和漂移仍待核验。"
+        "status": "supported_in_scope",
+        "evidence": "F02 完整记录配原解码器，四价同根半对数基点覆盖均超过 99.88%。检索仅比较 4093 个学习坐标。",
+        "remaining": "本轮不能归因到内部某层。"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "两份 A 与各自初值冻结，零更新。",
-        "remaining": "原始图库都见过。"
+        "status": "frozen",
+        "evidence": "F05 原 17661 步与自身初值，没有新读头和参数更新。两套指纹同第 192 步。",
+        "remaining": "只识别整套价格训练对这种直接排名的影响。"
       },
       "validation": {
-        "status": "reviewed_for_scope",
-        "evidence": "全量复核九种价格、四库、同候选重选与中间六根倒序。",
-        "remaining": "换库只有 14 块，逐项区间仅探索。"
+        "status": "recomputed",
+        "evidence": "复算逐题、配对区间和四库补充。匿名 108 道分歧题加 12 次复看，偏好及可引用各 12 次一致。",
+        "remaining": "补充未校正多项，主观初筛不能当独立人审。"
       },
       "data": {
-        "status": "reviewed_for_scope",
-        "evidence": "F01 对齐 6,061 条后期查询，两份 4,782 条图库逐品种等量。",
-        "remaining": "市场年份和库分布仍有差异。"
+        "status": "recomputed",
+        "evidence": "F01 每路 12093 查询，23004 主库历史，排除同品种。九种算术四库前五逐条一致。",
+        "remaining": "原库窗口和查询品种训练见过，换库只有 14 块，开发区复用。"
       },
       "engineering": {
-        "status": "reviewed_for_scope",
-        "evidence": "275 个目录检查通过。离线包 50 文件，工作树和独立解压各 47 项测试，价格算术复算一致。",
-        "remaining": "没有执行真实权重或实机 CUDA。"
+        "status": "review_package_verified",
+        "evidence": "29 项回执和排名计划核对。与上次冻结报告逐题对齐覆盖率，独立复算八个主区间。",
+        "remaining": "未收到完整向量缓存、完成标记、父权重或离机备份回执。本地仅复算数值。"
       }
     },
     "verified_facts": {
@@ -2815,108 +2826,98 @@
         "sha256": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71"
       },
       "release_commit": "8324326added081c77ce77eca3106c9856511c3b",
-      "arithmetic": {
-        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/arithmetic.json",
-        "bytes": 73777,
-        "sha256": "86049a15b1bcc420cbfb5c58979a089ec7fa5741aeeaafd7cd354f566db723f8"
-      },
+      "plan_sha256": "e023b682a468fa2d13ed69c279681990129cf944869f1bb40e3d0ea088f77262",
+      "run_directory": "/root/autodl-tmp/babel-gallery-v2",
       "models": [
         "873-A",
         "874-A"
       ],
+      "steps_per_parent": 17661,
       "real_weight_updates": 0,
-      "development_price_replayed": true,
-      "new_neural_responses": false,
       "holdout": false,
-      "gpu_started": false,
-      "real_neural_execution": false,
-      "offline": {
-        "branch": "codex/babel-next",
-        "commit": "8324326added081c77ce77eca3106c9856511c3b",
-        "release": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71",
-        "folder": "20261230_gallery_gpu_v2",
-        "package": {
-          "name": "babel-gallery-v2.tar.gz",
-          "bytes": 4587357,
-          "sha256": "0cda73d8ab631be71f44753c45c058e4fd3d2a263fc0233a5a11b2631ee11f1f"
-        },
-        "runtime": "user AutoDL CUDA only; not executed",
-        "verified_offline_files": 50,
-        "tests": 47,
-        "standalone_tests": 47,
-        "guard": 275,
-        "cpu_arithmetic_repeat_sha256": "84fb7ee0934bc49fdbda2b03bc12970ffc123800468062600ae21b7475d2a9b6",
-        "identical_to_previous": [
-          "configs/addresses.json",
-          "configs/binding.json",
-          "configs/exposed.json",
-          "configs/gallery.json",
-          "configs/parents.json",
-          "configs/protocol.json",
-          "configs/reproduction.json",
-          "configs/scope.json",
-          "configs/tape.json",
-          "configs/windows.json",
-          "requirements.lock",
-          "scripts/offline.py",
-          "scripts/reference.py",
-          "src/__init__.py",
-          "src/address.py",
-          "src/blind.py",
-          "src/data.py",
-          "src/delivery.py",
-          "src/frozen.py",
-          "src/grade.py",
-          "src/inference.py",
-          "src/model.py",
-          "src/replay.py",
-          "src/runtime.py",
-          "src/search.py",
-          "src/sheets.html",
-          "src/storage.py",
-          "src/verify.py",
-          "tests/test_rank.py"
-        ]
-      }
+      "real_neural_execution": "AutoDL_frozen_only",
+      "local_weight_execution": false,
+      "execution": "all_scores_returned_full_archive_unverified",
+      "review_archive": {
+        "bytes": 54369922,
+        "members": 29,
+        "name": "gallery-v2-review.tar.gz",
+        "sha256": "635ed13b7c21bf2280007569df8c67c1b3cbe784afd8fd853106a6642b3df284"
+      },
+      "parent_spec": {
+        "path": "experiments/20261230_gallery_gpu_v2/configs/parents.json",
+        "bytes": 1837,
+        "sha256": "032ab20b6df7d5bdf7c73a9c6506235bfd15c65b6c62a123c910d76ac350b0e3"
+      },
+      "main": {
+        "queries": 12093,
+        "complex": 2969,
+        "history": 23004,
+        "comparisons_per_method": 270807210,
+        "lower_count": 8,
+        "training_gain": false,
+        "above_price": false,
+        "tally": {
+          "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/primary.json",
+          "bytes": 13239,
+          "sha256": "e62e04457613abf3a6f3640429041bdda902e717539c5845d8c4d3d0f8772e81"
+        }
+      },
+      "supplement": {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/scenes.csv",
+        "bytes": 49127,
+        "sha256": "a824f655d6c7db77fd7dbb0197a4ea8e1571f8bbee2162ea22bca9f31d0ede33"
+      },
+      "checked": {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/verification.json",
+        "bytes": 18813,
+        "sha256": "6ad530edc8814c5456961f5acec738af1b0b3960fe4a8858f47fde5318b11324"
+      },
+      "blind": {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/judgment.json",
+        "bytes": 18428,
+        "sha256": "925719a7415d01a3ad9ed3a3b5de51bc963275e4ba20670ab2efc9594700d18b"
+      },
+      "prior_price_coverage_disagreements": 0
     },
     "result": {
-      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/execution.json",
-      "bytes": 5879,
-      "sha256": "2fadd75b1df9071f19a096dd41b3f7e382b551b467ef6272992909931d9e539e"
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/execution.json",
+      "bytes": 7489,
+      "sha256": "7336a2f63eb68c6387de70b3bbb3e5b41de5cc03c49b1f30187ae4dcaeaa1f4d"
     },
-    "prior_weights_executed": false,
-    "pending_real_signal_check": true
+    "prior_weights_executed": true,
+    "pending_real_signal_check": false
   },
   "review": {
     "purpose": {
-      "status": "reviewed_for_scope",
-      "evidence": "F03、F11 原问题与三项补充同批验证。",
-      "remaining": "补充不能翻转主判或证明普遍语义。"
+      "status": "closed",
+      "evidence": "F03、F11 原主判八项均为下降，补充不改变主判。",
+      "remaining": "分段方向不能替代全部行情语义。"
     },
     "architecture": {
-      "status": "reviewed_for_scope",
-      "evidence": "F02、F05 原模型、冻结恢复和 4093 维直接余弦保持。",
-      "remaining": "实机指纹和漂移仍待核验。"
+      "status": "supported_in_scope",
+      "evidence": "F02 完整记录配原解码器，四价同根半对数基点覆盖均超过 99.88%。检索仅比较 4093 个学习坐标。",
+      "remaining": "本轮不能归因到内部某层。"
     },
     "training": {
-      "status": "not_applicable",
-      "evidence": "两份 A 与各自初值冻结，零更新。",
-      "remaining": "原始图库都见过。"
+      "status": "frozen",
+      "evidence": "F05 原 17661 步与自身初值，没有新读头和参数更新。两套指纹同第 192 步。",
+      "remaining": "只识别整套价格训练对这种直接排名的影响。"
     },
     "validation": {
-      "status": "reviewed_for_scope",
-      "evidence": "全量复核九种价格、四库、同候选重选与中间六根倒序。",
-      "remaining": "换库只有 14 块，逐项区间仅探索。"
+      "status": "recomputed",
+      "evidence": "复算逐题、配对区间和四库补充。匿名 108 道分歧题加 12 次复看，偏好及可引用各 12 次一致。",
+      "remaining": "补充未校正多项，主观初筛不能当独立人审。"
     },
     "data": {
-      "status": "reviewed_for_scope",
-      "evidence": "F01 对齐 6,061 条后期查询，两份 4,782 条图库逐品种等量。",
-      "remaining": "市场年份和库分布仍有差异。"
+      "status": "recomputed",
+      "evidence": "F01 每路 12093 查询，23004 主库历史，排除同品种。九种算术四库前五逐条一致。",
+      "remaining": "原库窗口和查询品种训练见过，换库只有 14 块，开发区复用。"
     },
     "engineering": {
-      "status": "reviewed_for_scope",
-      "evidence": "275 个目录检查通过。离线包 50 文件，工作树和独立解压各 47 项测试，价格算术复算一致。",
-      "remaining": "没有执行真实权重或实机 CUDA。"
+      "status": "review_package_verified",
+      "evidence": "29 项回执和排名计划核对。与上次冻结报告逐题对齐覆盖率，独立复算八个主区间。",
+      "remaining": "未收到完整向量缓存、完成标记、父权重或离机备份回执。本地仅复算数值。"
     }
   },
   "design_rationale": {
