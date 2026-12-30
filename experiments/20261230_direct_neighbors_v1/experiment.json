@@ -1,0 +1,97 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_direct_neighbors_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/neighbors.py",
+    "synthetic": "src/identity_test.py",
+    "test": "src/test_audit.py"
+  },
+  "source_files": [
+    "src/neighbors.py",
+    "src/identity_test.py",
+    "src/base.py",
+    "src/test_audit.py",
+    "src/browse.html"
+  ],
+  "data_manifests": [
+    "configs/gallery.json",
+    "configs/tape.json",
+    "configs/windows.json",
+    "configs/protocol.json",
+    "configs/scores.json"
+  ],
+  "predecessor": {
+    "commit": "9d4bd47495d4d3265420fac59a8a81282f1f39b0",
+    "copied": [
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/gallery.json",
+        "target": "configs/gallery.json",
+        "sha256": "382b2a7c352362a8ac8b424dfad2a937ddc5002d6ea5bcb2ffd75bdf2363644a",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/protocol.json",
+        "target": "configs/protocol.json",
+        "sha256": "56a63eb737d336c0acea0fe20687bf9968077a0e168065e0395025c59a8b93a7",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_question_condition_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_question_condition_v1/src/numerics.py",
+        "target": "src/base.py",
+        "sha256": "0f831c50ef0c5762b475f05b8eb09a1cc0ff484cf7637127a05cbd7bc1a43f0e",
+        "use": "checksums, release, quiet regime, JSON and norm helpers only"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/data.py",
+        "target": "src/neighbors.py",
+        "sha256": "96ca1d4274c6dcffaa5569ca6428cd5cc92eaf62bc977a4530610c788ef33ebd",
+        "use": "replicate address order and cuts for 1-minute gallery and previously scored queries"
+      }
+    ]
+  },
+  "stage": 205,
+  "question": "Does matching another observation teach direct retrieval of a different history, beyond its identity?",
+  "synthetic_neural_test": true
+}

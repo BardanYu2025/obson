@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>历史行情检索 · Babel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eff5f8;background:#0c151f;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1320px;margin:auto;padding:26px 4vw 36px}header,.line,nav,.end{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,footer,p{color:#a8bccb;line-height:1.7}small{font-size:12px}.eyebrow{color:#72dacc;font-weight:650;letter-spacing:.17em;font-size:11px}
+h1{font-size:26px;margin:6px 0 0;letter-spacing:.025em}p{margin:10px 0 18px}button,select{cursor:pointer;background:#152433;border:1px solid #354757;border-radius:8px;color:#d4e1ea;padding:9px;font:inherit}button:hover,button:focus-visible,select:hover{border-color:#90d7d5}nav{margin:15px 0 12px}.box{background:#101e2a;border:1px solid #283c4c;border-radius:14px;padding:16px 18px}.line{justify-content:flex-start}
+.chart{display:block;width:100%;height:266px;margin:6px 0 0}strong{font-size:16px}#legend span{margin-right:15px}.mint{color:#62e1c5}.amber{color:#ffbb77}#cursor{height:24px;font-size:13px;color:#acc0d2;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 18px}.card{text-align:left;padding:10px 13px;background:#101e2a;border:1px solid #293a4b}.card.on{border-color:#fbb56d;background:#1b2731}.card canvas{width:100%;height:76px;display:block}.card em{font:12px ui-monospace,monospace;color:#b9cad7}.card b{color:#f6c891;font-size:12px}.badge{background:#1a3041;color:#b9d1e1;padding:6px 10px;border-radius:6px;font-size:12px}#caption{margin:18px 0 8px}footer{font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.chart{height:210px}#cursor{height:auto}.box{padding:10px}h1{font-size:23px}.card{padding:8px}button,select{font-size:13px}#legend span{display:block}}
+</style>
+<main>
+<header><div><div class="eyebrow">BABEL　/　01 MIN　·　512 BARS</div><h1>拿一段行情，找另一段相似走势</h1></div><span class="badge">历史 GPU 结果　·　固定八选一</span></header>
+<p>查询来自 2023–2024 年。每次八个候选都来自同一其他品种，且早于 2021 年。下方点击任意一段，直接和查询图对照。</p>
+<nav><div class="line"><select id="subset" aria-label="例子分组"><option value="all">按时间块抽样</option><option value="quiet">复杂往返</option><option value="changed">训练后首选变化 · 873-A</option></select><button id="prev" aria-label="上一题">←</button><strong id="page"></strong><button id="next" aria-label="下一题">→</button></div>
+<div class="line"><select id="model" aria-label="检索方式"></select><select id="axis" aria-label="纵轴"><option value="shape">各自缩放看形状</option><option value="pct">统一涨跌幅</option><option value="candles">上下对照看 K 线</option></select></div></nav>
+<div class="box"><div class="end"><div id="legend"></div><small id="offset"></small></div><canvas class="chart" id="main"></canvas><div id="cursor"></div></div>
+<div class="end" id="caption"><strong>八个历史候选</strong><span id="info"></span></div>
+<div id="cards" class="grid"></div>
+<footer id="help"></footer>
+</main>
+<script>
+'use strict';
+const deck=@@DATA@@;
+const $=s=>document.getElementById(s),names={'873-A':'873-A · 价格训练后','873-A init':'873-A · 训练前','874-A':'874-A · 价格训练后','874-A init':'874-A · 训练前','873-B':'873-B · 价格训练后','873-B init':'873-B · 训练前',OHLC:'相对四价',centered:'去均值四价',multiscale:'多尺度均价差'};
+for(const k in names)$('model').add(new Option(names[k],k));
+let idx=0,pick=-1,bar=512,active=[],row,ranking=[],mini=[],left=0,width=1;
+function pct(q){let first=q[0][0];return q.map(r=>r.map(p=>100*(p/first-1)))}
+function size(canvas){let w=canvas.clientWidth,h=canvas.clientHeight,ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=h*ratio;const c=canvas.getContext('2d');c.scale(ratio,ratio);return [c,w,h]}
+function plot(canvas,items,style,miniMode){
+ const [c,w,h]=size(canvas);const ax=style==='pct'&&!miniMode,sticks=style==='candles',pad=ax?59:4,top=miniMode?4:12,fh=h-2*top,dw=w-pad-4,xx=i=>pad+(i+.5)*dw/512;
+ const b=items.map(a=>pct(a[3])),vals=b.map(a=>a.map(v=>v[3]));
+ const union=vals.flat(),low=Math.min(...union,0),high=Math.max(...union,0);
+ c.font='11px -apple-system, sans-serif';c.lineWidth=1;
+ if(!miniMode){left=pad;width=dw;c.fillStyle='#819bac';for(let i=0;i<=4;i++){c.strokeStyle='#26394a';c.beginPath();c.moveTo(pad,top+i*fh/4);c.lineTo(w,top+i*fh/4);c.stroke(); if(ax)c.fillText((high-i*(high-low)/4).toFixed(2)+'%',0,top+i*fh/4+3)}
+ for(let i=1;i<8;i++){let x=pad+dw*i/8;c.beginPath();c.moveTo(x,top);c.lineTo(x,h-top);c.stroke()}}
+ vals.forEach((v,j)=>{
+ const prices=sticks?b[j].flat():v,min=ax?low:Math.min(...prices),max=ax?high:Math.max(...prices),yy=p=>top+(sticks?(j+.03)*fh/2:0)+(sticks ? .46 : 1)*fh*(max===min ? .5 : (max-p)/(max-min)),color=miniMode?'#c0d2e1':j?'#ffbb77':'#62e1c5';
+ if(sticks){b[j].forEach(([o,h,l,t],i)=>{let x=xx(i); c.strokeStyle=t>=o?'#ec877f':'#61c5b3'; c.lineWidth=.75;c.beginPath();c.moveTo(x,yy(h));c.lineTo(x,yy(l));c.stroke(); c.lineWidth=Math.max(1,dw/680);c.beginPath();c.moveTo(x,yy(o));c.lineTo(x,yy(t)+.25);c.stroke()})}
+ else{c.strokeStyle=color;c.lineWidth=miniMode?1.15:1.7;c.lineJoin='round';c.beginPath();v.forEach((p,i)=>i?c.lineTo(xx(i),yy(p)):c.moveTo(xx(i),yy(p)));c.stroke()}
+ });
+ if(!miniMode){c.strokeStyle='#99afbd';c.setLineDash([3,4]);c.beginPath();c.moveTo(xx(bar-1),2);c.lineTo(xx(bar-1),h);c.stroke()}
+}
+function draw(){
+ const c=row.charts,a=c[0],b=c[pick+1];$('legend').innerHTML='<span class="mint">查询　'+a[0]+' · '+a[1]+'</span><span class="amber">候选 '+(pick+1)+'　'+b[0]+' · '+b[1]+'</span>';
+ plot($('main'),[a,b],$('axis').value,false);
+ $('cursor').textContent='第 '+bar+' 根　'+[a,b].map((p,j)=>(j?'候选':'查询')+' '+(100*(p[3][bar-1][3]/p[3][0][0]-1)).toFixed(3)+'%').join('　');
+ $('help').textContent=($('axis').value==='candles'?'上方查询，下方候选。红涨绿跌，窄屏下多根可能共用像素。':$('axis').value==='pct'?'两条线共用相对各自首开价的涨跌幅坐标。':'收盘线分别按各自最低至最高收盘缩放，只比较形状，振幅会被隐藏。')+' 横轴均为 512 根分钟线的先后顺序，时间为北京时间的首根开始时刻。卡片总是各自缩放。模型只用 4,093 个学习值的余弦，三个价格算法各按自己的规则排序。没有全库向量，图中相似程度不能证明语义理解。';
+}
+function refresh(reset){
+ active=deck.filter(r=>r.kind===$('subset').value);row=active[idx];
+ const s=row.scores[$('model').value];ranking=s.map((_,i)=>i).sort((a,b)=>s[b]-s[a]||a-b);if(reset)pick=ranking[0];
+ $('page').textContent=(idx+1)+' / '+active.length;$('offset').textContent='原查询行 '+row.ix+' · 当前第 '+(ranking.indexOf(pick)+1)+' 名';
+ let first=k=>row.scores[k].indexOf(Math.max(...row.scores[k]))+1;
+ $('info').textContent='873-A　初值选 '+first('873-A init')+'　训练后选 '+first('873-A')+'　相对四价选 '+first('OHLC');
+ $('cards').replaceChildren();mini=[];ranking.forEach((i,r)=>{
+ let el=document.createElement('button');el.className='card'+(i===pick?' on':'');el.innerHTML='<div class="end"><b>'+(r+1)+'　候选 '+(i+1)+'</b><em>'+s[i].toFixed(4)+'</em></div><canvas></canvas><small>'+row.charts[i+1][1]+'</small>';
+ el.onclick=()=>{pick=i;refresh(false)};$('cards').append(el);mini.push(el.querySelector('canvas'))});
+ mini.forEach((v,k)=>plot(v,[row.charts[ranking[k]+1]],'shape',true));draw();
+}
+$('main').onpointermove=e=>{bar=Math.max(1,Math.min(512,Math.floor(512*(e.offsetX-left)/width)+1));draw()};
+$('subset').onchange=()=>{idx=0;refresh(true)};
+$('prev').onclick=()=>{idx=(idx+active.length-1)%active.length;refresh(true)};
+$('next').onclick=()=>{idx=(idx+1)%active.length;refresh(true)};
+$('model').onchange=()=>refresh(true);$('axis').onchange=draw;window.onresize=()=>refresh(false);refresh(true);
+</script></html>
