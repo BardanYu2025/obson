@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 198 步，自动标注的边界与跨段组合](../experiments/20261230_unseen_binding_v1/reports/20261230_screen/review.md)。检验五行事实漏掉了什么、均价能替代多少判断。保留顺序反例，触边样本不足。未训练。
+
 2026-12-30　[第 197 步，看图候选标注和事实核对](../experiments/20261230_chart_annotation_v1/reports/20261230_pilot/review.md)。生成离线盲审与样例。完成 12 组三图两遍初读，尚无独立人审，候选不入训。
 
 2026-12-30　[第 196 步，切断前后联系的对照](../experiments/20261230_context_binding_v1/reports/20261230_screen/review.md)。保留价格成果。两项时间监督均未达标，撤回第 195 步的上机建议。
