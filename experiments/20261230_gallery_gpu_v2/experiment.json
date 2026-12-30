@@ -1,0 +1,340 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_gallery_gpu_v2",
+  "stage": 209,
+  "question": "After price training does direct retrieval improve beyond price comparisons, within segments and when the gallery was not used in training?",
+  "kind": "neural",
+  "status": "released",
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "ready_for_execution": true,
+  "real_network_execution": true,
+  "operator": "user on AutoDL CUDA only",
+  "weight_updates": 0,
+  "fit_probes": false,
+  "holdout": false,
+  "training": false,
+  "entrypoints": {
+    "train": "src/cli.py",
+    "evaluate": "src/cli.py",
+    "export": "src/delivery.py",
+    "verify": "src/verify.py",
+    "preflight": "src/cli.py",
+    "session": "scripts/session.sh",
+    "offline": "scripts/offline.py",
+    "replay": "src/frozen.py",
+    "data": "src/data.py",
+    "blind": "src/blind.py",
+    "reference": "scripts/reference.py"
+  },
+  "train_entry": "schema only, no train command",
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/offline.py",
+    "scripts/reference.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/address.py",
+    "src/blind.py",
+    "src/cli.py",
+    "src/controls.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/diagnostics.py",
+    "src/extension.py",
+    "src/frozen.py",
+    "src/grade.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/interior.py",
+    "src/model.py",
+    "src/replay.py",
+    "src/runtime.py",
+    "src/search.py",
+    "src/sheets.html",
+    "src/storage.py",
+    "src/universe.py",
+    "src/verify.py",
+    "tests/test_delivery.py",
+    "tests/test_rank.py",
+    "tests/test_supplement.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/exposed.json",
+    "configs/gallery.json",
+    "configs/parents.json",
+    "configs/price_replay.json",
+    "configs/protocol.json",
+    "configs/reproduction.json",
+    "configs/scope.json",
+    "configs/supplement.json",
+    "configs/tape.json",
+    "configs/universes.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "e9b95dfded42dc84383a41a892f2a51a022bc718",
+    "release": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4",
+    "audit_commit": "93c86eb",
+    "copied": [
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/DECISION.md",
+        "target": "DECISION.md",
+        "sha256": "c10ee7981a872cb295871fec485ababa6fe921af148acf5291292ed5d54347c1",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/README.md",
+        "target": "README.md",
+        "sha256": "dc1c280dd467d7c3cd4e013567823908f2f42249368523e1fca8b071fe5bea0e",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "4b80cc1fd5b9122a98a7bbf8e55ef5c7e72a09c84a952c85480c698c5de22d88",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/binding.json",
+        "target": "configs/binding.json",
+        "sha256": "ba5569912fd239000339233db8624212c1e8c987abb272cd7fd5ec7743ea283e",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/exposed.json",
+        "target": "configs/exposed.json",
+        "sha256": "c0f12e8daf1cf5cb24bc1e19553e57b0bcb190264882b51554e2beedcc656e87",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/gallery.json",
+        "target": "configs/gallery.json",
+        "sha256": "382b2a7c352362a8ac8b424dfad2a937ddc5002d6ea5bcb2ffd75bdf2363644a",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/parents.json",
+        "target": "configs/parents.json",
+        "sha256": "032ab20b6df7d5bdf7c73a9c6506235bfd15c65b6c62a123c910d76ac350b0e3",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/protocol.json",
+        "target": "configs/protocol.json",
+        "sha256": "94bd4517c77ef1d67c408c6c4524bb4be519de7d6cb4d998756c5f411b0ec7df",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/reproduction.json",
+        "target": "configs/reproduction.json",
+        "sha256": "fc6121d314459bb155f930922e42b1cf6df78583c12c3f4fd936255d21992a49",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/scope.json",
+        "target": "configs/scope.json",
+        "sha256": "3d7e62287254acb1991e17596fcaa8a627ad93279a166d728a5d06d53fd77f6f",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/scripts/autodl.sh",
+        "target": "scripts/autodl.sh",
+        "sha256": "31603066fb8752dcda1a195a43b49d257b2ed79d3831ebc1145a8c21d08ca890",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/scripts/offline.py",
+        "target": "scripts/offline.py",
+        "sha256": "1ee2a059ef4b4ea6514261e7b65e67858e3de9f5f623a7f57d43cd1cd8e0e40d",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/scripts/reference.py",
+        "target": "scripts/reference.py",
+        "sha256": "f7b69eb17a33a7d99df984ad1c7af8c45bd6cb3c5cfe1d8a79bd9296dc5b3591",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/scripts/session.sh",
+        "target": "scripts/session.sh",
+        "sha256": "b557e6fc1185ead48bec6bbbb64b6fe735afd8a4f5a8b7ffa81b26e0d9780c73",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/__init__.py",
+        "target": "src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/address.py",
+        "target": "src/address.py",
+        "sha256": "2808b12aa4ab575ecf70b5093859876c19b94bf6b464b94e643bcb2c48563cd2",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/blind.py",
+        "target": "src/blind.py",
+        "sha256": "1968201273794ca7c5ad1b3b507092395b02780fe5c1df0ab4204d913cc7683f",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/cli.py",
+        "target": "src/cli.py",
+        "sha256": "89cad65a83520150055eb6579ec7145dc8b4c5dfb53fe687840d930ed31387f5",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/data.py",
+        "target": "src/data.py",
+        "sha256": "96ca1d4274c6dcffaa5569ca6428cd5cc92eaf62bc977a4530610c788ef33ebd",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/delivery.py",
+        "target": "src/delivery.py",
+        "sha256": "b066e376810bc09f0ff4af3242665d0cfb4c75bc0b713ce1ba609da25f97f08a",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/frozen.py",
+        "target": "src/frozen.py",
+        "sha256": "d9a46f6437fea29067400da8071ef8b4be8ff96bab4a0b0f98a87121421fa312",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/grade.py",
+        "target": "src/grade.py",
+        "sha256": "9f69ef2f765178b1bd1d059ff64a18da048b3eb7502ce483d0fb456d49a3a121",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/identity.py",
+        "target": "src/identity.py",
+        "sha256": "ce918d80c85bd096e681a8d3c13255df9639404aeb55e7326ac5fb23392ce950",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/inference.py",
+        "target": "src/inference.py",
+        "sha256": "0e5bad526bf872444a405f410b707e3f467548dcd51b09d2089dbc3c03a4f1f3",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/model.py",
+        "target": "src/model.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/replay.py",
+        "target": "src/replay.py",
+        "sha256": "154ca09925b286197faa02076c10989114d05e896875fcee5cb6dd09ffa9fd41",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/runtime.py",
+        "target": "src/runtime.py",
+        "sha256": "0e9937760a4a8a05c145f5a23d4035035085457e852be3c24528a0237d7f4fe2",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/search.py",
+        "target": "src/search.py",
+        "sha256": "d9bb5f2db0395cde18828345beb991a1defb8a3411349f4471ff3e4cd79356e4",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/sheets.html",
+        "target": "src/sheets.html",
+        "sha256": "7cd56842f169d27f5898a69e636d6fd6033ca358534838c10f889abe3aec04e3",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/storage.py",
+        "target": "src/storage.py",
+        "sha256": "30146c2ca08f26e48c520b997df9eb97ecb64674375f459d9aca2e6147d72f95",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/src/verify.py",
+        "target": "src/verify.py",
+        "sha256": "cfc6f5e473faf0d3be98bd5c2232c295a1127a8c239a4e3afcc684bf5120deb4",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/tests/test_delivery.py",
+        "target": "tests/test_delivery.py",
+        "sha256": "b9ad5c07a7bddb07344ae1ca681b991fa8410f9286f49471e0f6b9226e12aa70",
+        "use": "adapted in independent gallery v2"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/tests/test_rank.py",
+        "target": "tests/test_rank.py",
+        "sha256": "681375b86ff149e063c9b6e6f9286b236787b2c54f268c709bd4bc48ccb5b181",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/geometry.py",
+        "target": "src/controls.py",
+        "sha256": "832185f3e39796b5a20f54d7ade1f8cca504078b5866efe5e834987818e5fc2e",
+        "use": "six prior arithmetic transformations"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/audit.json",
+        "target": "configs/price_replay.json",
+        "sha256": "6da24dbd8407152de8c2fe92ef8767118d9334697828accdd0dd85237688e74b",
+        "use": "rounded price control checks only"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md",
+        "target": "src/controls.py",
+        "sha256": "8b1f59f2caf4f44a7877af6879b67929c97bbf7985e1d57c033a83b45c037f2b",
+        "use": "two continuous returns, no sign oracle"
+      }
+    ],
+    "impact": "Preserve primary methods, eligibility, scores, thresholds and blind cards. Isolate supplementary diagnostics and cache exports."
+  },
+  "offline_assets": {
+    "price_ticks": "configs/binding.json table_sha",
+    "archived_scores": "configs/binding.json source_8 and old8",
+    "prices": "configs/tape.json",
+    "models": "configs/parents.json"
+  }
+}
