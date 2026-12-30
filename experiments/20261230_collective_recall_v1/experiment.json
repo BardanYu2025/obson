@@ -1,0 +1,103 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_collective_recall_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "local market arithmetic and archived scores only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_recall.py"
+  },
+  "source_files": [
+    "src/audit.py",
+    "src/base.py",
+    "src/paired.py",
+    "src/recall.py",
+    "src/test_recall.py",
+    "src/window.py"
+  ],
+  "data_manifests": [
+    "configs/archive.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "62d651a9a8eb747f14cfe3f5cb3b94e69aed409a",
+    "copied": [
+      {
+        "path": "experiments/20261230_query_exchange_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_query_exchange_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_query_exchange_v1/configs/inputs.json",
+        "target": "configs/archive.json",
+        "sha256": "5a45c7ccb4a4c1d9047a9115f044786416850670f95bddb95b414fc56fbd678e",
+        "use": "subset"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/seal.json",
+        "target": "configs/archive.json",
+        "sha256": "0ba47df3f4ca08d50f77168494a8609f10e9cf631b58fd43d91b9bd57a1b70a4",
+        "use": "prior blind receipts"
+      },
+      {
+        "path": "experiments/20261230_pair_transfer_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_pair_transfer_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_pair_transfer_v1/src/panel.py",
+        "target": "src/window.py",
+        "sha256": "eb04880b8d0f927fc6f00a05580839a66514635a21e5d3d7a6eecce97ee4afe6",
+        "use": "windows only"
+      },
+      {
+        "path": "experiments/20261230_query_exchange_v1/src/exchange.py",
+        "target": "src/audit.py",
+        "sha256": "5062e07296ea0e77ca310127c48c54c9b7dd3cf58545c94a59972c05e3e65e2b",
+        "use": "block bootstrap and panel reading adapted"
+      },
+      {
+        "path": "experiments/20261230_query_exchange_v1/src/interior.py",
+        "target": "src/recall.py",
+        "sha256": "f42d2558f13e375c857aa19974816c35fbb07ef5bca41f3c1bd0d06c7a1f6c7d",
+        "use": "bridge score definition only"
+      }
+    ]
+  }
+}
