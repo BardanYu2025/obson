@@ -1,0 +1,82 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_interval_votes_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "Local arithmetic on archived market and prior scores only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_audit.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/interior.py",
+    "src/address.py",
+    "src/audit.py",
+    "src/test_audit.py"
+  ],
+  "data_manifests": [
+    "configs/inputs.json"
+  ],
+  "predecessor": {
+    "commit": "037aa6548d3eb69ab97a69d9a2665be96e38fbc9",
+    "copied": [
+      {
+        "path": "experiments/20261230_history_search_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "unchanged utilities"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/src/interior.py",
+        "target": "src/interior.py",
+        "sha256": "1b106ed7a2dd2b24a6634fcb865d290eec72029001903b8b3222d2a3fcf2c701",
+        "use": "unchanged evaluation, local array accessor"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/configs/tape.json",
+        "target": "configs/inputs.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "price fingerprint only"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/verification.json",
+        "target": "configs/inputs.json",
+        "sha256": "6ad530edc8814c5456961f5acec738af1b0b3960fe4a8858f47fde5318b11324",
+        "use": "selected review fingerprints only"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/seal.json",
+        "target": "configs/inputs.json",
+        "sha256": "0ba47df3f4ca08d50f77168494a8609f10e9cf631b58fd43d91b9bd57a1b70a4",
+        "use": "blind seal"
+      }
+    ]
+  }
+}
