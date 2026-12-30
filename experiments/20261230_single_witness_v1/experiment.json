@@ -1,0 +1,111 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_single_witness_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "local market arithmetic, frozen rankings and checks",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/check.py",
+    "test": "src/test_check.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/check.py",
+    "src/evidence.py",
+    "src/matched.py",
+    "src/recall.py",
+    "src/support.py",
+    "src/test_check.py",
+    "src/window.py"
+  ],
+  "data_manifests": [
+    "configs/archive.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "c64125b6ca1db133ace23bf3dd83fbc24efd4941",
+    "copied": [
+      {
+        "path": "experiments/20261230_collective_recall_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/window.py",
+        "target": "src/window.py",
+        "sha256": "aa212f1799a23d96cade80c22d60645b3cba6c6aaeb5743c4bac5bd4a29d7814",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/configs/archive.json",
+        "target": "configs/archive.json",
+        "sha256": "6e59767422600cf2cf83938a76922c9a1b519b56f0e16605e262d07957f5725c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/recall.py",
+        "target": "src/recall.py",
+        "sha256": "6aca68d96a4c78b4621c83750e1cb56f88f7ac281adeea5feaa5e313088acba7",
+        "use": "only score definitions and rowdot"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/paired.py",
+        "target": "src/matched.py",
+        "sha256": "7667a95306d2c82ac3d42256e9e81296b1ad3cf04b6973b9f65321408ad181e0",
+        "use": "same query pairs and checks"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/audit.py",
+        "target": "src/support.py",
+        "sha256": "027ac9b76d8ba1aa426730f9633d1cd5b7844b827d99a3e9deb54ba9efc95847",
+        "use": "receipt, 24 interval family and unchanged panels"
+      },
+      {
+        "path": "experiments/20261230_collective_recall_v1/src/audit.py",
+        "target": "src/check.py",
+        "sha256": "027ac9b76d8ba1aa426730f9633d1cd5b7844b827d99a3e9deb54ba9efc95847",
+        "use": "prior blind and control structure adapted"
+      }
+    ]
+  }
+}
