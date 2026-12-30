@@ -1,0 +1,184 @@
+{
+  "event_id": "20261230_context_rotation_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_context_rotation_v1/release.json",
+      "bytes": 591,
+      "sha256": "fcccb0b2f25efb16b354ab5032de6e517592a9e23f9d52349552105c13989414"
+    },
+    {
+      "path": "experiments/20261230_context_rotation_v1/README.md",
+      "bytes": 4200,
+      "sha256": "06d2c4957f4f745897fbb323782581510dbb3864f1a4505b3e789ea8d5bcb3b9"
+    },
+    {
+      "path": "experiments/20261230_context_rotation_v1/reports/20261230_screen/review.md",
+      "bytes": 7326,
+      "sha256": "c4c146b2bcdf63ea85baac06db20952fbb120acc58a1ec16df3f4aa91e23b34a"
+    },
+    {
+      "path": "experiments/20261230_context_rotation_v1/reports/20261230_screen/summary.json",
+      "bytes": 24187,
+      "sha256": "410cabaebd884b6ee3306784d926ac27dd3244b074e3816f408b412dd96d3a38"
+    }
+  ],
+  "facts": {
+    "status": "context_rotation_synthetic_closed",
+    "synthetic_updates_per_arm": 512,
+    "seeds": [
+      20001,
+      20002
+    ],
+    "actual_old_weights": false,
+    "unchanged_price_base": true,
+    "arithmetic_only_on_market": true,
+    "restored_artifact_identically": true,
+    "score": {
+      "20001": {
+        "ordinary": {
+          "original": 0.572998046875,
+          "cayley": 0.990234375,
+          "shuffled": 0.640380859375,
+          "raw": 0.51123046875,
+          "initial": 0.51123046875,
+          "initial_original": 0.51123046875,
+          "known": 1.0,
+          "known_original": 0.51123046875
+        },
+        "challenge": {
+          "original": 0.52734375,
+          "cayley": 0.98291015625,
+          "shuffled": 0.54638671875,
+          "raw": 0.50439453125,
+          "initial": 0.50439453125,
+          "initial_original": 0.50439453125,
+          "known": 1.0,
+          "known_original": 0.50439453125
+        },
+        "opposite": {
+          "original": 0.0,
+          "cayley": 1.0,
+          "shuffled": 0.19921875,
+          "raw": 0.0,
+          "initial": 0.0,
+          "initial_original": 0.0,
+          "known": 1.0,
+          "known_original": 0.0
+        },
+        "triangle": {
+          "original": 0.25390625,
+          "cayley": 1.0,
+          "shuffled": 0.25390625,
+          "raw": 0.25390625,
+          "initial": 0.25390625,
+          "initial_original": 0.25390625,
+          "known": 1.0,
+          "known_original": 0.25390625
+        }
+      },
+      "20002": {
+        "ordinary": {
+          "original": 0.579345703125,
+          "cayley": 0.985107421875,
+          "shuffled": 0.6669921875,
+          "raw": 0.493408203125,
+          "initial": 0.493408203125,
+          "initial_original": 0.493408203125,
+          "known": 1.0,
+          "known_original": 0.493408203125
+        },
+        "challenge": {
+          "original": 0.546875,
+          "cayley": 0.96630859375,
+          "shuffled": 0.568359375,
+          "raw": 0.505859375,
+          "initial": 0.505859375,
+          "initial_original": 0.505859375,
+          "known": 1.0,
+          "known_original": 0.505859375
+        },
+        "opposite": {
+          "original": 0.0,
+          "cayley": 1.0,
+          "shuffled": 0.2890625,
+          "raw": 0.0,
+          "initial": 0.0,
+          "initial_original": 0.0,
+          "known": 1.0,
+          "known_original": 0.0
+        },
+        "triangle": {
+          "original": 0.248046875,
+          "cayley": 1.0,
+          "shuffled": 0.248046875,
+          "raw": 0.248046875,
+          "initial": 0.248046875,
+          "initial_original": 0.248046875,
+          "known": 1.0,
+          "known_original": 0.248046875
+        }
+      }
+    },
+    "code_commit": "5496e0774c5b7a2aa597d8330d3c21949d25b6ef",
+    "release": "fcccb0b2f25efb16b354ab5032de6e517592a9e23f9d52349552105c13989414",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "stage": 200
+  },
+  "conclusion": "同一条人工记录可独立恢复。改变依据背景转动的方式后，未见连续方向的配对正确率为 99.02% / 98.51%，错配答案对照为 64.04% / 66.70%。两种子均通过反向输入和三角组合检查。只支持人工规律可学。",
+  "decision_impact": "真实价格模型、旧读法和三份资产保持原样。保留可逆的新角度与四图配对候选。原角度有已知反例。暂不重训、增加层数或把成交量当语义答案。下一道决定是独立观察者对自然图的同一问题是否意见稳定、超出单项价格算法且能支持多种差异。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 人工多方向关系能否直接进入存量记录的配对。",
+      "remaining": "未测人类语义、真实行情或新任务。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 单控制方向、两个正交旋转平面及解析逆，检查原角度转动上限。",
+      "remaining": "只在生成器设定的隐藏结构上验证。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "正确、错配和原角度同初值同批次，两个种子各 512 步。",
+      "remaining": "随机错配仍有提升，不能将相对初值全部归因于监督。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "同一条人工记录可独立恢复。改变依据背景转动的方式后，未见连续方向的配对正确率为 99.02% / 98.51%，错配答案对照为 64.04% / 66.70%。两种子均通过反向输入和三角组合检查。只支持人工规律可学。",
+      "remaining": "同对共享干扰，原输入构造有结构，未验证真实输出。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "仅人工生成向量，训练离散方向，测试连续方向。",
+      "remaining": "未引入真实权重或行情。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "四项合成测试。由独立源码副本在本机同一环境复算得到相同文件。",
+      "remaining": "F02 人工向量来回有界，不代表旧价格精度已经通过。"
+    }
+  }
+}

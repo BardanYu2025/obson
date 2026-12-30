@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 200 步，保留内容的背景旋转和配对验证](../experiments/20261230_context_rotation_v1/reports/20261230_screen/review.md) · [第 199 步，历史位置与实际成交](../experiments/20261230_activity_context_v1/reports/20261230_screen/review.md) · [训练与架构设计](../experiments/20261230_activity_context_v1/reports/20261230_screen/design.md)。前者通过人工检查，后者未通过跨尺度筛查。真实价格模型保持不动。
+
 2026-12-30　[第 198 步，自动标注的边界与跨段组合](../experiments/20261230_unseen_binding_v1/reports/20261230_screen/review.md)。检验五行事实漏掉了什么、均价能替代多少判断。保留顺序反例，触边样本不足。未训练。
 
 2026-12-30　[第 197 步，看图候选标注和事实核对](../experiments/20261230_chart_annotation_v1/reports/20261230_pilot/review.md)。生成离线盲审与样例。完成 12 组三图两遍初读，尚无独立人审，候选不入训。
