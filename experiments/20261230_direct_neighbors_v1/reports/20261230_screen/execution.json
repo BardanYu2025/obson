@@ -1,0 +1,134 @@
+{
+  "event_id": "20261230_direct_neighbors_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/release.json",
+      "bytes": 1336,
+      "sha256": "9f7d3c88c67aadef1821e6b4220cd7c4191644d5a73cfa934299584089fb42ed"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/README.md",
+      "bytes": 6769,
+      "sha256": "d29fd4cd94295ac4e016d74e1afa9d07043d9bc889711765a87fdf1f51e0b2e8"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/inspect.json",
+      "bytes": 937,
+      "sha256": "9c2ee3c24727518306a81d91e94159b209a70e7b536b508cc711c05c4fcb5386"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/method.md",
+      "bytes": 8053,
+      "sha256": "de69eb7af1e9d661372ba3fec16c9daa722d697112929d9bf331b4c97bab2983"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/old.json",
+      "bytes": 8395,
+      "sha256": "b5aab24a6f66a985b61676b8d62b3f92724171e76829740ebebc36a2dcbe3a7d"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/review.md",
+      "bytes": 7579,
+      "sha256": "10a5c6e64f006fe4ed0fec37b4946524dfa8636bcf32bb4a23aa8bc1beecbe6f"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/synthetic.json",
+      "bytes": 6734,
+      "sha256": "c18f18ac99cbc160a0eea609dd426cd15892e95031cfb574c11feccff74c857f"
+    },
+    {
+      "path": "experiments/20261230_direct_neighbors_v1/reports/20261230_screen/views.json",
+      "bytes": 7087,
+      "sha256": "fd0aee265fb46e0324fdedeb9bf55daef67c9ea1a34b47b86893c7356ca3083a"
+    }
+  ],
+  "facts": {
+    "status": "direct_neighbors_closed",
+    "reproduced": true,
+    "retained_price_base": true,
+    "synthetic_only_updates_per_arm": 512,
+    "archived_queries": 14110,
+    "fixed_candidates": 8,
+    "unchanged_top": {
+      "873-A": 12743,
+      "874-A": 13034,
+      "873-B": 13071
+    },
+    "local_gallery": 81,
+    "training_arithmetic_pass": false,
+    "synthetic_pass": {
+      "20571": [
+        false,
+        false
+      ],
+      "20572": [
+        false,
+        false
+      ]
+    },
+    "actual_weights": false,
+    "reader_labels_collected": false,
+    "code_commit": "c7cec0dd8b353cea826607346948e2133be42179",
+    "release": "9f7d3c88c67aadef1821e6b4220cd7c4191644d5a73cfa934299584089fb42ed",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": "archived_ranking_replay_only",
+    "stage": 205
+  },
+  "conclusion": "复核 14,110 组旧开发查询，八个跨品种候选中，两份 A 权重与各自初值首选重合 90.31% 和 92.37%。重合度不代表正确率。人工同源加反转能认回原件，但遇到相同干扰与相反变化时，八选一仅 29.7% 和 29.9%。",
+  "decision_impact": "保留单份价格记录和直接检索。停止同源加方向反转训练提案。跨记录排序须能让变化相似的另一段行情排在表面相同而演变不同的行情前面。先找独立配对依据，保留都不像的选项。暂不安排 GPU。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 区分认回同源记录和直接检索另一段行情。",
+      "remaining": "缺少独立阅图证据。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 保留旧价格系统，仅在人工向量考察可逆变换。",
+      "remaining": "实际读价精度未重新测试。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "人工两种子各四组各 512 步，锁定末步。",
+      "remaining": "同源加方向反转两种子均未通过。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "复核 14,110 组旧开发查询，八个跨品种候选中，两份 A 权重与各自初值首选重合 90.31% 和 92.37%。重合度不代表正确率。人工同源加反转能认回原件，但遇到相同干扰与相反变化时，八选一仅 29.7% 和 29.9%。",
+      "remaining": "每次只比较八个固定候选。真实方向十二格未过。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 核对旧开发排序、训练区 23,652 个来源窗与 9,901 加 2,159 个后期窗。",
+      "remaining": "开发重看不能算新增独立证据。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "八项测试通过。独立导出提交重建四个文件，逐字节相同，离线图表复核通过。",
+      "remaining": "含私人行情的展示页只留本地。"
+    }
+  }
+}

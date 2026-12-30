@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 205 步，同一段行情与相似行情的直接检索](../experiments/20261230_direct_neighbors_v1/reports/20261230_screen/review.md) · [数学推导与反例](../experiments/20261230_direct_neighbors_v1/reports/20261230_screen/method.md)。保留旧价格系统与直接余弦检索，停止同源加方向反转提案。
+
 2026-12-30　[第 204 步，同一份记录与两种问题](../experiments/20261230_question_condition_v1/reports/20261230_screen/review.md) · [数学与合成验证](../experiments/20261230_question_condition_v1/reports/20261230_screen/method.md)。保留旧价格系统。普通题出现按问题变化的效果，复杂往返和跨品种证据不足，人工弱背景未过。停止这套训练提案。
 
 2026-12-30　[第 203 步，重访先后与单一分数上界](../experiments/20261230_visit_order_v1/reports/20261230_screen/review.md) · [数学与合成验证](../experiments/20261230_visit_order_v1/reports/20261230_screen/method.md)。保留定向测量和人工可学强度。真实跨品种、跨尺度未过，暂停上机，先讨论如何区分问题。
