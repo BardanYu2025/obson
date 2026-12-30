@@ -1,0 +1,102 @@
+{
+  "event_id": "20261230_gallery_gpu_v1_preflight_audit",
+  "date": "2026-12-30",
+  "type": "frozen_diagnostic_pre_gpu_review",
+  "run_id": "20261230_preflight_audit",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/release.json",
+      "bytes": 3533,
+      "sha256": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/execution.json",
+      "bytes": 4891,
+      "sha256": "3115242f6d21e7324029f706a69c114e550e8a0dbbe2adf5308aba3cd8463b7b"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/audit.json",
+      "bytes": 19912,
+      "sha256": "6da24dbd8407152de8c2fe92ef8767118d9334697828accdd0dd85237688e74b"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md",
+      "bytes": 8259,
+      "sha256": "8b1f59f2caf4f44a7877af6879b67929c97bbf7985e1d57c033a83b45c037f2b"
+    }
+  ],
+  "facts": {
+    "stage": 208,
+    "release_commit": "e9b95dfded42dc84383a41a892f2a51a022bc718",
+    "release": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4",
+    "gallery_seen_each_seed": 23004,
+    "queries_seen_each_seed": 0,
+    "development_price_replayed": true,
+    "real_neural_execution": false,
+    "holdout": false,
+    "gpu_started": false,
+    "arithmetic": {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/audit.json",
+      "bytes": 19912,
+      "sha256": "6da24dbd8407152de8c2fe92ef8767118d9334697828accdd0dd85237688e74b"
+    }
+  },
+  "conclusion": "复算两个种子原始排程，23,004 条候选全部见过，12,093 条查询均未训练。主判能识别分段涨跌对应，无法单独区分价格相似性和自主学到的结构。未运行真实模型。",
+  "decision_impact": "保留五路冻结检索与原判据，仅用于新查询检索已见历史。单凭本轮不认定语义迁移。若运行，保留五路分片与回执供换库复查。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 核查顺序分与结构学习的关系。",
+      "remaining": "同源指标不能充分辨识语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 核对原模型与冻结读写，4093 个学习值直接检索。",
+      "remaining": "不归因到具体模块。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "复算两种子 16 份排列及其摘要，没有新训练。",
+      "remaining": "候选全部参加过价格训练。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "复算原七种价格算法、分段收益对照、段内倒序和评分规则取巧反例。",
+      "remaining": "不替代正式八项判定。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 核对训练期、查询时点、窗口和品种身份。",
+      "remaining": "查询来自已复用开发区，未见图库的迁移待查。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "离线包 41 个文件逐一核对，27 项测试与 274 个实验检查通过。",
+      "remaining": "CUDA 回放和真实排名尚待用户执行。"
+    }
+  }
+}

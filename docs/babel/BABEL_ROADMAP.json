@@ -851,7 +851,7 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "同一批 12,093 个查询，两份 A 训练后与初值和相对四价各自穷举 270,807,210 对。另做价格前五重排与可拒绝引用的盲看。已交付程序，尚无真实模型大库成绩。",
+  "current_iteration_scope": "复算两个种子原始排程，23,004 条候选全部见过，12,093 条查询均未训练。主判能识别分段涨跌对应，无法单独区分价格相似性和自主学到的结构。未运行真实模型。",
   "current_work_mode": {
     "mode": "frozen_gallery_pending_user_cuda",
     "training_code": null,
@@ -874,7 +874,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "只由用户在 AutoDL 核验两份 A、预检和正式运行。先看各自首名是否改善、是否超过同库四价，再看近似图内选择、可引用性与价格保护。未开启新训练。",
+    "action": "保留五路冻结检索与原判据，仅用于新查询检索已见历史。单凭本轮不认定语义迁移。若运行，保留五路分片与回执供换库复查。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1153,7 +1153,12 @@
       "bytes": 3983,
       "sha256": "7b00f2bf6d05bf8676e85894b1f6f24b355b3c86142dadc2cc05b06cc4cbc112"
     },
-    "decision": "只由用户在 AutoDL 核验两份 A、预检和正式运行。先看各自首名是否改善、是否超过同库四价，再看近似图内选择、可引用性与价格保护。未开启新训练。"
+    "decision": "保留五路冻结检索与原判据，仅用于新查询检索已见历史。单凭本轮不认定语义迁移。若运行，保留五路分片与回执供换库复查。",
+    "pre_gpu_audit": {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md",
+      "bytes": 8259,
+      "sha256": "8b1f59f2caf4f44a7877af6879b67929c97bbf7985e1d57c033a83b45c037f2b"
+    }
   },
   "document_policy": {
     "execution_entry": "docs/babel/BABEL_ROADMAP.md",
@@ -2743,7 +2748,8 @@
       "status": "frozen_gallery_pending_user_cuda",
       "review": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/review.md",
       "implementation": "experiments/20261230_gallery_gpu_v1",
-      "outcome": "只由用户在 AutoDL 核验两份 A、预检和正式运行。先看各自首名是否改善、是否超过同库四价，再看近似图内选择、可引用性与价格保护。未开启新训练。"
+      "outcome": "保留五路冻结检索与原判据，仅用于新查询检索已见历史。单凭本轮不认定语义迁移。若运行，保留五路分片与回执供换库复查。",
+      "pre_gpu_audit": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md"
     }
   ],
   "execution_gates": {
@@ -2761,41 +2767,41 @@
     "launch_allowed_now": false,
     "launch_after_user_preflight": true,
     "no_automatic_followup": true,
-    "decision": "只由用户在 AutoDL 核验两份 A、预检和正式运行。先看各自首名是否改善、是否超过同库四价，再看近似图内选择、可引用性与价格保护。未开启新训练。",
+    "decision": "保留五路冻结检索与原判据，仅用于新查询检索已见历史。单凭本轮不认定语义迁移。若运行，保留五路分片与回执供换库复查。",
     "implementation": "experiments/20261230_gallery_gpu_v1",
     "execution": "frozen_inference_only",
     "operator": "user_AutoDL_CUDA_only",
-    "conclusion": "同一批 12,093 个查询，两份 A 训练后与初值和相对四价各自穷举 270,807,210 对。另做价格前五重排与可拒绝引用的盲看。已交付程序，尚无真实模型大库成绩。",
+    "conclusion": "复算两个种子原始排程，23,004 条候选全部见过，12,093 条查询均未训练。主判能识别分段涨跌对应，无法单独区分价格相似性和自主学到的结构。未运行真实模型。",
     "review": {
       "purpose": {
         "status": "reviewed_for_scope",
-        "evidence": "F03、F11 同库单向量选史，分开核训练与价格。",
-        "remaining": "顺序分不能代替盘面语义。"
+        "evidence": "F03、F11 核查顺序分与结构学习的关系。",
+        "remaining": "同源指标不能充分辨识语义。"
       },
       "architecture": {
         "status": "reviewed_for_scope",
-        "evidence": "F02、F05 原模型源码一致，只有学习值余弦排序。",
-        "remaining": "原始记录回放待服务器确认。"
+        "evidence": "F02、F05 核对原模型与冻结读写，4093 个学习值直接检索。",
+        "remaining": "不归因到具体模块。"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "冻结初值和末步，无新读头或更新。",
-        "remaining": "两种子的原初值及父包要在服务器核对。"
+        "status": "reviewed_for_scope",
+        "evidence": "复算两种子 16 份排列及其摘要，没有新训练。",
+        "remaining": "候选全部参加过价格训练。"
       },
       "validation": {
         "status": "reviewed_for_scope",
-        "evidence": "同库五路封存后再算标签，主判八项配对差，含复杂往返。",
-        "remaining": "原开发题复用，筛选近邻和盲看只作补充。"
+        "evidence": "复算原七种价格算法、分段收益对照、段内倒序和评分规则取巧反例。",
+        "remaining": "不替代正式八项判定。"
       },
       "data": {
         "status": "reviewed_for_scope",
-        "evidence": "F01 核对 27 个时间块和原样本。完整价格对照与旧成绩一致。",
-        "remaining": "训练可能见过早期图库。"
+        "evidence": "F01 核对训练期、查询时点、窗口和品种身份。",
+        "remaining": "查询来自已复用开发区，未见图库的迁移待查。"
       },
       "engineering": {
         "status": "reviewed_for_scope",
-        "evidence": "工作树与离线包各 27 项测试，独立两次全库价格排名一致，274 项守卫通过。",
-        "remaining": "未在本机执行真实权重，等待用户 CUDA。"
+        "evidence": "离线包 41 个文件逐一核对，27 项测试与 274 个实验检查通过。",
+        "remaining": "CUDA 回放和真实排名尚待用户执行。"
       }
     },
     "verified_facts": {
@@ -2833,6 +2839,11 @@
         "release": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4",
         "runtime": "user AutoDL CUDA only; not executed",
         "verified_offline_files": 41
+      },
+      "pre_gpu_audit": {
+        "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/execution.json",
+        "bytes": 3650,
+        "sha256": "59033cbc3bb27ca27b1771727ba6b5709451ec34f814ab728ff6ffa0c21fe33f"
       }
     },
     "result": {
@@ -2841,38 +2852,43 @@
       "sha256": "3115242f6d21e7324029f706a69c114e550e8a0dbbe2adf5308aba3cd8463b7b"
     },
     "prior_weights_executed": false,
-    "pending_real_signal_check": true
+    "pending_real_signal_check": true,
+    "pre_gpu_audit": {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_preflight_audit/review.md",
+      "bytes": 8259,
+      "sha256": "8b1f59f2caf4f44a7877af6879b67929c97bbf7985e1d57c033a83b45c037f2b"
+    }
   },
   "review": {
     "purpose": {
       "status": "reviewed_for_scope",
-      "evidence": "F03、F11 同库单向量选史，分开核训练与价格。",
-      "remaining": "顺序分不能代替盘面语义。"
+      "evidence": "F03、F11 核查顺序分与结构学习的关系。",
+      "remaining": "同源指标不能充分辨识语义。"
     },
     "architecture": {
       "status": "reviewed_for_scope",
-      "evidence": "F02、F05 原模型源码一致，只有学习值余弦排序。",
-      "remaining": "原始记录回放待服务器确认。"
+      "evidence": "F02、F05 核对原模型与冻结读写，4093 个学习值直接检索。",
+      "remaining": "不归因到具体模块。"
     },
     "training": {
-      "status": "not_applicable",
-      "evidence": "冻结初值和末步，无新读头或更新。",
-      "remaining": "两种子的原初值及父包要在服务器核对。"
+      "status": "reviewed_for_scope",
+      "evidence": "复算两种子 16 份排列及其摘要，没有新训练。",
+      "remaining": "候选全部参加过价格训练。"
     },
     "validation": {
       "status": "reviewed_for_scope",
-      "evidence": "同库五路封存后再算标签，主判八项配对差，含复杂往返。",
-      "remaining": "原开发题复用，筛选近邻和盲看只作补充。"
+      "evidence": "复算原七种价格算法、分段收益对照、段内倒序和评分规则取巧反例。",
+      "remaining": "不替代正式八项判定。"
     },
     "data": {
       "status": "reviewed_for_scope",
-      "evidence": "F01 核对 27 个时间块和原样本。完整价格对照与旧成绩一致。",
-      "remaining": "训练可能见过早期图库。"
+      "evidence": "F01 核对训练期、查询时点、窗口和品种身份。",
+      "remaining": "查询来自已复用开发区，未见图库的迁移待查。"
     },
     "engineering": {
       "status": "reviewed_for_scope",
-      "evidence": "工作树与离线包各 27 项测试，独立两次全库价格排名一致，274 项守卫通过。",
-      "remaining": "未在本机执行真实权重，等待用户 CUDA。"
+      "evidence": "离线包 41 个文件逐一核对，27 项测试与 274 个实验检查通过。",
+      "remaining": "CUDA 回放和真实排名尚待用户执行。"
     }
   },
   "design_rationale": {
