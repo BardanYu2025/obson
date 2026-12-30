@@ -1,0 +1,94 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_visit_order_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/order.py",
+    "synthetic": "src/synthetic.py",
+    "test": "src/test_order.py"
+  },
+  "source_files": [
+    "src/order.py",
+    "src/numerics.py",
+    "src/synthetic.py",
+    "src/test_order.py"
+  ],
+  "data_manifests": [
+    "configs/groups.json",
+    "configs/tape.json",
+    "configs/sources.json.gz"
+  ],
+  "predecessor": {
+    "commit": "92a32de4063d7549f7060596d39c3ff5c587343a",
+    "copied": [
+      {
+        "path": "experiments/20261230_level_crossing_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_level_crossing_v1/configs/groups.json",
+        "target": "configs/groups.json",
+        "sha256": "a89a026ab63ec804843740c4c63086f9d85c8d599887ed6665d22f5fa8abf350",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_activity_context_v1/configs/sources.json.gz",
+        "target": "configs/sources.json.gz",
+        "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_context_rotation_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "add pin used in stage 199"
+      },
+      {
+        "path": "experiments/20261230_level_crossing_v1/src/calculation.py",
+        "target": "src/numerics.py",
+        "sha256": "673d0036fa8cfc36e1fb553dd9d617addb58e1039e7a094a0996ee6c8d53138a",
+        "use": "price controls, checksum, norm and four-window comparison helpers only"
+      },
+      {
+        "path": "experiments/20261230_context_rotation_v1/src/artificial.py",
+        "target": "src/synthetic.py",
+        "sha256": "948d8a552a69b7f78fa48fe7eaf22fa98ef8fa083f61d594188375079ff7dd97",
+        "use": "QR and the fixed stage-200 transform only. New four independent payload coordinates, nuisance and support tests."
+      },
+      {
+        "path": "experiments/20261230_activity_context_v1/src/audit.py",
+        "target": "src/order.py",
+        "sha256": "0fe480302516106b8c9af0ddce8ed134d3e82d53d458af99ed0b31566619d781",
+        "use": "exact monthly quote and activity alignment functions with local imports"
+      }
+    ]
+  },
+  "stage": 203,
+  "question": "Can the chronological correspondence between earlier price observations and later revisits furnish identifiable order supervision?",
+  "synthetic_neural_test": true
+}
