@@ -1,0 +1,113 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_reward_information_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_audit.py"
+  },
+  "source_files": [
+    "src/audit.py",
+    "src/test_audit.py",
+    "src/base.py",
+    "src/panel.py"
+  ],
+  "data_manifests": [
+    "configs/windows.json",
+    "configs/tape.json",
+    "configs/protocol.json",
+    "configs/sources.json.gz",
+    "configs/reserved.json"
+  ],
+  "predecessor": {
+    "commit": "4cae334fd843d363f07901e88605a26f1e23f648",
+    "copied": [
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/configs/protocol.json",
+        "target": "configs/protocol.json",
+        "sha256": "56a63eb737d336c0acea0fe20687bf9968077a0e168065e0395025c59a8b93a7",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/configs/sources.json.gz",
+        "target": "configs/sources.json.gz",
+        "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "e7d50f37cd9577804136217c2b15bbca642a62cd01b61484302e625c3a2b79da",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/configs/scores.json",
+        "target": "configs/reserved.json",
+        "sha256": "e4d3a14f4359533c7e69f807816e52688dfba66a4ceffe15901339a3a94d2282",
+        "use": "only the hash of the 360 withheld reader windows"
+      },
+      {
+        "path": "experiments/20261230_direct_neighbors_v1/src/neighbors.py",
+        "target": "src/panel.py",
+        "sha256": "8e9b552c1dc44d764b1fcdfe2c84d3d94a4ee92f26a621fed17b159a3baa61b0",
+        "use": "address checks only, excludes development from all observations"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/src/tape.py",
+        "target": "src/panel.py",
+        "sha256": "7431f4c4830e2915d0430415445671394ebf58cb8ca99eac6ef9b0fe0ea0d837",
+        "use": "raw monthly contract join and quote identity only"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/src/geometry.py",
+        "target": "src/panel.py",
+        "sha256": "832185f3e39796b5a20f54d7ade1f8cca504078b5866efe5e834987818e5fc2e",
+        "use": "same early-product eight-way draw within time blocks"
+      }
+    ]
+  },
+  "stage": 206,
+  "question": "Does optimizing an observed non-price payoff reward transferable signed order, or mainly activity?",
+  "synthetic_neural_test": false
+}
