@@ -1,0 +1,67 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_level_crossing_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/exposure.py",
+    "test": "src/test_exposure.py"
+  },
+  "source_files": [
+    "src/exposure.py",
+    "src/calculation.py",
+    "src/test_exposure.py"
+  ],
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/groups.json"
+  ],
+  "predecessor": {
+    "commit": "a2f55c878c6eb508bdfbefc9e03d6d09be697124",
+    "copied": [
+      {
+        "path": "experiments/20261230_revisit_transfer_v1/requirements.lock",
+        "sha256": "03aac73df3da91586255a47e938034b64a21ab102a2ceabf8ababf9742c92593",
+        "target": "requirements.lock",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_revisit_transfer_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "target": "configs/tape.json",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_revisit_transfer_v1/src/study.py",
+        "sha256": "bdda68e53bc4c124e56299c91d9715061f1d5f8df69faf791cd3c9fe4fdbf0ba",
+        "target": "src/calculation.py",
+        "use": "Selected integrity and numerical helpers including tests against previous methods. Adjusted module constants."
+      }
+    ]
+  },
+  "stage": 202,
+  "question": "Are earlier prices empirically revisited in the same phases across observation types, and what requires within-phase order?",
+  "synthetic_neural_test": false
+}
