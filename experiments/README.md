@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 197 步，看图候选标注和事实核对](../experiments/20261230_chart_annotation_v1/reports/20261230_pilot/review.md)。生成离线盲审与样例。完成 12 组三图两遍初读，尚无独立人审，候选不入训。
+
 2026-12-30　[第 196 步，切断前后联系的对照](../experiments/20261230_context_binding_v1/reports/20261230_screen/review.md)。保留价格成果。两项时间监督均未达标，撤回第 195 步的上机建议。
 
 2026-12-30　[第 195 步，同一时间跨品种关系](../experiments/20261230_shared_clock_v2/reports/20261230_screen/review.md) · [首版配对中止](../experiments/20261230_shared_clock_v1/reports/20261230_screen/review.md) · [第 194 步，复杂震荡的关系图](../experiments/20261230_recurrence_v1/reports/20261230_screen/review.md)。仅做训练区算术和人工小网络，未运行实盘权重。
