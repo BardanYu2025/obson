@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 211 步，两端的偏好能否解释中段](./20261230_pair_transfer_v1/README.md) · [时间单位勘误与推导](./20261230_pair_transfer_v1/reports/20261230_screen/reading.md) · [复核](./20261230_pair_transfer_v1/reports/20261230_screen/review.md)。原模型保留，结束该自动标签方案，无真实训练。
+
 2026-12-30　[第 210 步，不同行情之间的关系如何进入训练](./20261230_interval_votes_v1/README.md) · [算术复核](./20261230_interval_votes_v1/reports/20261230_screen/review.md) · [保价与排序](./20261230_interval_votes_v1/reports/20261230_screen/mechanism.md)。保留原价模型，关闭单用多跨度方向的提案。未训练。
 
 2026-12-30　[第 209 步，五组直接检索和三项补充](./20261230_gallery_gpu_v2/README.md) · [判据](./20261230_gallery_gpu_v2/DECISION.md) · [交付复核](./20261230_gallery_gpu_v2/reports/20261230_delivery/review.md)。覆盖第 208 步，保持原主判。[结果复核](./20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md)已完成。保留价格复原，结束这套直接余弦检索验证。

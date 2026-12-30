@@ -1,0 +1,156 @@
+{
+  "event_id": "20261230_pair_transfer_v1_screen",
+  "date": "2026-12-30",
+  "type": "market_arithmetic_review",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_pair_transfer_v1/release.json",
+      "bytes": 939,
+      "sha256": "57eccafd8180d268edaeac9908d6ffcb6d905878a3652699081b81c1b89f32e6"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/README.md",
+      "bytes": 6839,
+      "sha256": "f759a85cfb24c464858170b619b0f9eae848d97be61a82f06cbccf64494a4b1d"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/configs/rows.json",
+      "bytes": 339,
+      "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/configs/tape.json",
+      "bytes": 344,
+      "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+      "bytes": 7001,
+      "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/review.md",
+      "bytes": 9929,
+      "sha256": "3b042b5abe4c324ef0b17a6d602d6ccca2d6f998502a50d3efe286529b0bfac0"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/reading.md",
+      "bytes": 3369,
+      "sha256": "3ec02d4855b6bbe4aefa02fb01cb5942475b5c28904a8e6fd62251fd2b3c6cad"
+    },
+    {
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 13162,
+      "sha256": "3f278cfbf151ecb41a54b0456516eee38c69a80e6323e4b7ece43fcaad999037"
+    }
+  ],
+  "facts": {
+    "stage": 211,
+    "release": {
+      "path": "experiments/20261230_pair_transfer_v1/release.json",
+      "bytes": 939,
+      "sha256": "57eccafd8180d268edaeac9908d6ffcb6d905878a3652699081b81c1b89f32e6"
+    },
+    "release_commit": "d64ec7b1d3d5ff27c60493255770c583494c8e99",
+    "prior": {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+      "bytes": 7001,
+      "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "local_arithmetic_reproduced",
+    "arithmetic": {
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 13162,
+      "sha256": "3f278cfbf151ecb41a54b0456516eee38c69a80e6323e4b7ece43fcaad999037"
+    },
+    "mechanism": {
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/reading.md",
+      "bytes": 3369,
+      "sha256": "3ec02d4855b6bbe4aefa02fb01cb5942475b5c28904a8e6fd62251fd2b3c6cad"
+    },
+    "clock": "local minutes Asia/Shanghai per tape. Label UTC corrected in reading.md before scoring",
+    "addresses": "f61c33aa9c62546d372d66f4e209f4622738283e1f9dddab30bcae0dc77ac177",
+    "visible_key": "28fb293af6c3a6ed90e63be743e0142731e0eb70fbb0aae4ebfe572bd62163b0",
+    "library": 1279,
+    "total_intervals": 22,
+    "positive_lower_bounds": 0,
+    "passed": false,
+    "panels": {
+      "all": {
+        "queries": 8585,
+        "used": 6435,
+        "labels": 15816,
+        "strict_by_scale": 154,
+        "energy_agreement": 0.8238811188811189,
+        "third_win": 0.4936129919463253,
+        "effective": 19.528738342549254
+      },
+      "complex": {
+        "queries": 2058,
+        "used": 1592,
+        "labels": 3936,
+        "strict_by_scale": 44,
+        "energy_agreement": 0.8723004905479781,
+        "third_win": 0.48909128978224453,
+        "effective": 19.10294405836863
+      }
+    }
+  },
+  "conclusion": "两端共同偏好产生 15,816 对。候选确定后只看其自身归一化变化大小即可复现 82.39% 的选择。中段误差胜率 49.36%，早段复杂往返 48.91%。22 项校正区间均覆盖无优势参照。",
+  "decision_impact": "停止把两端共同偏好用作整段通用训练答案。保留现有逐价模型。若继续关系监督，优先检查同一对候选在查询改变后是否有证据支持选择翻转。无自动训练、预测、晋升或留出。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "F03、F11 自动偏好在没有用于选题的中间段未显示稳定优势。",
+      "remaining": "测试两端给整段打标的依据，不能否定完整可见行情的描述。"
+    },
+    "architecture": {
+      "status": "unchanged",
+      "evidence": "F02 保留原价格模型及原解码器，直接向量比较和四图消除固定候选偏好的推导单列。",
+      "remaining": "未测真实网络保价或检索。"
+    },
+    "training": {
+      "status": "not_started",
+      "evidence": "F05 候选自身的能量可以复制很大一部分答案，误差之和能复制全部。",
+      "remaining": "前五预筛和出题已用查询，不能推断实际模型已采取捷径。"
+    },
+    "validation": {
+      "status": "recomputed",
+      "evidence": "22 项同时条件覆盖中段误差、波段先后、转折。按查询等权和 28 日时间块重抽，保留近分对和八品种。",
+      "remaining": "固定图库，复用候选且行情片段相关。"
+    },
+    "data": {
+      "status": "verified",
+      "evidence": "F01 核验原训练地址和实际分钟主键。2021 年第一季度库存 1279 条，主查询 8585 条，八品种 1864 条。缓存分钟是北京时间，说明已更正。",
+      "remaining": "复杂往返只按第一段界定，非独立留出。"
+    },
+    "engineering": {
+      "status": "replayed",
+      "evidence": "六项合成测试通过。冻结发布目录导出复算一致。独立用价格比和内积展开复核方向、捷径及中段胜率。",
+      "remaining": "没有新权重或离机备份。"
+    }
+  }
+}

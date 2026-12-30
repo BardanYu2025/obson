@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261230_interval_votes_v1",
+  "current_iteration": "20261230_pair_transfer_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "五条相近历史中按跨时段方向选一条，全体及复杂往返顺序分比相对四价高 1.64、1.52 分。复杂往返相对单曲线仅多 0.03 分，区间跨零，短促转折的四个比较也未达标。",
+  "current_iteration_scope": "两端共同偏好产生 15,816 对。候选确定后只看其自身归一化变化大小即可复现 82.39% 的选择。中段误差胜率 49.36%，早段复杂往返 48.91%。22 项校正区间均覆盖无优势参照。",
   "current_work_mode": {
-    "mode": "interval_relation_arithmetic_closed",
+    "mode": "disjoint_price_preference_review_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -866,7 +866,7 @@
     "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "interval_relation_arithmetic_closed",
+  "active_phase": "disjoint_price_preference_review_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "screen_closed_no_updates",
@@ -874,7 +874,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "结束单用九种跨度方向监督检索的提案。保留原逐价模型和直接比较同一份向量的思路。先查不同证据支持同一段历史的难题是否足够，能否排除简单价格计算。没有自动训练、晋升、预测或留出。",
+    "action": "停止把两端共同偏好用作整段通用训练答案。保留现有逐价模型。若继续关系监督，优先检查同一对候选在查询改变后是否有证据支持选择翻转。无自动训练、预测、晋升或留出。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1051,7 +1051,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "整体和细节共同支持同一历史、又让简单价格算法难以分辨的跨记录比较是否足够？",
+    "research_question_if_reopened": "同一对历史遇到不同查询时，有没有独立、可重复的引用证据支持对调选择？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1080,7 +1080,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+    "review_companion": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1108,7 +1108,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "experiments/20261230_interval_votes_v1/reports/20261230_screen/mechanism.md",
+    "mechanism": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/review.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json"
   },
@@ -1120,13 +1120,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261230_interval_votes_v1",
-    "status": "interval_relation_arithmetic_closed",
-    "prior_experiment": "experiments/20261230_gallery_gpu_v2",
+    "current_experiment": "experiments/20261230_pair_transfer_v1",
+    "status": "disjoint_price_preference_review_closed",
+    "prior_experiment": "experiments/20261230_interval_votes_v1",
     "prior_review": {
-      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
-      "bytes": 8477,
-      "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+      "bytes": 7001,
+      "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1139,21 +1139,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20261230_interval_votes_v1/release.json",
-      "bytes": 942,
-      "sha256": "e0eeffa65b914001d8dd053b889f5830b415ee8ff2cae8e1988304d60d6197e4"
+      "path": "experiments/20261230_pair_transfer_v1/release.json",
+      "bytes": 939,
+      "sha256": "57eccafd8180d268edaeac9908d6ffcb6d905878a3652699081b81c1b89f32e6"
     },
     "evidence": {
-      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/execution.json",
-      "bytes": 6412,
-      "sha256": "d71f8ad59a2610742b44c9a119a6e6c753d70faee6daa92debef29b411f22d64"
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/execution.json",
+      "bytes": 6182,
+      "sha256": "110cbfc12843f445cb7fb99ca21aa24ed475e90ddbbd15185fa844ea987cf73b"
     },
     "review": {
-      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
-      "bytes": 7001,
-      "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/review.md",
+      "bytes": 9929,
+      "sha256": "3b042b5abe4c324ef0b17a6d602d6ccca2d6f998502a50d3efe286529b0bfac0"
     },
-    "decision": "结束单用九种跨度方向监督检索的提案。保留原逐价模型和直接比较同一份向量的思路。先查不同证据支持同一段历史的难题是否足够，能否排除简单价格计算。没有自动训练、晋升、预测或留出。",
+    "decision": "停止把两端共同偏好用作整段通用训练答案。保留现有逐价模型。若继续关系监督，优先检查同一对候选在查询改变后是否有证据支持选择翻转。无自动训练、预测、晋升或留出。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -2767,6 +2767,14 @@
       "review": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
       "implementation": "experiments/20261230_interval_votes_v1",
       "outcome": "五条相近历史中按跨时段方向选一条，全体及复杂往返顺序分比相对四价高 1.64、1.52 分。复杂往返相对单曲线仅多 0.03 分，区间跨零，短促转折的四个比较也未达标。 结束单用九种跨度方向监督检索的提案。保留原逐价模型和直接比较同一份向量的思路。先查不同证据支持同一段历史的难题是否足够，能否排除简单价格计算。没有自动训练、晋升、预测或留出。"
+    },
+    {
+      "stage": 211,
+      "deliverable": "共同偏好的查询依赖与独立中间段过程核对",
+      "status": "disjoint_price_preference_review_closed",
+      "review": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/review.md",
+      "implementation": "experiments/20261230_pair_transfer_v1",
+      "outcome": "两端共同偏好产生 15,816 对。候选确定后只看其自身归一化变化大小即可复现 82.39% 的选择。中段误差胜率 49.36%，早段复杂往返 48.91%。22 项校正区间均覆盖无优势参照。 停止把两端共同偏好用作整段通用训练答案。保留现有逐价模型。若继续关系监督，优先检查同一对候选在查询改变后是否有证据支持选择翻转。无自动训练、预测、晋升或留出。"
     }
   ],
   "execution_gates": {
@@ -2777,62 +2785,62 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "interval_relation_arithmetic_closed",
-    "roadmap_anchor": "interval-votes",
+    "status": "disjoint_price_preference_review_closed",
+    "roadmap_anchor": "pair-transfer",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "结束单用九种跨度方向监督检索的提案。保留原逐价模型和直接比较同一份向量的思路。先查不同证据支持同一段历史的难题是否足够，能否排除简单价格计算。没有自动训练、晋升、预测或留出。",
-    "implementation": "experiments/20261230_interval_votes_v1",
+    "decision": "停止把两端共同偏好用作整段通用训练答案。保留现有逐价模型。若继续关系监督，优先检查同一对候选在查询改变后是否有证据支持选择翻转。无自动训练、预测、晋升或留出。",
+    "implementation": "experiments/20261230_pair_transfer_v1",
     "execution": "local_arithmetic_reproduced",
     "operator": "local_arithmetic_only",
-    "conclusion": "五条相近历史中按跨时段方向选一条，全体及复杂往返顺序分比相对四价高 1.64、1.52 分。复杂往返相对单曲线仅多 0.03 分，区间跨零，短促转折的四个比较也未达标。",
+    "conclusion": "两端共同偏好产生 15,816 对。候选确定后只看其自身归一化变化大小即可复现 82.39% 的选择。中段误差胜率 49.36%，早段复杂往返 48.91%。22 项校正区间均覆盖无优势参照。",
     "review": {
       "purpose": {
         "status": "closed",
-        "evidence": "F03、F11 用同候选检验跨历史关系训练目标。原十二项区间中七项下界为正，未全部通过。",
-        "remaining": "只关闭这种监督目标，不能否定关系学习。"
+        "evidence": "F03、F11 自动偏好在没有用于选题的中间段未显示稳定优势。",
+        "remaining": "测试两端给整段打标的依据，不能否定完整可见行情的描述。"
       },
       "architecture": {
-        "status": "derivation_only",
-        "evidence": "F02 核对原价解码，固定单条满窗记录的一阶保价保模长方向至少 2045 个，并给出无排序收益的反例。",
-        "remaining": "真实共享参数是否允许同批改排序仍未知，原架构权重未动。"
+        "status": "unchanged",
+        "evidence": "F02 保留原价格模型及原解码器，直接向量比较和四图消除固定候选偏好的推导单列。",
+        "remaining": "未测真实网络保价或检索。"
       },
       "training": {
         "status": "not_started",
-        "evidence": "F05 推导查询与两条候选直接回传，保留旧逐价和相对开盘损失。没有真实训练或读取模型。",
-        "remaining": "先查可比关系是否仅含容易题，未锁训练方案和预算。"
+        "evidence": "F05 候选自身的能量可以复制很大一部分答案，误差之和能复制全部。",
+        "remaining": "前五预筛和出题已用查询，不能推断实际模型已采取捷径。"
       },
       "validation": {
         "status": "recomputed",
-        "evidence": "主库前五重排，分段方向和内部转折。复核旧 13 法逐题选择地址和得分。两组共 12 项配对区间校正。",
-        "remaining": "五条由四价预筛。过去匿名初读只作描述，不能替代独立用途证据。"
+        "evidence": "22 项同时条件覆盖中段误差、波段先后、转折。按查询等权和 28 日时间块重抽，保留近分对和八品种。",
+        "remaining": "固定图库，复用候选且行情片段相关。"
       },
       "data": {
         "status": "verified",
-        "evidence": "F01 原库 23004 条，查询 12093，复杂往返 2969。排除同品种，历史严格在查询之前。",
-        "remaining": "复用已看开发数据，换库仅 14 个时间块。"
+        "evidence": "F01 核验原训练地址和实际分钟主键。2021 年第一季度库存 1279 条，主查询 8585 条，八品种 1864 条。缓存分钟是北京时间，说明已更正。",
+        "remaining": "复杂往返只按第一段界定，非独立留出。"
       },
       "engineering": {
         "status": "replayed",
-        "evidence": "冻结后从原目录和独立导出目录各复算一遍，结果逐字节相同。六项合成测试通过。",
-        "remaining": "只验证本地算术，无权重备份或 GPU 复现。"
+        "evidence": "六项合成测试通过。冻结发布目录导出复算一致。独立用价格比和内积展开复核方向、捷径及中段胜率。",
+        "remaining": "没有新权重或离机备份。"
       }
     },
     "verified_facts": {
-      "stage": 210,
+      "stage": 211,
       "release": {
-        "path": "experiments/20261230_interval_votes_v1/release.json",
-        "bytes": 942,
-        "sha256": "e0eeffa65b914001d8dd053b889f5830b415ee8ff2cae8e1988304d60d6197e4"
+        "path": "experiments/20261230_pair_transfer_v1/release.json",
+        "bytes": 939,
+        "sha256": "57eccafd8180d268edaeac9908d6ffcb6d905878a3652699081b81c1b89f32e6"
       },
-      "release_commit": "3c0b3481637a5be7a0dab41e9a428d563613e6d2",
-      "parent_review": {
-        "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
-        "bytes": 8477,
-        "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
+      "release_commit": "d64ec7b1d3d5ff27c60493255770c583494c8e99",
+      "prior": {
+        "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+        "bytes": 7001,
+        "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
       },
       "real_weight_updates": 0,
       "holdout": false,
@@ -2840,58 +2848,47 @@
       "local_weight_execution": false,
       "execution": "local_arithmetic_reproduced",
       "arithmetic": {
-        "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/arithmetic.json",
-        "bytes": 30437,
-        "sha256": "90430a0a025daf94776e616b4a302ef65292fed6c1082d6e3eb0bae96344e426"
+        "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/arithmetic.json",
+        "bytes": 13162,
+        "sha256": "3f278cfbf151ecb41a54b0456516eee38c69a80e6323e4b7ece43fcaad999037"
       },
       "mechanism": {
-        "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/mechanism.md",
-        "bytes": 12720,
-        "sha256": "55e0ea088f454a6acd2a1a22ea3f3d221326e40f8e0c439716290198a8deb057"
+        "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/reading.md",
+        "bytes": 3369,
+        "sha256": "3ec02d4855b6bbe4aefa02fb01cb5942475b5c28904a8e6fd62251fd2b3c6cad"
       },
-      "prior_archive": {
-        "bytes": 54369922,
-        "members": 29,
-        "name": "gallery-v2-review.tar.gz",
-        "sha256": "635ed13b7c21bf2280007569df8c67c1b3cbe784afd8fd853106a6642b3df284"
-      },
-      "main": {
-        "history": 23004,
-        "positive_lower_bounds": 7,
-        "total_intervals": 12,
-        "pass_screen": false,
-        "panels": {
-          "all": {
-            "n": 12093,
-            "effective": 26.05795356523217,
-            "differences": {
-              "price": 1.6362771851484326,
-              "projection": 0.09935310103210528,
-              "ranks": 0.6712736626431614,
-              "excluded vs price": 0.9712407875423797,
-              "turns vs 873-A": 0.006107300985720043,
-              "turns vs 874-A": 0.025206969392158687
-            }
-          },
-          "complex": {
-            "n": 2969,
-            "effective": 26.01196585231984,
-            "differences": {
-              "price": 1.523406526731082,
-              "projection": 0.030564860327551346,
-              "ranks": 0.7029821940433085,
-              "excluded vs price": 0.7594631833635063,
-              "turns vs 873-A": -0.020975824075341022,
-              "turns vs 874-A": 0.006220693257409906
-            }
-          }
+      "clock": "local minutes Asia/Shanghai per tape. Label UTC corrected in reading.md before scoring",
+      "addresses": "f61c33aa9c62546d372d66f4e209f4622738283e1f9dddab30bcae0dc77ac177",
+      "visible_key": "28fb293af6c3a6ed90e63be743e0142731e0eb70fbb0aae4ebfe572bd62163b0",
+      "library": 1279,
+      "total_intervals": 22,
+      "positive_lower_bounds": 0,
+      "passed": false,
+      "panels": {
+        "all": {
+          "queries": 8585,
+          "used": 6435,
+          "labels": 15816,
+          "strict_by_scale": 154,
+          "energy_agreement": 0.8238811188811189,
+          "third_win": 0.4936129919463253,
+          "effective": 19.528738342549254
+        },
+        "complex": {
+          "queries": 2058,
+          "used": 1592,
+          "labels": 3936,
+          "strict_by_scale": 44,
+          "energy_agreement": 0.8723004905479781,
+          "third_win": 0.48909128978224453,
+          "effective": 19.10294405836863
         }
       }
     },
     "result": {
-      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/execution.json",
-      "bytes": 6412,
-      "sha256": "d71f8ad59a2610742b44c9a119a6e6c753d70faee6daa92debef29b411f22d64"
+      "path": "experiments/20261230_pair_transfer_v1/reports/20261230_screen/execution.json",
+      "bytes": 6182,
+      "sha256": "110cbfc12843f445cb7fb99ca21aa24ed475e90ddbbd15185fa844ea987cf73b"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false
@@ -2899,33 +2896,33 @@
   "review": {
     "purpose": {
       "status": "closed",
-      "evidence": "F03、F11 用同候选检验跨历史关系训练目标。原十二项区间中七项下界为正，未全部通过。",
-      "remaining": "只关闭这种监督目标，不能否定关系学习。"
+      "evidence": "F03、F11 自动偏好在没有用于选题的中间段未显示稳定优势。",
+      "remaining": "测试两端给整段打标的依据，不能否定完整可见行情的描述。"
     },
     "architecture": {
-      "status": "derivation_only",
-      "evidence": "F02 核对原价解码，固定单条满窗记录的一阶保价保模长方向至少 2045 个，并给出无排序收益的反例。",
-      "remaining": "真实共享参数是否允许同批改排序仍未知，原架构权重未动。"
+      "status": "unchanged",
+      "evidence": "F02 保留原价格模型及原解码器，直接向量比较和四图消除固定候选偏好的推导单列。",
+      "remaining": "未测真实网络保价或检索。"
     },
     "training": {
       "status": "not_started",
-      "evidence": "F05 推导查询与两条候选直接回传，保留旧逐价和相对开盘损失。没有真实训练或读取模型。",
-      "remaining": "先查可比关系是否仅含容易题，未锁训练方案和预算。"
+      "evidence": "F05 候选自身的能量可以复制很大一部分答案，误差之和能复制全部。",
+      "remaining": "前五预筛和出题已用查询，不能推断实际模型已采取捷径。"
     },
     "validation": {
       "status": "recomputed",
-      "evidence": "主库前五重排，分段方向和内部转折。复核旧 13 法逐题选择地址和得分。两组共 12 项配对区间校正。",
-      "remaining": "五条由四价预筛。过去匿名初读只作描述，不能替代独立用途证据。"
+      "evidence": "22 项同时条件覆盖中段误差、波段先后、转折。按查询等权和 28 日时间块重抽，保留近分对和八品种。",
+      "remaining": "固定图库，复用候选且行情片段相关。"
     },
     "data": {
       "status": "verified",
-      "evidence": "F01 原库 23004 条，查询 12093，复杂往返 2969。排除同品种，历史严格在查询之前。",
-      "remaining": "复用已看开发数据，换库仅 14 个时间块。"
+      "evidence": "F01 核验原训练地址和实际分钟主键。2021 年第一季度库存 1279 条，主查询 8585 条，八品种 1864 条。缓存分钟是北京时间，说明已更正。",
+      "remaining": "复杂往返只按第一段界定，非独立留出。"
     },
     "engineering": {
       "status": "replayed",
-      "evidence": "冻结后从原目录和独立导出目录各复算一遍，结果逐字节相同。六项合成测试通过。",
-      "remaining": "只验证本地算术，无权重备份或 GPU 复现。"
+      "evidence": "六项合成测试通过。冻结发布目录导出复算一致。独立用价格比和内积展开复核方向、捷径及中段胜率。",
+      "remaining": "没有新权重或离机备份。"
     }
   },
   "design_rationale": {
