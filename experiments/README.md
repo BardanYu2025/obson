@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 193 步，训练区跨行情补段筛查](./20261230_history_completion_v1/reports/20261230_screen/review.md) · [原架构与联合关系假设](./20261230_history_completion_v1/reports/20261230_screen/theory.md)。固定背景观察未超过等权参照。关闭本配方，不排 GPU。
+
 2026-12-29　[第 192 步，三路价格模型的直接检索复核](./20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md) · [同一次检索的四项补充](./20261229_transfer_tests_v1/reports/20261229_review_8013ffca/review.md)。第 190、191 步完成，保留价格回放，未见训练带来的直接排序增益，无待运行任务。
 
 2026-12-29　[第 191 步，三类复用的事前检查](./20261229_transfer_tests_v1/reports/20261229_screen/review.md) · [CPU 复核口径](./20261229_transfer_tests_v1/README.md)。仅复用第 190 步的同一份结果，原 GPU 入口和判定不变。

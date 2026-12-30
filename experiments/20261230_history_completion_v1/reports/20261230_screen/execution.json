@@ -1,0 +1,136 @@
+{
+  "event_id": "20261230_history_completion_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_history_completion_v1/release.json",
+      "bytes": 958,
+      "sha256": "d29aff544425514db65efe1010b779ca1e637f1741d1dfdf681239e752631c3e"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/README.md",
+      "bytes": 5199,
+      "sha256": "11c972ff8e27ffc34ed336140a449f27e07f4f0e69aafefb4c6c1e3df5735750"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/reports/20261230_screen/market.json",
+      "bytes": 62756,
+      "sha256": "e525084b2819d334166304bfb48748fee9317a0f4f2a7f266256cf58c05d1846"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/reports/20261230_screen/controls.json",
+      "bytes": 5530,
+      "sha256": "c859175b56f28213bcb15ab705d28ebebfb5fe1bccc40f9a5b06d31f7b8ad26b"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
+      "bytes": 36943,
+      "sha256": "6bd3c4a1981a8ad0f8f78a71c3d7c8f76cb92a369eec4333e47efb6ad42b3c72"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/reports/20261230_screen/theory.md",
+      "bytes": 16137,
+      "sha256": "08c4f91d5d2b158fd6bfe6fef543e36d478b01d83e0f37486b10f8c32becf4f6"
+    },
+    {
+      "path": "experiments/20261230_history_completion_v1/reports/20261230_screen/review.md",
+      "bytes": 7433,
+      "sha256": "0f3b005c7856e9056c3552e3a8c41d7c22ab59599804a708669d1d9a299ac978"
+    }
+  ],
+  "facts": {
+    "stage": 193,
+    "code_commit": "996b52bc09a13ec9630eb6ef408688a309e316e5",
+    "release": "d29aff544425514db65efe1010b779ca1e637f1741d1dfdf681239e752631c3e",
+    "local_neural_execution": false,
+    "training_updates": 0,
+    "development_opened": false,
+    "holdout_opened": false,
+    "market_split": "train_1min_only",
+    "schedule": "7d8c121a9ebf2dab9ab724e1891c1d3883dcd591b93d5798c58ff2f344d1218a",
+    "reference_windows": 24012,
+    "query_windows": 9901,
+    "unused": 391,
+    "pairs": 4755,
+    "products": 31,
+    "blocks": 24,
+    "effective_blocks": 22.444987010511706,
+    "vs_near_passed": 6,
+    "vs_uniform_passed": 0,
+    "primary": {
+      "orientation_free": {
+        "scales": [],
+        "candidate": false
+      },
+      "signed": {
+        "scales": [],
+        "candidate": false
+      }
+    },
+    "archived_prediction_subsets": {
+      "pair_raw": 7,
+      "pair_raw_and_init": 2,
+      "original_all": 0
+    },
+    "synthetic_algebra": {
+      "synthetic_f32_max": 2.384185791015625e-07,
+      "directional_error": 2.527069664637338e-10,
+      "gradient_norm": 7.234799161394596,
+      "zero_target_gradient": 0.0
+    }
+  },
+  "conclusion": "在 31 个品种的 4,755 对训练期行情中，三种遮法的形状和方向六项相对近邻都改善，但六项都输给等权。只减弱近邻和交换背景相似分都优于真实背景。可见尺度与边界已能解释部分振幅。没有执行真实模型。",
+  "decision_impact": "保留原价格编码和解码，关闭本次跨行情补段方案。停止调整孔长、温度或种子。仅保留已见两段的联合关系假设，不启动训练或独立留出。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 检查不同历史背景能否指向不同且有用的缺段分布。",
+      "remaining": "筛查不等于直接测量表征。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 保留原单份价格记录和原解码，推导按问题比较与两段交互的条件。",
+      "remaining": "合成往返不等于真实四价保护。新目标还可能退化为价格乘积。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "真实权重读取与更新均为零，候选自监督目标未采用。",
+      "remaining": "不能推断神经网络的最优表现。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "在 31 个品种的 4,755 对训练期行情中，三种遮法的形状和方向六项相对近邻都改善，但六项都输给等权。只减弱近邻和交换背景相似分都优于真实背景。可见尺度与边界已能解释部分振幅。没有执行真实模型。",
+      "remaining": "固定观察和固定参照库不代表全部方法。既有预测拆解仅作解释。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 只用原月份合约一分钟训练区，24012 参考窗、9901 待配对窗，跨块无参照复用。",
+      "remaining": "块内参照会被复用。有效块数不能保证跨块独立。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "独立发布，输入、地址和发布清单核对。人工反证和五个测试通过。",
+      "remaining": "不包含 GPU、权重重放、模型离机归档或最终留出。"
+    }
+  }
+}
