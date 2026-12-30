@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 212 步，固定引用频率核对历史配对](./20261230_query_exchange_v1/README.md) · [复核](./20261230_query_exchange_v1/reports/20261230_screen/review.md) · [后续设计](./20261230_query_exchange_v1/reports/20261230_screen/design.md)。[关系证据要求](../docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#relation-evidence)已纳入决策卡。未运行网络。
+
 2026-12-30　[第 211 步，两端的偏好能否解释中段](./20261230_pair_transfer_v1/README.md) · [时间单位勘误与推导](./20261230_pair_transfer_v1/reports/20261230_screen/reading.md) · [复核](./20261230_pair_transfer_v1/reports/20261230_screen/review.md)。原模型保留，结束该自动标签方案，无真实训练。
 
 2026-12-30　[第 210 步，不同行情之间的关系如何进入训练](./20261230_interval_votes_v1/README.md) · [算术复核](./20261230_interval_votes_v1/reports/20261230_screen/review.md) · [保价与排序](./20261230_interval_votes_v1/reports/20261230_screen/mechanism.md)。保留原价模型，关闭单用多跨度方向的提案。未训练。
