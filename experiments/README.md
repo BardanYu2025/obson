@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 215 步，跨周期可见性和双位置的计数捷径](./20261230_clock_binding_v1/README.md) · [结果](./20261230_clock_binding_v1/reports/20261230_screen/review.md) · [推导](./20261230_clock_binding_v1/reports/20261230_screen/method.md)。保留逐价，停止强制对齐和四版相消。未触及权重。
+
 2026-12-30　[第 214 步，前五有无更好选择](./20261230_single_witness_v1/README.md) · [结果](./20261230_single_witness_v1/reports/20261230_screen/review.md) · [推导](./20261230_single_witness_v1/reports/20261230_screen/method.md)。共同改善和方向验证均未通过。停止自动排序提案，原价格模型未动。
 
 2026-12-30　[第 213 步，复述变化与单条历史](./20261230_collective_recall_v1/README.md) · [结果](./20261230_collective_recall_v1/reports/20261230_screen/review.md) · [推导](./20261230_collective_recall_v1/reports/20261230_screen/method.md)。关闭这一项损失，保留双查询材料，无真实训练。

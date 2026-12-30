@@ -1,0 +1,157 @@
+{
+  "event_id": "20261230_clock_binding_v1_screen",
+  "date": "2026-12-30",
+  "type": "market_arithmetic",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_clock_binding_v1/release.json",
+      "bytes": 1124,
+      "sha256": "29231a3621995ec61150730bf5c12de3f385817ed93bcc549746a96f09dd291c"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/README.md",
+      "bytes": 6240,
+      "sha256": "4a5c363a5e5038150ac928cfe9cc69aae8ca46f87c3ccb0ec1433e3286aeffcf"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/configs/tape.json",
+      "bytes": 344,
+      "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/configs/rows.json",
+      "bytes": 339,
+      "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/configs/exclude.json",
+      "bytes": 172,
+      "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a"
+    },
+    {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    {
+      "path": "experiments/20261230_single_witness_v1/reports/20261230_screen/review.md",
+      "bytes": 6655,
+      "sha256": "b66723bdc911746087832dd4f195ad965dd729067631d3a7f84a39b91cac37d6"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/review.md",
+      "bytes": 5992,
+      "sha256": "45be94cfb4cb935abbf60c47ccb22e3c278e3f3e27c259d947679aa08839eedd"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/method.md",
+      "bytes": 8962,
+      "sha256": "8279519635245cd3119fb483df4bb63f2c4c01682ca9d03d70c4bdc421c0a1ca"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 4726,
+      "sha256": "f15822111e769e195a5b3964700f7795f119da0ea326e67d43afd90e72c8477b"
+    }
+  ],
+  "facts": {
+    "stage": 215,
+    "release": {
+      "path": "experiments/20261230_clock_binding_v1/release.json",
+      "bytes": 1124,
+      "sha256": "29231a3621995ec61150730bf5c12de3f385817ed93bcc549746a96f09dd291c"
+    },
+    "release_commit": "d424283775f89654bc0788fd04fe8723a2f86299",
+    "prior": {
+      "path": "experiments/20261230_single_witness_v1/reports/20261230_screen/review.md",
+      "bytes": 6655,
+      "sha256": "b66723bdc911746087832dd4f195ad965dd729067631d3a7f84a39b91cac37d6"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "training_clock_arithmetic",
+    "arithmetic": {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 4726,
+      "sha256": "f15822111e769e195a5b3964700f7795f119da0ea326e67d43afd90e72c8477b"
+    },
+    "mechanism": {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/method.md",
+      "bytes": 8962,
+      "sha256": "8279519635245cd3119fb483df4bb63f2c4c01682ca9d03d70c4bdc421c0a1ca"
+    },
+    "policy": {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    "coverage": {
+      "early": true,
+      "later": false,
+      "extra": false
+    },
+    "counts": {
+      "visible": 28608,
+      "fine": 39261,
+      "identical_five": 13,
+      "count_shortcut": 3112,
+      "multiple_pair_answers": 643
+    },
+    "scalar_control_solved": true
+  },
+  "conclusion": "真实训练区有 13 处往返，倒序并交换开收后整份五分钟价格相同，一分钟极值先后相反。四次改图的 3,112 道双位置题，只留全窗一个计数也能全对。",
+  "decision_impact": "保留原逐价能力，关闭无条件跨周期对齐及四版相消监督。后续须在只保存一次的原记录上换问题，并用独立用途证据验收。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "F03、F11 区分单图记忆、不同分辨率和多次干预提供的信息。",
+      "remaining": "没有独立使用者复述。"
+    },
+    "architecture": {
+      "status": "preserved",
+      "evidence": "F02 时价二维旋转、路径注意力、分级写入与原读回不变。",
+      "remaining": "没有重测模型。"
+    },
+    "training": {
+      "status": "analytic_only",
+      "evidence": "F05 计数平方的交替和精确给出两处方向乘积的八倍。",
+      "remaining": "不证明原模型已利用该捷径。"
+    },
+    "validation": {
+      "status": "recomputed",
+      "evidence": "训练区 3,112 个原窗上反例均成立，643 个存在多位置不同答案。",
+      "remaining": "两组后期覆盖未达事前要求。"
+    },
+    "data": {
+      "status": "identified",
+      "evidence": "F01 原月份合约同 480 分钟，三档聚合逐价核对。排除匿名池重叠。",
+      "remaining": "反向为算术反例，无自然发生率推断。"
+    },
+    "engineering": {
+      "status": "replayed",
+      "evidence": "六项合成测试、干净导出复算及核心计数独立核对。",
+      "remaining": "未加载实际权重或恢复服务器。"
+    }
+  }
+}
