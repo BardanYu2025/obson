@@ -1,0 +1,76 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_recurrence_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "CPU historical arithmetic and synthetic learning only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/screen.py",
+    "artificial": "src/synthetic.py",
+    "test": "src/test_checks.py"
+  },
+  "source_files": [
+    "src/market.py",
+    "src/relation.py",
+    "src/screen.py",
+    "src/synthetic.py",
+    "src/test_checks.py"
+  ],
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "15417a24a11268b97c52725b3d0695c3642e0140",
+    "copied": [
+      {
+        "path": "experiments/20261230_history_completion_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "identity only"
+      },
+      {
+        "path": "experiments/20261230_history_completion_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "identity only"
+      },
+      {
+        "path": "experiments/20261230_history_completion_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "03aac73df3da91586255a47e938034b64a21ab102a2ceabf8ababf9742c92593",
+        "use": "retained packages plus torch for synthetic only"
+      },
+      {
+        "path": "experiments/20261230_history_completion_v1/src/screen.py",
+        "target": "src/market.py",
+        "sha256": "9aa47f4ad771f810fb3d37d8ba22cdacbabee744e529d94652108d188ab4ac61",
+        "use": "adapted market identity, address grouping, 8 references per independent query"
+      }
+    ]
+  },
+  "stage": 194,
+  "question": "Does repeated within-history geometry survive a new observation and act as a learnable objective alongside price?",
+  "synthetic_neural_test": true
+}
