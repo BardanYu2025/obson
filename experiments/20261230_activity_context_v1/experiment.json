@@ -1,0 +1,81 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_activity_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_audit.py",
+    "algebra": "src/geometry.py"
+  },
+  "source_files": [
+    "src/audit.py",
+    "src/test_audit.py",
+    "src/geometry.py"
+  ],
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/charts.json",
+    "configs/sources.json.gz"
+  ],
+  "predecessor": {
+    "commit": "04dbe2bf6b33833633dd57a6aa32a74f2a2928bf",
+    "copied": [
+      {
+        "path": "experiments/20261229_transfer_tests_v1/requirements.lock",
+        "target": "requirements.lock",
+        "use": "unchanged",
+        "sha256": "e7d50f37cd9577804136217c2b15bbca642a62cd01b61484302e625c3a2b79da"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "use": "unchanged",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/configs/sources.json.gz",
+        "target": "configs/sources.json.gz",
+        "use": "unchanged",
+        "sha256": "bdfaeafdbd276749eb03dff602ea9bc53371bfe684fdaedc02a0d2d656f87568"
+      },
+      {
+        "path": "experiments/20261230_chart_annotation_v1/reports/20261230_pilot/manifest.json",
+        "target": "configs/charts.json",
+        "use": "unchanged",
+        "sha256": "8e31b06f25b600727b40541cd978666367686166aff1c9993810fdff6d4a648e"
+      },
+      {
+        "path": "experiments/20261229_transfer_tests_v1/src/tape.py",
+        "target": "src/audit.py",
+        "use": "copy load and align for immutable monthly quote joins, no old scores",
+        "sha256": "7431f4c4830e2915d0430415445671394ebf58cb8ca99eac6ef9b0fe0ea0d837"
+      }
+    ]
+  },
+  "stage": 199,
+  "question": "Does price history help distinguish observed activity after matching current bar and the activity of both preceding halves?",
+  "synthetic_neural_test": false
+}
