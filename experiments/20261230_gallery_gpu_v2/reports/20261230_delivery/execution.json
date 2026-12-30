@@ -1,0 +1,173 @@
+{
+  "event_id": "20261230_gallery_gpu_v2_delivery",
+  "date": "2026-12-30",
+  "type": "frozen_diagnostic_delivery",
+  "run_id": "20261230_delivery",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/release.json",
+      "bytes": 4390,
+      "sha256": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/experiment.json",
+      "bytes": 12467,
+      "sha256": "144ab2fbde9a3ce0341cc3ec6b21eedb2bf73b32ff589518f26231be3393968e"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/README.md",
+      "bytes": 5708,
+      "sha256": "4fac9311dd76e772fdc0601c7e0d9fbb3cfb1c4d07bb5b19680c9f8edde789b4"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/DECISION.md",
+      "bytes": 11926,
+      "sha256": "6639f9450b9f524df4700af65802f2993d4f2bc7aaa9651eb7e29a1e2e54af4b"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/review.md",
+      "bytes": 4184,
+      "sha256": "c3b0b92477c797b67cac1cd6c75ed943980c7e0b75b50d1a8ade5463cb3aceb2"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/delivery.json",
+      "bytes": 1359,
+      "sha256": "a2dcf44c2bbc4dffda12924bd8eeaf0dce7b8d8acfad1b5a4c8f0887404ddab0"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/arithmetic.json",
+      "bytes": 73777,
+      "sha256": "86049a15b1bcc420cbfb5c58979a089ec7fa5741aeeaafd7cd354f566db723f8"
+    }
+  ],
+  "facts": {
+    "stage": 209,
+    "release": {
+      "path": "experiments/20261230_gallery_gpu_v2/release.json",
+      "bytes": 4390,
+      "sha256": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71"
+    },
+    "release_commit": "8324326added081c77ce77eca3106c9856511c3b",
+    "arithmetic": {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_delivery/arithmetic.json",
+      "bytes": 73777,
+      "sha256": "86049a15b1bcc420cbfb5c58979a089ec7fa5741aeeaafd7cd354f566db723f8"
+    },
+    "models": [
+      "873-A",
+      "874-A"
+    ],
+    "real_weight_updates": 0,
+    "development_price_replayed": true,
+    "new_neural_responses": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false,
+    "offline": {
+      "branch": "codex/babel-next",
+      "commit": "8324326added081c77ce77eca3106c9856511c3b",
+      "release": "582645fce5a50d11d3979dd46dbc096574d87e89cd9c8458e16751acf53f8d71",
+      "folder": "20261230_gallery_gpu_v2",
+      "package": {
+        "name": "babel-gallery-v2.tar.gz",
+        "bytes": 4587357,
+        "sha256": "0cda73d8ab631be71f44753c45c058e4fd3d2a263fc0233a5a11b2631ee11f1f"
+      },
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 50,
+      "tests": 47,
+      "standalone_tests": 47,
+      "guard": 275,
+      "cpu_arithmetic_repeat_sha256": "84fb7ee0934bc49fdbda2b03bc12970ffc123800468062600ae21b7475d2a9b6",
+      "identical_to_previous": [
+        "configs/addresses.json",
+        "configs/binding.json",
+        "configs/exposed.json",
+        "configs/gallery.json",
+        "configs/parents.json",
+        "configs/protocol.json",
+        "configs/reproduction.json",
+        "configs/scope.json",
+        "configs/tape.json",
+        "configs/windows.json",
+        "requirements.lock",
+        "scripts/offline.py",
+        "scripts/reference.py",
+        "src/__init__.py",
+        "src/address.py",
+        "src/blind.py",
+        "src/data.py",
+        "src/delivery.py",
+        "src/frozen.py",
+        "src/grade.py",
+        "src/inference.py",
+        "src/model.py",
+        "src/replay.py",
+        "src/runtime.py",
+        "src/search.py",
+        "src/sheets.html",
+        "src/storage.py",
+        "src/verify.py",
+        "tests/test_rank.py"
+      ]
+    }
+  },
+  "conclusion": "原五组和判据保持。另在同一次冻结验证中比较九种价格算术、段内四项及未见图库与配平库。实机预检和模型结果待用户执行。",
+  "decision_impact": "使用新版离线包，跳过未上机的第 208 步独立运行。只由用户核验、实机预检后启动。先封存盲图回答，再按原主判和补充项分开解释。不训练，不打开留出。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 原问题与三项补充同批验证。",
+      "remaining": "补充不能翻转主判或证明普遍语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 原模型、冻结恢复和 4093 维直接余弦保持。",
+      "remaining": "实机指纹和漂移仍待核验。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "两份 A 与各自初值冻结，零更新。",
+      "remaining": "原始图库都见过。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "全量复核九种价格、四库、同候选重选与中间六根倒序。",
+      "remaining": "换库只有 14 块，逐项区间仅探索。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 对齐 6,061 条后期查询，两份 4,782 条图库逐品种等量。",
+      "remaining": "市场年份和库分布仍有差异。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "275 个目录检查通过。离线包 50 文件，工作树和独立解压各 47 项测试，价格算术复算一致。",
+      "remaining": "没有执行真实权重或实机 CUDA。"
+    }
+  }
+}
