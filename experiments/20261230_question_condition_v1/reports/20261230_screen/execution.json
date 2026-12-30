@@ -1,0 +1,147 @@
+{
+  "event_id": "20261230_question_condition_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_question_condition_v1/release.json",
+      "bytes": 961,
+      "sha256": "f0623574c9507d1c436e3f067c5a00107c050ef171100aefea1020b2b506d98c"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/README.md",
+      "bytes": 6790,
+      "sha256": "a0455793cd461967629ec056ea7a0000d14b06c1f1ae01e7e31b98a15e6eab7e"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/audit.json",
+      "bytes": 22014,
+      "sha256": "a882431772a1c791fe38702ee7595441c204e78339cd93ac74631edc989bdfd0"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/boundary.md",
+      "bytes": 5531,
+      "sha256": "7cb8227fb3da902f8aa9f9b98e2159ad05593bb9535e8012575b4ecb6305bf0b"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/method.md",
+      "bytes": 5526,
+      "sha256": "b1d840894e79536c5cc8e14c47df5b2a4b9e3ea0d0c819f884c5bc8e04ea4a89"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/review.md",
+      "bytes": 7036,
+      "sha256": "c2ffe2985a55328811bc20a8b8c3b8f5ed258166b5168934d981ec3e74271654"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/study.json",
+      "bytes": 49393,
+      "sha256": "90d7408b5787337d369ad2ad6132e6228b296cf37d65db80ec053c465de25090"
+    },
+    {
+      "path": "experiments/20261230_question_condition_v1/reports/20261230_screen/synthetic.json",
+      "bytes": 13356,
+      "sha256": "251e94f03682dbfb98ba3bc5fb001b28be6829a2fccaa34e699cf1780594ebbe"
+    }
+  ],
+  "facts": {
+    "status": "question_condition_closed",
+    "reproduced": true,
+    "retained_price_base": true,
+    "synthetic_only_updates_per_arm": 512,
+    "arithmetic": {
+      "read64": true,
+      "quiet64": false,
+      "read128": true,
+      "quiet128": false,
+      "transfer64": false,
+      "transfer128": false
+    },
+    "read64": {
+      "switch": {
+        "both": 430,
+        "wrong": 150,
+        "one": 1170,
+        "tie": 2
+      },
+      "same": {
+        "both": 1401,
+        "wrong": 323,
+        "one": 522,
+        "tie": 5
+      }
+    },
+    "synthetic_screen": {
+      "20471": {
+        "joint": false,
+        "shared": false
+      },
+      "20472": {
+        "joint": false,
+        "shared": false
+      }
+    },
+    "actual_weights": false,
+    "reader_labels_collected": false,
+    "code_commit": "8dced5de6e497962c2245ce27278e5cdfe0f66a1",
+    "release": "f0623574c9507d1c436e3f067c5a00107c050ef171100aefea1020b2b506d98c",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "stage": 204
+  },
+  "conclusion": "同一批 1,752 道必须换答案的题，例题法换了 580 次，430 次两问都对。另有 2,251 道同答题，两问都答对的题比固定回答少 299 道。这里是训练区价格算术。真实模型与权重未改。",
+  "decision_impact": "普通行情可按问题区分，复杂往返和跨品种相对简法的优势证据不足，人工弱背景未过。保留单份价格记录。人工构造中用点积平方即可利用共同背景，不能仅凭超过直接作差的成绩就判断模型学到了结构。停止这套自动监督，不安排 GPU。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 比较必须换答案和必须同答的四图题。",
+      "remaining": "例题包含监督。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 旧价格模型不动，保留单份记录。",
+      "remaining": "人工构造存在二次比较捷径。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "两种子各四组人工更新各 512 步，复核独立测试样例与错配。",
+      "remaining": "两种训练法均未通过全部压力。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "同一批 1,752 道必须换答案的题，例题法换了 580 次，430 次两问都对。另有 2,251 道同答题，两问都答对的题比固定回答少 299 道。这里是训练区价格算术。真实模型与权重未改。",
+      "remaining": "相对最强简法的区块下界只在普通换边题上通过。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "复核 28,212 个旧训练区一分钟窗口和四份题目。",
+      "remaining": "同源自动题，旧模型可能见过另列品种。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "九项测试通过，独立导出提交重建六个文件，逐字节一致。",
+      "remaining": "没有实际网络执行和真实价格回放。"
+    }
+  }
+}
