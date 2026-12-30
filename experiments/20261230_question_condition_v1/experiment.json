@@ -1,0 +1,87 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_question_condition_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": true,
+  "operator": "Local price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/condition.py",
+    "synthetic": "src/synthetic.py",
+    "test": "src/test_question.py"
+  },
+  "source_files": [
+    "src/condition.py",
+    "src/synthetic.py",
+    "src/numerics.py",
+    "src/test_question.py"
+  ],
+  "data_manifests": [
+    "configs/groups.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "bb4afa6e10ccf8e9d37f4fcbed929aed5efb1ed9",
+    "copied": [
+      {
+        "path": "experiments/20261230_visit_order_v1/src/numerics.py",
+        "target": "src/numerics.py",
+        "sha256": "0f831c50ef0c5762b475f05b8eb09a1cc0ff484cf7637127a05cbd7bc1a43f0e",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_visit_order_v1/configs/groups.json",
+        "target": "configs/groups.json",
+        "sha256": "a89a026ab63ec804843740c4c63086f9d85c8d599887ed6665d22f5fa8abf350",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_visit_order_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_visit_order_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "7fb021798fc028f754cea31c18b6252367eb5086b675f7d36bdcd6b96efed8ea",
+        "use": "drop unused pyarrow"
+      },
+      {
+        "path": "experiments/20261230_visit_order_v1/src/order.py",
+        "target": "src/condition.py",
+        "sha256": "8556f639235043edb0e937b7790f3eef2ed4b8f741aff14c621742729a338dbc",
+        "use": "contacts, agreement, pick, covariance, market addressing, time block and quiet mask. New arithmetic and decision."
+      },
+      {
+        "path": "experiments/20261230_visit_order_v1/src/synthetic.py",
+        "target": "src/synthetic.py",
+        "sha256": "032fd044b93ec11f2d789ed59125ffce7ece649293b6074229ba78652d88a69c",
+        "use": "QR, single invertible rotation and core optimizer settings. New episode, reference bank and tests."
+      }
+    ]
+  },
+  "stage": 204,
+  "question": "Can fixed example arithmetic separate opposing questions and preserve agreement on a single record?",
+  "synthetic_neural_test": true
+}
