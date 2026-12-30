@@ -1,0 +1,100 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_pair_transfer_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "CPU market arithmetic only, no weight access or fresh model scores",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/check.py",
+    "test": "src/test_check.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/check.py",
+    "src/panel.py",
+    "src/test_check.py"
+  ],
+  "data_manifests": [
+    "configs/tape.json",
+    "configs/rows.json"
+  ],
+  "predecessor": {
+    "commit": "238b4d51f10118a30b5bbe9baa861f281876c6df",
+    "copied": [
+      {
+        "path": "experiments/20261230_interval_votes_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_interval_votes_v1/src/audit.py",
+        "target": "src/panel.py",
+        "sha256": "39b8cb6baa16240b1245422776f13fe00150d59a842da332ce30cea79ad9a58d",
+        "use": "only raw_edges, additive_factor, projection. Lags limited to 128 per side"
+      },
+      {
+        "path": "experiments/20261230_interval_votes_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "unchanged"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/configs/windows.json",
+        "target": "configs/rows.json",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483",
+        "use": "train read and transfer identities only"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/configs/protocol.json",
+        "target": "configs/rows.json",
+        "sha256": "94bd4517c77ef1d67c408c6c4524bb4be519de7d6cb4d998756c5f411b0ec7df",
+        "use": "reserved list only"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/src/data.py",
+        "target": "src/panel.py",
+        "sha256": "96ca1d4274c6dcffaa5569ca6428cd5cc92eaf62bc977a4530610c788ef33ebd",
+        "use": "adapted train window eligibility, no ticks or dev windows"
+      },
+      {
+        "path": "experiments/20261230_gallery_gpu_v2/src/interior.py",
+        "target": "src/panel.py",
+        "sha256": "1b106ed7a2dd2b24a6634fcb865d290eec72029001903b8b3222d2a3fcf2c701",
+        "use": "adapted ordering and interior turn statistic to disjoint 128 items"
+      },
+      {
+        "path": "experiments/20261225_write_start_gpu_v2/src/model.py",
+        "target": "src/panel.py",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3",
+        "use": "price units adapted from relative, independently per side"
+      }
+    ]
+  }
+}
