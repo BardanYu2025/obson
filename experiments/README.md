@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 202 步，跨阶段价位与顺序分开检验](../experiments/20261230_level_crossing_v1/reports/20261230_screen/review.md) · [第 201 步，四图标注和独立人审工具](../experiments/20261230_revisit_transfer_v1/reports/20261230_screen/review.md) · [结构与训练推导](../experiments/20261230_level_crossing_v1/reports/20261230_screen/method.md)。保留价格主模型。阶段关系通过算术检查，段内顺序与低维容量依据不足，暂不上机。
+
 2026-12-30　[第 200 步，保留内容的背景旋转和配对验证](../experiments/20261230_context_rotation_v1/reports/20261230_screen/review.md) · [第 199 步，历史位置与实际成交](../experiments/20261230_activity_context_v1/reports/20261230_screen/review.md) · [训练与架构设计](../experiments/20261230_activity_context_v1/reports/20261230_screen/design.md)。前者通过人工检查，后者未通过跨尺度筛查。真实价格模型保持不动。
 
 2026-12-30　[第 198 步，自动标注的边界与跨段组合](../experiments/20261230_unseen_binding_v1/reports/20261230_screen/review.md)。检验五行事实漏掉了什么、均价能替代多少判断。保留顺序反例，触边样本不足。未训练。

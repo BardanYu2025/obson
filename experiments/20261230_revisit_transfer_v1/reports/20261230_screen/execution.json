@@ -1,0 +1,136 @@
+{
+  "event_id": "20261230_revisit_transfer_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/release.json",
+      "bytes": 1047,
+      "sha256": "df209fa87b86a713d6a654558a970614af029daf6f2b675dce92199dc3df2242"
+    },
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/README.md",
+      "bytes": 8988,
+      "sha256": "b242a82dbc95ca60dc085c8c13699881b1f80cc2e322a278f30b33935a7a1e83"
+    },
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/reports/20261230_screen/local.json",
+      "bytes": 757,
+      "sha256": "30d927657f0e4d06b147ed2d08096a75b21689cd7b038baa857f7ad91115e429"
+    },
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/reports/20261230_screen/method.md",
+      "bytes": 5365,
+      "sha256": "168a5143ca9b67a6bb5563ef93a853ae53a8d7b997bffb68bd7b47378e5c6bc1"
+    },
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/reports/20261230_screen/review.md",
+      "bytes": 2953,
+      "sha256": "8e32b952468a1f61f2c6b8b86bf48d0bf4c584b015a3d6264e6d9409dfa4d14a"
+    },
+    {
+      "path": "experiments/20261230_revisit_transfer_v1/reports/20261230_screen/screen.json",
+      "bytes": 20490,
+      "sha256": "577eaa2f4f7852e0062298b5de88da9254a0593f7462c1b2d5bc9927a333db8e"
+    }
+  ],
+  "facts": {
+    "status": "automatic_distance_transfer_closed",
+    "signal": false,
+    "capacity": false,
+    "blind_groups": 60,
+    "blind_status": "unrated",
+    "local_only": true,
+    "panels": {
+      "write": {
+        "groups": 3047,
+        "signal": false,
+        "eligible": true,
+        "capacity": false,
+        "negative": 1100
+      },
+      "read": {
+        "groups": 1371,
+        "signal": false,
+        "eligible": true,
+        "capacity": false,
+        "negative": 487
+      },
+      "quiet": {
+        "groups": 205,
+        "signal": false,
+        "eligible": true,
+        "capacity": false,
+        "negative": 75
+      },
+      "transfer": {
+        "groups": 284,
+        "signal": false,
+        "eligible": true,
+        "capacity": true,
+        "negative": 102
+      }
+    },
+    "reproduced": true,
+    "code_commit": "a2f55c878c6eb508bdfbefc9e03d6d09be697124",
+    "release": "df209fa87b86a713d6a654558a970614af029daf6f2b675dce92199dc3df2242",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "stage": 201
+  },
+  "conclusion": "普通后期同一道题换观察得 95.60%，换成在旧价区停留和重新进入分别只有 51.11%、50.68%。原标签对最细段内换序无反应。",
+  "decision_impact": "关闭价差接近程度的监督候选。保留自然四图配对、负三角核查与独立盲审材料。没有人审或新模型成绩。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "自动价格配对能否迁移至停留和再进入。",
+      "remaining": "同源观察不能证明独立语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "四图差内积，原模型不动。",
+      "remaining": "未执行真实模型。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "监督取奇数根高低中点，另留 60 组。",
+      "remaining": "不可把自动标注当作独立人审结果。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "普通后期同题换观察 95.60%，停留 51.11%，再进入 50.68%。",
+      "remaining": "题型迁移不合格，分块下界跨零。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "原训练区真实单周期，旧图池独立排除，另列八品种。",
+      "remaining": "市场数据与历史设计有重复。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "7 项测试，独立源码复算全部相同，三套页面在隔离副本中通过离线浏览器记录检查。",
+      "remaining": "尚无人审，程序不能确保三个人独立。"
+    }
+  }
+}
