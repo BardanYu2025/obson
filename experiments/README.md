@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 213 步，复述变化与单条历史](./20261230_collective_recall_v1/README.md) · [结果](./20261230_collective_recall_v1/reports/20261230_screen/review.md) · [推导](./20261230_collective_recall_v1/reports/20261230_screen/method.md)。关闭这一项损失，保留双查询材料，无真实训练。
+
 2026-12-30　[第 212 步，固定引用频率核对历史配对](./20261230_query_exchange_v1/README.md) · [复核](./20261230_query_exchange_v1/reports/20261230_screen/review.md) · [后续设计](./20261230_query_exchange_v1/reports/20261230_screen/design.md)。[关系证据要求](../docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#relation-evidence)已纳入决策卡。未运行网络。
 
 2026-12-30　[第 211 步，两端的偏好能否解释中段](./20261230_pair_transfer_v1/README.md) · [时间单位勘误与推导](./20261230_pair_transfer_v1/reports/20261230_screen/reading.md) · [复核](./20261230_pair_transfer_v1/reports/20261230_screen/review.md)。原模型保留，结束该自动标签方案，无真实训练。

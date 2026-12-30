@@ -1,0 +1,152 @@
+{
+  "event_id": "20261230_collective_recall_v1_screen",
+  "date": "2026-12-30",
+  "type": "market_arithmetic",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_collective_recall_v1/release.json",
+      "bytes": 1219,
+      "sha256": "509a0dc844b24413950e55af144c0b2299cd73eeb9b3343b3009bf994bf86efa"
+    },
+    {
+      "path": "experiments/20261230_collective_recall_v1/README.md",
+      "bytes": 7999,
+      "sha256": "1d3b4fcebb2b49d8e684cc7d59441c5e656443cbd4dd4790b5e1d6e5c683476e"
+    },
+    {
+      "path": "experiments/20261230_collective_recall_v1/configs/archive.json",
+      "bytes": 1271,
+      "sha256": "6e59767422600cf2cf83938a76922c9a1b519b56f0e16605e262d07957f5725c"
+    },
+    {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    {
+      "path": "experiments/20261230_query_exchange_v1/reports/20261230_screen/review.md",
+      "bytes": 7872,
+      "sha256": "2c4f9297d38caa48d52a6b269315dd11187ff2992d0343d0e803a911b3fd9664"
+    },
+    {
+      "path": "experiments/20261230_collective_recall_v1/reports/20261230_screen/review.md",
+      "bytes": 4406,
+      "sha256": "4300d6e12822f9557434c7b79f761e3357959f3d2ee36a67b1d496cded2f7793"
+    },
+    {
+      "path": "experiments/20261230_collective_recall_v1/reports/20261230_screen/method.md",
+      "bytes": 4515,
+      "sha256": "c42bdb524a06e1819da66cf8383fd6e6178ce224ee4d5794a1990e69bc338001"
+    },
+    {
+      "path": "experiments/20261230_collective_recall_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 21063,
+      "sha256": "6af10ed118b6e8bb549d47f14167a2feda39cbb9c3441c754148ef1a579a56ef"
+    }
+  ],
+  "facts": {
+    "stage": 213,
+    "release": {
+      "path": "experiments/20261230_collective_recall_v1/release.json",
+      "bytes": 1219,
+      "sha256": "509a0dc844b24413950e55af144c0b2299cd73eeb9b3343b3009bf994bf86efa"
+    },
+    "release_commit": "dc0f02767fee64ba122f16928fcec7e672670d79",
+    "prior": {
+      "path": "experiments/20261230_query_exchange_v1/reports/20261230_screen/review.md",
+      "bytes": 7872,
+      "sha256": "2c4f9297d38caa48d52a6b269315dd11187ff2992d0343d0e803a911b3fd9664"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "archived_logits_market_arithmetic",
+    "arithmetic": {
+      "path": "experiments/20261230_collective_recall_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 21063,
+      "sha256": "6af10ed118b6e8bb549d47f14167a2feda39cbb9c3441c754148ef1a579a56ef"
+    },
+    "mechanism": {
+      "path": "experiments/20261230_collective_recall_v1/reports/20261230_screen/method.md",
+      "bytes": 4515,
+      "sha256": "c42bdb524a06e1819da66cf8383fd6e6178ce224ee4d5794a1990e69bc338001"
+    },
+    "policy": {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    "prior_archive": {
+      "bytes": 54369922,
+      "members": 29,
+      "name": "gallery-v2-review.tar.gz",
+      "sha256": "635ed13b7c21bf2280007569df8c67c1b3cbe784afd8fd853106a6642b3df284"
+    },
+    "comparison_family": 28,
+    "checks": {
+      "order": false,
+      "background": false,
+      "switch_keep": true
+    },
+    "verified_panels": {
+      "same_group": 8585,
+      "reserved": 1864,
+      "library": 1279,
+      "identity": "f61c33aa9c62546d372d66f4e209f4622738283e1f9dddab30bcae0dc77ac177"
+    }
+  },
+  "conclusion": "随机两条同权时，多尺度变化比单条价位曲线更常同时答对该改选与该保持的两问。原模型前五中，复述负梯度最大者的前一区间外净停留分与局部峰谷分都低于原首名。",
+  "decision_impact": "关闭组合复述单项损失，保留原逐价模型和双查询检查。限定查一次现有候选中的共同改善空间，不调温度或追加候选。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "F03、F11 共同复述与单条历史匹配分别查。",
+      "remaining": "对照不支持把共同复述用于单条检索。"
+    },
+    "architecture": {
+      "status": "preserved",
+      "evidence": "F02 单份记录、时价二维旋转、路径注意力和逐价解码保持。",
+      "remaining": "不涉及实际参数变化。"
+    },
+    "training": {
+      "status": "analytic_only",
+      "evidence": "F05 分数梯度与单条增权分别算。",
+      "remaining": "共享权重上的梯度和 AdamW 未知。"
+    },
+    "validation": {
+      "status": "recomputed",
+      "evidence": "28 项校正，4 项两问通过，顺序15/20、背景0/4。",
+      "remaining": "旧分数见过全图，奇偶同窗相关。"
+    },
+    "data": {
+      "status": "identified",
+      "evidence": "F01 原训练区及旧开发面板，原候选库固定。",
+      "remaining": "先导盲审仅助手初读。"
+    },
+    "engineering": {
+      "status": "replayed",
+      "evidence": "六项合成测试、输入哈希、干净导出后复算完全一致。",
+      "remaining": "未恢复和运行真实网络。"
+    }
+  }
+}
