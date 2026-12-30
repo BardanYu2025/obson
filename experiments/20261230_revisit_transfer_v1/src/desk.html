@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>行情观察 · 跨段关系</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1750px;padding:18px 3vw;color:#183140;background:#f4f5f2;font:15px/1.55 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:clamp(18px,2vw,27px);letter-spacing:.02em;margin:6px 0}small,summary{color:#476275}
+button,.file{font:inherit;font-size:14px;border:1px solid #b9c8cd;color:inherit;background:white;padding:7px 13px;cursor:pointer;border-radius:7px}
+button:hover,.file:hover{border-color:#0e7167;background:#f1fffb}button.active,.next{background:#126459;color:white}.next:hover{background:#184d48}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+article{min-width:0;background:white;border:1px solid #d4dddc;border-radius:10px;padding:6px 10px 10px}article .row{justify-content:space-between;color:#526575}
+strong{font-size:17px;color:#143744}canvas{display:block;cursor:crosshair;width:100%;height:clamp(165px,26vh,390px)}
+#notice{color:#904a19;min-height:24px}footer{justify-content:space-between}
+progress{height:5px;width:110px;accent-color:#126459}details{max-width:960px}summary{cursor:pointer}
+@media(max-width:800px){#charts{grid-template-columns:1fr}canvas{height:220px}}input{display:none}
+</style>
+<body>
+<header><div class="row"><strong>行情观察</strong><span id="count"></span><progress id="bar" value="0" max="198"></progress></div>
+<div class="row"><label class="file">恢复答卷<input type=file accept=".json"></label><button id="save">导出进度</button></div></header>
+<h1>看后半段怎样回到或离开前半段走过的价格区域。哪种配对更相似？</h1>
+<div>每图 512 根同周期 K 线，独立缩放。竖虚线分开前后两半。每幅图各点一处早期和一处后期依据，可再次点击调整。</div>
+<details><summary>如何观察与保存</summary>
+独立判断，不必命名形态。先看 A 和 B 在早晚两段的关系上有什么不同，再看 C 和 D 哪一幅更像 A，另一幅是否也更像 B。两种配法都合理可以选难分。没有足够依据时选信息不足。两项都无需标点。橙红收涨，青绿收跌，灰色平。可放大浏览器查看。每次休息请导出进度，回来后打开同一张表并恢复答卷。页面不联网，请勿互看或讨论。</details>
+<section id="charts"></section>
+<footer><div class="row"><button id="prev">上一题</button><button id="next">下一题</button></div>
+<div class="row" id="choices"><button data-v="direct">A 配 C，B 配 D</button><button data-v="cross">A 配 D，B 配 C</button><button data-v="tie">难分</button><button data-v="skip">信息不足</button></div>
+<button class="next" id="advance">记录并继续 →</button></footer>
+<div role="status" id="notice"></div>
+<script>
+const deck=@@DATA@@;
+const $=id=>document.getElementById(id), note=t=>$('notice').textContent=t;
+const key='observation-'+deck.id, total=deck.rows.length;
+let i=0, data={id:deck.id,role:deck.role,answers:Array(total).fill(null)};
+const fresh=()=>({marks:Array.from({length:4},()=>[null,null]),pick:''});
+const check=o=>{if(o?.id!==deck.id||o.role!==deck.role||o.answers?.length!==total||!o.answers.every(a=>a===null||(['direct','cross','tie','skip'].includes(a.pick)&&a.marks?.length===4&&a.marks.every(m=>m?.length===2&&m.every((x,k)=>((x===null&&['tie','skip'].includes(a.pick))||(Number.isInteger(x)&&x>=k*256&&x<(k+1)*256)))))))throw Error('答卷格式或版本不匹配');return o};
+const find=()=>data.answers.indexOf(null);
+try{const t=localStorage.getItem(key);if(t){data=check(JSON.parse(t));i=Math.max(0,find())}}catch{}
+let current;
+const charts=[...'ABCD'].map((name,n)=>{
+ const container=document.createElement('article');container.innerHTML='<div class="row"><strong>'+name+'</strong><small></small></div><canvas width="1536" height="520"></canvas>';
+ $('charts').appendChild(container);const el=container.querySelector('canvas');
+ el.onclick=e=>{const r=el.getBoundingClientRect();const x=Math.min(511,Math.max(0,Math.floor(512*(e.clientX-r.left)/r.width)));current.marks[n][x<256?0:1]=x;paint(n);note('调整后请点「记录并继续」')};return el;
+});
+function paint(n){
+ const el=charts[n],c=el.getContext('2d'),y=v=>500-v*.048;
+ c.fillStyle='#fcfdfc';c.fillRect(0,0,1536,520);c.fillStyle='#f2f6f7';c.fillRect(768,0,768,520);
+ c.fillStyle='#e0e8e9';for(let y=80;y<520;y+=90)c.fillRect(0,y,1536,1);
+ c.fillStyle='#8aa4ad';for(let y=0;y<520;y+=20)c.fillRect(767,y,2,10);
+ deck.rows[i][n].forEach(([o,h,l,b],t)=>{c.fillStyle=o===b?'#536275':o<b?'#c3532f':'#087361';c.fillRect(3*t+1,y(h),1.4,Math.max(1,y(l)-y(h)));c.fillRect(3*t,y(Math.max(b,o)),2.6,Math.max(2,Math.abs(y(b)-y(o))))});
+ current.marks[n].forEach(t=>{if(t===null)return;c.fillStyle='#3e54cb25';c.fillRect(t*3-17,0,36,520);c.fillStyle='#3e54cb';c.fillRect(3*t,0,3,520)});
+ el.parentNode.querySelector('small').textContent=current.marks[n].map((t,j)=>(j?'后段 ':'前段 ')+(t===null?'待点':(t+1)+' / 512')).join('    ·    ');
+}
+const choices=[...document.querySelectorAll('[data-v]')];
+function select(v){current.pick=v;choices.forEach(b=>b.classList.toggle('active',b.dataset.v===v))}
+choices.forEach(b=>b.onclick=()=>select(b.dataset.v));
+function display(){
+ const count=data.answers.filter(Boolean).length;$('count').textContent=deck.role+'  ·  第 '+(i+1)+' / '+total+' 题　已记录 '+count;$('bar').value=count;
+ current=structuredClone(data.answers[i]||fresh());select(current.pick);charts.forEach((_,n)=>paint(n));note(count===total?'已完成，请导出答卷。':'');
+ $('save').textContent=count===total?'导出答卷':'导出进度'
+}
+$('prev').onclick=()=>{i=Math.max(0,i-1);display()};$('next').onclick=()=>{i=Math.min(total-1,i+1);display()};
+$('advance').onclick=()=>{
+ const v=current.pick;if(!v)return note('请选择一项。');
+ if(['direct','cross'].includes(v)&&current.marks.flat().includes(null))return note('请给每幅图的前后两半各标记一根 K 线。');
+ data.answers[i]=structuredClone(current);let ok=true;try{localStorage.setItem(key,JSON.stringify(data))}catch{ok=false}
+ if(find()>=0){const next=data.answers.indexOf(null,i+1);i=next<0?find():next}
+ display();if(!ok)note('浏览器未保存，请及时导出。')
+};
+$('save').onclick=()=>{const el=document.createElement('a');el.download='reader-'+deck.role+'.json';el.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1500)};
+document.querySelector('input').onchange=async e=>{try{const o=check(JSON.parse(await e.target.files[0].text()));if(data.answers.some(Boolean)&&!confirm('用导入的答卷替换当前页面进度？'))return;data=o;i=Math.max(0,find());display();try{localStorage.setItem(key,JSON.stringify(data))}catch{}}catch{note('请选择与当前表格匹配的答卷。')}};
+display();
+</script></body></html>
