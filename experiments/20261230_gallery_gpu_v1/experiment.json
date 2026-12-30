@@ -1,0 +1,304 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_gallery_gpu_v1",
+  "stage": 208,
+  "question": "Is the top history on the same large cross-product gallery more useful after price reconstruction training?",
+  "kind": "neural",
+  "status": "released",
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "ready_for_execution": true,
+  "real_network_execution": true,
+  "operator": "user on AutoDL CUDA only",
+  "weight_updates": 0,
+  "fit_probes": false,
+  "holdout": false,
+  "training": false,
+  "entrypoints": {
+    "train": "src/cli.py",
+    "evaluate": "src/cli.py",
+    "export": "src/delivery.py",
+    "verify": "src/verify.py",
+    "preflight": "src/cli.py",
+    "session": "scripts/session.sh",
+    "offline": "scripts/offline.py",
+    "replay": "src/frozen.py",
+    "data": "src/data.py",
+    "blind": "src/blind.py",
+    "reference": "scripts/reference.py"
+  },
+  "train_entry": "schema only, no train command",
+  "source_files": [
+    "scripts/autodl.sh",
+    "scripts/offline.py",
+    "scripts/reference.py",
+    "scripts/session.sh",
+    "src/__init__.py",
+    "src/address.py",
+    "src/blind.py",
+    "src/cli.py",
+    "src/data.py",
+    "src/delivery.py",
+    "src/frozen.py",
+    "src/grade.py",
+    "src/identity.py",
+    "src/inference.py",
+    "src/model.py",
+    "src/replay.py",
+    "src/runtime.py",
+    "src/search.py",
+    "src/sheets.html",
+    "src/storage.py",
+    "src/verify.py",
+    "tests/test_delivery.py",
+    "tests/test_rank.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/binding.json",
+    "configs/exposed.json",
+    "configs/gallery.json",
+    "configs/parents.json",
+    "configs/protocol.json",
+    "configs/reproduction.json",
+    "configs/scope.json",
+    "configs/tape.json",
+    "configs/windows.json"
+  ],
+  "predecessor": {
+    "commit": "f221ba3c596c3d41479d357711e5492ae331753d",
+    "copied": [
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/scripts/autodl.sh",
+        "target": "scripts/autodl.sh",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "999a9cd0795adafeb095ec5505cff4a149baf1d83987e38969d6103ea9f6dd85"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/scripts/offline.py",
+        "target": "scripts/offline.py",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "6e475a3850a50ca2b19fc1c054cd3c362d67829e4e41429e7ad0ac2ad02a4887"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/scripts/session.sh",
+        "target": "scripts/session.sh",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "26b6f2adb254a39da9d21e4851e72eb13c9bcfb1b94723a7376527b0a3828886"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/__init__.py",
+        "target": "src/__init__.py",
+        "use": "unchanged",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/data.py",
+        "target": "src/data.py",
+        "use": "unchanged",
+        "sha256": "96ca1d4274c6dcffaa5569ca6428cd5cc92eaf62bc977a4530610c788ef33ebd"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/delivery.py",
+        "target": "src/delivery.py",
+        "use": "unchanged",
+        "sha256": "b066e376810bc09f0ff4af3242665d0cfb4c75bc0b713ce1ba609da25f97f08a"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/frozen.py",
+        "target": "src/frozen.py",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "1ffca8711d29ae927e2a89a200c8c58e1a7cfe92d3659564d89b6e5b1698b3d2"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/identity.py",
+        "target": "src/identity.py",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "a5416f67f88bc38bbe84b562c7dcffb6e83c872557e23c72bc5f74313551055d"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/inference.py",
+        "target": "src/inference.py",
+        "use": "unchanged",
+        "sha256": "0e5bad526bf872444a405f410b707e3f467548dcd51b09d2089dbc3c03a4f1f3"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/model.py",
+        "target": "src/model.py",
+        "use": "unchanged",
+        "sha256": "4755db704385fa07b6294e80100d499a565e7f6bd1cf0b8db67a89e8ce5f64c3"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/runtime.py",
+        "target": "src/runtime.py",
+        "use": "unchanged",
+        "sha256": "0e9937760a4a8a05c145f5a23d4035035085457e852be3c24528a0237d7f4fe2"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/sheets.html",
+        "target": "src/sheets.html",
+        "use": "unchanged",
+        "sha256": "7cd56842f169d27f5898a69e636d6fd6033ca358534838c10f889abe3aec04e3"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/storage.py",
+        "target": "src/storage.py",
+        "use": "unchanged",
+        "sha256": "30146c2ca08f26e48c520b997df9eb97ecb64674375f459d9aca2e6147d72f95"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/verify.py",
+        "target": "src/verify.py",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "bdf25a8a379cc027f368dc53c63f25dfe8829806570a7ba7d70070d039d9453d"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/binding.json",
+        "target": "configs/binding.json",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "e987a23ba304b3b258ab2fe23876f4cb0d1416c906082c3bbd951312caa3360b"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/configs/exposed.json",
+        "target": "configs/exposed.json",
+        "use": "unchanged",
+        "sha256": "c0f12e8daf1cf5cb24bc1e19553e57b0bcb190264882b51554e2beedcc656e87"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/gallery.json",
+        "target": "configs/gallery.json",
+        "use": "unchanged",
+        "sha256": "382b2a7c352362a8ac8b424dfad2a937ddc5002d6ea5bcb2ffd75bdf2363644a"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/parents.json",
+        "target": "configs/parents.json",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/protocol.json",
+        "target": "configs/protocol.json",
+        "use": "adapted to two A parents, scope, offline replay and output isolation",
+        "sha256": "56a63eb737d336c0acea0fe20687bf9968077a0e168065e0395025c59a8b93a7"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "use": "unchanged",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/configs/windows.json",
+        "target": "configs/windows.json",
+        "use": "unchanged",
+        "sha256": "0f1c33647d635c30993a579dd12574876f4d6c062ee67dff6d79b52e605cd483"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/requirements.lock",
+        "target": "requirements.lock",
+        "use": "unchanged",
+        "sha256": "fc96c9cb782663c7ef0524a0e5c8e433ad28175475821f4314c34ad9615a7268"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/geometry.py",
+        "target": "src/address.py",
+        "use": "original eight-candidate addresses",
+        "sha256": "832185f3e39796b5a20f54d7ade1f8cca504078b5866efe5e834987818e5fc2e"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/cli.py",
+        "target": "src/cli.py",
+        "use": "approval, completion and lock pattern, frozen restore and timing",
+        "sha256": "082e6ae00036ea0a4c64b013bd71654f928cf1d6760c10d05212970b34125c3d"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/stream.py",
+        "target": "src/replay.py",
+        "use": "price-archive veto, subset on locked queries",
+        "sha256": "dea0e2b8c08e5c6258ac1df3487051737d7b76e4037eb6ff4a3fb5b0c7bb6723"
+      },
+      {
+        "path": "experiments/20261229_geometry_transfer_gpu_v1/src/engine.py",
+        "target": "src/search.py",
+        "use": "native error statistics without new labels",
+        "sha256": "7601b6545b7974300080c63dfd1938897cb443578a31a50d2119095a3df6d240"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/search.py",
+        "target": "src/address.py",
+        "use": "prior exclusions, mapped subset",
+        "sha256": "2892242b7b34418fc2231de634b053449b20370212630997f8e490d056d9db2a"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/search.py",
+        "target": "src/search.py",
+        "use": "same price baseline",
+        "sha256": "2892242b7b34418fc2231de634b053449b20370212630997f8e490d056d9db2a"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/base.py",
+        "target": "src/grade.py",
+        "use": "complex return eligibility",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/search.py",
+        "target": "src/grade.py",
+        "use": "direction scores and paired confidence rules",
+        "sha256": "2892242b7b34418fc2231de634b053449b20370212630997f8e490d056d9db2a"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/src/search.py",
+        "target": "src/blind.py",
+        "use": "render, seal and masked answers",
+        "sha256": "2892242b7b34418fc2231de634b053449b20370212630997f8e490d056d9db2a"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/configs/scores.json",
+        "target": "configs/binding.json",
+        "use": "sealed archive file signatures",
+        "sha256": "e4d3a14f4359533c7e69f807816e52688dfba66a4ceffe15901339a3a94d2282"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/reports/20261230_screen/price.json",
+        "target": "configs/reproduction.json",
+        "use": "price means only, opened after ranking",
+        "sha256": "d3834f350550cdf684e53a1798a4a0ac2c717a6ca5013e3a7c88e1d40e06ced1"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/reports/20261230_screen/price.json",
+        "target": "configs/scope.json",
+        "use": "query selection and counts",
+        "sha256": "d3834f350550cdf684e53a1798a4a0ac2c717a6ca5013e3a7c88e1d40e06ced1"
+      },
+      {
+        "path": "experiments/20261230_history_search_v1/reports/20261230_screen/seal.json",
+        "target": "configs/scope.json",
+        "use": "previous deck identity for blind exclusion",
+        "sha256": "fd464134d68bf9ba04a97f21681370a0fc73c7c37ca2ac55f409d3fed7974b4a"
+      }
+    ]
+  },
+  "offline_assets": {
+    "price_ticks": "configs/binding.json table_sha",
+    "archived_scores": "configs/binding.json source_8 and old8",
+    "prices": "configs/tape.json",
+    "models": "configs/parents.json"
+  }
+}
