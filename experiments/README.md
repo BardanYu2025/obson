@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 196 步，切断前后联系的对照](../experiments/20261230_context_binding_v1/reports/20261230_screen/review.md)。保留价格成果。两项时间监督均未达标，撤回第 195 步的上机建议。
+
 2026-12-30　[第 195 步，同一时间跨品种关系](../experiments/20261230_shared_clock_v2/reports/20261230_screen/review.md) · [首版配对中止](../experiments/20261230_shared_clock_v1/reports/20261230_screen/review.md) · [第 194 步，复杂震荡的关系图](../experiments/20261230_recurrence_v1/reports/20261230_screen/review.md)。仅做训练区算术和人工小网络，未运行实盘权重。
 
 2026-12-30　[第 193 步，训练区跨行情补段筛查](./20261230_history_completion_v1/reports/20261230_screen/review.md) · [原架构与联合关系假设](./20261230_history_completion_v1/reports/20261230_screen/theory.md)。固定背景观察未超过等权参照。关闭本配方，不排 GPU。
