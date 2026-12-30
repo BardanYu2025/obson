@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 214 步，前五有无更好选择](./20261230_single_witness_v1/README.md) · [结果](./20261230_single_witness_v1/reports/20261230_screen/review.md) · [推导](./20261230_single_witness_v1/reports/20261230_screen/method.md)。共同改善和方向验证均未通过。停止自动排序提案，原价格模型未动。
+
 2026-12-30　[第 213 步，复述变化与单条历史](./20261230_collective_recall_v1/README.md) · [结果](./20261230_collective_recall_v1/reports/20261230_screen/review.md) · [推导](./20261230_collective_recall_v1/reports/20261230_screen/method.md)。关闭这一项损失，保留双查询材料，无真实训练。
 
 2026-12-30　[第 212 步，固定引用频率核对历史配对](./20261230_query_exchange_v1/README.md) · [复核](./20261230_query_exchange_v1/reports/20261230_screen/review.md) · [后续设计](./20261230_query_exchange_v1/reports/20261230_screen/design.md)。[关系证据要求](../docs/babel/BABEL_EXPERIMENT_WORKFLOW.md#relation-evidence)已纳入决策卡。未运行网络。
