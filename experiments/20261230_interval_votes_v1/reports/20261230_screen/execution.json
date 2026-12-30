@@ -1,0 +1,162 @@
+{
+  "event_id": "20261230_interval_votes_v1_screen",
+  "date": "2026-12-30",
+  "type": "market_arithmetic_review",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_interval_votes_v1/release.json",
+      "bytes": 942,
+      "sha256": "e0eeffa65b914001d8dd053b889f5830b415ee8ff2cae8e1988304d60d6197e4"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/README.md",
+      "bytes": 4952,
+      "sha256": "049d1adfe6cf40c035c2e52a5ad70489d095b40b96551e0d12662d2ad1139d8f"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/configs/inputs.json",
+      "bytes": 1843,
+      "sha256": "a8a096b84da37dac1f4cfea5890c011c158a9c802c884d3c502cd6c53a3cbb27"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
+      "bytes": 8477,
+      "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/review.md",
+      "bytes": 7001,
+      "sha256": "8241b7fb92b0dfac5273850936e1b76becfff32adfaaa40233aa30ee709b51bc"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/mechanism.md",
+      "bytes": 12720,
+      "sha256": "55e0ea088f454a6acd2a1a22ea3f3d221326e40f8e0c439716290198a8deb057"
+    },
+    {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 30437,
+      "sha256": "90430a0a025daf94776e616b4a302ef65292fed6c1082d6e3eb0bae96344e426"
+    }
+  ],
+  "facts": {
+    "stage": 210,
+    "release": {
+      "path": "experiments/20261230_interval_votes_v1/release.json",
+      "bytes": 942,
+      "sha256": "e0eeffa65b914001d8dd053b889f5830b415ee8ff2cae8e1988304d60d6197e4"
+    },
+    "release_commit": "3c0b3481637a5be7a0dab41e9a428d563613e6d2",
+    "parent_review": {
+      "path": "experiments/20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md",
+      "bytes": 8477,
+      "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "local_arithmetic_reproduced",
+    "arithmetic": {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/arithmetic.json",
+      "bytes": 30437,
+      "sha256": "90430a0a025daf94776e616b4a302ef65292fed6c1082d6e3eb0bae96344e426"
+    },
+    "mechanism": {
+      "path": "experiments/20261230_interval_votes_v1/reports/20261230_screen/mechanism.md",
+      "bytes": 12720,
+      "sha256": "55e0ea088f454a6acd2a1a22ea3f3d221326e40f8e0c439716290198a8deb057"
+    },
+    "prior_archive": {
+      "bytes": 54369922,
+      "members": 29,
+      "name": "gallery-v2-review.tar.gz",
+      "sha256": "635ed13b7c21bf2280007569df8c67c1b3cbe784afd8fd853106a6642b3df284"
+    },
+    "main": {
+      "history": 23004,
+      "positive_lower_bounds": 7,
+      "total_intervals": 12,
+      "pass_screen": false,
+      "panels": {
+        "all": {
+          "n": 12093,
+          "effective": 26.05795356523217,
+          "differences": {
+            "price": 1.6362771851484326,
+            "projection": 0.09935310103210528,
+            "ranks": 0.6712736626431614,
+            "excluded vs price": 0.9712407875423797,
+            "turns vs 873-A": 0.006107300985720043,
+            "turns vs 874-A": 0.025206969392158687
+          }
+        },
+        "complex": {
+          "n": 2969,
+          "effective": 26.01196585231984,
+          "differences": {
+            "price": 1.523406526731082,
+            "projection": 0.030564860327551346,
+            "ranks": 0.7029821940433085,
+            "excluded vs price": 0.7594631833635063,
+            "turns vs 873-A": -0.020975824075341022,
+            "turns vs 874-A": 0.006220693257409906
+          }
+        }
+      }
+    }
+  },
+  "conclusion": "五条相近历史中按跨时段方向选一条，全体及复杂往返顺序分比相对四价高 1.64、1.52 分。复杂往返相对单曲线仅多 0.03 分，区间跨零，短促转折的四个比较也未达标。",
+  "decision_impact": "结束单用九种跨度方向监督检索的提案。保留原逐价模型和直接比较同一份向量的思路。先查不同证据支持同一段历史的难题是否足够，能否排除简单价格计算。没有自动训练、晋升、预测或留出。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "F03、F11 用同候选检验跨历史关系训练目标。原十二项区间中七项下界为正，未全部通过。",
+      "remaining": "只关闭这种监督目标，不能否定关系学习。"
+    },
+    "architecture": {
+      "status": "derivation_only",
+      "evidence": "F02 核对原价解码，固定单条满窗记录的一阶保价保模长方向至少 2045 个，并给出无排序收益的反例。",
+      "remaining": "真实共享参数是否允许同批改排序仍未知，原架构权重未动。"
+    },
+    "training": {
+      "status": "not_started",
+      "evidence": "F05 推导查询与两条候选直接回传，保留旧逐价和相对开盘损失。没有真实训练或读取模型。",
+      "remaining": "先查可比关系是否仅含容易题，未锁训练方案和预算。"
+    },
+    "validation": {
+      "status": "recomputed",
+      "evidence": "主库前五重排，分段方向和内部转折。复核旧 13 法逐题选择地址和得分。两组共 12 项配对区间校正。",
+      "remaining": "五条由四价预筛。过去匿名初读只作描述，不能替代独立用途证据。"
+    },
+    "data": {
+      "status": "verified",
+      "evidence": "F01 原库 23004 条，查询 12093，复杂往返 2969。排除同品种，历史严格在查询之前。",
+      "remaining": "复用已看开发数据，换库仅 14 个时间块。"
+    },
+    "engineering": {
+      "status": "replayed",
+      "evidence": "冻结后从原目录和独立导出目录各复算一遍，结果逐字节相同。六项合成测试通过。",
+      "remaining": "只验证本地算术，无权重备份或 GPU 复现。"
+    }
+  }
+}

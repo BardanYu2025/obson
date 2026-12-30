@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 210 步，不同行情之间的关系如何进入训练](./20261230_interval_votes_v1/README.md) · [算术复核](./20261230_interval_votes_v1/reports/20261230_screen/review.md) · [保价与排序](./20261230_interval_votes_v1/reports/20261230_screen/mechanism.md)。保留原价模型，关闭单用多跨度方向的提案。未训练。
+
 2026-12-30　[第 209 步，五组直接检索和三项补充](./20261230_gallery_gpu_v2/README.md) · [判据](./20261230_gallery_gpu_v2/DECISION.md) · [交付复核](./20261230_gallery_gpu_v2/reports/20261230_delivery/review.md)。覆盖第 208 步，保持原主判。[结果复核](./20261230_gallery_gpu_v2/reports/20261230_review_635ed13b/review.md)已完成。保留价格复原，结束这套直接余弦检索验证。
 
 2026-12-30　[第 208 步，同库直接检索](./20261230_gallery_gpu_v1/README.md) · [判据](./20261230_gallery_gpu_v1/DECISION.md) · [发布审查](./20261230_gallery_gpu_v1/reports/20261230_delivery/review.md)。两份 A 及初值直接比较，另核原价与匿名引用。只由用户在 AutoDL 运行。
