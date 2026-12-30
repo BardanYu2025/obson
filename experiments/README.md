@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 206 步，量仓奖励与涨跌先后](../experiments/20261230_reward_information_v1/reports/20261230_screen/review.md) · [数学推导与偏好检验](../experiments/20261230_reward_information_v1/reports/20261230_screen/method.md)。保留旧价格能力。两种单独奖励未通过有向过程检索筛查，不启动训练。
+
 2026-12-30　[第 205 步，同一段行情与相似行情的直接检索](../experiments/20261230_direct_neighbors_v1/reports/20261230_screen/review.md) · [数学推导与反例](../experiments/20261230_direct_neighbors_v1/reports/20261230_screen/method.md)。保留旧价格系统与直接余弦检索，停止同源加方向反转提案。
 
 2026-12-30　[第 204 步，同一份记录与两种问题](../experiments/20261230_question_condition_v1/reports/20261230_screen/review.md) · [数学与合成验证](../experiments/20261230_question_condition_v1/reports/20261230_screen/method.md)。保留旧价格系统。普通题出现按问题变化的效果，复杂往返和跨品种证据不足，人工弱背景未过。停止这套训练提案。

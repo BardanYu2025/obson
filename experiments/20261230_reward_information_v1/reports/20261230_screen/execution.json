@@ -1,0 +1,121 @@
+{
+  "event_id": "20261230_reward_information_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_reward_information_v1/release.json",
+      "bytes": 1240,
+      "sha256": "306b538ea8eee11bbc3c6b9f493d0e799b5ef25a649e6db40cc746ae986f53f3"
+    },
+    {
+      "path": "experiments/20261230_reward_information_v1/README.md",
+      "bytes": 5173,
+      "sha256": "b0fcfbacd76eac010d3ff38960f924193fdff4c6fdc4a398b62895fb988f2ce9"
+    },
+    {
+      "path": "experiments/20261230_reward_information_v1/reports/20261230_screen/method.md",
+      "bytes": 7963,
+      "sha256": "b5f72c9875b9738ecabe968f18ab80bff89448d09ab1b746ff3c5d18ab8f1125"
+    },
+    {
+      "path": "experiments/20261230_reward_information_v1/reports/20261230_screen/review.md",
+      "bytes": 5238,
+      "sha256": "6e60b47d53a55223723182386f122381bf2e919f461935f58324d89590941614"
+    },
+    {
+      "path": "experiments/20261230_reward_information_v1/reports/20261230_screen/screen.json",
+      "bytes": 18625,
+      "sha256": "fa47c22fba81a369ba63b5433c2bb0767329f19efcaf432bebaa3a44816ce06f"
+    }
+  ],
+  "facts": {
+    "status": "reward_information_closed",
+    "reproduced": true,
+    "retained_price_base": true,
+    "queries": 12060,
+    "contracts": 983,
+    "fixed_candidates": 8,
+    "reward_screen": {
+      "volume": false,
+      "inventory": false
+    },
+    "coverage": {
+      "read_all": 9901,
+      "read_quiet": 2324,
+      "transfer_all": 2159,
+      "transfer_quiet": 527
+    },
+    "order_gain": {
+      "volume": -0.0002840313932147008,
+      "inventory": 0.0010594653508536594,
+      "activity": 0.0007134042548574639,
+      "price": 0.03800567307424228,
+      "clock": -0.001441324299913764,
+      "direction": 0.1255819473957544
+    },
+    "activity_fraction": 0.8095227035495324,
+    "reader_labels_collected": false,
+    "code_commit": "d45644f92c887a30e702f001b7a37c3d8cd18d73",
+    "release": "306b538ea8eee11bbc3c6b9f493d0e799b5ef25a649e6db40cc746ae986f53f3",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "development_addresses_checked": true,
+    "stage": 206
+  },
+  "conclusion": "12,060 次训练区跨品种八选一。31 品种全体中，单看分段振幅和跳价大小便能取得成交量奖励可得增量的 80.95%。每次选成交量或持仓变化最相似者，涨跌顺序得分相对均匀选择分别变动 −0.03、+0.11 个百分点，直接比较相对四价为 +3.80 点。",
+  "decision_impact": "保留已验证的逐价记忆和直接余弦检索。停止将这两种单独的量仓奖励用作学习涨跌先后的主要依据。另列八品种复杂往返证据仍不足。先查不同检索结果是否有可复现的独立偏好和实际参考价值，不自动训练。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 检查最高量仓奖励与保留涨跌先后的关系。",
+      "remaining": "该题不能替代整体语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02 保留旧价格架构和权重，不执行真实模型。",
+      "remaining": "不测试实际模型的奖励上限。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 解析计算固定候选期望导数和每题近最优选图的顺序界。",
+      "remaining": "没有训练共享策略。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "12,060 次训练区跨品种八选一。31 品种全体中，单看分段振幅和跳价大小便能取得成交量奖励可得增量的 80.95%。每次选成交量或持仓变化最相似者，涨跌顺序得分相对均匀选择分别变动 −0.03、+0.11 个百分点，直接比较相对四价为 +3.80 点。",
+      "remaining": "八个主要区间均跨零，最小子组不能排除实用增益。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 复核 983 合约原始分钟四价与量仓，剔除人审题，24 个查询时间块。",
+      "remaining": "图库有复用，覆盖旧训练期，不含独立留出。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "九项测试通过，推送提交干净导出复算一致。",
+      "remaining": "本轮只有数据算术与数学推演。"
+    }
+  }
+}
