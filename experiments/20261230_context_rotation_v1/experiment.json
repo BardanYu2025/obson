@@ -1,0 +1,52 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261230_context_rotation_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "real_data_arithmetic_only": false,
+  "operator": "CPU synthetic arrays only, no market data or previous weights",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "test": "src/test_artificial.py",
+    "train": "src/artificial.py",
+    "evaluate": "src/artificial.py",
+    "export": "src/artificial.py"
+  },
+  "source_files": [
+    "src/artificial.py",
+    "src/test_artificial.py"
+  ],
+  "data_manifests": [],
+  "predecessor": {
+    "commit": "cb97fc61159e2c031581d1b6afb1f32af8ab33b0",
+    "copied": [
+      {
+        "path": "experiments/20261229_conditional_geometry_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "unchanged"
+      }
+    ]
+  },
+  "stage": 200,
+  "question": "Can one shared history rotation align two-dimensional contextual changes without erasing the old record?",
+  "synthetic_neural_test": true
+}
