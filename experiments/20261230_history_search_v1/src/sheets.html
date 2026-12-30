@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>匿名对照 · 512 根收盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:8px;color:#16232e;font:15px sans-serif;background:#f6f8fb}header,article{display:grid;grid-template-columns:42px repeat(3,1fr);gap:8px;align-items:center;text-align:center}header{height:32px}canvas{display:block;width:100%;height:109px;background:white;border:1px solid #d2dce5}article{margin-bottom:6px}a{color:#294f61}
+</style>
+<header><b id="number"></b><b>查询</b><b>左 · L</b><b>右 · R</b></header>
+<main id="charts"></main>
+<script>
+const cards=@@ROWS@@,limit=10,count=Math.ceil(cards.length/limit)
+const page=Math.min(count,Math.max(1,Number(new URL(location.href).searchParams.get('page'))||1))
+document.getElementById('number').textContent=page+'/'+count
+cards.slice((page-1)*limit,page*limit).forEach((row,j)=>{
+ const block=document.createElement('article'),label=document.createElement('b')
+ label.textContent=(page-1)*limit+j+1;block.append(label)
+ row.forEach((a,k)=>{
+ const c=document.createElement('canvas');c.width=880;c.height=218;block.append(c)
+ const ctx=c.getContext('2d');ctx.lineWidth=1;ctx.strokeStyle='#dee5eb';ctx.beginPath()
+ for(let v of [220,440,660]){ctx.moveTo(v,0);ctx.lineTo(v,218)}
+ ctx.moveTo(0,109);ctx.lineTo(880,109);ctx.stroke();ctx.beginPath()
+ ctx.strokeStyle=k?'#143965':'#086155';ctx.lineWidth=2.4;ctx.lineJoin='round'
+ a.forEach((v,i)=>ctx.lineTo(7+i*866/511,209-v*.20));ctx.stroke()
+ })
+ document.getElementById('charts').append(block)
+})
+document.body.insertAdjacentHTML('beforeend','<a href="?page='+Math.max(page-1,1)+'">上一页</a>　<a href="?page='+Math.min(count,page+1)+'">下一页</a>　同一时间范围，纵轴各自缩放。先比较主要波段顺序，再判断是否值得引用。')
+</script></html>
