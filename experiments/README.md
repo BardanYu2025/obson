@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 195 步，同一时间跨品种关系](../experiments/20261230_shared_clock_v2/reports/20261230_screen/review.md) · [首版配对中止](../experiments/20261230_shared_clock_v1/reports/20261230_screen/review.md) · [第 194 步，复杂震荡的关系图](../experiments/20261230_recurrence_v1/reports/20261230_screen/review.md)。仅做训练区算术和人工小网络，未运行实盘权重。
+
 2026-12-30　[第 193 步，训练区跨行情补段筛查](./20261230_history_completion_v1/reports/20261230_screen/review.md) · [原架构与联合关系假设](./20261230_history_completion_v1/reports/20261230_screen/theory.md)。固定背景观察未超过等权参照。关闭本配方，不排 GPU。
 
 2026-12-29　[第 192 步，三路价格模型的直接检索复核](./20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md) · [同一次检索的四项补充](./20261229_transfer_tests_v1/reports/20261229_review_8013ffca/review.md)。第 190、191 步完成，保留价格回放，未见训练带来的直接排序增益，无待运行任务。

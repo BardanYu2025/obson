@@ -1,0 +1,118 @@
+{
+  "event_id": "20261230_shared_clock_v2_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_shared_clock_v2/release.json",
+      "bytes": 945,
+      "sha256": "5ed48cd1f0973894b88fd2300a5054cac97cc2c34dbe526d50b2737b35684625"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/README.md",
+      "bytes": 7069,
+      "sha256": "c54f90cb8e936a00d136d0db4417420bb20802546ef5b18582f920b1d8488247"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/finite.json",
+      "bytes": 10009,
+      "sha256": "e82a11921dd88aac1b1d4315904b360b0298761455883f6b92e7540263c679b7"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/gpu.md",
+      "bytes": 4499,
+      "sha256": "0befe48971d5a3af5b3c2c45e7af70497310d19e3e02c18e248377d8815681fc"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/market.json",
+      "bytes": 27391,
+      "sha256": "aeeb6554bc03f7f77c4c5bf78602dfe95bc894a89039da2d2a5f90ff5505c3d0"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/math.md",
+      "bytes": 3930,
+      "sha256": "83f05ccaa980d94f05a1985a2c9fe2f97aee4eaaa1c1f48ec0a7339c37ef5394"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/replication.json",
+      "bytes": 367,
+      "sha256": "5db2a771c8467d9a34dab4acdb891f62081276614e5b1ff65caa62ae0e889fce"
+    },
+    {
+      "path": "experiments/20261230_shared_clock_v2/reports/20261230_screen/review.md",
+      "bytes": 5952,
+      "sha256": "34a6f83b01b9c64fbd21c5e97812a8839183352b8436c8c1a2d008d8ffc3e68a"
+    }
+  ],
+  "facts": {
+    "market_pass": true,
+    "market_eligible_lengths": [
+      32,
+      128,
+      512
+    ],
+    "synthetic_pass": true,
+    "mechanism_candidate": true,
+    "predecessor_failure": "experiments/20261230_shared_clock_v1/reports/20261230_screen/review.md",
+    "code_commit": "246929dcfc21c776e7d07a46f82be5f9e318a461",
+    "release": "5ed48cd1f0973894b88fd2300a5054cac97cc2c34dbe526d50b2737b35684625",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "stage": 195
+  },
+  "conclusion": "跨品种同日配对在三档训练区都有可检测信号。512 根低净位移题上，前后两半共同作用的价格算法为 76.00%，错位 50.09%，直接比较收盘变化 93.46%。两份人工模型接受时间监督后，在新组合上用自然向量直接配对接近满分。",
+  "decision_impact": "只建议一次真实 GPU 机制训练，保持原架构，优先普通时间配对，以保价和异日跨品种复用决定去留。无真实模型更新、无启动授权，预测梯度与独立留出仍关闭。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 查不同品种同步发生的关系。",
+      "remaining": "能匹配日期不等于通用语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 单自然向量解码和候选，问题端作两半四次干预。",
+      "remaining": "真实行情可能辨别出干预痕迹。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02 人工 8 次往返、两种子三组各 3072 步。",
+      "remaining": "没有真实权重更新。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "跨品种同日配对在三档训练区都有可检测信号。512 根低净位移题上，前后两半共同作用的价格算法为 76.00%，错位 50.09%，直接比较收盘变化 93.46%。两份人工模型接受时间监督后，在新组合上用自然向量直接配对接近满分。",
+      "remaining": "同时段匹配不能证明市场因果、独立迁移或预测。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 训练区严格对齐同合约相隔 14 日、不同品种时间表。",
+      "remaining": "合约多的品种可能出现更多次，月份未视为独立重复。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "登记重叠月份故障。五项测试含重叠合约检查，验证代码和训练代码与首版相同。",
+      "remaining": "无实际 GPU 预算授权或大包交付。"
+    }
+  }
+}

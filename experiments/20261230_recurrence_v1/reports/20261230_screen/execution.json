@@ -1,0 +1,103 @@
+{
+  "event_id": "20261230_recurrence_v1_screen",
+  "date": "2026-12-30",
+  "type": "research_screen",
+  "run_id": "20261230_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_recurrence_v1/release.json",
+      "bytes": 1038,
+      "sha256": "59dbc4801d86c270fc6a1eaf375739eeca1179631f95052450e8194519e62776"
+    },
+    {
+      "path": "experiments/20261230_recurrence_v1/README.md",
+      "bytes": 6682,
+      "sha256": "e89637880fdc782bbb954cc872670c3a131d15b802fec1732a05cbc702db8ed1"
+    },
+    {
+      "path": "experiments/20261230_recurrence_v1/reports/20261230_screen/finite.json",
+      "bytes": 17543,
+      "sha256": "6ac2af53dac50d5d7fed39c78769b6a23c14eda51cff7837a0a2d610ff6e12ad"
+    },
+    {
+      "path": "experiments/20261230_recurrence_v1/reports/20261230_screen/market.json",
+      "bytes": 20695,
+      "sha256": "e648d1a458cf8352029748ee7c2d7eabe9064a2b512a2e6b986dad1e0d139265"
+    },
+    {
+      "path": "experiments/20261230_recurrence_v1/reports/20261230_screen/math.md",
+      "bytes": 6086,
+      "sha256": "9577b3a3dccaa9e841b66df5c3b4426edc34012ac12f5bfba77c87b90c9bd609"
+    },
+    {
+      "path": "experiments/20261230_recurrence_v1/reports/20261230_screen/review.md",
+      "bytes": 4288,
+      "sha256": "510a8af0665e9bc6e482d033e6339905511ed7b5fec78c43966ef4bbd0ffea18"
+    }
+  ],
+  "facts": {
+    "queries": 9901,
+    "low_move": 3688,
+    "market_pass": true,
+    "artificial_pass": false,
+    "code_commit": "4831a8759655a8b24a80cdc5f463bec56620d82e",
+    "release": "59dbc4801d86c270fc6a1eaf375739eeca1179631f95052450e8194519e62776",
+    "real_weight_execution": false,
+    "real_updates": 0,
+    "holdout": false,
+    "development": false,
+    "stage": 194
+  },
+  "conclusion": "真实行情低净位移子集的排序一致率 66.11%，随机游走全体 67.17%。人工关系组在未见组合的相邻关系题为 60.17%、60.22%，一个种子落后相似度平方 4.10 点。",
+  "decision_impact": "关闭把多尺度关系表当成指定训练目标的组合。保留跨观察、随机游走、移位和单段异常对照。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 检查多段结构的一致性与复用。",
+      "remaining": "相邻题来自同一结构。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F05 一条自然记录，另计镜像查询。",
+      "remaining": "人工 32 维不代表真实 4093 维。"
+    },
+    "training": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02 双种子三组各 3072 步合成训练。",
+      "remaining": "未实训真实主干。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "真实行情低净位移子集的排序一致率 66.11%，随机游走全体 67.17%。人工关系组在未见组合的相邻关系题为 60.17%、60.22%，一个种子落后相似度平方 4.10 点。",
+      "remaining": "随机过程也有价格几何。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 锁定的 9901 个查询，31 品种。",
+      "remaining": "奇偶分钟不独立。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "五项测试，发布守卫通过。",
+      "remaining": "仅保留小型人工复现配方及数字。"
+    }
+  }
+}
