@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-30　[第 208 步，同库直接检索](./20261230_gallery_gpu_v1/README.md) · [判据](./20261230_gallery_gpu_v1/DECISION.md) · [发布审查](./20261230_gallery_gpu_v1/reports/20261230_delivery/review.md)。两份 A 及初值直接比较，另核原价与匿名引用。只由用户在 AutoDL 运行。
+
 2026-12-30　[第 207 步，历史图库范围与价格训练的贡献](../experiments/20261230_history_search_v1/reports/20261230_screen/review.md) · [检索收益的归因](../experiments/20261230_history_search_v1/reports/20261230_screen/method.md)。固定价格算法扩大图库有改善，原八选一未证实价格训练改善首名。附匿名阅图初筛，未执行真实模型。
 
 2026-12-30　[第 206 步，量仓奖励与涨跌先后](../experiments/20261230_reward_information_v1/reports/20261230_screen/review.md) · [数学推导与偏好检验](../experiments/20261230_reward_information_v1/reports/20261230_screen/method.md)。保留旧价格能力。两种单独奖励未通过有向过程检索筛查，不启动训练。

@@ -1,0 +1,138 @@
+{
+  "event_id": "20261230_gallery_gpu_v1_delivery",
+  "date": "2026-12-30",
+  "type": "frozen_diagnostic_delivery",
+  "run_id": "20261230_delivery",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/release.json",
+      "bytes": 3533,
+      "sha256": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/experiment.json",
+      "bytes": 11834,
+      "sha256": "04dd10822c53038f09d1e01008f92a631025bed06e8566eeca843d81c06564c5"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/README.md",
+      "bytes": 4033,
+      "sha256": "dc1c280dd467d7c3cd4e013567823908f2f42249368523e1fca8b071fe5bea0e"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/DECISION.md",
+      "bytes": 6633,
+      "sha256": "c10ee7981a872cb295871fec485ababa6fe921af148acf5291292ed5d54347c1"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/review.md",
+      "bytes": 3983,
+      "sha256": "7b00f2bf6d05bf8676e85894b1f6f24b355b3c86142dadc2cc05b06cc4cbc112"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/delivery.json",
+      "bytes": 457,
+      "sha256": "18eabc417efe3fdcfdf06f4c6b16bbff421a06f609103c159de557fd0e68723a"
+    },
+    {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/audit.json",
+      "bytes": 1822,
+      "sha256": "7498c8d10bf9cbf071e6fb92b3a7f2be707b00ccf4a2089ab05140f769c52105"
+    }
+  ],
+  "facts": {
+    "stage": 208,
+    "release": {
+      "path": "experiments/20261230_gallery_gpu_v1/release.json",
+      "bytes": 3533,
+      "sha256": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4"
+    },
+    "release_commit": "e9b95dfded42dc84383a41a892f2a51a022bc718",
+    "arithmetic": {
+      "path": "experiments/20261230_gallery_gpu_v1/reports/20261230_delivery/audit.json",
+      "bytes": 1822,
+      "sha256": "7498c8d10bf9cbf071e6fb92b3a7f2be707b00ccf4a2089ab05140f769c52105"
+    },
+    "models": [
+      "873-A",
+      "874-A"
+    ],
+    "real_weight_updates": 0,
+    "development_price_replayed": true,
+    "new_neural_responses": false,
+    "holdout": false,
+    "gpu_started": false,
+    "real_neural_execution": false,
+    "offline": {
+      "branch": "codex/babel-next",
+      "commit": "e9b95dfded42dc84383a41a892f2a51a022bc718",
+      "folder": "20261230_gallery_gpu_v1",
+      "package": {
+        "bytes": 4573518,
+        "name": "babel-gallery-v1.tar.gz",
+        "sha256": "fd43d1fd3fc1287b7876eb24d6fe1ef835a6c066a9f871d5f76cbe341f8cf014"
+      },
+      "release": "ba4249e48b4e3907a253c41ee5bfd8ae4109a57e30e614750a09e1541ff794a4",
+      "runtime": "user AutoDL CUDA only; not executed",
+      "verified_offline_files": 41
+    }
+  },
+  "conclusion": "同一批 12,093 个查询，两份 A 训练后与初值和相对四价各自穷举 270,807,210 对。另做价格前五重排与可拒绝引用的盲看。已交付程序，尚无真实模型大库成绩。",
+  "decision_impact": "只由用户在 AutoDL 核验两份 A、预检和正式运行。先看各自首名是否改善、是否超过同库四价，再看近似图内选择、可引用性与价格保护。未开启新训练。",
+  "next_task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "review": {
+    "purpose": {
+      "status": "reviewed_for_scope",
+      "evidence": "F03、F11 同库单向量选史，分开核训练与价格。",
+      "remaining": "顺序分不能代替盘面语义。"
+    },
+    "architecture": {
+      "status": "reviewed_for_scope",
+      "evidence": "F02、F05 原模型源码一致，只有学习值余弦排序。",
+      "remaining": "原始记录回放待服务器确认。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "冻结初值和末步，无新读头或更新。",
+      "remaining": "两种子的原初值及父包要在服务器核对。"
+    },
+    "validation": {
+      "status": "reviewed_for_scope",
+      "evidence": "同库五路封存后再算标签，主判八项配对差，含复杂往返。",
+      "remaining": "原开发题复用，筛选近邻和盲看只作补充。"
+    },
+    "data": {
+      "status": "reviewed_for_scope",
+      "evidence": "F01 核对 27 个时间块和原样本。完整价格对照与旧成绩一致。",
+      "remaining": "训练可能见过早期图库。"
+    },
+    "engineering": {
+      "status": "reviewed_for_scope",
+      "evidence": "工作树与离线包各 27 项测试，独立两次全库价格排名一致，274 项守卫通过。",
+      "remaining": "未在本机执行真实权重，等待用户 CUDA。"
+    }
+  }
+}
