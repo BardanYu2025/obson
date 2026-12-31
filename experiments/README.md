@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 228 步，原向量无卡核对结果](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/review.md) · [全部 24 项对照](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/effects.md)。第 217 步完成，保留原有价格能力，不据此立项续训。
+
 2026-12-31　[第 227 步，能否迁移到未教过的关系](./20261231_independent_recurrence_v1/README.md) · [人工对照与结论](./20261231_independent_recurrence_v1/reports/20261231_screen/review.md) · [真实训练区条件重排](./20261231_conditional_path_v1/reports/20261231_arithmetic/review.md)。两项迁移未通过，不启动 GPU。
 
 2026-12-31　[第 226 步，同一记录先看走势再恢复价格](./20261231_progressive_record_v2/README.md) · [首版中止](./20261231_progressive_record_v1/reports/20261231_interrupted/review.md) · [八路人工结果与关系题更正](./20261231_progressive_record_v2/reports/20261231_screen/review.md) · [反馈差分上限](./20261231_feedback_floor_v1/reports/20261231_arithmetic/review.md) · [相同位数的大跳空构造](./20261231_variable_steps_v1/reports/20261231_arithmetic/review.md)。不启动 GPU。
