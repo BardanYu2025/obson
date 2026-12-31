@@ -1,0 +1,88 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_conditional_path_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "local CPU, training-period integer arithmetic only",
+  "task_ids": [
+    "F01",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/market.py",
+    "test": "src/test_market.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/frames.py",
+    "src/market.py",
+    "src/test_market.py"
+  ],
+  "data_manifests": [
+    "configs/exclude.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "145f93492dfac8b06f68b74c4cb6c717f7afb9e7",
+    "copied": [
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "target": "configs/exclude.json",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "target": "configs/rows.json",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "target": "configs/tape.json",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "target": "src/base.py",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "target": "src/frames.py",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/market.py",
+        "sha256": "dbc96a4dc255487f7a20b40adffe1be6730121b193ccaec8158ab6daa8855ac6",
+        "target": "src/market.py",
+        "use": "same panel and natural score, add conditional motion permutations"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "target": "requirements.lock",
+        "use": "exact"
+      }
+    ]
+  }
+}
