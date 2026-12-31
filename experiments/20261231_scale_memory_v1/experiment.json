@@ -1,0 +1,90 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_scale_memory_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "Synthetic CPU training and synthetic evaluation only",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "synthetic": "src/trial.py",
+    "test": "src/test_scale.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/evaluate.py",
+    "src/model.py",
+    "src/network.py",
+    "src/objective.py",
+    "src/paths.py",
+    "src/quiz.py",
+    "src/refine.py",
+    "src/test_scale.py",
+    "src/trial.py"
+  ],
+  "data_manifests": [],
+  "predecessor": {
+    "commit": "f3953b3722c14fb764734c8239068c0909d367bc",
+    "copied": [
+      {
+        "path": "experiments/20261231_joint_edits_v1/src/model.py",
+        "target": "src/model.py",
+        "sha256": "ec4c82e76492da5e88eaac71e99bdc9d4bc897f976d36bcef01d15b5d447c18f",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_nested_ohlc_v1/src/refine.py",
+        "target": "src/refine.py",
+        "sha256": "89ab3baf3bea7fb8923b4f01104cce8a08bb0b19437e3e901e4db6959bd851be",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_joint_edits_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_joint_edits_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_joint_edits_v1/src/edits.py",
+        "target": "src/quiz.py",
+        "sha256": "5b76cf6aa427f4baf8e951d2f0340799f2f673f46ef3eba65b6555a7fcb56c18",
+        "use": "independent order and midpoint episodes, retrieval"
+      },
+      {
+        "path": "experiments/20261231_joint_edits_v1/src/trial.py",
+        "target": "src/trial.py",
+        "sha256": "0a69da6bb80c6249ef7e3125a46a178c56365aabea849c173e101164bc19b6c1",
+        "use": "adapted optimizer and log conventions"
+      },
+      {
+        "path": "experiments/20261231_joint_edits_v1/src/trial.py",
+        "target": "src/objective.py",
+        "sha256": "0a69da6bb80c6249ef7e3125a46a178c56365aabea849c173e101164bc19b6c1",
+        "use": "price term and gradient diagnostics"
+      }
+    ]
+  }
+}
