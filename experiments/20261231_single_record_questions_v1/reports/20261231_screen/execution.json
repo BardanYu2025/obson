@@ -1,0 +1,153 @@
+{
+  "event_id": "20261231_single_record_questions_v1_screen",
+  "date": "2026-12-31",
+  "type": "market_arithmetic",
+  "run_id": "20261231_screen",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261231_single_record_questions_v1/release.json",
+      "bytes": 862,
+      "sha256": "83b33e8a019b1ac8f0303860df4d50249c7dfb0a757d0c7266da1947d1663b41"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/README.md",
+      "bytes": 5999,
+      "sha256": "c588b959312f01ae79eaf503e7f159e850b439884a6f1d42d99619e55c51fe93"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/configs/archive.json",
+      "bytes": 1294,
+      "sha256": "5a8ed250e71b1b282465e0e8c9579b7a6300e0e77082e41ad285f746e08ae781"
+    },
+    {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/review.md",
+      "bytes": 5992,
+      "sha256": "45be94cfb4cb935abbf60c47ccb22e3c278e3f3e27c259d947679aa08839eedd"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+      "bytes": 4945,
+      "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/method.md",
+      "bytes": 3895,
+      "sha256": "3c95ebd34bcc30e0168bd2c656c7872a35ee950fe7eef047d03dfb4bef852f2d"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/arithmetic.json",
+      "bytes": 15372,
+      "sha256": "d34fb12d79bb49d28980baeacf92452bf5e7363c681015e388f49752bf5a1eac"
+    }
+  ],
+  "facts": {
+    "stage": 216,
+    "release": {
+      "path": "experiments/20261231_single_record_questions_v1/release.json",
+      "bytes": 862,
+      "sha256": "83b33e8a019b1ac8f0303860df4d50249c7dfb0a757d0c7266da1947d1663b41"
+    },
+    "release_commit": "e5dae47fe535f63bf4a3081b262efd066f72a922",
+    "prior": {
+      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/review.md",
+      "bytes": 5992,
+      "sha256": "45be94cfb4cb935abbf60c47ccb22e3c278e3f3e27c259d947679aa08839eedd"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "archived_score_arithmetic",
+    "arithmetic": {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/arithmetic.json",
+      "bytes": 15372,
+      "sha256": "d34fb12d79bb49d28980baeacf92452bf5e7363c681015e388f49752bf5a1eac"
+    },
+    "mechanism": {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/method.md",
+      "bytes": 3895,
+      "sha256": "3c95ebd34bcc30e0168bd2c656c7872a35ee950fe7eef047d03dfb4bef852f2d"
+    },
+    "policy": {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    "coverage": {
+      "all": 11349,
+      "complex": 2828
+    },
+    "counts": {
+      "n": 12093,
+      "history": 23004,
+      "used": 20229,
+      "max_reuse": 22,
+      "complex": 2969,
+      "prices_verified": 96744
+    },
+    "rectangles": 620367,
+    "outcome": "no_joint_signal_established",
+    "identity_check": {
+      "binary_pairs": 65536,
+      "observed_pairs": 96744,
+      "mismatches": 0
+    }
+  },
+  "conclusion": "同一份未修改的记录换问题，11,349 张原图未见两段关系读出比价格或初值稳定改善。已知单段符号的点积及共同明确段数，可以严格复现全部两两乘积的点积。",
+  "decision_impact": "保留两份 A 和价格恢复，停止用八图示例或关系汇总分续训。完整向量与八个分数的能力分开检验。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "closed",
+      "evidence": "F03、F11 同图换位置与同候选换查询分开验。",
+      "remaining": "局部极值先后不能代表所有用途。"
+    },
+    "architecture": {
+      "status": "preserved",
+      "evidence": "F02 单份状态与原价读回保持。",
+      "remaining": "没有执行网络或重测价格。"
+    },
+    "training": {
+      "status": "no_updates",
+      "evidence": "F05 全部 96,744 对的理想关系内积也可以由单段分数平方并扣共同覆盖得到。",
+      "remaining": "不证明原网络采用了这种算法。"
+    },
+    "validation": {
+      "status": "recomputed",
+      "evidence": "两份 A 与各自初值及价格，40 项区间。直接与组合两条证据链均未通过。",
+      "remaining": "开发资料反复使用，八候选线性对比秩至多七。"
+    },
+    "data": {
+      "status": "identified",
+      "evidence": "F01 时间分离，核对 96,744 组相对四价余弦。",
+      "remaining": "历史参加过价格训练，原分数不能替代全向量。"
+    },
+    "engineering": {
+      "status": "replayed",
+      "evidence": "七项合成测试、独立导出相同和按题枚举复核。",
+      "remaining": "未加载权重或完整缓存。"
+    }
+  }
+}
