@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 227 步，能否迁移到未教过的关系](./20261231_independent_recurrence_v1/README.md) · [人工对照与结论](./20261231_independent_recurrence_v1/reports/20261231_screen/review.md) · [真实训练区条件重排](./20261231_conditional_path_v1/reports/20261231_arithmetic/review.md)。两项迁移未通过，不启动 GPU。
+
 2026-12-31　[第 226 步，同一记录先看走势再恢复价格](./20261231_progressive_record_v2/README.md) · [首版中止](./20261231_progressive_record_v1/reports/20261231_interrupted/review.md) · [八路人工结果与关系题更正](./20261231_progressive_record_v2/reports/20261231_screen/review.md) · [反馈差分上限](./20261231_feedback_floor_v1/reports/20261231_arithmetic/review.md) · [相同位数的大跳空构造](./20261231_variable_steps_v1/reports/20261231_arithmetic/review.md)。不启动 GPU。
 
 2026-12-31　[第 225 步，去噪、骨架与逐根恢复](./20261231_predictive_skeleton_v2/README.md) · [首版中止](./20261231_predictive_skeleton_v1/reports/20261231_interrupted/review.md) · [16 路人工行情结果](./20261231_predictive_skeleton_v2/reports/20261231_screen/review.md) · [真实训练区片段数界](./20261231_swing_budget_v1/reports/20261231_bound/review.md)。关闭固定四方向组合，保留真实逐价系统。
