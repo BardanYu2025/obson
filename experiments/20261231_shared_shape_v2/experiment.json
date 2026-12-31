@@ -1,0 +1,61 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_shared_shape_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "CPU audit of ten archived synthetic reports only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "decision": "src/decision.py",
+    "test": "src/test_identity.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/decision.py",
+    "src/test_identity.py"
+  ],
+  "data_manifests": [],
+  "predecessor": {
+    "commit": "d30d7ec29132cd0b5f4319408c4944ae7f960474",
+    "copied": [
+      {
+        "path": "experiments/20261231_shared_shape_v1/src/decision.py",
+        "target": "src/decision.py",
+        "sha256": "3ffcda482ccb209759e9a18a429a349af8514501399287fc7a166204997b0702",
+        "use": "exclude the answer function only for the matching question; match original run identities"
+      },
+      {
+        "path": "experiments/20261231_shared_shape_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_shared_shape_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "exact"
+      }
+    ]
+  },
+  "input_release": "dfb965ecbe1884bced921f09c876a22d72791b270c1f397f56055c6c656cb288"
+}
