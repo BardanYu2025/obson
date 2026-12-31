@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 229 步，现价与历史的关系](./20261231_close_context_v1/reports/20261231_screen/review.md) · [交互示意](./20261231_close_context_v1/reports/20261231_screen/guide.html)。人工短窗六路结案，直接距离监督伤及价格，停止该配方。
+
 2026-12-31　[第 228 步，原向量无卡核对结果](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/review.md) · [全部 24 项对照](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/effects.md)。第 217 步完成，保留原有价格能力，不据此立项续训。
 
 2026-12-31　[第 227 步，能否迁移到未教过的关系](./20261231_independent_recurrence_v1/README.md) · [人工对照与结论](./20261231_independent_recurrence_v1/reports/20261231_screen/review.md) · [真实训练区条件重排](./20261231_conditional_path_v1/reports/20261231_arithmetic/review.md)。两项迁移未通过，不启动 GPU。

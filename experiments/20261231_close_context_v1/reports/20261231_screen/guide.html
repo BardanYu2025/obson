@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一条现价线，回看两段历史</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#142f36;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.65}main{max-width:1060px;margin:30px auto;padding:0 20px}
+small{color:#536d71}h1{font-size:clamp(21px,3.5vw,32px);margin:6px 0}h2{font-size:18px;margin:0 0 6px}p{margin:8px 0 15px}section{background:#fff;border:1px solid #d5dfdc;border-radius:14px;padding:16px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}input{flex:1;min-width:150px;accent-color:#117c77}output{color:#113b4b;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto}button{border:1px solid #b5cbc7;background:white;padding:7px 11px;border-radius:8px;color:#096358;font:inherit;cursor:pointer}.summary{padding:9px 11px;background:#f2f7f6;border-radius:8px;line-height:1.6;font-size:14px}footer{font-size:14px;color:#496268}b{color:#0f6d64} @media(max-width:710px){.row{grid-template-columns:1fr}main{margin:15px auto;padding:0 12px}}
+</style>
+<main><small>第 229 步　·　手绘数字示意　·　不含市场数据或模型输出</small>
+<h1>相同的最后一段，放回历史会看到什么？</h1>
+<p>两张图前 16 根的变化顺序相反，起点和终点相同。后 16 根完全一致。拖动末根的收盘价，观察前面各根与现价的距离怎样一起变化。</p>
+<section class="controls"><label for="p">末根收盘</label><output id="val"></output><input id="p" type="range" min="98" max="104" value="101" step="0.5"><button type="button" id="reset">回到 101</button></section>
+<div class="row">
+<section><h2>甲 · 先上行，后回落</h2><div id="a"></div></section>
+<section><h2>乙 · 先下行，后回升</h2><div id="b"></div></section></div>
+<footer>
+<p><b>上图</b>　浅色底是不同的背景。蓝色虚线标出末根收盘。历史 K 线旁的蓝点表示它的高低范围包含现价，无法由此确认逐笔成交。移动滑块时，两图仅同时改变最后收盘，最后一根高低范围固定。</p>
+<p><b>下图</b>　画的是训练目标。过去每根的收盘离现价越远，条越高。橙色表示高于现价，青色表示低于现价。颜色只为方便阅读，辅助任务只学距离。图中为便于直观使用绝对价差，训练使用按窗口尺度换算的对数距离。</p>
+<p><b>新用途</b>　比较前后两个阶段各有多大比例的历史 K 线覆盖当前价位。这个问题需要高低价，训练距离只涉及收盘价。示意图下方按真实算式给答案，用于解释目标，不代表训练效果。</p>
+</footer></main>
+<script>
+const at=id=>document.getElementById(id), p=at('p'), a=[100,101,102,101,103,104,103,104,105,104,105,104,103,102,103,101,100], end=[99,98,99,100,101,100,99,98,99,99,100,99,98,99,100], steps=a.slice(1).map((n,i)=>n-a[i]), b=[100]
+for(let d of steps.slice().reverse())b.push(b[b.length-1]+d)
+const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="#475c66">'+t+'</text>'
+function draw(key,early,now){
+ const c=early.concat(end,now),Y=v=>24+(106-v)*17,X=i=>43+i*12.25
+ let svg='<svg viewBox="0 0 450 368" role="img" aria-label="行情和距末价的绝对距离"><rect x="37" width="196" y="13" height="331" fill="#f5f3ec"/>'
+ for(let t of [96,98,100,102,104,106])svg+=txt(5,Y(t)+4,t)+'<path d="M37 '+Y(t)+'H434" stroke="#e0e5e6"/>'
+ svg+=txt(97,361,'前 16 根')+txt(278,361,'共同的后 16 根')+txt(37,239,'历史收盘到现价的距离')
+ const hit=[0,0]
+ for(let i=0;i<32;i++){
+ let o=c[i],d=c[i+1],h=i===31?104.5:Math.max(o,d)+.25,l=i===31?97.5:Math.min(o,d)-.25, x=X(i),top=Y(Math.max(o,d))
+ svg+='<path d="M'+x+' '+Y(l)+'V'+Y(h)+'" stroke="#485f64"/><rect x="'+(x-3.3)+'" y="'+top+'" width="6.6" height="'+Math.max(1,Math.abs(Y(o)-Y(d)))+'" fill="'+(d>=o?'#bf602e':'#20756e')+'"/>'
+ if(i==31)continue
+ if(l<=now&&now<=h){hit[+(i>=16)]++;svg+='<circle cx="'+x+'" cy="'+Y(now)+'" r="3.8" fill="#215fc3" stroke="white"/>'}
+ let height=Math.abs(d-now)*9
+ svg+='<rect x="'+(x-4)+'" y="'+(337-height)+'" width="8" height="'+height+'" fill="'+(d>now?'#ce7032':'#1b8077')+'"/>'
+ }
+ svg+='<path d="M37 '+Y(now)+'H434" stroke="#215fc3" stroke-dasharray="4 4" stroke-width="1.5"/><path d="M37 337H434" stroke="#acb8b6"/></svg>'
+ let delta=100*(hit[0]/16-hit[1]/15)
+ at(key).innerHTML=svg+'<div class="summary">覆盖现价　前段 '+hit[0]+'/16　后段 '+hit[1]+'/15<br>前段减后段　<b>'+(delta>0?'+':'')+delta.toFixed(1)+' 个百分点</b></div>'
+}
+function paint(){at('val').textContent=(+p.value).toFixed(1);draw('a',a,+p.value);draw('b',b,+p.value)}
+p.oninput=paint;at('reset').onclick=()=>{p.value=101;paint()};paint()
+</script></html>
