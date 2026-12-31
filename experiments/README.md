@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 218 步，价格尺度、注意力头与相似性](./20261231_view_gates_v1/README.md) · [合成对照和真实算术](./20261231_view_gates_v1/reports/20261231_screen/review.md)。原权重未动，不上 GPU。
+
 2026-12-31　[第 217 步，四段配对的位置核验](./20261231_position_contrast_v1/README.md) · [本地对照与无卡核验](./20261231_position_contrast_v1/reports/20261231_controls/review.md)。原价算术已复算，五组缓存待核，零训练。
 
 2026-12-31　[第 216 步，同一份已存记录换问题](./20261231_single_record_questions_v1/README.md) · [结果](./20261231_single_record_questions_v1/reports/20261231_screen/review.md) · [推导](./20261231_single_record_questions_v1/reports/20261231_screen/method.md)。复算五组分数，停止用八图示例续训。
