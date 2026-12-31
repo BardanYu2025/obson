@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261231_single_record_questions_v1",
+  "current_iteration": "20261231_position_contrast_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,30 +851,30 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "同一份未修改的记录换问题，11,349 张原图未见两段关系读出比价格或初值稳定改善。已知单段符号的点积及共同明确段数，可以严格复现全部两两乘积的点积。",
+  "current_iteration_scope": "同四段换配法，8,657 段开发行情可评，其中复杂往返 2,267 段。只看分段涨跌的组合对照得到 76.84%。完整学习向量尚待服务器只读核对。",
   "current_work_mode": {
-    "mode": "single_record_eight_closed",
+    "mode": "position_controls_offline",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "user_AutoDL_CUDA_only",
+    "operator": "local_controls_then_user_AutoDL_CPU_read_only",
     "market_arithmetic_only": true,
     "all_neural_inputs_synthetic": false,
     "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "single_record_eight_closed",
+  "active_phase": "position_controls_offline",
   "active_order": [],
   "active_training_budget": {
-    "status": "screen_closed_no_updates",
+    "status": "offline_diagnostic_only",
     "auto_start": false,
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留两份 A 和价格恢复，停止用八图示例或关系汇总分续训。完整向量与八个分数的能力分开检验。",
+    "action": "保留两份 A 和现有逐价能力。优先在无卡模式核对原向量、初值及价格对照。不启动训练，不把辅助题当作通用语义。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1051,7 +1051,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "在不改动原图的情况下，完整向量有没有能跨历史直接读取的位置关系？",
+    "research_question_if_reopened": "同样四个位置，完整向量可以跨历史判对哪两处顺序相同吗？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1080,7 +1080,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+    "review_companion": "experiments/20261231_position_contrast_v1/reports/20261231_controls/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1108,7 +1108,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/method.md",
+    "mechanism": "experiments/20261231_position_contrast_v1/README.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json"
   },
@@ -1120,13 +1120,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261231_single_record_questions_v1",
-    "status": "single_record_eight_closed",
-    "prior_experiment": "experiments/20261230_clock_binding_v1",
+    "current_experiment": "experiments/20261231_position_contrast_v1",
+    "status": "position_controls_offline",
+    "prior_experiment": "experiments/20261231_single_record_questions_v1",
     "prior_review": {
-      "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/review.md",
-      "bytes": 5992,
-      "sha256": "45be94cfb4cb935abbf60c47ccb22e3c278e3f3e27c259d947679aa08839eedd"
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+      "bytes": 4945,
+      "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1139,21 +1139,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20261231_single_record_questions_v1/release.json",
-      "bytes": 862,
-      "sha256": "83b33e8a019b1ac8f0303860df4d50249c7dfb0a757d0c7266da1947d1663b41"
+      "path": "experiments/20261231_position_contrast_v1/release.json",
+      "bytes": 1028,
+      "sha256": "fe18be8a82a13a06101a88f1b9501eba4538ac6e78fb22a53771ab2c0ecc14b1"
     },
     "evidence": {
-      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/execution.json",
-      "bytes": 5459,
-      "sha256": "475d4203a4d1eb62998725fef5de6014d4e196e4d11332a79e180edff2286112"
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/execution.json",
+      "bytes": 5553,
+      "sha256": "c40d550eb54a0328d8028a6ae810b73aefe23a75cb8e708b3c1e4a57391f2d43"
     },
     "review": {
-      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
-      "bytes": 4945,
-      "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/review.md",
+      "bytes": 5403,
+      "sha256": "c4bee0713a4dffd979a46d4af78108b48cea20ad2731c8839ad08db1b9f1dd6f"
     },
-    "decision": "保留两份 A 和价格恢复，停止用八图示例或关系汇总分续训。完整向量与八个分数的能力分开检验。",
+    "decision": "保留两份 A 和现有逐价能力。优先在无卡模式核对原向量、初值及价格对照。不启动训练，不把辅助题当作通用语义。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -2815,6 +2815,14 @@
       "review": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
       "implementation": "experiments/20261231_single_record_questions_v1",
       "outcome": "同一份未修改的记录换问题，11,349 张原图未见两段关系读出比价格或初值稳定改善。已知单段符号的点积及共同明确段数，可以严格复现全部两两乘积的点积。 保留两份 A 和价格恢复，停止用八图示例或关系汇总分续训。完整向量与八个分数的能力分开检验。"
+    },
+    {
+      "stage": 217,
+      "deliverable": "固定四段的跨品种位置核验",
+      "status": "position_controls_offline",
+      "review": "experiments/20261231_position_contrast_v1/reports/20261231_controls/review.md",
+      "implementation": "experiments/20261231_position_contrast_v1",
+      "outcome": "同四段换配法，8,657 段开发行情可评，其中复杂往返 2,267 段。只看分段涨跌的组合对照得到 76.84%。完整学习向量尚待服务器只读核对。 保留两份 A 和现有逐价能力。优先在无卡模式核对原向量、初值及价格对照。不启动训练，不把辅助题当作通用语义。"
     }
   ],
   "execution_gates": {
@@ -2825,77 +2833,77 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "single_record_eight_closed",
-    "roadmap_anchor": "single-record-questions",
+    "status": "position_controls_offline",
+    "roadmap_anchor": "position-contrast",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留两份 A 和价格恢复，停止用八图示例或关系汇总分续训。完整向量与八个分数的能力分开检验。",
-    "implementation": "experiments/20261231_single_record_questions_v1",
-    "execution": "archived_score_arithmetic",
-    "operator": "local_arithmetic_only",
-    "conclusion": "同一份未修改的记录换问题，11,349 张原图未见两段关系读出比价格或初值稳定改善。已知单段符号的点积及共同明确段数，可以严格复现全部两两乘积的点积。",
+    "decision": "保留两份 A 和现有逐价能力。优先在无卡模式核对原向量、初值及价格对照。不启动训练，不把辅助题当作通用语义。",
+    "implementation": "experiments/20261231_position_contrast_v1",
+    "execution": "cpu_controls",
+    "operator": "local_controls_then_user_AutoDL_CPU_read_only",
+    "conclusion": "同四段换配法，8,657 段开发行情可评，其中复杂往返 2,267 段。只看分段涨跌的组合对照得到 76.84%。完整学习向量尚待服务器只读核对。",
     "review": {
       "purpose": {
-        "status": "closed",
-        "evidence": "F03、F11 同图换位置与同候选换查询分开验。",
-        "remaining": "局部极值先后不能代表所有用途。"
+        "status": "locked",
+        "evidence": "F03、F11 固定四个位置再比较三个配法，每个位置出现一次。",
+        "remaining": "未作独立用途验收。"
       },
       "architecture": {
         "status": "preserved",
-        "evidence": "F02 单份状态与原价读回保持。",
-        "remaining": "没有执行网络或重测价格。"
+        "evidence": "F02 保留原 4096 维。只读取旧的 4093 维学习值。",
+        "remaining": "原价与转折沿用已有证据。"
       },
       "training": {
         "status": "no_updates",
-        "evidence": "F05 全部 96,744 对的理想关系内积也可以由单段分数平方并扣共同覆盖得到。",
-        "remaining": "不证明原网络采用了这种算法。"
+        "evidence": "F05 复用已计算分片，仅作参考均值对比。",
+        "remaining": "不拟合新网络，但使用带先后标签的示例。"
       },
       "validation": {
-        "status": "recomputed",
-        "evidence": "两份 A 与各自初值及价格，40 项区间。直接与组合两条证据链均未通过。",
-        "remaining": "开发资料反复使用，八候选线性对比秩至多七。"
+        "status": "controls",
+        "evidence": "单项、计数、位置组合、错移、简法及相对四价。冻结 24 项对照。",
+        "remaining": "真实表示的比较仍未直接执行。"
       },
       "data": {
         "status": "identified",
-        "evidence": "F01 时间分离，核对 96,744 组相对四价余弦。",
-        "remaining": "历史参加过价格训练，原分数不能替代全向量。"
+        "evidence": "F01 历史与查询分离，跨品种参考，要求全部 256 格，价格与初值同窗。",
+        "remaining": "开发区复用，原库参加过价格训练。"
       },
       "engineering": {
-        "status": "replayed",
-        "evidence": "七项合成测试、独立导出相同和按题枚举复核。",
-        "remaining": "未加载权重或完整缓存。"
+        "status": "local_replay",
+        "evidence": "七项测试与打包重放相同，独立核算覆盖和简法。",
+        "remaining": "服务器实际分片和回执须另行验证。"
       }
     },
     "verified_facts": {
-      "stage": 216,
+      "stage": 217,
       "release": {
-        "path": "experiments/20261231_single_record_questions_v1/release.json",
-        "bytes": 862,
-        "sha256": "83b33e8a019b1ac8f0303860df4d50249c7dfb0a757d0c7266da1947d1663b41"
+        "path": "experiments/20261231_position_contrast_v1/release.json",
+        "bytes": 1028,
+        "sha256": "fe18be8a82a13a06101a88f1b9501eba4538ac6e78fb22a53771ab2c0ecc14b1"
       },
-      "release_commit": "e5dae47fe535f63bf4a3081b262efd066f72a922",
+      "release_commit": "d6a13008c85f759ddcf4d72804b08a6234fb9237",
       "prior": {
-        "path": "experiments/20261230_clock_binding_v1/reports/20261230_screen/review.md",
-        "bytes": 5992,
-        "sha256": "45be94cfb4cb935abbf60c47ccb22e3c278e3f3e27c259d947679aa08839eedd"
+        "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+        "bytes": 4945,
+        "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
       },
       "real_weight_updates": 0,
       "holdout": false,
       "real_neural_execution": "none",
       "local_weight_execution": false,
-      "execution": "archived_score_arithmetic",
+      "execution": "cpu_controls",
       "arithmetic": {
-        "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/arithmetic.json",
-        "bytes": 15372,
-        "sha256": "d34fb12d79bb49d28980baeacf92452bf5e7363c681015e388f49752bf5a1eac"
+        "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/arithmetic.json",
+        "bytes": 921,
+        "sha256": "8e1b1022e058d7e97700ff0856ad885ddc40b71123532f776bae32f1a2639c70"
       },
       "mechanism": {
-        "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/method.md",
-        "bytes": 3895,
-        "sha256": "3c95ebd34bcc30e0168bd2c656c7872a35ee950fe7eef047d03dfb4bef852f2d"
+        "path": "experiments/20261231_position_contrast_v1/README.md",
+        "bytes": 6430,
+        "sha256": "1cbed8b1491413b4cb325829ea3ed980b4f3d0703247a43dfe518c3919329df1"
       },
       "policy": {
         "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
@@ -2903,8 +2911,10 @@
         "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
       },
       "coverage": {
-        "all": 11349,
-        "complex": 2828
+        "reference_products": 39,
+        "min_cell": 29,
+        "min_effective": 14056.998272137005,
+        "complete_queries": 9256
       },
       "counts": {
         "n": 12093,
@@ -2914,52 +2924,51 @@
         "complex": 2969,
         "prices_verified": 96744
       },
-      "rectangles": 620367,
-      "outcome": "no_joint_signal_established",
-      "identity_check": {
-        "binary_pairs": 65536,
-        "observed_pairs": 96744,
-        "mismatches": 0
+      "outcome": "controls_only",
+      "offline": {
+        "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/delivery.json",
+        "bytes": 595,
+        "sha256": "65f5ed3175b40a7538f4664219170ff56d471d5c8c85290a55d96d5b4dad20f1"
       }
     },
     "result": {
-      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/execution.json",
-      "bytes": 5459,
-      "sha256": "475d4203a4d1eb62998725fef5de6014d4e196e4d11332a79e180edff2286112"
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/execution.json",
+      "bytes": 5553,
+      "sha256": "c40d550eb54a0328d8028a6ae810b73aefe23a75cb8e708b3c1e4a57391f2d43"
     },
     "prior_weights_executed": false,
-    "pending_real_signal_check": false
+    "pending_real_signal_check": true
   },
   "review": {
     "purpose": {
-      "status": "closed",
-      "evidence": "F03、F11 同图换位置与同候选换查询分开验。",
-      "remaining": "局部极值先后不能代表所有用途。"
+      "status": "locked",
+      "evidence": "F03、F11 固定四个位置再比较三个配法，每个位置出现一次。",
+      "remaining": "未作独立用途验收。"
     },
     "architecture": {
       "status": "preserved",
-      "evidence": "F02 单份状态与原价读回保持。",
-      "remaining": "没有执行网络或重测价格。"
+      "evidence": "F02 保留原 4096 维。只读取旧的 4093 维学习值。",
+      "remaining": "原价与转折沿用已有证据。"
     },
     "training": {
       "status": "no_updates",
-      "evidence": "F05 全部 96,744 对的理想关系内积也可以由单段分数平方并扣共同覆盖得到。",
-      "remaining": "不证明原网络采用了这种算法。"
+      "evidence": "F05 复用已计算分片，仅作参考均值对比。",
+      "remaining": "不拟合新网络，但使用带先后标签的示例。"
     },
     "validation": {
-      "status": "recomputed",
-      "evidence": "两份 A 与各自初值及价格，40 项区间。直接与组合两条证据链均未通过。",
-      "remaining": "开发资料反复使用，八候选线性对比秩至多七。"
+      "status": "controls",
+      "evidence": "单项、计数、位置组合、错移、简法及相对四价。冻结 24 项对照。",
+      "remaining": "真实表示的比较仍未直接执行。"
     },
     "data": {
       "status": "identified",
-      "evidence": "F01 时间分离，核对 96,744 组相对四价余弦。",
-      "remaining": "历史参加过价格训练，原分数不能替代全向量。"
+      "evidence": "F01 历史与查询分离，跨品种参考，要求全部 256 格，价格与初值同窗。",
+      "remaining": "开发区复用，原库参加过价格训练。"
     },
     "engineering": {
-      "status": "replayed",
-      "evidence": "七项合成测试、独立导出相同和按题枚举复核。",
-      "remaining": "未加载权重或完整缓存。"
+      "status": "local_replay",
+      "evidence": "七项测试与打包重放相同，独立核算覆盖和简法。",
+      "remaining": "服务器实际分片和回执须另行验证。"
     }
   },
   "design_rationale": {

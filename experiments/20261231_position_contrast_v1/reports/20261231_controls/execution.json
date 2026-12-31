@@ -1,0 +1,154 @@
+{
+  "event_id": "20261231_position_contrast_v1_controls",
+  "date": "2026-12-31",
+  "type": "market_arithmetic",
+  "run_id": "20261231_controls",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261231_position_contrast_v1/release.json",
+      "bytes": 1028,
+      "sha256": "fe18be8a82a13a06101a88f1b9501eba4538ac6e78fb22a53771ab2c0ecc14b1"
+    },
+    {
+      "path": "experiments/20261231_position_contrast_v1/README.md",
+      "bytes": 6430,
+      "sha256": "1cbed8b1491413b4cb325829ea3ed980b4f3d0703247a43dfe518c3919329df1"
+    },
+    {
+      "path": "experiments/20261231_position_contrast_v1/configs/archive.json",
+      "bytes": 1424,
+      "sha256": "1a21e15e2025a426e67678c777cbc5aa7ea1a27171effcd841ff40aeddb8dd50"
+    },
+    {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+      "bytes": 4945,
+      "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
+    },
+    {
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/review.md",
+      "bytes": 5403,
+      "sha256": "c4bee0713a4dffd979a46d4af78108b48cea20ad2731c8839ad08db1b9f1dd6f"
+    },
+    {
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/arithmetic.json",
+      "bytes": 921,
+      "sha256": "8e1b1022e058d7e97700ff0856ad885ddc40b71123532f776bae32f1a2639c70"
+    },
+    {
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/delivery.json",
+      "bytes": 595,
+      "sha256": "65f5ed3175b40a7538f4664219170ff56d471d5c8c85290a55d96d5b4dad20f1"
+    }
+  ],
+  "facts": {
+    "stage": 217,
+    "release": {
+      "path": "experiments/20261231_position_contrast_v1/release.json",
+      "bytes": 1028,
+      "sha256": "fe18be8a82a13a06101a88f1b9501eba4538ac6e78fb22a53771ab2c0ecc14b1"
+    },
+    "release_commit": "d6a13008c85f759ddcf4d72804b08a6234fb9237",
+    "prior": {
+      "path": "experiments/20261231_single_record_questions_v1/reports/20261231_screen/review.md",
+      "bytes": 4945,
+      "sha256": "685f7fd298ebdb2e8cc542234040ba099b70d8bb8688e0c16a90bf0d74810f9e"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_weight_execution": false,
+    "execution": "cpu_controls",
+    "arithmetic": {
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/arithmetic.json",
+      "bytes": 921,
+      "sha256": "8e1b1022e058d7e97700ff0856ad885ddc40b71123532f776bae32f1a2639c70"
+    },
+    "mechanism": {
+      "path": "experiments/20261231_position_contrast_v1/README.md",
+      "bytes": 6430,
+      "sha256": "1cbed8b1491413b4cb325829ea3ed980b4f3d0703247a43dfe518c3919329df1"
+    },
+    "policy": {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    "coverage": {
+      "reference_products": 39,
+      "min_cell": 29,
+      "min_effective": 14056.998272137005,
+      "complete_queries": 9256
+    },
+    "counts": {
+      "n": 12093,
+      "history": 23004,
+      "used": 20229,
+      "max_reuse": 22,
+      "complex": 2969,
+      "prices_verified": 96744
+    },
+    "outcome": "controls_only",
+    "offline": {
+      "path": "experiments/20261231_position_contrast_v1/reports/20261231_controls/delivery.json",
+      "bytes": 595,
+      "sha256": "65f5ed3175b40a7538f4664219170ff56d471d5c8c85290a55d96d5b4dad20f1"
+    }
+  },
+  "conclusion": "同四段换配法，8,657 段开发行情可评，其中复杂往返 2,267 段。只看分段涨跌的组合对照得到 76.84%。完整学习向量尚待服务器只读核对。",
+  "decision_impact": "保留两份 A 和现有逐价能力。优先在无卡模式核对原向量、初值及价格对照。不启动训练，不把辅助题当作通用语义。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "locked",
+      "evidence": "F03、F11 固定四个位置再比较三个配法，每个位置出现一次。",
+      "remaining": "未作独立用途验收。"
+    },
+    "architecture": {
+      "status": "preserved",
+      "evidence": "F02 保留原 4096 维。只读取旧的 4093 维学习值。",
+      "remaining": "原价与转折沿用已有证据。"
+    },
+    "training": {
+      "status": "no_updates",
+      "evidence": "F05 复用已计算分片，仅作参考均值对比。",
+      "remaining": "不拟合新网络，但使用带先后标签的示例。"
+    },
+    "validation": {
+      "status": "controls",
+      "evidence": "单项、计数、位置组合、错移、简法及相对四价。冻结 24 项对照。",
+      "remaining": "真实表示的比较仍未直接执行。"
+    },
+    "data": {
+      "status": "identified",
+      "evidence": "F01 历史与查询分离，跨品种参考，要求全部 256 格，价格与初值同窗。",
+      "remaining": "开发区复用，原库参加过价格训练。"
+    },
+    "engineering": {
+      "status": "local_replay",
+      "evidence": "七项测试与打包重放相同，独立核算覆盖和简法。",
+      "remaining": "服务器实际分片和回执须另行验证。"
+    }
+  }
+}

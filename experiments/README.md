@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 217 步，四段配对的位置核验](./20261231_position_contrast_v1/README.md) · [本地对照与无卡核验](./20261231_position_contrast_v1/reports/20261231_controls/review.md)。原价算术已复算，五组缓存待核，零训练。
+
 2026-12-31　[第 216 步，同一份已存记录换问题](./20261231_single_record_questions_v1/README.md) · [结果](./20261231_single_record_questions_v1/reports/20261231_screen/review.md) · [推导](./20261231_single_record_questions_v1/reports/20261231_screen/method.md)。复算五组分数，停止用八图示例续训。
 
 2026-12-30　[第 215 步，跨周期可见性和双位置的计数捷径](./20261230_clock_binding_v1/README.md) · [结果](./20261230_clock_binding_v1/reports/20261230_screen/review.md) · [推导](./20261230_clock_binding_v1/reports/20261230_screen/method.md)。保留逐价，停止强制对齐和四版相消。未触及权重。
