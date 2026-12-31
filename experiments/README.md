@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 222 步，多尺度编码与逐级还原](./20261231_scale_memory_v1/README.md) · [合成对照和决定](./20261231_scale_memory_v1/reports/20261231_screen/review.md)。28 路合成运行完成，保留原价格模型，关闭硬约束组合。
+
 2026-12-31　[第 221 步，父级四价约束下的逐级细化](./20261231_nested_ohlc_v1/README.md) · [构造核查](./20261231_nested_ohlc_v1/reports/20261231_mechanics/review.md)。原权重未动，不上 GPU。
 
 2026-12-31　[第 220 步，四处同时替换能否激励跨行情关系学习](./20261231_joint_edits_v1/README.md) · [合成对照和真实算术](./20261231_joint_edits_v1/reports/20261231_screen/review.md)。原权重未动，不上 GPU。
