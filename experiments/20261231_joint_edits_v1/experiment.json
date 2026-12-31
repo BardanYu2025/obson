@@ -1,0 +1,105 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_joint_edits_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "Local synthetic networks and training-period price arithmetic only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/market.py",
+    "synthetic": "src/trial.py",
+    "test": "src/test_edits.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/edits.py",
+    "src/frames.py",
+    "src/market.py",
+    "src/model.py",
+    "src/test_edits.py",
+    "src/trial.py"
+  ],
+  "data_manifests": [
+    "configs/exclude.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "43513db15b1b76a8598b7105c53ce31e85ca11eb",
+    "copied": [
+      {
+        "path": "experiments/20261231_view_gates_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/src/model.py",
+        "target": "src/model.py",
+        "sha256": "ec4c82e76492da5e88eaac71e99bdc9d4bc897f976d36bcef01d15b5d447c18f",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_view_gates_v1/src/trial.py",
+        "target": "src/trial.py",
+        "sha256": "5ce993d48e94e58bc5582f988a428b7bdb7d4f96e67b5d9b8f269fd41fd5e4a8",
+        "use": "adapted price loss and calibration"
+      },
+      {
+        "path": "experiments/20261230_clock_binding_v1/src/order.py",
+        "target": "src/market.py",
+        "sha256": "401635f2146bee8e1db3062ce8c4c07217d9ba7a4c1ac55fba370b1d88edbee1",
+        "use": "chronology and complexity only"
+      }
+    ]
+  }
+}
