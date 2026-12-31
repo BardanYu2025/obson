@@ -1,0 +1,78 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_position_contrast_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "local controls and read-only offline CPU arithmetic on precomputed arrays",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_contrast.py",
+    "saved": "run.sh"
+  },
+  "source_files": [
+    "src/audit.py",
+    "src/base.py",
+    "src/support.py",
+    "src/test_contrast.py",
+    "src/cache.py",
+    "run.sh"
+  ],
+  "data_manifests": [
+    "configs/archive.json"
+  ],
+  "predecessor": {
+    "commit": "bf765732d4b54d64d17eab64bbc2ec006cb1b3ad",
+    "copied": [
+      {
+        "path": "experiments/20261231_single_record_questions_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "57b4abf46cccfdcc7c3d29a9a5192a7b2ce2e869ec6876156fa3d038567e2ada",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_single_record_questions_v1/src/support.py",
+        "target": "src/support.py",
+        "sha256": "4d3e5fbf4fd94c00a70af518f81c1fbdc412bb6dcbad57bbaf4ac78d58fff0cd",
+        "use": "family and seed only"
+      },
+      {
+        "path": "experiments/20261231_single_record_questions_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_single_record_questions_v1/configs/archive.json",
+        "target": "configs/archive.json",
+        "sha256": "5a8ed250e71b1b282465e0e8c9579b7a6300e0e77082e41ad285f746e08ae781",
+        "use": "add producing plan"
+      },
+      {
+        "path": "experiments/20261231_single_record_questions_v1/src/audit.py",
+        "target": "src/audit.py",
+        "sha256": "045c6d07ae1d4da9a1a0047ed587195519431f27327116915d50dc7ea09b656e",
+        "use": "price features, input verification and order facts only"
+      }
+    ]
+  }
+}
