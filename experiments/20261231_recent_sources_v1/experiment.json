@@ -1,0 +1,97 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_recent_sources_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "Local training-partition quote arithmetic and synthetic controls only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "arithmetic": "src/audit.py",
+    "test": "src/test_split.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/frames.py",
+    "src/contrast.py",
+    "src/audit.py",
+    "src/test_split.py"
+  ],
+  "data_manifests": [
+    "configs/exclude.json",
+    "configs/rows.json",
+    "configs/tape.json",
+    "configs/bridge.json"
+  ],
+  "predecessor": {
+    "commit": "12e6bc30de7b7b25a207834b6c0775649105ae59",
+    "copied": [
+      {
+        "path": "experiments/20261231_hidden_path_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "f95eabaf3affde1a4593a6fa43c2334506712262ecf778867626ec5c0c898ace",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/src/contrast.py",
+        "target": "src/contrast.py",
+        "sha256": "f8a6f87e5c46250c93ab43fae1fc436d375e9726f93dd4933c6fe1ad27b78f00",
+        "use": "same pairs, five minutes only, add signs and average of two"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/src/audit.py",
+        "target": "src/audit.py",
+        "sha256": "dc29cc4b114d51cf4d6582d08a655758b24a0c560cff548410f4951c69aec738",
+        "use": "shared moment arithmetic and time blocks"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "40afe3f3992bb2c62c3b3b10aa76906ef8e0c95478e8590048d83723ea2204b6",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_hidden_path_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      }
+    ]
+  }
+}
