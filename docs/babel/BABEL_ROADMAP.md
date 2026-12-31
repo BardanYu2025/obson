@@ -24,6 +24,8 @@
 
 ## 当前｜第 224 步，同一份记录能否保留价格并回答两种相似
 
+[阶段总结与取舍](KLINE_RESEARCH_SUMMARY_20261231.md)。保留价格还原和一份完整记录。先查现有向量能否在不同历史间复用，再区分比较时使用波动尺度与编码时使用尺度的价值。尚未启动新训练。
+
 [结果与决定](../../experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md) · [切换同一组图的问题](../../experiments/20261231_shared_shape_v1/reports/20261231_screen/compare.html) · [数学和训练设计](../../experiments/20261231_shared_shape_v1/reports/20261231_screen/method.md) · [全部对照](../../experiments/20261231_shared_shape_v1/reports/20261231_screen/tables.md) · [判据纠错](../../experiments/20261231_shared_shape_v2/reports/20261231_audit/review.md) · [事前约定](../../experiments/20261231_shared_shape_v1/README.md)
 
 **两种初始化各五组人工短窗。正反配对续训后，独立历史的先后配对为 34.05%、33.40%，最早八根价格误差比纯价格组高 28.96%、24.12%。真实训练区按开收极值已能答对约 95% 至 96% 的这类题。** 保留原 A、单条记录与逐价解码。停止本次同源镜像配对，不上 GPU。均价门槛误含答案公式，独立复算后决定不变。先按第 217 步核对已有真实向量的增量。区分固定排名与指定用途下的改选和保持。
