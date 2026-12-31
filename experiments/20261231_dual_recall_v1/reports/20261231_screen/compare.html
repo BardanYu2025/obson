@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐根与片段能否互相纠错 · 研究 223</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:#172e3a}
+main{max-width:1120px;margin:auto;padding:32px 22px 54px}h1{margin:5px 0;font-size:32px;line-height:1.33}h2{margin:0;font-size:19px}p{margin:4px 0 12px;color:#506772}header,nav{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+section{padding:20px 22px;background:#fff;border:1px solid #dce4e7;border-radius:16px;margin:16px 0}
+em{font-style:normal;font-weight:700;color:#0c766c;letter-spacing:1px;font-size:13px}button{cursor:pointer;font:inherit;font-size:14px;padding:6px 15px;border:1px solid #c2d2d7;border-radius:8px;color:inherit;background:#fff}
+button[aria-pressed=true]{background:#123e4c;color:white;border-color:#123e4c}button:focus-visible{outline:3px solid #cc8026}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:15px}article{border:1px solid #dde6e9;background:#f9fbfc;border-radius:13px;padding:12px 16px}
+svg{width:100%;display:block;color:#4c626d}b{color:#116b62}small{font-size:13px;color:#556e7b}#caption{margin:12px 0 0;color:#225665}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:760px;width:100%}th,td{padding:9px 8px;text-align:right;font-size:14px;white-space:nowrap;border-bottom:1px solid #e3eaed}
+th{font-size:13px;font-weight:500;color:#506772}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f1f6f8}tr.primary{background:#e7f6f3}
+td:nth-child(5){background:#f2f2fa}#audit{padding:12px 14px;background:#f0f5f7;border-radius:8px;font-size:14px;margin-top:12px}
+@media(max-width:720px){.graphs{grid-template-columns:1fr}h1{font-size:26px}main{padding:20px 12px}section{padding:14px}td,th{padding:6px 4px}}
+</style></head>
+<body><main>
+<em>BABEL　/　223　　价格记忆与结构</em>
+<h1>片段还原准确，能看出高低先后吗？</h1>
+<p>上方是说明原理的人造例子。下方为 16 路短窗模型的末步实测。页面可离线使用。</p>
+<section><header><h2>把两根合在一起看看</h2><div><button id="bars" onclick="swap(0)">逐根看</button> <button id="segments" onclick="swap(1)">每两根合成</button></div></header>
+<p>两张图使用相同纵轴。每根的开收保持不变，只交换最高和最低落在哪一根。</p>
+<div class="graphs" id="draw"></div><p id="caption"></p></section>
+<header><h2>同一份向量，三种答题方式</h2><div><button id="s873" onclick="seed=873;results()">初始化 873</button> <button id="s874" onclick="seed=874;results()">初始化 874</button></div></header>
+<section><nav><b id="question"></b><div><button id="fresh" onclick="what='fresh';results()">独立来源</button> <button id="matched" onclick="what='matched';results()">片段完全相同</button></div></nav>
+<p id="note"></p><div class="scroll"><table><thead><tr><th>训练组</th><th>逐根误差 ↓</th><th>片段误差 ↓</th><th>逐根合成误差 ↓</th><th>直接余弦 ↑</th><th>逐根读后 ↑</th><th>片段读后 ↑</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="audit"></p><small>误差是 512 个原图上的相对坐标平均绝对误差。三选一共 256 套，各 6 问。只有直接余弦完全不经解码，另两列先解码再按先后关系配对。D、E、R 的片段结果由逐根输出合成。两个初始化不能当作独立行情。</small></section>
+<section><h2>逐根价格随训练步数的变化</h2><p>对数纵轴，越低越好。只连接实际记录的四个时点。</p><div id="curve"></div></section>
+</main><script>
+const data={"873": {"D": {"steps": [2.0365679264068604, 0.05887775868177414, 0.018284345045685768, 0.006694666109979153], "bar": 0.006694666109979153, "seg": 0.006780322641134262, "pool": 0.006780322641134262, "fresh": [0.3411458333333333, 0.8457031249999988, 0.6609157986111109], "matched": [0.5, 0.9930555555555555, 0.3333333333333333], "muted": [0.00669466657564044, 0.006780322641134262]}, "E": {"steps": [2.0365679264068604, 0.05124849081039429, 0.023596374318003654, 0.008003531023859978], "bar": 0.008003531023859978, "seg": 0.008162019774317741, "pool": 0.008162019774317741, "fresh": [0.3404947916666667, 0.8470052083333323, 0.6642795138888885], "matched": [0.5, 0.9913194444444443, 0.333984375], "muted": [0.008003531023859978, 0.008162019774317741]}, "R": {"steps": [2.0365679264068604, 0.05261532962322235, 0.017982758581638336, 0.0077294944785535336], "bar": 0.0077294944785535336, "seg": 0.007678980939090252, "pool": 0.007678980939090252, "fresh": [0.3424479166666667, 0.8432074652777767, 0.6609157986111106], "matched": [0.5, 0.9913194444444443, 0.333984375], "muted": [0.007729494012892246, 0.007678980939090252]}, "J": {"steps": [2.0365679264068604, 0.08939231187105179, 0.02079533040523529, 0.006604562047868967], "bar": 0.006604562047868967, "seg": 0.030136849731206894, "pool": 0.006666332017630339, "fresh": [0.3444010416666667, 0.8559027777777768, 0.510742187499999], "matched": [0.5, 0.9926215277777777, 0.3333333333333333], "muted": [0.00660456158220768, 0.030136849731206894]}, "C": {"steps": [2.0365679264068604, 0.0671181008219719, 0.019380833953619003, 0.00821087695658207], "bar": 0.00821087695658207, "seg": 0.030233491212129593, "pool": 0.008307408541440964, "fresh": [0.33984375, 0.8617621527777769, 0.501627604166666], "matched": [0.5, 0.9913194444444443, 0.333984375], "muted": [0.008210877887904644, 0.030233491212129593]}, "U": {"steps": [2.0365679264068604, 0.04964536800980568, 0.016879163682460785, 0.0064764791168272495], "bar": 0.0064764791168272495, "seg": 0.026779651641845703, "pool": 0.006535417400300503, "fresh": [0.33984375, 0.8617621527777767, 0.5161675347222215], "matched": [0.5, 0.9926215277777777, 0.3333333333333333], "muted": [0.006476478651165962, 0.030245035886764526]}, "V": {"steps": [2.0365679264068604, 0.087966188788414, 0.02376498281955719, 0.0073038553819060326], "bar": 0.0073038553819060326, "seg": 0.031091824173927307, "pool": 0.007331912871450186, "fresh": [0.3411458333333333, 0.8539496527777765, 0.49099392361111005], "matched": [0.5, 0.9921874999999999, 0.3333333333333333], "muted": [0.007312800735235214, 0.031091824173927307]}, "B": {"steps": [2.0365679264068604, 0.0913667380809784, 0.0246008038520813, 0.007150556892156601], "bar": 0.007150556892156601, "seg": 0.02680819481611252, "pool": 0.007132810540497303, "fresh": [0.337890625, 0.8623046874999987, 0.5049913194444439], "matched": [0.5, 0.9926215277777777, 0.3333333333333333], "muted": [0.007143073249608278, 0.030900239944458008]}}, "874": {"D": {"steps": [2.078038454055786, 0.10015739500522614, 0.01957041583955288, 0.007856899872422218], "bar": 0.007856899872422218, "seg": 0.007921388372778893, "pool": 0.007921388372778893, "fresh": [0.3391927083333333, 0.8468967013888876, 0.6651475694444439], "matched": [0.5, 0.9845920138888888, 0.333984375], "muted": [0.007856899872422218, 0.007921388372778893]}, "E": {"steps": [2.078038454055786, 0.08394645154476166, 0.021842751652002335, 0.007108837366104126], "bar": 0.007108837366104126, "seg": 0.007104266434907913, "pool": 0.007104266434907913, "fresh": [0.3391927083333333, 0.8495008680555548, 0.6643880208333327], "matched": [0.5, 0.9858940972222222, 0.33420138888888884], "muted": [0.007108837366104126, 0.007104266434907913]}, "R": {"steps": [2.078038454055786, 0.09157143533229828, 0.01570400409400463, 0.0072713070549070835], "bar": 0.0072713070549070835, "seg": 0.007218722254037857, "pool": 0.007218722254037857, "fresh": [0.33984375, 0.8530815972222215, 0.668619791666666], "matched": [0.5, 0.9874131944444443, 0.3333333333333333], "muted": [0.0072713070549070835, 0.007218722254037857]}, "J": {"steps": [2.078038454055786, 0.06717932224273682, 0.019217824563384056, 0.0069440808147192], "bar": 0.0069440808147192, "seg": 0.0321669802069664, "pool": 0.006941167637705803, "fresh": [0.337890625, 0.8608940972222218, 0.508029513888888], "matched": [0.5, 0.988064236111111, 0.3333333333333333], "muted": [0.0069440808147192, 0.0321669802069664]}, "C": {"steps": [2.078038454055786, 0.06814078986644745, 0.024106677621603012, 0.007050449959933758], "bar": 0.007050449959933758, "seg": 0.03234988451004028, "pool": 0.006965868640691042, "fresh": [0.3385416666666667, 0.8554687500000001, 0.5083550347222213], "matched": [0.5, 0.9889322916666666, 0.333984375], "muted": [0.007050449959933758, 0.03234988451004028]}, "U": {"steps": [2.078038454055786, 0.06422199308872223, 0.015871262177824974, 0.008016396313905716], "bar": 0.008016396313905716, "seg": 0.02900630794465542, "pool": 0.007991121150553226, "fresh": [0.3391927083333333, 0.8489583333333327, 0.5200737847222211], "matched": [0.5, 0.9891493055555555, 0.3333333333333333], "muted": [0.008016396313905716, 0.03406847268342972]}, "V": {"steps": [2.078038454055786, 0.06396825611591339, 0.03141877055168152, 0.008389105089008808], "bar": 0.008389105089008808, "seg": 0.034693703055381775, "pool": 0.008400434628129005, "fresh": [0.33984375, 0.8600260416666661, 0.49598524305555514], "matched": [0.5, 0.9867621527777777, 0.3333333333333333], "muted": [0.00838538445532322, 0.034693703055381775]}, "B": {"steps": [2.078038454055786, 0.08025021851062775, 0.022380467504262924, 0.006895493716001511], "bar": 0.006895493716001511, "seg": 0.030616067349910736, "pool": 0.006879606284201145, "fresh": [0.3385416666666667, 0.8602430555555552, 0.5047743055555548], "matched": [0.5, 0.9867621527777777, 0.3333333333333333], "muted": [0.006908508017659187, 0.034963224083185196]}}};
+const names={D:'最后逐价',E:'加早期逐价',R:'加合成片段',J:'独立无通信',C:'两端自查',U:'逐根传给片段',V:'片段传给逐根',B:'双向交换'};
+const by=id=>document.getElementById(id);
+function on(id,yes){by(id).setAttribute('aria-pressed',String(yes))}
+const txt=(x,y,v,c='#526e79',a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="13">'+v+'</text>';
+const line=(x,y,X,Y,c='#d9e3e6',s=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+s+'"/>';
+function swap(combo){
+on('bars',!combo);on('segments',combo);
+const a=[[100,102,99,101],[101,102,98,100],[100,105,99,101],[101,102,95,100],[100,102,98,99],[99,101,97,100],[100,103,99,102],[102,103,99,100]];
+const b=a.map(r=>r.slice());b[2]=[100,102,95,101];b[3]=[101,105,99,100];
+by('draw').innerHTML=[a,b].map((v,k)=>{
+let bars=combo?v.filter((x,i)=>i%2===0).map((r,i)=>[r[0],Math.max(r[1],v[2*i+1][1]),Math.min(r[2],v[2*i+1][2]),v[2*i+1][3]]):v;
+let Y=p=>20+13*(105-p),s='';
+for(let p of [95,100,105])s+=txt(31,Y(p)+4,p,'#58717d','end')+line(40,Y(p),441,Y(p));
+bars.forEach(([o,h,l,c],i)=>{let x=40+(i+.5)*400/bars.length,r=c>=o?'#096b64':'#ba572c';
+s+='<g><title>开 '+o+'　高 '+h+'　低 '+l+'　收 '+c+'</title>'+line(x,Y(l),x,Y(h),r,2.2)+line(x,Y(o),x,Y(c)===Y(o)?Y(c)+2:Y(c),r,combo?29:15)+txt(x,175,combo?(i*2+1)+'–'+(i*2+2):i+1)+'</g>'});
+return '<article><b>'+['甲','乙'][k]+'　'+(combo?'两张图完全重合':k?'先低后高':'先高后低')+'</b><svg viewBox="0 0 460 184">'+s+'</svg></article>'}).join('');
+by('caption').textContent=combo?'第 3、4 根都合成了开 100、高 105、低 95、收 100。再准确的片段四价也不能确定两根之间的顺序。':'甲先触及 105，乙先触及 95。切换到每两根合成，观察这两张图有何变化。'}
+let seed=873,what='fresh';
+function results(){
+on('s873',seed===873);on('s874',seed===874);on('matched',what==='matched');on('fresh',what==='fresh');
+let d=data[seed],pct=x=>(100*x).toFixed(2)+'%';
+by('question').textContent='三选一，随机参考为 33.33%';
+by('note').textContent=what==='fresh'?'每套九张图来源不同。寻找四段中哪些段拥有相同的高低次序。切换右侧题目，查看片段相同时的结果。':'每套共享一张底图，片段四价完全相同，只改变极值的先后。存在完全相同的图，此题只查辨别能力，不能用来证明迁移。';
+by('rows').innerHTML=Object.keys(names).map(k=>'<tr class="'+(k==='B'?'primary':'')+'"><td>'+k+'　'+names[k]+'</td>'+[...['bar','seg','pool'].map(f=>d[k][f].toFixed(5)),...d[k][what].map(pct)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+by('audit').textContent='只替换双向组收到的消息，改为查看自己的判断。逐根端误差由 '+d.B.bar.toFixed(5)+' 变为 '+d.B.muted[0].toFixed(5)+'，单独换片段端则从 '+d.B.seg.toFixed(5)+' 变为 '+d.B.muted[1].toFixed(5)+'。';
+let X=s=>62+s*790/2048,Y=v=>27+60*Math.log10(5/v),s='';
+for(let v of [5,1,.1,.01,.002])s+=line(60,Y(v),855,Y(v))+txt(50,Y(v)+5,v,'#56707b','end');
+const steps=[0,256,1024,2048];for(let v of steps)s+=txt(X(v),255,v);
+['D','R','C','B'].forEach((k,i)=>{let c=['#14665f','#9b589b','#4070b1','#c25927'][i],r=d[k].steps;
+s+=line(899,53+30*i,925,53+30*i,c,3)+txt(935,57+30*i,k+' '+names[k],c,'start');
+r.forEach((a,j)=>{if(j)s+=line(X(steps[j-1]),Y(r[j-1]),X(steps[j]),Y(a),c,2);
+s+='<circle cx="'+X(steps[j])+'" cy="'+Y(a)+'" r="4" fill="'+c+'"><title>'+k+'　'+steps[j]+' 步　'+a.toFixed(6)+'</title></circle>'})});
+by('curve').innerHTML='<svg viewBox="0 0 1070 270">'+s+'</svg>'}
+swap(0);results()
+</script></body></html>
