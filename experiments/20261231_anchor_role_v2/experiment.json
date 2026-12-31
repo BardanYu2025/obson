@@ -1,0 +1,69 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_anchor_role_v2",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "post-run arithmetic recovery on nine hashed JSON records only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "test": "src/test_decision.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/decision.py",
+    "src/test_decision.py"
+  ],
+  "data_manifests": [
+    "configs/inputs.json",
+    "configs/parents.json"
+  ],
+  "predecessor": {
+    "commit": "987fc94d639d0fe07bfa461441a9797d70f111da",
+    "copied": [
+      {
+        "path": "experiments/20261231_anchor_role_v1/src/decision.py",
+        "target": "src/decision.py",
+        "sha256": "0be4028b6c0624c9b81e41bc591b0f9aa160db7599e75b2cb4be7868552bf653",
+        "use": "compare JSON lists by equality and verify sealed source outputs"
+      },
+      {
+        "path": "experiments/20261231_anchor_role_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_anchor_role_v1/configs/parents.json",
+        "target": "configs/parents.json",
+        "sha256": "2396d38986f689f6c38b940634559f0af895078564569a4d72921e99b8f8e676",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_anchor_role_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "exact"
+      }
+    ]
+  }
+}
