@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 219 步，同形历史内部走法](./20261231_hidden_path_v1/reports/20261231_screen/review.md) · [一次近期来源定位](./20261231_recent_sources_v1/reports/20261231_screen/review.md)。只复算原训练区行情，原模型未动。
+
 2026-12-31　[第 218 步，价格尺度、注意力头与相似性](./20261231_view_gates_v1/README.md) · [合成对照和真实算术](./20261231_view_gates_v1/reports/20261231_screen/review.md)。原权重未动，不上 GPU。
 
 2026-12-31　[第 217 步，四段配对的位置核验](./20261231_position_contrast_v1/README.md) · [本地对照与无卡核验](./20261231_position_contrast_v1/reports/20261231_controls/review.md)。原价算术已复算，五组缓存待核，零训练。
