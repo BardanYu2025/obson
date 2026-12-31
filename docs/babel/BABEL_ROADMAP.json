@@ -72,7 +72,7 @@
     },
     "reuse_question": "换到新行情和训练未教过的任务后，同一份状态能保留哪些能力？对照可直接读取的原行情与简单统计量，说明收益和损失。"
   },
-  "current_iteration": "20261231_shared_shape_v1",
+  "current_iteration": "20261231_predictive_skeleton_v2",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -851,9 +851,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "两种初始化各五组人工短窗。正反配对续训后，独立历史的先后配对为 34.05%、33.40%，最早八根价格误差比纯价格组高 28.96%、24.12%。真实训练区按开收极值已能答对约 95% 至 96% 的这类题。",
+  "current_iteration_scope": "第 225 步，骨架独占指定价格投影，细节确实使用它。但固定投影允许相反的多次折返拥有相同骨架。两次人工短窗的逐价误差比直接解码高 22.25% 和 19.11%，跨题复用未达线。",
   "current_work_mode": {
-    "mode": "synthetic_shared_shape_closed_with_audit",
+    "mode": "predictive_skeleton_screen_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -866,7 +866,7 @@
     "neural_forward_passes": "synthetic_only",
     "local_real_weights_executed": false
   },
-  "active_phase": "synthetic_shared_shape_closed_with_audit",
+  "active_phase": "predictive_skeleton_screen_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "synthetic_complete_no_real_training",
@@ -874,7 +874,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留原 A、单条记录与逐价解码。停止本次同源镜像配对，不上 GPU。均价门槛误含答案公式，独立复算后决定不变。先按第 217 步核对已有真实向量的增量。区分固定排名与指定用途下的改选和保持。",
+    "action": "停止本次固定四方向与遮挡组合。保留原 A、完整逐价和一份记录。研究首次受限读取能否先画主要收盘起伏，精修再恢复全部四价，按显著价差的保护范围核验。第 217 步真实向量无卡复核仍独立待办，暂不申请 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1051,7 +1051,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "从已有真实价格向量按指定关系读取，能否超出原价和未训练初值？",
+    "research_question_if_reopened": "首读预算相同时，能否先形成收盘草图并在完整还原中保护显著起伏？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1080,7 +1080,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md",
+    "review_companion": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1108,7 +1108,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "experiments/20261231_shared_shape_v1/reports/20261231_screen/method.md",
+    "mechanism": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/method.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json"
   },
@@ -1120,13 +1120,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261231_shared_shape_v1",
-    "status": "synthetic_shared_shape_closed_with_audit",
-    "prior_experiment": "experiments/20261231_dual_recall_v1",
+    "current_experiment": "experiments/20261231_predictive_skeleton_v2",
+    "status": "predictive_skeleton_screen_closed",
+    "prior_experiment": "experiments/20261231_shared_shape_v1",
     "prior_review": {
-      "path": "experiments/20261231_dual_recall_v1/reports/20261231_screen/review.md",
-      "bytes": 7668,
-      "sha256": "eb6ec54b2ef3b8d422dcb038ad098eb026570d010684cf6a5fe6f30320d1744d"
+      "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md",
+      "bytes": 7271,
+      "sha256": "718b1236a53965ffee66efd1e1d1e3e5d626867c24bd9e6e5f1fd4329d9397ce"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1139,21 +1139,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20261231_shared_shape_v1/release.json",
-      "bytes": 1931,
-      "sha256": "dfb965ecbe1884bced921f09c876a22d72791b270c1f397f56055c6c656cb288"
+      "path": "experiments/20261231_predictive_skeleton_v2/release.json",
+      "bytes": 1942,
+      "sha256": "e02c107fcee657c0b5fa9508b233015ce7ca61441dccee4d361a4f3f708e2f0a"
     },
     "evidence": {
-      "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/execution.json",
-      "bytes": 10492,
-      "sha256": "eebbd717b599755bd07f50c666642d235ce2c2240b926e64ea623497e6d5076f"
+      "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/execution.json",
+      "bytes": 13487,
+      "sha256": "e85dd8627a5cb50e06841208eb78f81dba81406f37eb63a19cb3bacb1f10781f"
     },
     "review": {
-      "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md",
-      "bytes": 7271,
-      "sha256": "718b1236a53965ffee66efd1e1d1e3e5d626867c24bd9e6e5f1fd4329d9397ce"
+      "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/review.md",
+      "bytes": 9205,
+      "sha256": "06243011fd6a2ff3ce4647a16b3662f0eb0d3b3bc907c22b679aaaad3efe0392"
     },
-    "decision": "保留原 A、单条记录与逐价解码。停止本次同源镜像配对，不上 GPU。均价门槛误含答案公式，独立复算后决定不变。先按第 217 步核对已有真实向量的增量。区分固定排名与指定用途下的改选和保持。",
+    "decision": "停止本次固定四方向与遮挡组合。保留原 A、完整逐价和一份记录。研究首次受限读取能否先画主要收盘起伏，精修再恢复全部四价，按显著价差的保护范围核验。第 217 步真实向量无卡复核仍独立待办，暂不申请 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -2880,6 +2880,14 @@
       "review": "experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md",
       "implementation": "experiments/20261231_shared_shape_v1",
       "outcome": "两种初始化各五组人工短窗。正反配对续训后，独立历史的先后配对为 34.05%、33.40%，最早八根价格误差比纯价格组高 28.96%、24.12%。真实训练区按开收极值已能答对约 95% 至 96% 的这类题。 保留原 A、单条记录与逐价解码。停止本次同源镜像配对，不上 GPU。均价门槛误含答案公式，独立复算后决定不变。先按第 217 步核对已有真实向量的增量。区分固定排名与指定用途下的改选和保持。"
+    },
+    {
+      "stage": 225,
+      "deliverable": "去噪骨架的独占、精修与显著价格变化",
+      "status": "predictive_skeleton_screen_closed",
+      "review": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/review.md",
+      "implementation": "experiments/20261231_predictive_skeleton_v2",
+      "outcome": "第 225 步，骨架独占指定价格投影，细节确实使用它。但固定投影允许相反的多次折返拥有相同骨架。两次人工短窗的逐价误差比直接解码高 22.25% 和 19.11%，跨题复用未达线。 停止本次固定四方向与遮挡组合。保留原 A、完整逐价和一份记录。研究首次受限读取能否先画主要收盘起伏，精修再恢复全部四价，按显著价差的保护范围核验。第 217 步真实向量无卡复核仍独立待办，暂不申请 GPU。"
     }
   ],
   "execution_gates": {
@@ -2890,62 +2898,62 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "synthetic_shared_shape_closed_with_audit",
-    "roadmap_anchor": "shared-shape",
+    "status": "predictive_skeleton_screen_closed",
+    "roadmap_anchor": "predictive-skeleton",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留原 A、单条记录与逐价解码。停止本次同源镜像配对，不上 GPU。均价门槛误含答案公式，独立复算后决定不变。先按第 217 步核对已有真实向量的增量。区分固定排名与指定用途下的改选和保持。",
-    "implementation": "experiments/20261231_shared_shape_v1",
+    "decision": "停止本次固定四方向与遮挡组合。保留原 A、完整逐价和一份记录。研究首次受限读取能否先画主要收盘起伏，精修再恢复全部四价，按显著价差的保护范围核验。第 217 步真实向量无卡复核仍独立待办，暂不申请 GPU。",
+    "implementation": "experiments/20261231_predictive_skeleton_v2",
     "execution": "synthetic_cpu_and_training_period_arithmetic",
     "operator": "local_synthetic_cpu",
-    "conclusion": "两种初始化各五组人工短窗。正反配对续训后，独立历史的先后配对为 34.05%、33.40%，最早八根价格误差比纯价格组高 28.96%、24.12%。真实训练区按开收极值已能答对约 95% 至 96% 的这类题。",
+    "conclusion": "第 225 步，骨架独占指定价格投影，细节确实使用它。但固定投影允许相反的多次折返拥有相同骨架。两次人工短窗的逐价误差比直接解码高 22.25% 和 19.11%，跨题复用未达线。",
     "review": {
       "purpose": {
-        "status": "closed",
-        "evidence": "F02、F03 核对单条向量的价格、直接比较和按题作答。",
-        "remaining": "不把同源识别或规则作答当语义。"
+        "status": "resolved",
+        "evidence": "可证明指定投影的独占，不能由此保证整体折返在骨架内。",
+        "remaining": "未取得自主语义能力交付。"
       },
       "architecture": {
-        "status": "preserved",
-        "evidence": "维持前轮直接解码、单记录、多尺度和正交写入，复现原基线。",
-        "remaining": "固定 32 根人工短窗，无法外推到真实 512 根。"
+        "status": "screened",
+        "evidence": "保留多尺度、二维旋转、路径与正交写入，联合估计价格尺度、学习骨架及三种条件读取。",
+        "remaining": "学习骨架注回在数学上可退化为还原原向量。"
       },
       "training": {
-        "status": "complete_synthetic",
-        "evidence": "F05 同种子父状态、数据、校准一致，2048 步共同基线与 1024 步五组等预算续训。",
-        "remaining": "末步监控只代表一个四根往返生成批。"
+        "status": "synthetic_complete",
+        "evidence": "两次初始化分别共享预热和优化器状态，八组同数据各 1024 次更新。",
+        "remaining": "掩码投影与逐根保真有代价，监测批不能代替真实训练。"
       },
       "validation": {
-        "status": "failed_and_audited",
-        "evidence": "F11 同题冲突给出固定排名上界，两次起点均未通过配对、迁移和价格保护。",
-        "remaining": "v1 均价门槛包含答案公式，复核版排除同义对照后决定不变。"
+        "status": "failed",
+        "evidence": "两次均通过系数独占和条件干预，均未通过逐价、复杂结构、去噪及迁移。",
+        "remaining": "人工开发题反复使用，未开启最终留出。"
       },
       "data": {
-        "status": "arithmetic_and_synthetic",
-        "evidence": "F01 仅市场训练区 27681 窗算术，三组均衡后 1002 套题。模型训练和评估全为人工行情。",
-        "remaining": "限定有唯一先后的配法，复杂子集与全体有交集。"
+        "status": "arithmetic_complete",
+        "evidence": "真实训练时间段 27681 窗仅做算术，片段数最优界另以穷举及动态规划检查。",
+        "remaining": "理想常值分段不等价于同位宽模型。"
       },
       "engineering": {
-        "status": "checked",
-        "evidence": "十份末步结果，原版八项、复核四项测试各在源与干净副本通过。判定重算一致。",
-        "remaining": "无人工权重交付，无服务器执行。"
+        "status": "repaired_and_checked",
+        "evidence": "首版梯度审计中止。独立修订，仅排除未使用的参数并加测，干净导出、两版预热状态与判定复算通过。",
+        "remaining": "无真实权重导出。"
       }
     },
     "verified_facts": {
-      "stage": 224,
+      "stage": 225,
       "release": {
-        "path": "experiments/20261231_shared_shape_v1/release.json",
-        "bytes": 1931,
-        "sha256": "dfb965ecbe1884bced921f09c876a22d72791b270c1f397f56055c6c656cb288"
+        "path": "experiments/20261231_predictive_skeleton_v2/release.json",
+        "bytes": 1942,
+        "sha256": "e02c107fcee657c0b5fa9508b233015ce7ca61441dccee4d361a4f3f708e2f0a"
       },
-      "release_commit": "d30d7ec29132cd0b5f4319408c4944ae7f960474",
+      "release_commit": "05a4991c4c066be0275309c8bd529edd35bafd9e",
       "prior": {
-        "path": "experiments/20261231_dual_recall_v1/reports/20261231_screen/review.md",
-        "bytes": 7668,
-        "sha256": "eb6ec54b2ef3b8d422dcb038ad098eb026570d010684cf6a5fe6f30320d1744d"
+        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/review.md",
+        "bytes": 7271,
+        "sha256": "718b1236a53965ffee66efd1e1d1e3e5d626867c24bd9e6e5f1fd4329d9397ce"
       },
       "real_weight_updates": 0,
       "holdout": false,
@@ -2953,24 +2961,29 @@
       "local_real_weight_execution": false,
       "execution": "synthetic_cpu_and_training_period_arithmetic",
       "checks": {
-        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/checks.json",
-        "bytes": 1758,
-        "sha256": "b532355f93d824ff4f06e0543834d09357646e8da491b1e41c01e4ff9695a499"
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/checks.json",
+        "bytes": 3411,
+        "sha256": "43ffdd7a033edb34521e0e80fb9a61ddd2906a65e6b9b9ec113c14c5730eaca2"
       },
       "mechanism": {
-        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/method.md",
-        "bytes": 6016,
-        "sha256": "f9918b5a1b292ad6a9eeec8cf43c2d3fd266458cea41c69a55155bda71c6e846"
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/method.md",
+        "bytes": 7249,
+        "sha256": "2c7c6cd89c34f88d85e2b1b359412d9378513e63e2bade2368d9879c0c42df08"
+      },
+      "proof": {
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/proof.md",
+        "bytes": 6089,
+        "sha256": "9d944ca8a14ceb0a32104055c8557590c616507edab8fb74f47cc85f141f15c4"
       },
       "example": {
-        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/compare.html",
-        "bytes": 35298,
-        "sha256": "c94ef56887296ba118a63c36531e625702c0cf89c939905b72b60d161834c3b8"
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/example.html",
+        "bytes": 38061,
+        "sha256": "fd2f14745165e524f3fb59d3e9bf63ad683749c9b252b3e3b156ce1d2cd0ed8f"
       },
       "tables": {
-        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/tables.md",
-        "bytes": 11951,
-        "sha256": "0472a91914ea4940b88d5964a173474267e8d5fba48b93d97131505beadc39f1"
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/tables.md",
+        "bytes": 14130,
+        "sha256": "b21786ff8171bb67585ad372731a46148496aa72d85c30dcd69b50d424bf38e8"
       },
       "policy": {
         "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
@@ -2978,81 +2991,85 @@
         "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
       },
       "study": {
-        "path": "experiments/20261231_shared_shape_v1/README.md",
-        "bytes": 6946,
-        "sha256": "2a022bf16c7497f25e1e58ef76f2f437e322ef14b01495d423f1264fc2636f1e"
+        "path": "experiments/20261231_predictive_skeleton_v2/README.md",
+        "bytes": 6275,
+        "sha256": "85cd08af339017f5ace59fdea4872001c018fe97700b1884ebc8fa012d4bac91"
       },
-      "tests": 8,
-      "clean_tests": 8,
-      "guard": 292,
+      "tests": 5,
+      "clean_tests": 5,
+      "guard": 295,
       "used_real_windows": 27681,
       "market_arithmetic": {
-        "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/arithmetic.json",
-        "bytes": 8941,
-        "sha256": "1fd57c0e3afced396164ac3cd54a918bfdfba580c0fb31b6fb12af3649a6a5d4"
+        "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/arithmetic.json",
+        "bytes": 2808,
+        "sha256": "9c4822c61ab922e5cf48e02edf2122a9d8f41bde7365a2bb895423db10f1006a"
       },
-      "synthetic_updates": 30720,
+      "synthetic_updates": 20480,
       "steps_each": 3072,
       "prior_steps": 2048,
       "paired_steps": 1024,
-      "audit_receipt": {
-        "path": "experiments/20261231_shared_shape_v2/reports/20261231_audit/execution.json",
-        "bytes": 3688,
-        "sha256": "56a356753ab8c8d394c78a4c0524f73bf7a10d71915ab321546918cac0178e0d"
+      "extra_interrupted_updates": 4096,
+      "interrupted_receipt": {
+        "path": "experiments/20261231_predictive_skeleton_v1/reports/20261231_interrupted/execution.json",
+        "bytes": 1504,
+        "sha256": "812375ca0daf113626bd0b96d83f17dcacf7b1ec50369e272164ba8fee758648"
+      },
+      "bound": {
+        "path": "experiments/20261231_swing_budget_v1/reports/20261231_bound/execution.json",
+        "bytes": 1212,
+        "sha256": "b3ea870ff488b97b29e87c1a95b124b63f081f0bca6fac91f8d40112a995507a"
       },
       "seeds": [
         873,
         874
       ],
-      "arms_each": 5,
-      "records_count": 10,
-      "price_ratios": [
-        1.1533568991521153,
-        1.0782206730639696
-      ],
+      "arms_each": 8,
+      "records_count": 16,
+      "price_ratios": {
+        "873": 1.2224889103143042,
+        "874": 1.1910708543554054
+      },
       "baseline_matches_prior": true,
-      "new_order_queries": 1536,
-      "collision_queries": 1536,
-      "outcome": "reject_primary_keep_baseline"
+      "outcome": "reject_primary_preserve_price"
     },
     "result": {
-      "path": "experiments/20261231_shared_shape_v1/reports/20261231_screen/execution.json",
-      "bytes": 10492,
-      "sha256": "eebbd717b599755bd07f50c666642d235ce2c2240b926e64ea623497e6d5076f"
+      "path": "experiments/20261231_predictive_skeleton_v2/reports/20261231_screen/execution.json",
+      "bytes": 13487,
+      "sha256": "e85dd8627a5cb50e06841208eb78f81dba81406f37eb63a19cb3bacb1f10781f"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": true
   },
   "review": {
     "purpose": {
-      "status": "closed",
-      "evidence": "F02、F03 核对单条向量的价格、直接比较和按题作答。",
-      "remaining": "不把同源识别或规则作答当语义。"
+      "status": "resolved",
+      "evidence": "可证明指定投影的独占，不能由此保证整体折返在骨架内。",
+      "remaining": "未取得自主语义能力交付。"
     },
     "architecture": {
-      "status": "preserved",
-      "evidence": "维持前轮直接解码、单记录、多尺度和正交写入，复现原基线。",
-      "remaining": "固定 32 根人工短窗，无法外推到真实 512 根。"
+      "status": "screened",
+      "evidence": "保留多尺度、二维旋转、路径与正交写入，联合估计价格尺度、学习骨架及三种条件读取。",
+      "remaining": "学习骨架注回在数学上可退化为还原原向量。"
     },
     "training": {
-      "status": "complete_synthetic",
-      "evidence": "F05 同种子父状态、数据、校准一致，2048 步共同基线与 1024 步五组等预算续训。",
-      "remaining": "末步监控只代表一个四根往返生成批。"
+      "status": "synthetic_complete",
+      "evidence": "两次初始化分别共享预热和优化器状态，八组同数据各 1024 次更新。",
+      "remaining": "掩码投影与逐根保真有代价，监测批不能代替真实训练。"
     },
     "validation": {
-      "status": "failed_and_audited",
-      "evidence": "F11 同题冲突给出固定排名上界，两次起点均未通过配对、迁移和价格保护。",
-      "remaining": "v1 均价门槛包含答案公式，复核版排除同义对照后决定不变。"
+      "status": "failed",
+      "evidence": "两次均通过系数独占和条件干预，均未通过逐价、复杂结构、去噪及迁移。",
+      "remaining": "人工开发题反复使用，未开启最终留出。"
     },
     "data": {
-      "status": "arithmetic_and_synthetic",
-      "evidence": "F01 仅市场训练区 27681 窗算术，三组均衡后 1002 套题。模型训练和评估全为人工行情。",
-      "remaining": "限定有唯一先后的配法，复杂子集与全体有交集。"
+      "status": "arithmetic_complete",
+      "evidence": "真实训练时间段 27681 窗仅做算术，片段数最优界另以穷举及动态规划检查。",
+      "remaining": "理想常值分段不等价于同位宽模型。"
     },
     "engineering": {
-      "status": "checked",
-      "evidence": "十份末步结果，原版八项、复核四项测试各在源与干净副本通过。判定重算一致。",
-      "remaining": "无人工权重交付，无服务器执行。"
+      "status": "repaired_and_checked",
+      "evidence": "首版梯度审计中止。独立修订，仅排除未使用的参数并加测，干净导出、两版预热状态与判定复算通过。",
+      "remaining": "无真实权重导出。"
     }
   },
   "design_rationale": {

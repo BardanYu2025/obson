@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 225 步，去噪、骨架与逐根恢复](./20261231_predictive_skeleton_v2/README.md) · [首版中止](./20261231_predictive_skeleton_v1/reports/20261231_interrupted/review.md) · [16 路人工行情结果](./20261231_predictive_skeleton_v2/reports/20261231_screen/review.md) · [真实训练区片段数界](./20261231_swing_budget_v1/reports/20261231_bound/review.md)。关闭固定四方向组合，保留真实逐价系统。
+
 2026-12-31　[第 224 步，一个向量与两种相似](./20261231_shared_shape_v1/README.md) · [合成对照和决定](./20261231_shared_shape_v1/reports/20261231_screen/review.md)。10 路合成运行及[独立判定审计](./20261231_shared_shape_v2/reports/20261231_audit/review.md)完成。保留价格模型，停止镜像配对。
 
 2026-12-31　[第 223 步，逐根与片段互相纠错](./20261231_dual_recall_v1/README.md) · [合成对照和决定](./20261231_dual_recall_v1/reports/20261231_screen/review.md)。16 路合成运行完成，保留原价格模型，关闭本次双向交换。
