@@ -1,0 +1,175 @@
+{
+  "event_id": "20261231_nested_ohlc_v1_mechanics",
+  "date": "2026-12-31",
+  "type": "synthetic_operator_check",
+  "run_id": "20261231_mechanics",
+  "task_ids": [
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/20261231_nested_ohlc_v1/release.json",
+      "bytes": 667,
+      "sha256": "433b2737b02777cf5a1d8b66a6db2ed30fa2d98b1e6d26cd5ac51fe086e841a8"
+    },
+    {
+      "path": "experiments/20261231_nested_ohlc_v1/reports/20261231_mechanics/design.md",
+      "bytes": 19409,
+      "sha256": "9128a22717e9c93af68ccac508b0fadf6f74dbb29624f978a4645e1c3d7829c1"
+    },
+    {
+      "path": "experiments/20261231_nested_ohlc_v1/README.md",
+      "bytes": 2754,
+      "sha256": "c43f5fb9750fe8c2b745ba264daabfddeca632f41d22fa07577c3956dabfbd6f"
+    },
+    {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    {
+      "path": "experiments/20261231_joint_edits_v1/reports/20261231_screen/review.md",
+      "bytes": 8163,
+      "sha256": "96f95f56e20181d84e4e6a094572a3a4d5a051a55ef62296dcce20e3502c5c0f"
+    },
+    {
+      "path": "experiments/20261231_nested_ohlc_v1/reports/20261231_mechanics/review.md",
+      "bytes": 2432,
+      "sha256": "a579a717bc1cc34e582ac954d8d66aac6a250fd16648f827ec679facfd8a9cde"
+    },
+    {
+      "path": "experiments/20261231_nested_ohlc_v1/reports/20261231_mechanics/arithmetic.json",
+      "bytes": 1287,
+      "sha256": "3acda862be84df705ae710966fee0d86fd93da1552e06e984b3e891cd2cfaa5c"
+    }
+  ],
+  "facts": {
+    "stage": 221,
+    "release": {
+      "path": "experiments/20261231_nested_ohlc_v1/release.json",
+      "bytes": 667,
+      "sha256": "433b2737b02777cf5a1d8b66a6db2ed30fa2d98b1e6d26cd5ac51fe086e841a8"
+    },
+    "release_commit": "76034fc18c331a70d81eabd6f2f33b632dc815a0",
+    "prior": {
+      "path": "experiments/20261231_joint_edits_v1/reports/20261231_screen/review.md",
+      "bytes": 8163,
+      "sha256": "96f95f56e20181d84e4e6a094572a3a4d5a051a55ef62296dcce20e3502c5c0f"
+    },
+    "real_weight_updates": 0,
+    "holdout": false,
+    "real_neural_execution": "none",
+    "local_real_weight_execution": false,
+    "execution": "synthetic_algebra_and_operator_gradient",
+    "arithmetic": {
+      "path": "experiments/20261231_nested_ohlc_v1/reports/20261231_mechanics/arithmetic.json",
+      "bytes": 1287,
+      "sha256": "3acda862be84df705ae710966fee0d86fd93da1552e06e984b3e891cd2cfaa5c"
+    },
+    "mechanism": {
+      "path": "experiments/20261231_nested_ohlc_v1/reports/20261231_mechanics/design.md",
+      "bytes": 19409,
+      "sha256": "9128a22717e9c93af68ccac508b0fadf6f74dbb29624f978a4645e1c3d7829c1"
+    },
+    "policy": {
+      "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
+      "bytes": 41065,
+      "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+    },
+    "study": {
+      "path": "experiments/20261231_nested_ohlc_v1/README.md",
+      "bytes": 2754,
+      "sha256": "c43f5fb9750fe8c2b745ba264daabfddeca632f41d22fa07577c3956dabfbd6f"
+    },
+    "tests": 5,
+    "clean_tests": 5,
+    "guard": 288,
+    "used_windows": 0,
+    "synthetic_updates": 0,
+    "exact": {
+      "states": 105,
+      "pairs": 11025,
+      "gaps": 8694,
+      "arbitrary": 65625,
+      "ties_high": 4147,
+      "ties_low": 4147
+    },
+    "fp32": {
+      "cases": 512,
+      "max_error": 2.980232238769531e-07,
+      "worst_n": 280,
+      "full_ranks": [
+        63,
+        127,
+        255,
+        511,
+        1023,
+        2046,
+        4093
+      ]
+    },
+    "fp64": {
+      "cases": 512,
+      "max_error": 5.551115123125783e-16,
+      "worst_n": 428,
+      "full_ranks": [
+        63,
+        127,
+        255,
+        511,
+        1023,
+        2046,
+        4093
+      ]
+    },
+    "outcome": "mathematical_candidate_only"
+  },
+  "conclusion": "后一级只补左收、右开、两边最高差和最低差。在五个价位的 11,025 对合法子段中，给足真值可全部复原。65,625 组任意细化都合回父级，父级高点少报一档时细节也无法补救。",
+  "decision_impact": "保留原有 A 和单份记录。新候选联合逐价、截断前细化、局部变化的分层去噪。先区分公式继承和网络主动利用背景，再判单条内容能否跨行情复用。只有构造核查，不上 GPU。第 217 步原记录核对独立保留。",
+  "next_task_ids": [],
+  "review": {
+    "purpose": {
+      "status": "construction_checked",
+      "evidence": "F02、F03 逐级承诺已知四价，内部差异在后一级显现。",
+      "remaining": "不证明学会结构。"
+    },
+    "architecture": {
+      "status": "candidate",
+      "evidence": "保留原编码器结构，设计分级读取、父级注意力和受限四价合成。",
+      "remaining": "尚未实现新的神经网络，分配与秩待验证。"
+    },
+    "training": {
+      "status": "proposal",
+      "evidence": "F05 逐根价格、截断前细化与保持显现三任务同一步。越界样例证实直接梯度可以为零。",
+      "remaining": "只核查局部算子，未校准、未训练。"
+    },
+    "validation": {
+      "status": "algebra_only",
+      "evidence": "F11 核验两种次序、逐层约束和误差传递，另列父信息与单条迁移检验。",
+      "remaining": "真实精度和迁移均未知。"
+    },
+    "data": {
+      "status": "artificial_only",
+      "evidence": "五个整数报价穷举和全部长度 1 到 512 的人工窗口。",
+      "remaining": "没有使用真实市场或留出。"
+    },
+    "engineering": {
+      "status": "clean_replay",
+      "evidence": "源码及干净目录各通过五项测试。执行两次结果逐字节相同。",
+      "remaining": "非训练入口，无新权重。"
+    }
+  }
+}
