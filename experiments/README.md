@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 230 步，先看整体再选两段历史](./20261231_history_zoom_v1/reports/20261231_screen/review.md) · [同一张粗图的反例](./20261231_history_zoom_v1/reports/20261231_screen/example.html)。保留按用途选择，停止单段收益监督。
+
 2026-12-31　[第 229 步，现价与历史的关系](./20261231_close_context_v1/reports/20261231_screen/review.md) · [交互示意](./20261231_close_context_v1/reports/20261231_screen/guide.html)。人工短窗六路结案，直接距离监督伤及价格，停止该配方。
 
 2026-12-31　[第 228 步，原向量无卡核对结果](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/review.md) · [全部 24 项对照](./20261231_position_contrast_v1/reports/20261231_saved_8fa58612/effects.md)。第 217 步完成，保留原有价格能力，不据此立项续训。

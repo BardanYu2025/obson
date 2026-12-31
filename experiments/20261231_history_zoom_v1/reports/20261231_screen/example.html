@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>为什么看清方向，有时会漏掉震荡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#17343b;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1080px;margin:24px auto;padding:0 18px}header,small,footer{color:#516871;font-size:14px}h1{font-size:clamp(22px,3.2vw,32px);line-height:1.4;margin:8px 0}h2{font-size:19px;margin:0 0 6px}p{margin:10px 0 16px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}section,article{background:white;padding:16px;border-radius:14px;border:1px solid #d8dddb}section{display:flex;flex-wrap:wrap;align-items:center;gap:10px}button{font:inherit;cursor:pointer;border-radius:8px;background:#fff;border:1px solid #a4bfba;color:#25454b;padding:5px 11px}button[aria-pressed=true]{background:#12594e;color:white;border-color:#12594e}svg{width:100%;display:block}strong{font-weight:660}b{font-weight:680}#caption{margin-top:10px;font-size:18px;padding-left:14px;border-left:4px solid #cf763f}#value{margin-top:10px}.legend{display:flex;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid #d8dddb}#stats1,#stats2{text-align:right}#msg{color:#8b4022}footer{padding-bottom:20px}@media(max-width:740px){.cards{grid-template-columns:1fr}main{margin-top:10px}section,article{padding:12px}}
+</style>
+<main><header>历史细读　/　人工示例　/　没有使用真实行情或模型输出</header>
+<h1>同一张粗图，放大后有两种走法</h1>
+<p>甲、乙都是开 100、高 101、低 99、收 101。两边各有四次收在 99，四次收在 101。唯一改变的是顺序。现在把 100 当成要回看的近期价位。</p>
+<section>想了解什么？
+<button type="button" id="g" onclick="use('g')">分阶段看方向</button>
+<button type="button" id="r" onclick="use('r')">穿过去又回来</button>
+<button type="button" id="o" onclick="use('o')">只看粗图</button>
+</section>
+<div id="caption" aria-live="polite"></div>
+<div class="cards">
+<article><h2 id="head1"></h2><div id="panel1"></div><div class="legend"><span>阶段得分<br>往返得分</span><b id="stats1"></b></div></article>
+<article><h2 id="head2"></h2><div id="panel2"></div><div class="legend"><span>阶段得分<br>往返得分</span><b id="stats2"></b></div></article>
+</div><p id="msg"></p>
+<footer>高于参考价记 +1，低于记 −1，同价记 0。阶段得分为四段平均值的方差。往返得分为从八根中按先后选三个时点，出现“上、下、上”或“下、上、下”的比例。两项量纲不同，只在同一个问题内比较甲乙。实验按每道题选择两段，这里只用两个候选说明排序为什么会改变。</footer></main>
+<script>
+const get=i=>document.getElementById(i),paths=[[99,99,99,99,101,101,101,101],[99,101,99,101,99,101,99,101]]
+function card(id,mode){
+ const a=paths[id-1], y=p=>58+43*(101-p), x=j=>67+49*j
+ let wins=0,all=0,u=[]
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)for(let k=j+1;k<a.length;k++){all++;if(a[i]==a[k]&&a[i]!=a[j])wins++}
+ for(let i=0;i<8;i+=2)u.push((a[i]+a[i+1])/2-100)
+ const avg=u.reduce((p,q)=>p+q,0)/4,g=u.reduce((p,q)=>p+(q-avg)**2,0)/4
+ let out='<svg viewBox="0 0 464 235" role="img" aria-label="历史价格路径">'
+ const text=(xx,yy,t,c='#48626b')=>'<text x="'+xx+'" y="'+yy+'" font-size="14" fill="'+c+'" text-anchor="middle">'+t+'</text>'
+ if(mode==='g')for(let j=0;j<4;j++)out+='<rect x="'+(43+98*j)+'" y="22" width="96" height="150" rx="5" fill="'+(j%2?'#f6f0e9':'#ecf4f2')+'"/>'
+ for(const p of [99,100,101])out+=text(19,y(p)+5,p)+'<path d="M42 '+y(p)+'H450" stroke="'+(p===100?'#48629a':'#bfcbcc')+'" stroke-dasharray="5 4"/>'
+ if(mode==='o'){
+ out+='<path d="M238 58V144" stroke="#176954" stroke-width="3"/><rect x="222" width="32" y="58" height="43" fill="#176954"/>'+text(239,205,'一根合成 K 线')
+ }else{
+ out+='<polyline points="'+a.map((v,j)=>x(j)+','+y(v)).join(' ')+'" fill="none" stroke="#18584e" stroke-width="3"/>'
+ a.forEach((p,j)=>out+='<circle cx="'+x(j)+'" cy="'+y(p)+'" r="6" fill="'+(p===99?'#c56431':'#136653')+'"/>'+text(x(j),190,j+1))
+ if(mode==='g')u.forEach((v,j)=>out+=text(91+j*98,218,'均值 '+(v>0?'+1':v)))
+ if(mode==='r')out+=text(240,218,'56 组里有 '+wins+' 组往返')
+ }
+ get('panel'+id).innerHTML=out+'</svg>'
+ get('head'+id).textContent=(id===1?'甲':'乙')+(mode==='o'?'':id===1?' · 一次穿过':' · 反复穿越')
+ get('stats'+id).innerHTML=mode==='o'?'未知<br>未知':g.toFixed(2)+'<br>'+wins+' / '+all
+}
+function use(m){
+ for(const k of ['o','g','r'])get(k).setAttribute('aria-pressed',m===k)
+ card(1,m);card(2,m)
+ get('caption').textContent=({g:'看四个阶段，甲的转变很清楚。乙每段均值为零，震荡被抵消了。',r:'看穿越后的返回，乙更值得细读。甲一次也没有回来。',o:'两边的粗 K 线完全相同。仅凭这根 K 线，谁也无法区分内部走法。'})[m]
+ get('msg').textContent=m==='o'?'点击上面的两种问题，查看细线。':'同一个价位、同两段历史，换一种用途，优先次序就反过来了。'
+}
+use('g')
+</script></html>
