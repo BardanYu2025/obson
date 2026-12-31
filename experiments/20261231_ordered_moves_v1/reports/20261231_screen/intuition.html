@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两段行情为什么会得到同一个答案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#162f32;font:16px/1.68 system-ui,"PingFang SC",sans-serif}
+main{max-width:960px;margin:auto;padding:32px 24px}h1{font-size:clamp(23px,4vw,36px);line-height:1.35;letter-spacing:-.02em}
+header,nav,.stat{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+small,footer{font-size:13px;color:#597074}header{font-weight:650;color:#197170;letter-spacing:.09em}
+button{cursor:pointer;font:inherit;padding:7px 14px;border-radius:8px;background:white;color:inherit;border:1px solid #d2ddd7}
+button[aria-pressed=true]{background:#174747;color:#fff;border-color:#174747}
+section{border:1px solid #dae1dc;border-radius:14px;background:white;padding:16px 22px;margin:18px 0}
+svg{display:block;width:100%}p{margin:10px 0 15px}.stat{border-top:1px solid #ddd;padding-top:12px;font-variant-numeric:tabular-nums}
+#gap{font-size:23px;color:#9b4a1d} input{accent-color:#175855;flex:1;min-width:140px}label{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#story{padding:12px 16px;border-left:4px solid #167678;background:#e5eeeb} output{min-width:58px;font-weight:700}
+a{color:#11605e} @media(max-width:520px){main{padding:18px 12px}section{padding:14px 10px}button{font-size:14px}}
+</style>
+<main><header>BABEL　/　关系学习 <small>人工例图 · 直接算术</small></header>
+<h1>看得出反复，能不能看出谁先发生？</h1>
+<nav><div><button id="local">① 次数相同，节奏不同</button> <button id="far">② 远处高低互换</button></div><button id="reset">恢复示例</button></nav>
+<p id="info"></p>
+<section><label for="range">每次跨越 <input type="range" min="1" max="12" value="1" id="range"><output id="unit"></output></label>
+<svg id="plot" viewBox="0 0 830 322" role="img" aria-label="两条收盘轨迹同尺度并列，圆点标出相隔指定根数的三个收盘。"></svg>
+<div class="stat"><b>两图关系量的距离</b><strong id="gap"></strong><span id="count"></span></div>
+</section>
+<div id="story" aria-live="polite"></div><p id="help"></p>
+<footer>纵轴采用单位化对数收盘。每个圆点组形成两次位移。计算时遍历全部起点，使用与试验相同的 12 对频率，将真实衔接与独立重配的差记为 C。这里直接比较两图 C 的欧氏距离，不做跨图校准。显示为零表示低于 10⁻¹⁰。图中没有训练模型的答案。</footer></main>
+<script>
+const frequencies=[[0.6935691420006352, 0.7332939495655633], [0.32403119638203204, -1.324698696279605], [-0.4116114616249154, 1.2824874515949118], [-0.01157471156122238, 2.080168820908788], [-0.2698818251838151, -1.207236684108824], [-0.3687384744844447, 0.03547835724335944], [0.12996008933677705, 0.9320922051188851], [1.7949892414713253, 2.042061672284236], [-0.05791314316611129, 0.6992235417056157], [-0.13944836658049306, 0.7497275828194055], [-0.655807425798092, -0.8209417759808935], [-2.9418078359115154, 0.6303992038545698]];
+const el=id=>document.getElementById(id);let far=true;
+function repr(x,d){
+ let p=[];
+ for(let [u,v] of frequencies){
+ let a=0,b=0,c=0,e=0,f=0,g=0,n=x.length-2*d;
+ for(let i=0;i<n;i++){
+ let l=u*(x[i+d]-x[i])/Math.sqrt(d),r=v*(x[i+2*d]-x[i+d])/Math.sqrt(d);
+ a+=Math.cos(l);b+=Math.sin(l);c+=Math.cos(r);e+=Math.sin(r);f+=Math.cos(l+r);g+=Math.sin(l+r)
+ }
+ p.push(f/n-(a*c-b*e)/n**2,g/n-(a*e+b*c)/n**2)
+ }return p
+}
+function draw(){
+ const d=+el("range").value,n=far?32:7;
+ const x=far?Array.from({length:n},(_,i)=>+(i===9)-+(i===21)):[0,1,2,3,2,1,0],y=far?x.map(a=>-a):[0,1,0,1,0,1,0];
+ el("far").setAttribute("aria-pressed",String(far));el("local").setAttribute("aria-pressed",String(!far));
+ el("info").textContent=far?"甲先冲高再下探，乙先下探再冲高。第 10 和 22 根之外，每根收盘都一样。试着将滑块从 1 拉到 6。":"两段各涨了三次、跌了三次。甲先涨后跌，乙反复涨跌。没有任何一道题先规定谁是震荡。";
+ el('unit').value=d+' 根';
+ let h='';
+ [x,y].forEach((z,j)=>{
+ let tx=i=>66+734*i/(n-1),ty=t=>j*161+(far?70:122)-t*(far?48:33);
+ let color=j?"#bc582a":"#077671";
+ let begin=far?Math.min(Math.max(0,9),n-1-2*d):0;
+ h+='<text x="10" y="'+(76+j*161)+'" font-size="23" fill="'+color+'">'+(j?'乙':'甲')+'</text>';
+ for(let k=0;k<n;k++){
+ if(k%4===0||n===7||k===n-1||k===9||k===21){
+ h+='<text x="'+tx(k)+'" y="'+(149+j*161)+'" text-anchor="middle" font-size="14" fill="#69817d">'+(k+1)+'</text>';
+ }}
+ h+='<path stroke="#cad6d3" stroke-dasharray="5 5" d="M66 '+ty(0)+' H800"/>';
+ h+='<polyline fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="3.2" points="'+z.map((t,k)=>tx(k)+','+ty(t)).join(' ')+'"/>';
+ for(let i of [begin,begin+d,begin+2*d])h+='<circle cx="'+tx(i)+'" cy="'+ty(z[i])+'" r="6.5" stroke="'+color+'" fill="white" stroke-width="3.2"/>';
+ });
+ el("plot").innerHTML=h;let a=repr(x,d),b=repr(y,d),gap=Math.hypot(...a.map((t,k)=>t-b[k]));
+ el("gap").textContent=gap<1e-10?"0.00000":gap.toFixed(5);el("count").textContent=(n-2*d)+" 组，图上圈出一组";
+ el("story").textContent=gap<1e-10?"这一间隔给两段行情同一个答案。单靠这一项训练损失，模型可以忽略它们的区别。":"这个间隔下，两段的答案不同。若表示完全相同，使用同一个读出方法就无法同时答准。";
+ el("help").textContent=far?"人工训练观察的 1、2、4 根都认不出这次互换。6 根能看到区别，12 根却又看不出。增加一个更大的间隔也不保证有效。逐根价格仍可由原解码器恢复。":"这道题用运动的先后产生了学习压力。区分这两条图，离理解任意复杂行情还有距离。";
+}
+function choose(second){far=second;el("range").max=far?12:3;el("range").value=1;draw()}
+el("far").onclick=()=>choose(true);el("local").onclick=()=>choose(false);el("reset").onclick=()=>choose(far);el("range").oninput=draw;choose(true);
+</script></html>

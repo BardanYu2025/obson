@@ -1,5 +1,7 @@
 # 每个实验独立，发布后不改
 
+2026-12-31　[第 232 步，连续动作和时间顺序](./20261231_ordered_moves_v1/reports/20261231_screen/review.md)。保留可撤销的正交写入与有限的局部节奏用途。结束以相邻两段替代全图结构的配方。检查同一记录能否同时表达变化所处的整体位置与局部关系。不上 GPU。
+
 2026-12-31　[第 231 步，一根 K 线在整段中的作用](./20261231_anchor_role_v1/reports/20261231_screen/review.md) · [同一轮的独立判定修复](./20261231_anchor_role_v2/reports/20261231_recovery/review.md)。保留分开前后两侧的证据，人工应变未过。
 
 2026-12-31　[第 230 步，先看整体再选两段历史](./20261231_history_zoom_v1/reports/20261231_screen/review.md) · [同一张粗图的反例](./20261231_history_zoom_v1/reports/20261231_screen/example.html)。保留按用途选择，停止单段收益监督。
