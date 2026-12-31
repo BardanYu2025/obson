@@ -1,0 +1,112 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20261231_close_context_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "local synthetic CPU only, artificial warm starts",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "test": "src/test_context.py",
+    "synthetic": "src/trial.py",
+    "decision": "src/decision.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/decision.py",
+    "src/measure.py",
+    "src/model.py",
+    "src/network.py",
+    "src/objective.py",
+    "src/paths.py",
+    "src/refine.py",
+    "src/test_context.py",
+    "src/trial.py"
+  ],
+  "data_manifests": [
+    "configs/parents.json"
+  ],
+  "predecessor": {
+    "commit": "20adb22ea947a863bcd5267a3fc09a7926180297",
+    "copied": [
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/configs/parents.json",
+        "target": "configs/parents.json",
+        "sha256": "2396d38986f689f6c38b940634559f0af895078564569a4d72921e99b8f8e676",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "4a513787dcfc43ed35ef12871df22f67f74fd6908385e7e19c13258e4f8667c8",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/model.py",
+        "target": "src/model.py",
+        "sha256": "ec4c82e76492da5e88eaac71e99bdc9d4bc897f976d36bcef01d15b5d447c18f",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/network.py",
+        "target": "src/network.py",
+        "sha256": "2bc68d1b058edf6cd80eb6f4339fffa0c6bee0a218636bfba5e38a88b5960ff1",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/refine.py",
+        "target": "src/refine.py",
+        "sha256": "eb6dd31eef7303f04b19238caa29daedc9f87bb46e7a355a989941f906a3e97f",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/paths.py",
+        "target": "src/paths.py",
+        "sha256": "5595cf3dcb65bec0db567a0cac1018dc51fee9f5781fc69f57d77089cfb183cc",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_predictive_skeleton_v2/src/objective.py",
+        "target": "src/objective.py",
+        "sha256": "a81ed94668178fc1dd23cb85ac6b7aa85d3fe8f72a0f07cda4581dc1cf9b20a5",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/trial.py",
+        "target": "src/trial.py",
+        "sha256": "5014e24673cd2c16c4b3c044930c4a7f07c3bb4d94375b9d547bb6ca8e03c0d4",
+        "use": "adapt synthetic parent check and reproducibility, new joint training"
+      },
+      {
+        "path": "experiments/20261231_independent_recurrence_v1/src/decision.py",
+        "target": "src/decision.py",
+        "sha256": "f9fb5717d7bf03ffd5dd60cf42237788ad1d07907be567fe5fb443a4bdd29d9e",
+        "use": "adapt bootstrap checks to new paired loss comparisons"
+      }
+    ]
+  }
+}
