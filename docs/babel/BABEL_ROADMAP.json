@@ -1,6 +1,6 @@
 {
   "schema": "babel-roadmap-v2-current-only",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "requirements_overview": {
     "roadmap_anchor": "project-requirements",
     "goal": "每根 K 线收盘后生成可保存、比较、复用的历史记录。学习通道不命名，时间基、读价与用途分开核验。",
@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270101_ohlc_observability_v1",
+  "current_iteration": "20270101_history_signal_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,9 +860,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 241 步，给足每分钟开收和全部滚动五分钟图，4083389 个分钟位置中 19.40% 的高低两价都可唯一确定。回到同价的配对可能制造历史关联。",
+  "current_iteration_scope": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
   "current_work_mode": {
-    "mode": "ohlc_observability_arithmetic_closed",
+    "mode": "fixed_history_signal_screen_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -875,7 +875,7 @@
     "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "ohlc_observability_arithmetic_closed",
+  "active_phase": "fixed_history_signal_screen_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "arithmetic_only",
@@ -883,7 +883,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。",
+    "action": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "如何区分取样造成的关联和跨环境可复用的状态差异？",
+    "research_question_if_reopened": "同一关系需要同时看两段时，原价乘积、未经训练的结构与训练后的直接读法各自贡献多少？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md",
+    "review_companion": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_OBSERVABILITY.md",
+    "mechanism": "docs/babel/KLINE_HISTORY_SIGNAL.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1213,7 +1213,13 @@
       "path": "docs/babel/BABEL_VISION.md",
       "bytes": 1569,
       "sha256": "3d4416f7314ffa4e8a4400bf1b7024debe094cab789d67016ef216e75efcacc4"
-    }
+    },
+    "history_signal_design": {
+      "path": "docs/babel/KLINE_HISTORY_SIGNAL.md",
+      "bytes": 8898,
+      "sha256": "88ca2552375034577ae14882ef9aa0eff9061c6838d6d9d4dab0a93f95d755e3"
+    },
+    "history_signal_status": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。"
   },
   "current_task_ids": [
     "F01",
@@ -1223,13 +1229,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270101_ohlc_observability_v1",
-    "status": "ohlc_observability_arithmetic_closed",
-    "prior_experiment": "experiments/20270101_price_route_v1",
+    "current_experiment": "experiments/20270101_history_signal_v1",
+    "status": "fixed_history_signal_screen_closed",
+    "prior_experiment": "experiments/20270101_ohlc_observability_v1",
     "prior_review": {
-      "path": "experiments/20270101_price_route_v1/reports/20270101_arithmetic/review.md",
-      "bytes": 2687,
-      "sha256": "c01275f2ad02a2cf9fcadd1b9abeea956ebbcbfe84a70622cdc3c829bc85ac0a"
+      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md",
+      "bytes": 3165,
+      "sha256": "0623403045fab019640dcb186c6031d265a2428039a1e0b8b1496fe3702bc20d"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1242,21 +1248,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270101_ohlc_observability_v1/release.json",
+      "path": "experiments/20270101_history_signal_v1/release.json",
       "bytes": 1143,
-      "sha256": "5593a5ec21147f2087a31586f2eec5b1c652364be91701c2bc9bbd8862217a9a"
+      "sha256": "e12bc3915f2c205e9fc4015c5cc45e1b52427bd2cf780039a75c4b6ab97b41e1"
     },
     "evidence": {
-      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/execution.json",
-      "bytes": 6072,
-      "sha256": "2c95438f3453c95618a82d70fa851d1d0a0608ee9651d945c9ab24448b3a6070"
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/execution.json",
+      "bytes": 6253,
+      "sha256": "dad62055eca1e4ea03ce19c1887b19b7d80a574df59512d57c03556740a7a600"
     },
     "review": {
-      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md",
-      "bytes": 3165,
-      "sha256": "0623403045fab019640dcb186c6031d265a2428039a1e0b8b1496fe3702bc20d"
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
+      "bytes": 3782,
+      "sha256": "6f2a5be65409cd33f0606727eaaf4a17cfa30df61175388c1ad50090ce7aa115"
     },
-    "decision": "保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。",
+    "decision": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3119,6 +3125,14 @@
       "review": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md",
       "implementation": "experiments/20270101_ohlc_observability_v1",
       "outcome": "第 241 步，给足每分钟开收和全部滚动五分钟图，4083389 个分钟位置中 19.40% 的高低两价都可唯一确定。回到同价的配对可能制造历史关联。 保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。"
+    },
+    {
+      "stage": 242,
+      "deliverable": "跨时间的关系方向与段内顺序",
+      "status": "fixed_history_signal_screen_closed",
+      "review": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
+      "implementation": "experiments/20270101_history_signal_v1",
+      "outcome": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。 保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。"
     }
   ],
   "execution_gates": {
@@ -3129,115 +3143,133 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "ohlc_observability_arithmetic_closed",
-    "roadmap_anchor": "observable-state",
+    "status": "fixed_history_signal_screen_closed",
+    "roadmap_anchor": "history-signal",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。",
-    "implementation": "experiments/20270101_ohlc_observability_v1",
+    "decision": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
+    "implementation": "experiments/20270101_history_signal_v1",
     "execution": "local_arithmetic_no_neural_execution",
     "operator": "local_price_arithmetic",
-    "conclusion": "第 241 步，给足每分钟开收和全部滚动五分钟图，4083389 个分钟位置中 19.40% 的高低两价都可唯一确定。回到同价的配对可能制造历史关联。",
+    "conclusion": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "区分观测可逆性、可更新性与真实机制。",
-        "remaining": "不估市场隐维数。"
+        "evidence": "核对一阶方向，而非只看样本内分数。",
+        "remaining": "不作真实模型推断。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "保留原4096维记录，比较精确还原与关系组织。",
-        "remaining": "关系奖励为数学候选，未更改权重。"
+        "evidence": "保留现有记录与读价，代入原价向量。",
+        "remaining": "未执行真实权重。"
       },
       "training": {
         "status": "not_applicable",
-        "evidence": "不拟合参数。",
-        "remaining": "没有训练或权重调用。"
+        "evidence": "没有神经训练。",
+        "remaining": "两种校正均为数据算术。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "滚动十五分钟冗余成立。两个联系均未通过跨情形判据。",
-        "remaining": "独立增量反例不估算市场成因。"
+        "evidence": "整段方向在原品种后期复现，联合判据未过。",
+        "remaining": "未支持迁移，多项区间含零。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "两面板地址与前步相同。",
-        "remaining": "复用已有训练区。"
+        "evidence": "核对与第241步同源的地址及额外隔离。",
+        "remaining": "重复使用原训练区。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "八项专项测试通过，复核发布摘要与分组。",
-        "remaining": "没有新模型资产。"
+        "evidence": "九项专项检查和两次封存检查通过。",
+        "remaining": "没有新权重。"
       }
     },
     "verified_facts": {
-      "stage": 241,
+      "stage": 242,
       "release": {
-        "path": "experiments/20270101_ohlc_observability_v1/release.json",
+        "path": "experiments/20270101_history_signal_v1/release.json",
         "bytes": 1143,
-        "sha256": "5593a5ec21147f2087a31586f2eec5b1c652364be91701c2bc9bbd8862217a9a"
+        "sha256": "e12bc3915f2c205e9fc4015c5cc45e1b52427bd2cf780039a75c4b6ab97b41e1"
       },
-      "commit": "5e7a99716a0eadbc3139e86fde390d0ff04044a7",
+      "commit": "028910fee2f6fd16ffc724fb5654c1f4039176c2",
       "protocol": {
-        "path": "experiments/20270101_ohlc_observability_v1/README.md",
-        "bytes": 4856,
-        "sha256": "bf8a624cec65a241ac5ebcb6f5c40f6e7da8eccb1ed51065c0bde3d5cdca21ee"
+        "path": "experiments/20270101_history_signal_v1/README.md",
+        "bytes": 6374,
+        "sha256": "7b31d794c64e4c21b8bb1d09ed1966d9d2d9b0cfb95ab47a15d684130ecfa6fc"
       },
       "math": {
-        "path": "docs/babel/KLINE_OBSERVABILITY.md",
-        "bytes": 21396,
-        "sha256": "fb641c9e5e7549963f4480c91a3ad5ca5333eab274b35972a5683614c1693a56"
-      },
-      "vision": {
-        "path": "docs/babel/BABEL_VISION.md",
-        "bytes": 1569,
-        "sha256": "3d4416f7314ffa4e8a4400bf1b7024debe094cab789d67016ef216e75efcacc4"
+        "path": "docs/babel/KLINE_HISTORY_SIGNAL.md",
+        "bytes": 8898,
+        "sha256": "88ca2552375034577ae14882ef9aa0eff9061c6838d6d9d4dab0a93f95d755e3"
       },
       "tables": {
-        "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/tables.md",
-        "bytes": 2684,
-        "sha256": "3516ed7d24cf90bc348dbe97eae0f54fb0ad41ccf43b4feda46bdf3a83bb5f89"
+        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/tables.md",
+        "bytes": 5408,
+        "sha256": "60285f13ac9feb10890d1a80ff4e426d88c0bbd9c121f8c88fd21bedccc87744"
       },
-      "prices": {
-        "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/observation.json",
-        "bytes": 18491,
-        "sha256": "28bd31e31c390d6d28ad8b7d3965f926339d4ff3c9fa447c61e70247c06ee33e"
+      "moments": {
+        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/moments.json",
+        "bytes": 69890,
+        "sha256": "6ab0f2aba122f697574cd03f40a4426f027e5c33df5cda6f7d5bca7315679fd9"
       },
       "criteria": {
-        "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/checks.json",
-        "bytes": 3577,
-        "sha256": "303cef44651b5575c7a314cb7ad7d3009f2f4a5a7ff3627c6560236a0b77f9ff"
+        "full": {
+          "via_full": {
+            "supported": true,
+            "hits": 2,
+            "eligible": false
+          }
+        },
+        "eight": {
+          "via_eight": {
+            "supported": true,
+            "hits": 0,
+            "eligible": false
+          },
+          "via_full": {
+            "supported": true,
+            "hits": 0,
+            "eligible": false
+          }
+        },
+        "one": {
+          "via_full": {
+            "supported": true,
+            "hits": 1,
+            "eligible": false
+          },
+          "via_one": {
+            "supported": true,
+            "hits": 0,
+            "eligible": false
+          }
+        }
       },
       "identities": {
-        "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/identities.md",
-        "bytes": 2597,
-        "sha256": "c0d0ab9b2976a01af096a7aa3e9a4d0adab0084c13fea2b52d3b39b7b1e4e345"
+        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/identities.md",
+        "bytes": 1418,
+        "sha256": "4be4c015b9d0ff3747a6116a58c0aa55b9aa0a37d4c9f86a83cb4f985208d821"
       },
-      "windows": [
-        9901,
-        2159
-      ],
-      "identified": {
-        "eligible": 4083389,
-        "fixed5": 22550,
-        "rolling5": 792281,
-        "rolling5and15": 792281
+      "windows": {
+        "ref": 6038,
+        "fit_g": 2768,
+        "source": 2819,
+        "fit_e": 2900,
+        "later": 9578,
+        "other": 2083
       },
-      "match_stable": {
-        "body": false,
-        "range": false
-      },
+      "joint": false,
       "real_model_execution": false,
       "neural_training": false,
       "holdout": false
     },
     "result": {
-      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/execution.json",
-      "bytes": 6072,
-      "sha256": "2c95438f3453c95618a82d70fa851d1d0a0608ee9651d945c9ab24448b3a6070"
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/execution.json",
+      "bytes": 6253,
+      "sha256": "dad62055eca1e4ea03ce19c1887b19b7d80a574df59512d57c03556740a7a600"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,

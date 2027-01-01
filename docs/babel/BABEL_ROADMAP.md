@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#observable-state) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#history-signal) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="history-signal"></a>
+
+## 当前｜第 242 步，旧行情给出的调整方向能否迁移
+
+[数学和反例](KLINE_HISTORY_SIGNAL.md) · [结论](../../experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md) · [逐项数字](../../experiments/20270101_history_signal_v1/reports/20270102_arithmetic/tables.md) · [事前协议](../../experiments/20270101_history_signal_v1/README.md)
+
+**第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。** 保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。
+
+本次沿用训练区，检查原始价格向量上数学目标的一阶变化。未调用真实模型，区间允许正负时不判无信息。
+
 <a name="observable-state"></a>
 
-## 当前｜第 241 步，从 OHLC 能反推多少状态和演化规律
+## 第 241 步，从 OHLC 能反推多少状态和演化规律
 
 [巴别塔与谜底](BABEL_VISION.md) · [可观测性、架构与自监督原理](KLINE_OBSERVABILITY.md) · [结论](../../experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md) · [逐项核对](../../experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/tables.md) · [事前协议](../../experiments/20270101_ohlc_observability_v1/README.md)
 

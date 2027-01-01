@@ -1,0 +1,182 @@
+{
+  "id": "20270101_history_signal_v1",
+  "status": "fixed_history_signal_screen_closed",
+  "conclusion": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
+  "decision": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
+  "facts": {
+    "stage": 242,
+    "release": {
+      "path": "experiments/20270101_history_signal_v1/release.json",
+      "bytes": 1143,
+      "sha256": "e12bc3915f2c205e9fc4015c5cc45e1b52427bd2cf780039a75c4b6ab97b41e1"
+    },
+    "commit": "028910fee2f6fd16ffc724fb5654c1f4039176c2",
+    "protocol": {
+      "path": "experiments/20270101_history_signal_v1/README.md",
+      "bytes": 6374,
+      "sha256": "7b31d794c64e4c21b8bb1d09ed1966d9d2d9b0cfb95ab47a15d684130ecfa6fc"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_HISTORY_SIGNAL.md",
+      "bytes": 8898,
+      "sha256": "88ca2552375034577ae14882ef9aa0eff9061c6838d6d9d4dab0a93f95d755e3"
+    },
+    "tables": {
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/tables.md",
+      "bytes": 5408,
+      "sha256": "60285f13ac9feb10890d1a80ff4e426d88c0bbd9c121f8c88fd21bedccc87744"
+    },
+    "moments": {
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/moments.json",
+      "bytes": 69890,
+      "sha256": "6ab0f2aba122f697574cd03f40a4426f027e5c33df5cda6f7d5bca7315679fd9"
+    },
+    "criteria": {
+      "full": {
+        "via_full": {
+          "supported": true,
+          "hits": 2,
+          "eligible": false
+        }
+      },
+      "eight": {
+        "via_eight": {
+          "supported": true,
+          "hits": 0,
+          "eligible": false
+        },
+        "via_full": {
+          "supported": true,
+          "hits": 0,
+          "eligible": false
+        }
+      },
+      "one": {
+        "via_full": {
+          "supported": true,
+          "hits": 1,
+          "eligible": false
+        },
+        "via_one": {
+          "supported": true,
+          "hits": 0,
+          "eligible": false
+        }
+      }
+    },
+    "identities": {
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/identities.md",
+      "bytes": 1418,
+      "sha256": "4be4c015b9d0ff3747a6116a58c0aa55b9aa0a37d4c9f86a83cb4f985208d821"
+    },
+    "windows": {
+      "ref": 6038,
+      "fit_g": 2768,
+      "source": 2819,
+      "fit_e": 2900,
+      "later": 9578,
+      "other": 2083
+    },
+    "joint": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "核对一阶方向，而非只看样本内分数。",
+      "remaining": "不作真实模型推断。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保留现有记录与读价，代入原价向量。",
+      "remaining": "未执行真实权重。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "没有神经训练。",
+      "remaining": "两种校正均为数据算术。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "整段方向在原品种后期复现，联合判据未过。",
+      "remaining": "未支持迁移，多项区间含零。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "核对与第241步同源的地址及额外隔离。",
+      "remaining": "重复使用原训练区。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "九项专项检查和两次封存检查通过。",
+      "remaining": "没有新权重。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "8f152c7daa6776fd98e4298af6acc9964cd172e6",
+    "copied": [
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/src/observe.py",
+        "target": "src/moments.py",
+        "sha256": "5e32411ee3f81f54512d75eb07ac1b461d0069dea21cd838ea9dba710f805063",
+        "use": "only panel qualification, release and address checks"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_ohlc_observability_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "nine local tests passed",
+    "experiment_guard.py --base HEAD 317 passed",
+    "input addresses verified against step 241 before new time and support filters"
+  ],
+  "not_model_evidence": true
+}
