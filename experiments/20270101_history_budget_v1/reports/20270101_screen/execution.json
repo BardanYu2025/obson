@@ -1,0 +1,167 @@
+{
+  "id": "20270101_history_budget_v1",
+  "status": "history_budget_scale_control_retained_order_closed",
+  "conclusion": "第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。",
+  "decision": "保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。",
+  "facts": {
+    "stage": 239,
+    "release": {
+      "path": "experiments/20270101_history_budget_v1/release.json",
+      "bytes": 1144,
+      "sha256": "bc00e977c51fb8b044b5ddac77ba96ce40605f1386254f81c01803b8385cd6e6"
+    },
+    "commit": "b8d3ac4dcb789aaba19708fe964e20d6dc12dcb9",
+    "protocol": {
+      "path": "experiments/20270101_history_budget_v1/README.md",
+      "bytes": 6721,
+      "sha256": "9f45fcd58c1b3c27ccc241bcea2282ec388e4cf8703964cb3a237c76fe5f3c3a"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_HISTORY_BUDGET.md",
+      "bytes": 13398,
+      "sha256": "04b531412489a9ca4023834668653e8448d3806ba87552dc78911053fd73706a"
+    },
+    "tables": {
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/tables.md",
+      "bytes": 12713,
+      "sha256": "d3871b0b8f41ce2760e6f03393ca0cf954d08c1b585b65572979b922875f8c11"
+    },
+    "prices": {
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/panel.json",
+      "bytes": 39892,
+      "sha256": "233b8ff4b4e724fab21d92a8686d5efd9f3c2315eedf16fd4451d9334f5bca2b"
+    },
+    "identities": {
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/identities.md",
+      "bytes": 2690,
+      "sha256": "9b26458129b1e4a9c1226bc527f5b2a806aefe371009921afc7b18e709825d18"
+    },
+    "criteria": {
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/decision.json",
+      "bytes": 4008,
+      "sha256": "ce26cfb1650180e4c8787bfdf982a3a25106f2d05058650e4e9d29180fb93e23"
+    },
+    "price_fit": 12352,
+    "cost_fit": 3245,
+    "windows": [
+      9901,
+      2159
+    ],
+    "history_scale_control_cells": 4,
+    "main_guess": 0,
+    "main_spend": 0,
+    "cells_each": 4,
+    "raw_squared_gain_pct": [
+      1.8369299785643225,
+      2.1604910171305924,
+      3.195535305651294,
+      1.7800506392074358
+    ],
+    "oracle_width_peak_hit_delta_32": [
+      -147,
+      -31
+    ],
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分开考察历史能否补价及能否决定先展开哪里。",
+      "remaining": "不等同于语义迁移。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "同读量、旧价格保持原样，给出两项增益分解及错序代价。",
+      "remaining": "原网络未实现按段计费，不能把选址收益算给编码器。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "两个时期分别计算价格与代价矩。",
+      "remaining": "无神经训练或新权重。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两问各四格主判均未通过，尺度与缺口仅在盲补通过简单对照保留条件。",
+      "remaining": "最小平方误差可能牺牲峰谷命中。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "复用第 238 步旧训练区地址，24 个跨界窗另丢弃。",
+      "remaining": "非独立验收。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "六项专项测试和 314 个实验守卫通过。",
+      "remaining": "非 GPU 工程。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "dd1653c80f4909e3945163f5ae811cfa12c2d5e5",
+    "copied": [
+      {
+        "path": "experiments/20270101_local_relation_v2/src/local.py",
+        "target": "src/inspect_price.py",
+        "sha256": "7e699c086b7b3e1ab2cba3b0dc06e874f064513bd3b651b70d1c7090041bb830",
+        "use": "retain dataset filter and logbars, replace diagnostics"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/local.json",
+        "target": "configs/addresses.json",
+        "sha256": "950e6991034ba222ee5251b09a9480555bfeb45ca33f2a69a9b951066d7b0a7c",
+        "use": "only addresses for audit"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "six local tests passed",
+    "experiment_guard.py --base HEAD 314 passed",
+    "training panels identical to step 238",
+    "masked centre invariant under reordering",
+    "unread initial estimates shared for allocation"
+  ],
+  "not_model_evidence": true
+}

@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270101_local_relation_v2",
+  "current_iteration": "20270101_history_budget_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,9 +860,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。",
+  "current_iteration_scope": "第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。",
   "current_work_mode": {
-    "mode": "local_relation_bilinear_and_mixed_write_closed",
+    "mode": "history_budget_scale_control_retained_order_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -875,7 +875,7 @@
     "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "local_relation_bilinear_and_mixed_write_closed",
+  "active_phase": "history_budget_scale_control_retained_order_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "arithmetic_only",
@@ -883,7 +883,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "关闭这两个具体配方，保留原逐价架构。保留旧价不动、先按共同背景读、最后纠正独有细节的设计要求。先核对历史内容对时间基线剩余误差的新增解释力，暂不上 GPU。",
+    "action": "保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "历史内容在共同时间基线之后能否继续消除误差，保持旧价不动，并且让同预算解码器仅靠固定背景无法复现？",
+    "research_question_if_reopened": "在同样的粗价格下，哪些先后歧义可由历史消除、哪些独有变化必须由当前细节保留？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/review.md",
+    "review_companion": "experiments/20270101_history_budget_v1/reports/20270101_screen/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_LOCAL_RELATION.md",
+    "mechanism": "docs/babel/KLINE_HISTORY_BUDGET.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1185,7 +1185,13 @@
       "bytes": 15230,
       "sha256": "0bce0a45afec4c70f1fc78f60e1ca47b7b0f762fdcd6a10ab65de18af7965b51"
     },
-    "local_relation_status": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。"
+    "local_relation_status": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。",
+    "history_budget_design": {
+      "path": "docs/babel/KLINE_HISTORY_BUDGET.md",
+      "bytes": 13398,
+      "sha256": "04b531412489a9ca4023834668653e8448d3806ba87552dc78911053fd73706a"
+    },
+    "history_budget_status": "第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。"
   },
   "current_task_ids": [
     "F01",
@@ -1195,13 +1201,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270101_local_relation_v2",
-    "status": "local_relation_bilinear_and_mixed_write_closed",
-    "prior_experiment": "experiments/20270101_history_read_v1",
+    "current_experiment": "experiments/20270101_history_budget_v1",
+    "status": "history_budget_scale_control_retained_order_closed",
+    "prior_experiment": "experiments/20270101_local_relation_v2",
     "prior_review": {
-      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/review.md",
-      "bytes": 4854,
-      "sha256": "94a345586589e890fc082278f20bfe2369d3f27af39b3e5b7f9e81e37623ad5d"
+      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/review.md",
+      "bytes": 5118,
+      "sha256": "4fa278adf5b1560b2af3b97ffe73e2ca0bfe692d0ec7f7839e6cbfdca970a2a1"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1214,21 +1220,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270101_local_relation_v2/release.json",
-      "bytes": 1037,
-      "sha256": "6422fdd703aa5f4bac836fa5db7ce4bd192de3f1df1588ff4b44f2a7ea3ce59c"
+      "path": "experiments/20270101_history_budget_v1/release.json",
+      "bytes": 1144,
+      "sha256": "bc00e977c51fb8b044b5ddac77ba96ce40605f1386254f81c01803b8385cd6e6"
     },
     "evidence": {
-      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/execution.json",
-      "bytes": 6617,
-      "sha256": "e6a86cefef6d45889c5974d346420971c082a961f375db625da379934c848f4b"
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/execution.json",
+      "bytes": 6276,
+      "sha256": "9a008854a408595845e66fa1dc495a3167de99f302b38bb3d0c45b337eeef2c8"
     },
     "review": {
-      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/review.md",
-      "bytes": 5118,
-      "sha256": "4fa278adf5b1560b2af3b97ffe73e2ca0bfe692d0ec7f7839e6cbfdca970a2a1"
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/review.md",
+      "bytes": 5027,
+      "sha256": "67c1c759351571fabfa915bb3ae5165facf6506540eaf82d73d4ed68c635aa66"
     },
-    "decision": "关闭这两个具体配方，保留原逐价架构。保留旧价不动、先按共同背景读、最后纠正独有细节的设计要求。先核对历史内容对时间基线剩余误差的新增解释力，暂不上 GPU。",
+    "decision": "保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3067,6 +3073,14 @@
       "review": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/review.md",
       "implementation": "experiments/20270101_local_relation_v2",
       "outcome": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。 关闭这两个具体配方，保留原逐价架构。保留旧价不动、先按共同背景读、最后纠正独有细节的设计要求。先核对历史内容对时间基线剩余误差的新增解释力，暂不上 GPU。"
+    },
+    {
+      "stage": 239,
+      "deliverable": "分离补价与细读位置选择的贡献",
+      "status": "history_budget_scale_control_retained_order_closed",
+      "review": "experiments/20270101_history_budget_v1/reports/20270101_screen/review.md",
+      "implementation": "experiments/20270101_history_budget_v1",
+      "outcome": "第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。 保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。"
     }
   ],
   "execution_gates": {
@@ -3077,111 +3091,116 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "local_relation_bilinear_and_mixed_write_closed",
-    "roadmap_anchor": "local-relation",
+    "status": "history_budget_scale_control_retained_order_closed",
+    "roadmap_anchor": "history-budget",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "关闭这两个具体配方，保留原逐价架构。保留旧价不动、先按共同背景读、最后纠正独有细节的设计要求。先核对历史内容对时间基线剩余误差的新增解释力，暂不上 GPU。",
-    "implementation": "experiments/20270101_local_relation_v2",
+    "decision": "保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。",
+    "implementation": "experiments/20270101_history_budget_v1",
     "execution": "local_arithmetic_no_neural_execution",
     "operator": "local_price_arithmetic",
-    "conclusion": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。",
+    "conclusion": "第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "分开测历史的解释量与联合写入的读价收益。",
-        "remaining": "不把读出关系等同于自主语义。"
+        "evidence": "分开考察历史能否补价及能否决定先展开哪里。",
+        "remaining": "不等同于语义迁移。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "有符号的成对权重和两级正交展开，给出容量限制与反例。",
-        "remaining": "具体配方关闭，更一般的条件投影未验证。"
+        "evidence": "同读量、旧价格保持原样，给出两项增益分解及错序代价。",
+        "remaining": "原网络未实现按段计费，不能把选址收益算给编码器。"
       },
       "training": {
         "status": "not_applicable",
-        "evidence": "早期回归与统计矩，独立时间段校准整体强度。",
+        "evidence": "两个时期分别计算价格与代价矩。",
         "remaining": "无神经训练或新权重。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "两关各四格均未通过，误差上界仅作解释。",
-        "remaining": "中途假峰谷含极小扰动，不能等同于跨报价档错误。"
+        "evidence": "两问各四格主判均未通过，尺度与缺口仅在盲补通过简单对照保留条件。",
+        "remaining": "最小平方误差可能牺牲峰谷命中。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "和第 237 步同一批训练区一分窗，匿名图剔除。",
+        "evidence": "复用第 238 步旧训练区地址，24 个跨界窗另丢弃。",
         "remaining": "非独立验收。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "第一版合成测试共享视图，另版隔离。六项测试通过，313 个实验守卫通过。",
-        "remaining": "没有 GPU 实现。"
+        "evidence": "六项专项测试和 314 个实验守卫通过。",
+        "remaining": "非 GPU 工程。"
       }
     },
     "verified_facts": {
-      "stage": 238,
+      "stage": 239,
       "release": {
-        "path": "experiments/20270101_local_relation_v2/release.json",
-        "bytes": 1037,
-        "sha256": "6422fdd703aa5f4bac836fa5db7ce4bd192de3f1df1588ff4b44f2a7ea3ce59c"
+        "path": "experiments/20270101_history_budget_v1/release.json",
+        "bytes": 1144,
+        "sha256": "bc00e977c51fb8b044b5ddac77ba96ce40605f1386254f81c01803b8385cd6e6"
       },
-      "commit": "be00fa1df2ea0ceafc4d5a0eca57b2c0766453c8",
+      "commit": "b8d3ac4dcb789aaba19708fe964e20d6dc12dcb9",
       "protocol": {
-        "path": "experiments/20270101_local_relation_v2/README.md",
-        "bytes": 6495,
-        "sha256": "585c3c2749dfa149d6fd7ebd62a8d500cc4004dc42d8bc53f6a83d7928d49b2e"
+        "path": "experiments/20270101_history_budget_v1/README.md",
+        "bytes": 6721,
+        "sha256": "9f45fcd58c1b3c27ccc241bcea2282ec388e4cf8703964cb3a237c76fe5f3c3a"
       },
       "math": {
-        "path": "docs/babel/KLINE_LOCAL_RELATION.md",
-        "bytes": 15230,
-        "sha256": "0bce0a45afec4c70f1fc78f60e1ca47b7b0f762fdcd6a10ab65de18af7965b51"
+        "path": "docs/babel/KLINE_HISTORY_BUDGET.md",
+        "bytes": 13398,
+        "sha256": "04b531412489a9ca4023834668653e8448d3806ba87552dc78911053fd73706a"
       },
       "tables": {
-        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/tables.md",
-        "bytes": 8430,
-        "sha256": "389a625129298f4baabc96dab34d97c495eab28883906fe4ce404b0fcb6045d4"
+        "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/tables.md",
+        "bytes": 12713,
+        "sha256": "d3871b0b8f41ce2760e6f03393ca0cf954d08c1b585b65572979b922875f8c11"
       },
       "prices": {
-        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/local.json",
-        "bytes": 20571,
-        "sha256": "950e6991034ba222ee5251b09a9480555bfeb45ca33f2a69a9b951066d7b0a7c"
+        "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/panel.json",
+        "bytes": 39892,
+        "sha256": "233b8ff4b4e724fab21d92a8686d5efd9f3c2315eedf16fd4451d9334f5bca2b"
       },
       "identities": {
-        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/identities.md",
-        "bytes": 2164,
-        "sha256": "abe8f7732aa4e06a8072c0382bba75603a9b5f747b4ec116e557a519e986fa22"
+        "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/identities.md",
+        "bytes": 2690,
+        "sha256": "9b26458129b1e4a9c1226bc527f5b2a806aefe371009921afc7b18e709825d18"
       },
-      "first_test": {
-        "path": "experiments/20270101_local_relation_v1/reports/20270101_test_failure/review.md",
-        "bytes": 430,
-        "sha256": "feede652df9c80ff5e8d8ecf417c5455d018afb783c527d03ac8720ff5c14ba6"
+      "criteria": {
+        "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/decision.json",
+        "bytes": 4008,
+        "sha256": "ce26cfb1650180e4c8787bfdf982a3a25106f2d05058650e4e9d29180fb93e23"
       },
-      "bounds": {
-        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/decision.json",
-        "bytes": 1365,
-        "sha256": "54080175df31d51f7b3c39ab0393ba1372ca38a9170337cf5a57bd4647f3e36a"
-      },
-      "fit_reference": 12352,
-      "calibration": 3245,
+      "price_fit": 12352,
+      "cost_fit": 3245,
       "windows": [
         9901,
         2159
       ],
-      "blind_pass": 0,
-      "write_pass": 0,
-      "primary_cells_each": 4,
-      "accepted": false,
+      "history_scale_control_cells": 4,
+      "main_guess": 0,
+      "main_spend": 0,
+      "cells_each": 4,
+      "raw_squared_gain_pct": [
+        1.8369299785643225,
+        2.1604910171305924,
+        3.195535305651294,
+        1.7800506392074358
+      ],
+      "oracle_width_peak_hit_delta_32": [
+        -147,
+        -31
+      ],
       "real_model_execution": false,
       "neural_training": false,
       "holdout": false
     },
     "result": {
-      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/execution.json",
-      "bytes": 6617,
-      "sha256": "e6a86cefef6d45889c5974d346420971c082a961f375db625da379934c848f4b"
+      "path": "experiments/20270101_history_budget_v1/reports/20270101_screen/execution.json",
+      "bytes": 6276,
+      "sha256": "9a008854a408595845e66fa1dc495a3167de99f302b38bb3d0c45b337eeef2c8"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,

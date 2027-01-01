@@ -1,6 +1,6 @@
 # 谜底｜从 K 线出发，研究时间序列的高维表征
 
-[项目愿景](谜底.md) · [当前 K 线研究](#local-relation) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[项目愿景](谜底.md) · [当前 K 线研究](#history-budget) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。Babel 继续标识原有分支、实验和证据。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="history-budget"></a>
+
+## 当前｜第 239 步，历史能否补准价格、选对优先展开的位置
+
+[数学推导](KLINE_HISTORY_BUDGET.md) · [结论](../../experiments/20270101_history_budget_v1/reports/20270101_screen/review.md) · [全部价格对照](../../experiments/20270101_history_budget_v1/reports/20270101_screen/tables.md) · [冻结规则](../../experiments/20270101_history_budget_v1/README.md)
+
+**第 239 步，原训练区 12060 窗。前八段振幅、缺口与当前形状的组合让盲补逐价平方误差减少 1.78% 至 3.20%。额外有序配对在补价和选择先读哪里两问各为 0/4。** 保留尺度与缺口组作补价对照，停止本次有序交叉和选择一半段的方案。保留原逐价架构，不开 GPU。
+
+按 32 根分段，哪怕事后知道答案并专选最能减少平方误差的一半，最强转折命中仍低于按振幅选段。8 根时方向相反。先后关系与独有转折需要分别核对。没有调用真实模型或打开独立留出。
+
 <a name="local-relation"></a>
 
-## 当前｜第 238 步，哪些历史真的能解释当前的价格误差
+## 第 238 步，哪些历史真的能解释当前的价格误差
 
 [数学推导](KLINE_LOCAL_RELATION.md) · [结论](../../experiments/20270101_local_relation_v2/reports/20270101_arithmetic/review.md) · [全部价格对照](../../experiments/20270101_local_relation_v2/reports/20270101_arithmetic/tables.md) · [冻结规则](../../experiments/20270101_local_relation_v2/README.md)
 
