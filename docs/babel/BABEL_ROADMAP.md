@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#history-signal) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#seed-dynamics) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="seed-dynamics"></a>
+
+## 当前｜第 243 步，一个初态展开 512 根，历史能少写多少数字
+
+[数学和反例](KLINE_SEED_DYNAMICS.md) · [结论](../../experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/review.md) · [逐项数字](../../experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/tables.md) · [事前协议](../../experiments/20270102_seed_dynamics_v1/README.md)
+
+**第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。** 保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。
+
+训练区整数编解码核对，开头已携带未展开的细节。没有调用真实权重。公共表由各窗共用，若候选单独支付整张表，两个面板各自的预定增量比较均未回本。
+
 <a name="history-signal"></a>
 
-## 当前｜第 242 步，旧行情给出的调整方向能否迁移
+## 第 242 步，旧行情给出的调整方向能否迁移
 
 [数学和反例](KLINE_HISTORY_SIGNAL.md) · [结论](../../experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md) · [逐项数字](../../experiments/20270101_history_signal_v1/reports/20270102_arithmetic/tables.md) · [事前协议](../../experiments/20270101_history_signal_v1/README.md)
 

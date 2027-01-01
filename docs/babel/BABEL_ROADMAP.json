@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270101_history_signal_v1",
+  "current_iteration": "20270102_seed_dynamics_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,9 +860,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
+  "current_iteration_scope": "第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。",
   "current_work_mode": {
-    "mode": "fixed_history_signal_screen_closed",
+    "mode": "seed_rollout_arithmetic_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -875,7 +875,7 @@
     "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "fixed_history_signal_screen_closed",
+  "active_phase": "seed_rollout_arithmetic_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "arithmetic_only",
@@ -883,7 +883,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
+    "action": "保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "同一关系需要同时看两段时，原价乘积、未经训练的结构与训练后的直接读法各自贡献多少？",
+    "research_question_if_reopened": "如何让一份状态解释整窗内两段历史共同作用的细节，又不丢掉不能由过去解释的单次变化？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
+    "review_companion": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_HISTORY_SIGNAL.md",
+    "mechanism": "docs/babel/KLINE_SEED_DYNAMICS.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1219,7 +1219,13 @@
       "bytes": 8898,
       "sha256": "88ca2552375034577ae14882ef9aa0eff9061c6838d6d9d4dab0a93f95d755e3"
     },
-    "history_signal_status": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。"
+    "history_signal_status": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
+    "seed_dynamics_design": {
+      "path": "docs/babel/KLINE_SEED_DYNAMICS.md",
+      "bytes": 17419,
+      "sha256": "811b3e0b2370cc2ac0de9b93a3eaa6d22fd0bc0acdfa09b43a35e24d583fdc8a"
+    },
+    "seed_dynamics_status": "第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。"
   },
   "current_task_ids": [
     "F01",
@@ -1229,13 +1235,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270101_history_signal_v1",
-    "status": "fixed_history_signal_screen_closed",
-    "prior_experiment": "experiments/20270101_ohlc_observability_v1",
+    "current_experiment": "experiments/20270102_seed_dynamics_v1",
+    "status": "seed_rollout_arithmetic_closed",
+    "prior_experiment": "experiments/20270101_history_signal_v1",
     "prior_review": {
-      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md",
-      "bytes": 3165,
-      "sha256": "0623403045fab019640dcb186c6031d265a2428039a1e0b8b1496fe3702bc20d"
+      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
+      "bytes": 3782,
+      "sha256": "6f2a5be65409cd33f0606727eaaf4a17cfa30df61175388c1ad50090ce7aa115"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1248,21 +1254,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270101_history_signal_v1/release.json",
-      "bytes": 1143,
-      "sha256": "e12bc3915f2c205e9fc4015c5cc45e1b52427bd2cf780039a75c4b6ab97b41e1"
+      "path": "experiments/20270102_seed_dynamics_v1/release.json",
+      "bytes": 1222,
+      "sha256": "4e7f7bcff8fc7a156f5d467c78253c10ed131f7e666b69b387524414a6435fcf"
     },
     "evidence": {
-      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/execution.json",
-      "bytes": 6253,
-      "sha256": "dad62055eca1e4ea03ce19c1887b19b7d80a574df59512d57c03556740a7a600"
+      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/execution.json",
+      "bytes": 5803,
+      "sha256": "0de7f4b83980f055e62573c6163c16b3f7713da6eb354c1aa3a8edc0a24dd452"
     },
     "review": {
-      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
-      "bytes": 3782,
-      "sha256": "6f2a5be65409cd33f0606727eaaf4a17cfa30df61175388c1ad50090ce7aa115"
+      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/review.md",
+      "bytes": 3765,
+      "sha256": "e9deac0726d833a52e544312f4d3b549a6248fd1c1bf3f620767a9ff8799bacf"
     },
-    "decision": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
+    "decision": "保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3133,6 +3139,14 @@
       "review": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/review.md",
       "implementation": "experiments/20270101_history_signal_v1",
       "outcome": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。 保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。"
+    },
+    {
+      "stage": 243,
+      "deliverable": "一个初态展开 512 根和历史贡献的成本核对",
+      "status": "seed_rollout_arithmetic_closed",
+      "review": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/review.md",
+      "implementation": "experiments/20270102_seed_dynamics_v1",
+      "outcome": "第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。 保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。"
     }
   ],
   "execution_gates": {
@@ -3143,133 +3157,109 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "fixed_history_signal_screen_closed",
-    "roadmap_anchor": "history-signal",
+    "status": "seed_rollout_arithmetic_closed",
+    "roadmap_anchor": "seed-dynamics",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留原逐价模型与整段价格对照，停止把本项固定参照分数直接作为通用自监督目标。先区分两段交互本来可计算和训练使它更容易直接读取。不开 GPU。",
-    "implementation": "experiments/20270101_history_signal_v1",
+    "decision": "保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。",
+    "implementation": "experiments/20270102_seed_dynamics_v1",
     "execution": "local_arithmetic_no_neural_execution",
     "operator": "local_price_arithmetic",
-    "conclusion": "第 242 步，整段关系方向在原品种后期通过两种控制，另八品种未过。八根和相邻顺序的专门方向均未稳定复现。",
+    "conclusion": "第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "核对一阶方向，而非只看样本内分数。",
-        "remaining": "不作真实模型推断。"
+        "evidence": "区分逐步还原和历史利用。",
+        "remaining": "不辨认真实物理初态。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "保留现有记录与读价，代入原价向量。",
-        "remaining": "未执行真实权重。"
+        "evidence": "数字按需消费，公共规则只查询已经还原的符号。",
+        "remaining": "没有改变或运行原 4096 维模型。"
       },
       "training": {
         "status": "not_applicable",
-        "evidence": "没有神经训练。",
-        "remaining": "两种校正均为数据算术。"
+        "evidence": "早期行情只统计频数。",
+        "remaining": "没有神经训练。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "整段方向在原品种后期复现，联合判据未过。",
-        "remaining": "未支持迁移，多项区间含零。"
+        "evidence": "四价逐个相等，近远两个主比较均未通过。",
+        "remaining": "有序统计较稀，不能排除真实次序贡献。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "核对与第241步同源的地址及额外隔离。",
-        "remaining": "重复使用原训练区。"
+        "evidence": "已核对第 242 步地址，整窗解码，统计不跨休市转折。",
+        "remaining": "使用原训练区。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "九项专项检查和两次封存检查通过。",
-        "remaining": "没有新权重。"
+        "evidence": "六项专项测试与封存检查通过。",
+        "remaining": "无新权重或实际行情交付件。"
       }
     },
     "verified_facts": {
-      "stage": 242,
+      "stage": 243,
       "release": {
-        "path": "experiments/20270101_history_signal_v1/release.json",
-        "bytes": 1143,
-        "sha256": "e12bc3915f2c205e9fc4015c5cc45e1b52427bd2cf780039a75c4b6ab97b41e1"
+        "path": "experiments/20270102_seed_dynamics_v1/release.json",
+        "bytes": 1222,
+        "sha256": "4e7f7bcff8fc7a156f5d467c78253c10ed131f7e666b69b387524414a6435fcf"
       },
-      "commit": "028910fee2f6fd16ffc724fb5654c1f4039176c2",
+      "commit": "64538a4bafd1869b3e70dba6fee14bf0b0d9a147",
       "protocol": {
-        "path": "experiments/20270101_history_signal_v1/README.md",
-        "bytes": 6374,
-        "sha256": "7b31d794c64e4c21b8bb1d09ed1966d9d2d9b0cfb95ab47a15d684130ecfa6fc"
+        "path": "experiments/20270102_seed_dynamics_v1/README.md",
+        "bytes": 4953,
+        "sha256": "f029c53770bf2731fc9381fb420013c7bcc7912e13a3234429a7bc48073160d7"
       },
       "math": {
-        "path": "docs/babel/KLINE_HISTORY_SIGNAL.md",
-        "bytes": 8898,
-        "sha256": "88ca2552375034577ae14882ef9aa0eff9061c6838d6d9d4dab0a93f95d755e3"
+        "path": "docs/babel/KLINE_SEED_DYNAMICS.md",
+        "bytes": 17419,
+        "sha256": "811b3e0b2370cc2ac0de9b93a3eaa6d22fd0bc0acdfa09b43a35e24d583fdc8a"
       },
       "tables": {
-        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/tables.md",
-        "bytes": 5408,
-        "sha256": "60285f13ac9feb10890d1a80ff4e426d88c0bbd9c121f8c88fd21bedccc87744"
+        "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/tables.md",
+        "bytes": 7436,
+        "sha256": "605239447d8f57030330b74eca7f97aaaef4b84ad5a8b80a32f893bac479f764"
       },
-      "moments": {
-        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/moments.json",
-        "bytes": 69890,
-        "sha256": "6ab0f2aba122f697574cd03f40a4426f027e5c33df5cda6f7d5bca7315679fd9"
+      "study": {
+        "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/study.json",
+        "bytes": 13978,
+        "sha256": "20167726baebd06d83fbcefeca349a424a49056c8038c6184101673bc4488041"
       },
       "criteria": {
-        "full": {
-          "via_full": {
-            "supported": true,
-            "hits": 2,
-            "eligible": false
-          }
-        },
-        "eight": {
-          "via_eight": {
-            "supported": true,
-            "hits": 0,
-            "eligible": false
-          },
-          "via_full": {
-            "supported": true,
-            "hits": 0,
-            "eligible": false
-          }
-        },
-        "one": {
-          "via_full": {
-            "supported": true,
-            "hits": 1,
-            "eligible": false
-          },
-          "via_one": {
-            "supported": true,
-            "hits": 0,
-            "eligible": false
-          }
-        }
-      },
-      "identities": {
-        "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/identities.md",
-        "bytes": 1418,
-        "sha256": "4be4c015b9d0ff3747a6116a58c0aa55b9aa0a37d4c9f86a83cb4f985208d821"
+        "plain__activity": true,
+        "activity__last": false,
+        "plain__last": true,
+        "last__near_ordered": true,
+        "last__near_separate": true,
+        "last__near_bag": true,
+        "near_bag__near_ordered": false,
+        "near_separate__near_ordered": true,
+        "last__far_ordered": true,
+        "last__far_separate": true,
+        "last__far_bag": true,
+        "far_bag__far_ordered": false,
+        "far_separate__far_ordered": true
       },
       "windows": {
-        "ref": 6038,
-        "fit_g": 2768,
-        "source": 2819,
-        "fit_e": 2900,
-        "later": 9578,
-        "other": 2083
+        "later": 9901,
+        "other": 2159
       },
-      "joint": false,
+      "joint": {
+        "near": false,
+        "far": false
+      },
       "real_model_execution": false,
       "neural_training": false,
       "holdout": false
     },
     "result": {
-      "path": "experiments/20270101_history_signal_v1/reports/20270102_arithmetic/execution.json",
-      "bytes": 6253,
-      "sha256": "dad62055eca1e4ea03ce19c1887b19b7d80a574df59512d57c03556740a7a600"
+      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/execution.json",
+      "bytes": 5803,
+      "sha256": "0de7f4b83980f055e62573c6163c16b3f7713da6eb354c1aa3a8edc0a24dd452"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,

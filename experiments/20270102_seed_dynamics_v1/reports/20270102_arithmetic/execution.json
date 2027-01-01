@@ -1,0 +1,158 @@
+{
+  "id": "20270102_seed_dynamics_v1",
+  "status": "seed_rollout_arithmetic_closed",
+  "conclusion": "第 243 步，九种规则均从单份变长记录恢复了 12,060 窗四价。历史幅度有助于缩短记录，额外两个位置按序合读未胜过合并次序。",
+  "decision": "保留原逐价模型和初态展开的研究方向。两种间距的有序查表到此结束。下一步先区分两个片段的独立、重复与共同贡献。不开 GPU。",
+  "facts": {
+    "stage": 243,
+    "release": {
+      "path": "experiments/20270102_seed_dynamics_v1/release.json",
+      "bytes": 1222,
+      "sha256": "4e7f7bcff8fc7a156f5d467c78253c10ed131f7e666b69b387524414a6435fcf"
+    },
+    "commit": "64538a4bafd1869b3e70dba6fee14bf0b0d9a147",
+    "protocol": {
+      "path": "experiments/20270102_seed_dynamics_v1/README.md",
+      "bytes": 4953,
+      "sha256": "f029c53770bf2731fc9381fb420013c7bcc7912e13a3234429a7bc48073160d7"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_SEED_DYNAMICS.md",
+      "bytes": 17419,
+      "sha256": "811b3e0b2370cc2ac0de9b93a3eaa6d22fd0bc0acdfa09b43a35e24d583fdc8a"
+    },
+    "tables": {
+      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/tables.md",
+      "bytes": 7436,
+      "sha256": "605239447d8f57030330b74eca7f97aaaef4b84ad5a8b80a32f893bac479f764"
+    },
+    "study": {
+      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/study.json",
+      "bytes": 13978,
+      "sha256": "20167726baebd06d83fbcefeca349a424a49056c8038c6184101673bc4488041"
+    },
+    "criteria": {
+      "plain__activity": true,
+      "activity__last": false,
+      "plain__last": true,
+      "last__near_ordered": true,
+      "last__near_separate": true,
+      "last__near_bag": true,
+      "near_bag__near_ordered": false,
+      "near_separate__near_ordered": true,
+      "last__far_ordered": true,
+      "last__far_separate": true,
+      "last__far_bag": true,
+      "far_bag__far_ordered": false,
+      "far_separate__far_ordered": true
+    },
+    "windows": {
+      "later": 9901,
+      "other": 2159
+    },
+    "joint": {
+      "near": false,
+      "far": false
+    },
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分逐步还原和历史利用。",
+      "remaining": "不辨认真实物理初态。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "数字按需消费，公共规则只查询已经还原的符号。",
+      "remaining": "没有改变或运行原 4096 维模型。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "早期行情只统计频数。",
+      "remaining": "没有神经训练。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "四价逐个相等，近远两个主比较均未通过。",
+      "remaining": "有序统计较稀，不能排除真实次序贡献。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "已核对第 242 步地址，整窗解码，统计不跨休市转折。",
+      "remaining": "使用原训练区。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "六项专项测试与封存检查通过。",
+      "remaining": "无新权重或实际行情交付件。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "71172288530192fe3fc80b16304b5bc52a798f7c",
+    "copied": [
+      {
+        "path": "experiments/20270101_history_signal_v1/src/moments.py",
+        "target": "src/study.py",
+        "sha256": "af4984205e6343dd6b2c7df3c1c78258ac892aec99bfe48ffa9287848c41f700",
+        "use": "reuse panel qualification, release and address checks"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_signal_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "six local tests passed",
+    "experiment_guard.py --base HEAD 318 passed",
+    "input addresses verified against step 242 before selecting complete windows"
+  ],
+  "not_model_evidence": true
+}
