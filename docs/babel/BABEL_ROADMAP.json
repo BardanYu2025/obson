@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20261231_fragment_assignment_v1",
+  "current_iteration": "20270101_history_read_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,30 +860,30 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 236 步，片段配对损失改善，但单影、反复跨图读取未过。随机函数和简单乘积也能单独全对。理想输入下，新增的局部平均可完全漏掉相隔较远的先后。",
+  "current_iteration_scope": "第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。",
   "current_work_mode": {
-    "mode": "fragment_assignment_closed_architecture_review",
+    "mode": "history_read_global_rotation_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "local_synthetic_and_arithmetic",
+    "operator": "local_price_arithmetic",
     "market_arithmetic_only": true,
     "all_neural_inputs_synthetic": true,
-    "neural_forward_passes": "synthetic_only",
+    "neural_forward_passes": "none",
     "local_real_weights_executed": false
   },
-  "active_phase": "fragment_assignment_closed_architecture_review",
+  "active_phase": "history_read_global_rotation_closed",
   "active_order": [],
   "active_training_budget": {
-    "status": "synthetic_only_no_real_training",
+    "status": "arithmetic_only",
     "auto_start": false,
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留原价格主干、路径和时间价格旋转、可撤回性质。关闭三状态教师和无序汇总的配方。先讨论时间关系怎样进入写入，以及如何把新增项与原价投影分开核对，暂不上 GPU。",
+    "action": "关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "如何让真实长窗的少数关键变化有独立证据，并区分学习增量和已有价格关系？",
+    "research_question_if_reopened": "相同的已读信息下，远处一段历史能否额外解释固定方法的逐价误差，且没有代价转移到后续读取、孤立转折和误报？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/review.md",
+    "review_companion": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/design.md",
+    "mechanism": "docs/babel/KLINE_READ_PRESSURE.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1173,7 +1173,13 @@
       "bytes": 25324,
       "sha256": "c5e79b0b96524706db766c94200bb3917799d9611e57a6c8c195e1a28f44d40b"
     },
-    "attention_detail_status": "架构分析和人工算术。保留整体平均与合并差异的逐级解码候选，排除纯分数或极值保证。已发现精确反解下的梯度抵消。有限容量与有限读取价值未证，不新增正式实验。"
+    "attention_detail_status": "架构分析和人工算术。保留整体平均与合并差异的逐级解码候选，排除纯分数或极值保证。已发现精确反解下的梯度抵消。有限容量与有限读取价值未证，不新增正式实验。",
+    "history_read_design": {
+      "path": "docs/babel/KLINE_READ_PRESSURE.md",
+      "bytes": 16771,
+      "sha256": "9002bc2d9fbbf01ebee341efbd87066e52e0fbf6e203b51892fb91077be16a99"
+    },
+    "history_read_status": "第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。"
   },
   "current_task_ids": [
     "F01",
@@ -1183,13 +1189,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20261231_fragment_assignment_v1",
-    "status": "fragment_assignment_closed_architecture_review",
-    "prior_experiment": "experiments/20261231_shared_state_v1",
+    "current_experiment": "experiments/20270101_history_read_v1",
+    "status": "history_read_global_rotation_closed",
+    "prior_experiment": "experiments/20261231_fragment_assignment_v1",
     "prior_review": {
-      "path": "experiments/20261231_shared_state_v1/reports/20261231_screen/review.md",
-      "bytes": 5156,
-      "sha256": "a5903f23a74239e5e5b7ae7a69af376069b7e77db7cb923ea4da41fdf5c832cd"
+      "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/review.md",
+      "bytes": 5637,
+      "sha256": "b3fa62297f1d43a8baedeb368313eb93149f6a57b16316c3144c5590b84ed0e3"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1202,21 +1208,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20261231_fragment_assignment_v1/release.json",
-      "bytes": 1770,
-      "sha256": "11bafa1b205eb737c3f969e9e2ecd855ebc12a11c042c6b03f78661652cf601a"
+      "path": "experiments/20270101_history_read_v1/release.json",
+      "bytes": 1124,
+      "sha256": "f4322a8f7d1d1bc385188a2020ab42bb76b771bb851babccb06e524b2aaa61e4"
     },
     "evidence": {
-      "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/execution.json",
-      "bytes": 7831,
-      "sha256": "42cba322983bb5be60b2bf648b87bc676537ebf34794de3396adf6734478b41b"
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/execution.json",
+      "bytes": 5446,
+      "sha256": "ee6b17c4d3eaf0d4777b8b9e92347062082041c170d0de7173e37cf88fc36120"
     },
     "review": {
-      "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/review.md",
-      "bytes": 5637,
-      "sha256": "b3fa62297f1d43a8baedeb368313eb93149f6a57b16316c3144c5590b84ed0e3"
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/review.md",
+      "bytes": 4854,
+      "sha256": "94a345586589e890fc082278f20bfe2369d3f27af39b3e5b7f9e81e37623ad5d"
     },
-    "decision": "保留原价格主干、路径和时间价格旋转、可撤回性质。关闭三状态教师和无序汇总的配方。先讨论时间关系怎样进入写入，以及如何把新增项与原价投影分开核对，暂不上 GPU。",
+    "decision": "关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3039,6 +3045,14 @@
       "review": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/review.md",
       "implementation": "experiments/20261231_fragment_assignment_v1",
       "outcome": "第 236 步，片段配对损失改善，但单影、反复跨图读取未过。随机函数和简单乘积也能单独全对。理想输入下，新增的局部平均可完全漏掉相隔较远的先后。 保留原价格主干、路径和时间价格旋转、可撤回性质。关闭三状态教师和无序汇总的配方。先讨论时间关系怎样进入写入，以及如何把新增项与原价投影分开核对，暂不上 GPU。"
+    },
+    {
+      "stage": 237,
+      "deliverable": "历史关系写入与逐级价格读取的同容量核对",
+      "status": "history_read_global_rotation_closed",
+      "review": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/review.md",
+      "implementation": "experiments/20270101_history_read_v1",
+      "outcome": "第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。 关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。"
     }
   ],
   "execution_gates": {
@@ -3049,114 +3063,107 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "fragment_assignment_closed_architecture_review",
-    "roadmap_anchor": "fragment-assignment",
+    "status": "history_read_global_rotation_closed",
+    "roadmap_anchor": "history-read",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留原价格主干、路径和时间价格旋转、可撤回性质。关闭三状态教师和无序汇总的配方。先讨论时间关系怎样进入写入，以及如何把新增项与原价投影分开核对，暂不上 GPU。",
-    "implementation": "experiments/20261231_fragment_assignment_v1",
-    "execution": "synthetic_cpu_and_historical_training_tape_arithmetic",
-    "operator": "local_synthetic_and_arithmetic",
-    "conclusion": "第 236 步，片段配对损失改善，但单影、反复跨图读取未过。随机函数和简单乘积也能单独全对。理想输入下，新增的局部平均可完全漏掉相隔较远的先后。",
+    "decision": "关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。",
+    "implementation": "experiments/20270101_history_read_v1",
+    "execution": "local_arithmetic_no_neural_execution",
+    "operator": "local_price_arithmetic",
+    "conclusion": "第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。",
     "review": {
       "purpose": {
-        "status": "bounded",
-        "evidence": "区分原图配对、单次事件响应和跨图方向。",
-        "remaining": "用途增量不能证明自主抽象。"
+        "status": "pass_for_scope",
+        "evidence": "区分写入和读取的独立贡献。",
+        "remaining": "不能由价格读回证明自主语义。"
       },
       "architecture": {
-        "status": "boundary",
-        "evidence": "保留人工价格记忆，给出先冲高后下探的交换不变反例。",
-        "remaining": "针对新增模块，不能外推完整记录。"
+        "status": "pass_for_scope",
+        "evidence": "正交展开和相同地址费用的对照，包含固定基与冗余预算。",
+        "remaining": "本次全段二阶矩不能表达段与段的先后，关闭该配方。"
       },
       "training": {
-        "status": "synthetic_only",
-        "evidence": "两个起点各三组 1024 步及随机不训练对照。",
-        "remaining": "原配对可能存在统计偏好。"
+        "status": "not_applicable",
+        "evidence": "没有拟合或调用真实权重。",
+        "remaining": "无新训练结果。"
       },
       "validation": {
-        "status": "not_met",
-        "evidence": "普通配对和平均增量通过，独立事件未过，随机函数单独也满分。",
-        "remaining": "部分考题缺乏区分力。"
+        "status": "pass_for_scope",
+        "evidence": "八格主判未通过。完整展开误差小于九乘十的负十一次方对数基点。",
+        "remaining": "两个面板来自多次复用的旧训练区，有限线性读取不覆盖所有解码方法。"
       },
       "data": {
-        "status": "limited",
-        "evidence": "真实训练区两范围只验证三类题可构成。",
-        "remaining": "未做真实模型推断，无最终留出。"
+        "status": "pass_for_scope",
+        "evidence": "同第 236 步的训练期非重叠地址，剔除匿名图。早期 15621 窗校准。",
+        "remaining": "未打开独立留出。"
       },
       "engineering": {
-        "status": "reviewed",
-        "evidence": "已推送代码独立恢复五项检查，算术和判定逐字节复核，修正报告工具人工专属列。",
-        "remaining": "保留模型指纹和汇总，没有新真实模型权重。"
+        "status": "pass_for_scope",
+        "evidence": "发布哈希核对，4 项组件测试通过，311 个实验静态守卫通过。",
+        "remaining": "非 GPU 实现。"
       }
     },
     "verified_facts": {
-      "stage": 236,
+      "stage": 237,
       "release": {
-        "path": "experiments/20261231_fragment_assignment_v1/release.json",
-        "bytes": 1770,
-        "sha256": "11bafa1b205eb737c3f969e9e2ecd855ebc12a11c042c6b03f78661652cf601a"
+        "path": "experiments/20270101_history_read_v1/release.json",
+        "bytes": 1124,
+        "sha256": "f4322a8f7d1d1bc385188a2020ab42bb76b771bb851babccb06e524b2aaa61e4"
       },
-      "release_commit": "5ee04aa7f08358eabb5ecc228878c0b66a1e1131",
-      "prior": {
-        "path": "experiments/20261231_shared_state_v1/reports/20261231_screen/review.md",
-        "bytes": 5156,
-        "sha256": "a5903f23a74239e5e5b7ae7a69af376069b7e77db7cb923ea4da41fdf5c832cd"
+      "commit": "206aa4352686566deec7dc3c63e9e2cb7c80554e",
+      "protocol": {
+        "path": "experiments/20270101_history_read_v1/README.md",
+        "bytes": 6506,
+        "sha256": "252926da4c08a878a0720db1cc40cf3d8f5b15fcc4eca9f8935fe49814cc6ebd"
       },
-      "real_weight_updates": 0,
-      "holdout": false,
-      "real_neural_execution": "none",
-      "local_real_weight_execution": false,
-      "execution": "synthetic_cpu_and_historical_training_tape_arithmetic",
-      "checks": {
-        "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/checks.json",
-        "bytes": 766,
-        "sha256": "88fb1033c2e1785a27674c3afc6aca7ab9e16d60133b65194b5f67ee01f5a777"
-      },
-      "mechanism": {
-        "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/design.md",
-        "bytes": 10244,
-        "sha256": "7b108f66a3714bbe8c0981c76bd551d376549175424ccd95324e3d532eeb26a8"
+      "math": {
+        "path": "docs/babel/KLINE_READ_PRESSURE.md",
+        "bytes": 16771,
+        "sha256": "9002bc2d9fbbf01ebee341efbd87066e52e0fbf6e203b51892fb91077be16a99"
       },
       "tables": {
-        "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/tables.md",
-        "bytes": 5071,
-        "sha256": "79d4a0854ed66973ddff1362b605b9deb4a6bf334b3dad92c631ee39c4f5921b"
+        "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/tables.md",
+        "bytes": 5769,
+        "sha256": "a811ee17f2fbbe23c5307fe13089abc4a813b094bb8dc695dabc84c597623d8b"
       },
-      "policy": {
-        "path": "docs/babel/BABEL_EXPERIMENT_WORKFLOW.md",
-        "bytes": 41065,
-        "sha256": "e30c1f7b1b93e00a59fb714088ad92bcde1a4836b78b0050c5e35e20b416ff1c"
+      "prices": {
+        "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/market.json",
+        "bytes": 10721,
+        "sha256": "f8b98b7ed99cbf8318c42a3cf7c766b1e8364c51b741324668b011352a4ec121"
       },
-      "precommitted_rules": {
-        "path": "experiments/20261231_fragment_assignment_v1/README.md",
-        "bytes": 6402,
-        "sha256": "f08095fa25d19c8b64abb18ba681bf1ed0ce1a318e4f4551e40af01110292e5b"
+      "binary": {
+        "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/finite.txt",
+        "bytes": 447,
+        "sha256": "a47482d5c0cc11c0a1037d0147e138681383f8bdb4a68dc27f6a279eb9746d78"
       },
-      "tests": 5,
-      "clean_tests": 5,
-      "guard": 310,
-      "synthetic_updates": 6144,
-      "price_panels": [
+      "fit_reference": 15621,
+      "windows": [
         9901,
         2159
       ],
-      "outcome": "fragment_assignment_closed_architecture_review",
-      "arithmetic_rerun_identical": true,
-      "duplicate": false,
-      "first_execution": "5ee04aa7f08358eabb5ecc228878c0b66a1e1131"
+      "derivatives": [
+        17.229013622892577,
+        67.19674903845701
+      ],
+      "sse_wins": 1,
+      "primary_cells": 8,
+      "accepted": false,
+      "real_model_execution": false,
+      "neural_training": false,
+      "holdout": false
     },
     "result": {
-      "path": "experiments/20261231_fragment_assignment_v1/reports/20261231_screen/execution.json",
-      "bytes": 7831,
-      "sha256": "42cba322983bb5be60b2bf648b87bc676537ebf34794de3396adf6734478b41b"
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/execution.json",
+      "bytes": 5446,
+      "sha256": "ee6b17c4d3eaf0d4777b8b9e92347062082041c170d0de7173e37cf88fc36120"
     },
-    "prior_weights_executed": true,
+    "prior_weights_executed": false,
     "pending_real_signal_check": false,
-    "prior_weights_scope": "synthetic_32_only"
+    "prior_weights_scope": "none"
   },
   "review": {
     "purpose": {

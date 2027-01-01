@@ -1,0 +1,141 @@
+{
+  "id": "20270101_history_read_v1",
+  "status": "history_read_global_rotation_closed",
+  "conclusion": "第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。",
+  "decision": "关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。",
+  "facts": {
+    "stage": 237,
+    "release": {
+      "path": "experiments/20270101_history_read_v1/release.json",
+      "bytes": 1124,
+      "sha256": "f4322a8f7d1d1bc385188a2020ab42bb76b771bb851babccb06e524b2aaa61e4"
+    },
+    "commit": "206aa4352686566deec7dc3c63e9e2cb7c80554e",
+    "protocol": {
+      "path": "experiments/20270101_history_read_v1/README.md",
+      "bytes": 6506,
+      "sha256": "252926da4c08a878a0720db1cc40cf3d8f5b15fcc4eca9f8935fe49814cc6ebd"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_READ_PRESSURE.md",
+      "bytes": 16771,
+      "sha256": "9002bc2d9fbbf01ebee341efbd87066e52e0fbf6e203b51892fb91077be16a99"
+    },
+    "tables": {
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/tables.md",
+      "bytes": 5769,
+      "sha256": "a811ee17f2fbbe23c5307fe13089abc4a813b094bb8dc695dabc84c597623d8b"
+    },
+    "prices": {
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/market.json",
+      "bytes": 10721,
+      "sha256": "f8b98b7ed99cbf8318c42a3cf7c766b1e8364c51b741324668b011352a4ec121"
+    },
+    "binary": {
+      "path": "experiments/20270101_history_read_v1/reports/20270101_arithmetic/finite.txt",
+      "bytes": 447,
+      "sha256": "a47482d5c0cc11c0a1037d0147e138681383f8bdb4a68dc27f6a279eb9746d78"
+    },
+    "fit_reference": 15621,
+    "windows": [
+      9901,
+      2159
+    ],
+    "derivatives": [
+      17.229013622892577,
+      67.19674903845701
+    ],
+    "sse_wins": 1,
+    "primary_cells": 8,
+    "accepted": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分写入和读取的独立贡献。",
+      "remaining": "不能由价格读回证明自主语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "正交展开和相同地址费用的对照，包含固定基与冗余预算。",
+      "remaining": "本次全段二阶矩不能表达段与段的先后，关闭该配方。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "没有拟合或调用真实权重。",
+      "remaining": "无新训练结果。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "八格主判未通过。完整展开误差小于九乘十的负十一次方对数基点。",
+      "remaining": "两个面板来自多次复用的旧训练区，有限线性读取不覆盖所有解码方法。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "同第 236 步的训练期非重叠地址，剔除匿名图。早期 15621 窗校准。",
+      "remaining": "未打开独立留出。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "发布哈希核对，4 项组件测试通过，311 个实验静态守卫通过。",
+      "remaining": "非 GPU 实现。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "49c2cc3a279efb4f469292e7166cdbdb9c5a96d7",
+    "copied": [
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20261231_fragment_assignment_v1/src/market.py",
+        "target": "src/market.py",
+        "sha256": "7b92ea7d8f8372792069659c04e24467244d902d49ff738ce6b396b206e24845",
+        "use": "adapted sampling only"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "tests 4 passed",
+    "experiment_guard.py --base HEAD 311 passed",
+    "same historical panel identities as stage 236",
+    "full relative OHLC recovery all arms guarded"
+  ],
+  "not_model_evidence": true
+}

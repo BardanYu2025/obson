@@ -1,6 +1,6 @@
 # 谜底｜从 K 线出发，研究时间序列的高维表征
 
-[项目愿景](谜底.md) · [当前 K 线研究](#fragment-assignment) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[项目愿景](谜底.md) · [当前 K 线研究](#history-read) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。Babel 继续标识原有分支、实验和证据。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="history-read"></a>
+
+## 当前｜第 237 步，同样的读取量下，写入时就用历史能否更准确还原价格
+
+[数学推导](KLINE_READ_PRESSURE.md) · [结论](../../experiments/20270101_history_read_v1/reports/20270101_arithmetic/review.md) · [全部价格对照](../../experiments/20270101_history_read_v1/reports/20270101_arithmetic/tables.md) · [冻结规则](../../experiments/20270101_history_read_v1/README.md)
+
+**第 237 步，分级读回价格能给历史交互提供梯度。真实训练区 12060 窗，统一按早段二阶矩改变后段写法，八格中七格输给固定价格方向，唯一误差下降的格也增加误报与非法栏。** 关闭整窗统一转轴配方。保留原逐价与时价注意力基准，按每级相同读取预算比较。先问固定法还原错误里，是否有具体历史片段能额外解释的部分。暂不上 GPU。
+
+前 256 根和后半每四根的首栏在所有组同样可见。只比较剩余价格怎样写、何时读。按历史挑地址的能力也给固定组。增加相同冗余后，第一次读价相对直接存数的表面优势消失。真实网络没有运行，未读取独立留出。
+
 <a name="fragment-assignment"></a>
 
-## 当前｜第 236 步，能否把一次局部变化与发生背景联系起来
+## 第 236 步，能否把一次局部变化与发生背景联系起来
 
 [结论](../../experiments/20261231_fragment_assignment_v1/reports/20261231_screen/review.md) · [写入和监督原理](../../experiments/20261231_fragment_assignment_v1/reports/20261231_screen/design.md) · [人工和市场核对](../../experiments/20261231_fragment_assignment_v1/reports/20261231_screen/tables.md) · [判定规则](../../experiments/20261231_fragment_assignment_v1/README.md)
 
