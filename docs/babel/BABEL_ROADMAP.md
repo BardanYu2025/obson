@@ -1,8 +1,8 @@
-# 谜底｜从 K 线出发，研究时间序列的高维表征
+# Babel｜从 K 线出发，研究时间序列的高维表征
 
-[项目愿景](谜底.md) · [当前 K 线研究](#price-route) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#observable-state) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
-长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。Babel 继续标识原有分支、实验和证据。
+长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
 <a name="project-requirements"></a>
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="observable-state"></a>
+
+## 当前｜第 241 步，从 OHLC 能反推多少状态和演化规律
+
+[巴别塔与谜底](BABEL_VISION.md) · [可观测性、架构与自监督原理](KLINE_OBSERVABILITY.md) · [结论](../../experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/review.md) · [逐项核对](../../experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/tables.md) · [事前协议](../../experiments/20270101_ohlc_observability_v1/README.md)
+
+**第 241 步，给足每分钟开收和全部滚动五分钟图，4083389 个分钟位置中 19.40% 的高低两价都可唯一确定。回到同价的配对可能制造历史关联。** 保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。
+
+这个比例限于原训练区的粗图反推，和用原模型读回看过的价格属于两个问题。即使每步独立，只抽取回到同价的片段也能出现前后联系。架构和自监督部分只完成数学推演，未运行真实模型。
+
 <a name="price-route"></a>
 
-## 当前｜第 240 步，从时间聚合留下的观察回看市场过程
+## 第 240 步，从时间聚合留下的观察回看市场过程
 
 [项目思想理解稿](KLINE_OBSERVATION.md) · [局部数学推导](KLINE_PRICE_ROUTE.md) · [结论](../../experiments/20270101_price_route_v1/reports/20270101_arithmetic/review.md) · [全部价格对照](../../experiments/20270101_price_route_v1/reports/20270101_arithmetic/tables.md) · [冻结规则](../../experiments/20270101_price_route_v1/README.md)
 

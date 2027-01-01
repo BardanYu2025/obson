@@ -1,0 +1,164 @@
+{
+  "id": "20270101_ohlc_observability_v1",
+  "status": "ohlc_observability_arithmetic_closed",
+  "conclusion": "第 241 步，给足每分钟开收和全部滚动五分钟图，4083389 个分钟位置中 19.40% 的高低两价都可唯一确定。回到同价的配对可能制造历史关联。",
+  "decision": "保留原逐价编码解码，停止把同价配对直接作为关系监督。先核对不按价格选时点、扣除简单解释后能否跨环境复现。没有真实训练或 GPU 入口。",
+  "facts": {
+    "stage": 241,
+    "release": {
+      "path": "experiments/20270101_ohlc_observability_v1/release.json",
+      "bytes": 1143,
+      "sha256": "5593a5ec21147f2087a31586f2eec5b1c652364be91701c2bc9bbd8862217a9a"
+    },
+    "commit": "5e7a99716a0eadbc3139e86fde390d0ff04044a7",
+    "protocol": {
+      "path": "experiments/20270101_ohlc_observability_v1/README.md",
+      "bytes": 4856,
+      "sha256": "bf8a624cec65a241ac5ebcb6f5c40f6e7da8eccb1ed51065c0bde3d5cdca21ee"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_OBSERVABILITY.md",
+      "bytes": 21396,
+      "sha256": "fb641c9e5e7549963f4480c91a3ad5ca5333eab274b35972a5683614c1693a56"
+    },
+    "vision": {
+      "path": "docs/babel/BABEL_VISION.md",
+      "bytes": 1569,
+      "sha256": "3d4416f7314ffa4e8a4400bf1b7024debe094cab789d67016ef216e75efcacc4"
+    },
+    "tables": {
+      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/tables.md",
+      "bytes": 2684,
+      "sha256": "3516ed7d24cf90bc348dbe97eae0f54fb0ad41ccf43b4feda46bdf3a83bb5f89"
+    },
+    "prices": {
+      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/observation.json",
+      "bytes": 18491,
+      "sha256": "28bd31e31c390d6d28ad8b7d3965f926339d4ff3c9fa447c61e70247c06ee33e"
+    },
+    "criteria": {
+      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/checks.json",
+      "bytes": 3577,
+      "sha256": "303cef44651b5575c7a314cb7ad7d3009f2f4a5a7ff3627c6560236a0b77f9ff"
+    },
+    "identities": {
+      "path": "experiments/20270101_ohlc_observability_v1/reports/20270101_arithmetic/identities.md",
+      "bytes": 2597,
+      "sha256": "c0d0ab9b2976a01af096a7aa3e9a4d0adab0084c13fea2b52d3b39b7b1e4e345"
+    },
+    "windows": [
+      9901,
+      2159
+    ],
+    "identified": {
+      "eligible": 4083389,
+      "fixed5": 22550,
+      "rolling5": 792281,
+      "rolling5and15": 792281
+    },
+    "match_stable": {
+      "body": false,
+      "range": false
+    },
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分观测可逆性、可更新性与真实机制。",
+      "remaining": "不估市场隐维数。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保留原4096维记录，比较精确还原与关系组织。",
+      "remaining": "关系奖励为数学候选，未更改权重。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "不拟合参数。",
+      "remaining": "没有训练或权重调用。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "滚动十五分钟冗余成立。两个联系均未通过跨情形判据。",
+      "remaining": "独立增量反例不估算市场成因。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "两面板地址与前步相同。",
+      "remaining": "复用已有训练区。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "八项专项测试通过，复核发布摘要与分组。",
+      "remaining": "没有新模型资产。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "17fb891cc1f2873bb95f7e2b18b378ccf9634042",
+    "copied": [
+      {
+        "path": "experiments/20270101_price_route_v1/src/route.py",
+        "target": "src/observe.py",
+        "sha256": "aca59ed32754269abcd14dfe89840071b43c8df72371d51378aa29cf9f18e0f9",
+        "use": "copy panel qualification and entrypoint only"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_price_route_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "eight local tests passed",
+    "experiment_guard.py --base HEAD 316 passed",
+    "training panels identical to step 240"
+  ],
+  "not_model_evidence": true
+}
