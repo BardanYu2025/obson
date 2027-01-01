@@ -1,0 +1,167 @@
+{
+  "id": "20270101_local_relation_v2",
+  "status": "local_relation_bilinear_and_mixed_write_closed",
+  "conclusion": "第 238 步，价格还原能给历史注意力提供梯度。12060 个训练区复核窗中，形状配对盲读和对称混写均为 0/4。盲读沿当前方向即使事后挑整体强度，收益上界也都低于按时间间隔加权。",
+  "decision": "关闭这两个具体配方，保留原逐价架构。保留旧价不动、先按共同背景读、最后纠正独有细节的设计要求。先核对历史内容对时间基线剩余误差的新增解释力，暂不上 GPU。",
+  "facts": {
+    "stage": 238,
+    "release": {
+      "path": "experiments/20270101_local_relation_v2/release.json",
+      "bytes": 1037,
+      "sha256": "6422fdd703aa5f4bac836fa5db7ce4bd192de3f1df1588ff4b44f2a7ea3ce59c"
+    },
+    "commit": "be00fa1df2ea0ceafc4d5a0eca57b2c0766453c8",
+    "protocol": {
+      "path": "experiments/20270101_local_relation_v2/README.md",
+      "bytes": 6495,
+      "sha256": "585c3c2749dfa149d6fd7ebd62a8d500cc4004dc42d8bc53f6a83d7928d49b2e"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_LOCAL_RELATION.md",
+      "bytes": 15230,
+      "sha256": "0bce0a45afec4c70f1fc78f60e1ca47b7b0f762fdcd6a10ab65de18af7965b51"
+    },
+    "tables": {
+      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/tables.md",
+      "bytes": 8430,
+      "sha256": "389a625129298f4baabc96dab34d97c495eab28883906fe4ce404b0fcb6045d4"
+    },
+    "prices": {
+      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/local.json",
+      "bytes": 20571,
+      "sha256": "950e6991034ba222ee5251b09a9480555bfeb45ca33f2a69a9b951066d7b0a7c"
+    },
+    "identities": {
+      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/identities.md",
+      "bytes": 2164,
+      "sha256": "abe8f7732aa4e06a8072c0382bba75603a9b5f747b4ec116e557a519e986fa22"
+    },
+    "first_test": {
+      "path": "experiments/20270101_local_relation_v1/reports/20270101_test_failure/review.md",
+      "bytes": 430,
+      "sha256": "feede652df9c80ff5e8d8ecf417c5455d018afb783c527d03ac8720ff5c14ba6"
+    },
+    "bounds": {
+      "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/decision.json",
+      "bytes": 1365,
+      "sha256": "54080175df31d51f7b3c39ab0393ba1372ca38a9170337cf5a57bd4647f3e36a"
+    },
+    "fit_reference": 12352,
+    "calibration": 3245,
+    "windows": [
+      9901,
+      2159
+    ],
+    "blind_pass": 0,
+    "write_pass": 0,
+    "primary_cells_each": 4,
+    "accepted": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分开测历史的解释量与联合写入的读价收益。",
+      "remaining": "不把读出关系等同于自主语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "有符号的成对权重和两级正交展开，给出容量限制与反例。",
+      "remaining": "具体配方关闭，更一般的条件投影未验证。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "早期回归与统计矩，独立时间段校准整体强度。",
+      "remaining": "无神经训练或新权重。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两关各四格均未通过，误差上界仅作解释。",
+      "remaining": "中途假峰谷含极小扰动，不能等同于跨报价档错误。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "和第 237 步同一批训练区一分窗，匿名图剔除。",
+      "remaining": "非独立验收。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "第一版合成测试共享视图，另版隔离。六项测试通过，313 个实验守卫通过。",
+      "remaining": "没有 GPU 实现。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "ca34bbc9ad8b4ef057f438509dd9db0449f028fb",
+    "copied": [
+      {
+        "path": "experiments/20270101_local_relation_v1/README.md",
+        "target": "README.md",
+        "sha256": "320ecb153f8855c8e95a2c5b122aa84b496e112dc4489dc64689964846e4a05a",
+        "use": "isolate fixture or document correction"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/src/local.py",
+        "target": "src/local.py",
+        "sha256": "7e699c086b7b3e1ab2cba3b0dc06e874f064513bd3b651b70d1c7090041bb830",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v1/src/test_local.py",
+        "target": "src/test_local.py",
+        "sha256": "9df5bd8ef6eb745bbec2664b9cb5588471a9a69d6b80d102c891dc4c807b8b8d",
+        "use": "isolate fixture or document correction"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "tests 6 passed",
+    "experiment_guard.py --base HEAD 313 passed",
+    "same historical panel identities as stage 237",
+    "joint and fixed residual roundtrip guarded"
+  ],
+  "not_model_evidence": true
+}
