@@ -1,0 +1,97 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20270101_history_budget_v1",
+  "kind": "data_audit",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "CPU price moments and synthetic checks only",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "test": "src/test_budget.py",
+    "arithmetic": "src/inspect_price.py"
+  },
+  "source_files": [
+    "src/base.py",
+    "src/frames.py",
+    "src/inspect_price.py",
+    "src/test_budget.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/exclude.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "dd1653c80f4909e3945163f5ae811cfa12c2d5e5",
+    "copied": [
+      {
+        "path": "experiments/20270101_local_relation_v2/src/local.py",
+        "target": "src/inspect_price.py",
+        "sha256": "7e699c086b7b3e1ab2cba3b0dc06e874f064513bd3b651b70d1c7090041bb830",
+        "use": "retain dataset filter and logbars, replace diagnostics"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/reports/20270101_arithmetic/local.json",
+        "target": "configs/addresses.json",
+        "sha256": "950e6991034ba222ee5251b09a9480555bfeb45ca33f2a69a9b951066d7b0a7c",
+        "use": "only addresses for audit"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_local_relation_v2/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "scope": "One bounded temporal allocation vs conditional mean check. No network weights or holdout."
+}
