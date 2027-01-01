@@ -1,6 +1,6 @@
 # 谜底｜从 K 线出发，研究时间序列的高维表征
 
-[项目愿景](谜底.md) · [当前 K 线研究](#history-budget) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[项目愿景](谜底.md) · [当前 K 线研究](#price-route) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。Babel 继续标识原有分支、实验和证据。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="price-route"></a>
+
+## 当前｜第 240 步，从时间聚合留下的观察回看市场过程
+
+[项目思想理解稿](KLINE_OBSERVATION.md) · [局部数学推导](KLINE_PRICE_ROUTE.md) · [结论](../../experiments/20270101_price_route_v1/reports/20270101_arithmetic/review.md) · [全部价格对照](../../experiments/20270101_price_route_v1/reports/20270101_arithmetic/tables.md) · [冻结规则](../../experiments/20270101_price_route_v1/README.md)
+
+**第 240 步，将 OHLC 视为市场过程经时间聚合留下的一层表征。局部核对 12060 窗，连续回看过早汇总会混淆价区。开收分区无法同时胜过三等分的地址与状态读取。** 保留同价回看算术作为局部反例，结束分区替代方案。保留现有逐价架构，先厘清哪些过程差异可由观察支持。未新增语义标签、训练或 GPU 任务。
+
+改变时间粒度可以得到同一段经历的不同观察。共同事实应相容，细图独有的信息仍要保留。理解稿供讨论，不把某一种观测等同于真实买卖意图。没有调用真实模型或打开独立留出。
+
 <a name="history-budget"></a>
 
-## 当前｜第 239 步，历史能否补准价格、选对优先展开的位置
+## 第 239 步，历史能否补准价格、选对优先展开的位置
 
 [数学推导](KLINE_HISTORY_BUDGET.md) · [结论](../../experiments/20270101_history_budget_v1/reports/20270101_screen/review.md) · [全部价格对照](../../experiments/20270101_history_budget_v1/reports/20270101_screen/tables.md) · [冻结规则](../../experiments/20270101_history_budget_v1/README.md)
 

@@ -1,0 +1,151 @@
+{
+  "id": "20270101_price_route_v1",
+  "status": "price_route_local_arithmetic_closed_observation_note",
+  "conclusion": "第 240 步，将 OHLC 视为市场过程经时间聚合留下的一层表征。局部核对 12060 窗，连续回看过早汇总会混淆价区。开收分区无法同时胜过三等分的地址与状态读取。",
+  "decision": "保留同价回看算术作为局部反例，结束分区替代方案。保留现有逐价架构，先厘清哪些过程差异可由观察支持。未新增语义标签、训练或 GPU 任务。",
+  "facts": {
+    "stage": 240,
+    "release": {
+      "path": "experiments/20270101_price_route_v1/release.json",
+      "bytes": 1132,
+      "sha256": "301ce8b229db392fb62245deb8a29c70feef62053bdc3e317d2000d44b322387"
+    },
+    "commit": "8a9f2e1c7e32b96ed9ef8397699b03a57fec844d",
+    "protocol": {
+      "path": "experiments/20270101_price_route_v1/README.md",
+      "bytes": 4879,
+      "sha256": "469deecfb83dbf6405f44f4d67757595c00f1f78caa85a0006eb7e9860597aa1"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_PRICE_ROUTE.md",
+      "bytes": 8726,
+      "sha256": "4ff060bcfd1ecba004bb16b6aa40c97a4353b96db6e1cdc9f8ffeded48390a44"
+    },
+    "vision": {
+      "path": "docs/babel/KLINE_OBSERVATION.md",
+      "bytes": 4838,
+      "sha256": "80d192ee73190a920eea3e8abb59686a0a1c9d2c2c1c19ce4c0358f0c0e3f1db"
+    },
+    "tables": {
+      "path": "experiments/20270101_price_route_v1/reports/20270101_arithmetic/tables.md",
+      "bytes": 2751,
+      "sha256": "2e965335f8422d014d5b17cfb2248ec21c59dce76bda20575b4be72cbd0b16fa"
+    },
+    "prices": {
+      "path": "experiments/20270101_price_route_v1/reports/20270101_arithmetic/route.json",
+      "bytes": 15505,
+      "sha256": "cef822137c3d27dece38a8a5a05c5d6e7d296d179157c5048c6b18db1ef6912a"
+    },
+    "criteria": {
+      "path": "experiments/20270101_price_route_v1/reports/20270101_arithmetic/checks.json",
+      "bytes": 1311,
+      "sha256": "a8146d3ecae584e3bd93af3e708446f9394abc0715def34908e3c9835ddfa78d"
+    },
+    "windows": [
+      9901,
+      2159
+    ],
+    "retained_arithmetic_only": true,
+    "side_accepted": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分观测、过程和可用表征，核对沿同一价区连续回看的局限。",
+      "remaining": "不把局部任务当作项目定义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保留原架构，验证两次线段交集与先汇总可能不同。",
+      "remaining": "没有证据证明原模型犯同样错误。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "无参数拟合。",
+      "remaining": "无训练或权重执行。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两面板均超过几何误差筛查线，分区均未通过。",
+      "remaining": "高低包络不能辨识每笔交易。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "与前一步地址一致。",
+      "remaining": "复用已有训练区。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "六项专项测试通过，核对发布摘要。",
+      "remaining": "非 GPU 工程。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "d6a46dde7b4b471541f3bbca938f8edbb9bd3838",
+    "copied": [
+      {
+        "path": "experiments/20270101_history_budget_v1/src/inspect_price.py",
+        "target": "src/route.py",
+        "sha256": "11803ed39ff68e28b2ffb5e6345e1eeeca0658e444c85a02774b5660b5553e7c",
+        "use": "only reuse panel qualification, replace all computations"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270101_history_budget_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "six local tests passed",
+    "experiment_guard.py --base HEAD 315 passed",
+    "training panels identical to step 239"
+  ],
+  "not_model_evidence": true
+}
