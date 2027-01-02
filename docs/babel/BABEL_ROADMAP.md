@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#shared-law) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#attention-law) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="attention-law"></a>
+
+## 当前｜第 245 步，学到的历史关系能省多少信息
+
+[数学和结构](KLINE_ATTENTION_LAW.md) · [结论](../../experiments/20270102_attention_law_v1/reports/20270102_synthetic/review.md) · [逐项数字](../../experiments/20270102_attention_law_v1/reports/20270102_synthetic/tables.md) · [事前协议](../../experiments/20270102_attention_law_v1/README.md)
+
+**第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。** 保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。
+
+末步整数表和逐窗记录分别计费。合成 512 根四价无损由编码保证。真实分钟行情只比较一种条件位的历史频数，未运行真实模型。原 4096 维逐价能力按旧证据保留。
+
 <a name="shared-law"></a>
 
-## 当前｜第 244 步，基点能够解释多少未见价格
+## 第 244 步，基点能够解释多少未见价格
 
 [数学和结构](KLINE_SHARED_LAW.md) · [结论](../../experiments/20270102_shared_law_v1/reports/20270102_arithmetic/review.md) · [逐项数字](../../experiments/20270102_shared_law_v1/reports/20270102_arithmetic/tables.md) · [事前协议](../../experiments/20270102_shared_law_v1/README.md)
 

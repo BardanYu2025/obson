@@ -1,0 +1,252 @@
+{
+  "id": "20270102_attention_law_v1",
+  "status": "attention_law_synthetic_closed",
+  "conclusion": "第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。",
+  "decision": "保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。",
+  "facts": {
+    "stage": 245,
+    "release": {
+      "path": "experiments/20270102_attention_law_v1/release.json",
+      "bytes": 1412,
+      "sha256": "b969ba1bffe1adf670c67c53a4a1e1c143f9ba2511e743884f9952dd5e59ca37"
+    },
+    "commit": "914c76e7d7e4adae9b20d98067d414f826ceabcf",
+    "protocol": {
+      "path": "experiments/20270102_attention_law_v1/README.md",
+      "bytes": 5627,
+      "sha256": "d1bd3557e06dddb4f488a83bc349ef9d15ede7fd436d44b27b45551964abb44d"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_ATTENTION_LAW.md",
+      "bytes": 15869,
+      "sha256": "e08109e943fdaf8fdf22e87db202288a0069e06817e579e33b9234034ac7229d"
+    },
+    "tables": {
+      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/tables.md",
+      "bytes": 5975,
+      "sha256": "47420ea99cfa6d3aa3b3c427fa2e0d6eb24a366cf493685535a74242cb5711ef"
+    },
+    "study": {
+      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/study.json",
+      "bytes": 22403,
+      "sha256": "0a2f3eac0b414cdee9dc1aa345af8fc014732ce825004acde47e386e0c6571e9"
+    },
+    "more": [
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/hidden-873.json",
+        "bytes": 17481,
+        "sha256": "5828da81abe3d3cc016922356fe7d314e27d9be8bc878edcdaa253609275a77b"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/hidden-874.json",
+        "bytes": 17481,
+        "sha256": "283af9ecae561cdecc1765ae5976e0b4a0fddc9153cc81337282cd5cd23230bf"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/manifest.json",
+        "bytes": 409,
+        "sha256": "af66728229b05a67fa7913f280e6132c5f2376117741f8e72c78d46c1666f8cc"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/mirror-873.json",
+        "bytes": 17481,
+        "sha256": "a418dcc9679899de504db692596417cd64c98aa5da9e95c5147f96e43289996a"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/mirror-874.json",
+        "bytes": 17479,
+        "sha256": "c67e537d4fe9fe841331c6181c011bf5a264e66915eb5b6a12da59ec9d5737f4"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/market.json",
+        "bytes": 3290,
+        "sha256": "57c4f1025d66977285b940ad278e2ca990aa2030cc80ad18566912f2131270c2"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/descriptive.json",
+        "bytes": 972,
+        "sha256": "df67c7721d1e7aacc372da39c1c9f8f77bb06ff11b45b4d1a6f6d7e473df352b"
+      }
+    ],
+    "synthetic": {
+      "mirror-873": {
+        "checks": {
+          "association": true,
+          "better_than_controls": true,
+          "cost_after_table": true,
+          "oracle_gap": false
+        },
+        "net_over_own_bytes": 1288,
+        "gap_bits": 2.7937114730700667
+      },
+      "mirror-874": {
+        "checks": {
+          "association": true,
+          "better_than_controls": true,
+          "cost_after_table": true,
+          "oracle_gap": false
+        },
+        "net_over_own_bytes": 1444,
+        "gap_bits": 2.172873255614074
+      },
+      "hidden-873": {
+        "checks": {
+          "association": true,
+          "better_than_controls": true,
+          "cost_after_table": true,
+          "oracle_gap": true
+        },
+        "net_over_own_bytes": 1776,
+        "gap_bits": 0.8714552136196474
+      },
+      "hidden-874": {
+        "checks": {
+          "association": true,
+          "better_than_controls": true,
+          "cost_after_table": true,
+          "oracle_gap": true
+        },
+        "net_over_own_bytes": 1794,
+        "gap_bits": 0.7844210196527357
+      }
+    },
+    "market": {
+      "later": {
+        "bits": -865.1204580395873,
+        "interval": [
+          -0.13727507667669211,
+          -0.035265050211455276
+        ],
+        "blocks": 7,
+        "products": 8,
+        "stable": false,
+        "bits_per_window": -0.08737707888491944,
+        "bits_per_event": -0.0002070668311576601
+      },
+      "other": {
+        "bits": -575.5461490595283,
+        "interval": [
+          -0.32363724369207425,
+          -0.2067496301993716
+        ],
+        "blocks": 2,
+        "products": 3,
+        "stable": false,
+        "bits_per_window": -0.26657996714197696,
+        "bits_per_event": -0.0006185941134118595
+      }
+    },
+    "primary": [
+      false,
+      false
+    ],
+    "real_model_execution": false,
+    "neural_training": "synthetic_only",
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分开学到关系、准确率与信息成本。",
+      "remaining": "不是市场动力学识别。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "只让已完成转移进入注意力，合成逐价解码一致。",
+      "remaining": "计数器无法表达多段异或，原真实模型未动。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "合成两世界各双种子三组各 768 步，同一批输入和初始参数。",
+      "remaining": "没有在真实行情上运行任何网络。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "配对均命中，镜像组的主判未过，真实反向假设也未过。",
+      "remaining": "不能归因为真实模型学会语义。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "同第 244 步的历史训练区，早期只作频数。",
+      "remaining": "地址重复使用，物理相邻题不覆盖隔夜。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "四项专项测试，封存核对，整数表重载和屏蔽未来检查。",
+      "remaining": "合成导出只用于复核，不替代真实模型资产。"
+    }
+  },
+  "operator": "local_synthetic_and_price_arithmetic",
+  "source": {
+    "commit": "170f0b115ec20a9c7d4d6e2db116521bc73a56df",
+    "copied": [
+      {
+        "path": "experiments/20270102_shared_law_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "add torch on synthetic inputs only"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/check.py",
+        "target": "src/market.py",
+        "sha256": "d1a30ecffefc1de1eda32a0048d17e3f093684c80de1f66ee062a451616e65a3",
+        "use": "market eligibility, block comparisons, provenance and run structure adapted"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/order.py",
+        "target": "src/codec.py",
+        "sha256": "6805a500a0c83e9c5854393e0f9a4bdf47b093c8c2c81df4627e74245b65fdf5",
+        "use": "same rANS normalization, new bounded self-contained quotation stream"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3",
+    "torch": "2.8.0"
+  },
+  "replay": "README.md",
+  "audit": [
+    "four local tests passed",
+    "experiment_guard.py --base HEAD 320 passed",
+    "panel addresses verified against step 244",
+    "clean replay from synthetic exports and panel identical"
+  ],
+  "not_real_model_evidence": true
+}

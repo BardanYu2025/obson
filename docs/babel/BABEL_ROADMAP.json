@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270102_shared_law_v1",
+  "current_iteration": "20270102_attention_law_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,30 +860,30 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。",
+  "current_iteration_scope": "第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。",
   "current_work_mode": {
-    "mode": "shared_law_blind_arithmetic_closed",
+    "mode": "attention_law_synthetic_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "local_price_arithmetic",
+    "operator": "local_synthetic_and_price_arithmetic",
     "market_arithmetic_only": true,
     "all_neural_inputs_synthetic": true,
-    "neural_forward_passes": "none",
+    "neural_forward_passes": "synthetic_only",
     "local_real_weights_executed": false
   },
-  "active_phase": "shared_law_blind_arithmetic_closed",
+  "active_phase": "attention_law_synthetic_closed",
   "active_order": [],
   "active_training_budget": {
-    "status": "arithmetic_only",
+    "status": "synthetic_only",
     "auto_start": false,
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留原逐价模型和盲还原核对。停止本次方向合读，不单独奖励交互差。先查同一经历从不同入口能否恢复共同事实，同时保留新出现的变化。不开 GPU。",
+    "action": "保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "怎样验证两个受限入口对共同的行情事实能给出相容状态，又能记住自己独有的变化？",
+    "research_question_if_reopened": "能否用同一前缀表示读出依赖多段经历的作用，同时排除仅靠方向偏向和波动持续的解释？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/review.md",
+    "review_companion": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_SHARED_LAW.md",
+    "mechanism": "docs/babel/KLINE_ATTENTION_LAW.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1231,7 +1231,13 @@
       "bytes": 16993,
       "sha256": "e52c32142c31165164abd0b99dfd57d0109fa3a3476a515d87f8337a7afe0456"
     },
-    "shared_law_status": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。"
+    "shared_law_status": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。",
+    "attention_law_design": {
+      "path": "docs/babel/KLINE_ATTENTION_LAW.md",
+      "bytes": 15869,
+      "sha256": "e08109e943fdaf8fdf22e87db202288a0069e06817e579e33b9234034ac7229d"
+    },
+    "attention_law_status": "第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。"
   },
   "current_task_ids": [
     "F01",
@@ -1241,13 +1247,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270102_shared_law_v1",
-    "status": "shared_law_blind_arithmetic_closed",
-    "prior_experiment": "experiments/20270102_seed_dynamics_v1",
+    "current_experiment": "experiments/20270102_attention_law_v1",
+    "status": "attention_law_synthetic_closed",
+    "prior_experiment": "experiments/20270102_shared_law_v1",
     "prior_review": {
-      "path": "experiments/20270102_seed_dynamics_v1/reports/20270102_arithmetic/review.md",
-      "bytes": 3765,
-      "sha256": "e9deac0726d833a52e544312f4d3b549a6248fd1c1bf3f620767a9ff8799bacf"
+      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/review.md",
+      "bytes": 4767,
+      "sha256": "7573b06de0d1ea243f0a82ffb7067966d1299291bccc217bab1e3d5c560a81e2"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1260,21 +1266,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270102_shared_law_v1/release.json",
-      "bytes": 1403,
-      "sha256": "4e2353aa1c5e8ffe333ee92d950d9e093bd4400fc9a235a69b82e77eac518fee"
+      "path": "experiments/20270102_attention_law_v1/release.json",
+      "bytes": 1412,
+      "sha256": "b969ba1bffe1adf670c67c53a4a1e1c143f9ba2511e743884f9952dd5e59ca37"
     },
     "evidence": {
-      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/execution.json",
-      "bytes": 6918,
-      "sha256": "88836b224526ed6b6a546812a458ae7eb8a822748f2c96702e1611b77372bc98"
+      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/execution.json",
+      "bytes": 9254,
+      "sha256": "fa031e93d4fbae87842a274a17a118497d6caab3489da0c80467195f3c88a155"
     },
     "review": {
-      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/review.md",
-      "bytes": 4767,
-      "sha256": "7573b06de0d1ea243f0a82ffb7067966d1299291bccc217bab1e3d5c560a81e2"
+      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/review.md",
+      "bytes": 5443,
+      "sha256": "0ce9f709844258558c5457ee7f18bcfe5e09ee5ed99bd5df14bc7cc512b49280"
     },
-    "decision": "保留原逐价模型和盲还原核对。停止本次方向合读，不单独奖励交互差。先查同一经历从不同入口能否恢复共同事实，同时保留新出现的变化。不开 GPU。",
+    "decision": "保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3161,6 +3167,14 @@
       "review": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/review.md",
       "implementation": "experiments/20270102_shared_law_v1",
       "outcome": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。 保留原逐价模型和盲还原核对。停止本次方向合读，不单独奖励交互差。先查同一经历从不同入口能否恢复共同事实，同时保留新出现的变化。不开 GPU。"
+    },
+    {
+      "stage": 245,
+      "deliverable": "非线性证据注意力与逐价存储成本",
+      "status": "attention_law_synthetic_closed",
+      "review": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/review.md",
+      "implementation": "experiments/20270102_attention_law_v1",
+      "outcome": "第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。 保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。"
     }
   ],
   "execution_gates": {
@@ -3171,141 +3185,195 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "shared_law_blind_arithmetic_closed",
-    "roadmap_anchor": "shared-law",
+    "status": "attention_law_synthetic_closed",
+    "roadmap_anchor": "attention-law",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留原逐价模型和盲还原核对。停止本次方向合读，不单独奖励交互差。先查同一经历从不同入口能否恢复共同事实，同时保留新出现的变化。不开 GPU。",
-    "implementation": "experiments/20270102_shared_law_v1",
-    "execution": "local_arithmetic_no_neural_execution",
-    "operator": "local_price_arithmetic",
-    "conclusion": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。",
+    "decision": "保留逐价模型与因果重放。停止单根形状计数和硬套反向关系。先区分有序历史的交互与整窗共同偏向，不安排 GPU。",
+    "implementation": "experiments/20270102_attention_law_v1",
+    "execution": "synthetic_network_and_market_arithmetic_only",
+    "operator": "local_synthetic_and_price_arithmetic",
+    "conclusion": "第 245 步，合成注意力只从逐价记录代价找回两套未知配对，每窗净省 0.63 至 0.88 字节。镜像组离已知规则仍有差距。真实训练区的固定反向借用未过。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "区分只看开头的基点和已知整段的记录。",
-        "remaining": "没有辨认物理世界的唯一状态。"
+        "evidence": "分开学到关系、准确率与信息成本。",
+        "remaining": "不是市场动力学识别。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "合成两套系统各 64 个新初态只看八根，另查一次极值。",
-        "remaining": "没有改变或运行原 4096 维模型。"
+        "evidence": "只让已完成转移进入注意力，合成逐价解码一致。",
+        "remaining": "计数器无法表达多段异或，原真实模型未动。"
       },
       "training": {
-        "status": "not_applicable",
-        "evidence": "早期价格仅汇总频率。",
-        "remaining": "没有真实神经网络训练。"
+        "status": "pass_for_scope",
+        "evidence": "合成两世界各双种子三组各 768 步，同一批输入和初始参数。",
+        "remaining": "没有在真实行情上运行任何网络。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "整段误差必要条件，实存顺序位复原，联合贡献未达标。",
-        "remaining": "合成可辨认性不外推，频率误差可能影响对照。"
+        "evidence": "配对均命中，镜像组的主判未过，真实反向假设也未过。",
+        "remaining": "不能归因为真实模型学会语义。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "核对第 243 步的整窗地址，时段内再分片。",
-        "remaining": "训练区重复使用，三个尺度不能合计。"
+        "evidence": "同第 244 步的历史训练区，早期只作频数。",
+        "remaining": "地址重复使用，物理相邻题不覆盖隔夜。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "八项专项测试与封存检查通过。",
-        "remaining": "无新权重。"
+        "evidence": "四项专项测试，封存核对，整数表重载和屏蔽未来检查。",
+        "remaining": "合成导出只用于复核，不替代真实模型资产。"
       }
     },
     "verified_facts": {
-      "stage": 244,
+      "stage": 245,
       "release": {
-        "path": "experiments/20270102_shared_law_v1/release.json",
-        "bytes": 1403,
-        "sha256": "4e2353aa1c5e8ffe333ee92d950d9e093bd4400fc9a235a69b82e77eac518fee"
+        "path": "experiments/20270102_attention_law_v1/release.json",
+        "bytes": 1412,
+        "sha256": "b969ba1bffe1adf670c67c53a4a1e1c143f9ba2511e743884f9952dd5e59ca37"
       },
-      "commit": "c8828a643abefe5a4d61b50a697df978e04e1a09",
+      "commit": "914c76e7d7e4adae9b20d98067d414f826ceabcf",
       "protocol": {
-        "path": "experiments/20270102_shared_law_v1/README.md",
-        "bytes": 7031,
-        "sha256": "ea2a2a85c819a75ba27873bcf634cd3c0f060dd8053f07485e2a0d114f25256a"
+        "path": "experiments/20270102_attention_law_v1/README.md",
+        "bytes": 5627,
+        "sha256": "d1bd3557e06dddb4f488a83bc349ef9d15ede7fd436d44b27b45551964abb44d"
       },
       "math": {
-        "path": "docs/babel/KLINE_SHARED_LAW.md",
-        "bytes": 16993,
-        "sha256": "e52c32142c31165164abd0b99dfd57d0109fa3a3476a515d87f8337a7afe0456"
+        "path": "docs/babel/KLINE_ATTENTION_LAW.md",
+        "bytes": 15869,
+        "sha256": "e08109e943fdaf8fdf22e87db202288a0069e06817e579e33b9234034ac7229d"
       },
       "tables": {
-        "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/tables.md",
-        "bytes": 15140,
-        "sha256": "0d587fb1ef903e3f4074403c9e9f77243d04184859c8d74e951df3557bf80d4f"
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/tables.md",
+        "bytes": 5975,
+        "sha256": "47420ea99cfa6d3aa3b3c427fa2e0d6eb24a366cf493685535a74242cb5711ef"
       },
       "study": {
-        "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/study.json",
-        "bytes": 42489,
-        "sha256": "fd958faca1e945b524ddd591baf4022060a133d7ac8e8052686f75661c511dea"
+        "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/study.json",
+        "bytes": 22403,
+        "sha256": "0a2f3eac0b414cdee9dc1aa345af8fc014732ce825004acde47e386e0c6571e9"
       },
-      "order": {
-        "1": {
-          "joint": false,
-          "base": false
-        },
-        "4": {
-          "joint": false,
-          "base": false
-        },
-        "16": {
-          "joint": false,
-          "base": false
-        }
-      },
-      "rank": {
-        "later": {
-          "slices": 43778,
-          "ruled_out": 38322
-        },
-        "other": {
-          "slices": 10603,
-          "ruled_out": 6701
-        }
-      },
-      "synthetic": [
+      "more": [
         {
-          "train": 192,
-          "held": 64,
-          "rank": 12,
-          "seed_bytes": 48,
-          "rule_bytes": 4640,
-          "phase_error": 1.1102230246251565e-15,
-          "prefix_max": 3.307764018245507e-08,
-          "unseen_max": 4.729250235868676e-08,
-          "adjacent_state_error": 7.36809515622383e-08,
-          "spike_min_error": 6.999999967075851,
-          "shifted_seed_same": true,
-          "two_way_bound": 3.5
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/hidden-873.json",
+          "bytes": 17481,
+          "sha256": "5828da81abe3d3cc016922356fe7d314e27d9be8bc878edcdaa253609275a77b"
         },
         {
-          "train": 192,
-          "held": 64,
-          "rank": 12,
-          "seed_bytes": 48,
-          "rule_bytes": 4640,
-          "phase_error": 1.3322676295501878e-15,
-          "prefix_max": 3.50380418012719e-08,
-          "unseen_max": 4.520551044606691e-08,
-          "adjacent_state_error": 7.104138388669412e-08,
-          "spike_min_error": 6.999999981442556,
-          "shifted_seed_same": true,
-          "two_way_bound": 3.5
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/hidden-874.json",
+          "bytes": 17481,
+          "sha256": "283af9ecae561cdecc1765ae5976e0b4a0fddc9153cc81337282cd5cd23230bf"
+        },
+        {
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/manifest.json",
+          "bytes": 409,
+          "sha256": "af66728229b05a67fa7913f280e6132c5f2376117741f8e72c78d46c1666f8cc"
+        },
+        {
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/mirror-873.json",
+          "bytes": 17481,
+          "sha256": "a418dcc9679899de504db692596417cd64c98aa5da9e95c5147f96e43289996a"
+        },
+        {
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/models/mirror-874.json",
+          "bytes": 17479,
+          "sha256": "c67e537d4fe9fe841331c6181c011bf5a264e66915eb5b6a12da59ec9d5737f4"
+        },
+        {
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/market.json",
+          "bytes": 3290,
+          "sha256": "57c4f1025d66977285b940ad278e2ca990aa2030cc80ad18566912f2131270c2"
+        },
+        {
+          "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/descriptive.json",
+          "bytes": 972,
+          "sha256": "df67c7721d1e7aacc372da39c1c9f8f77bb06ff11b45b4d1a6f6d7e473df352b"
         }
       ],
-      "joint": false,
+      "synthetic": {
+        "mirror-873": {
+          "checks": {
+            "association": true,
+            "better_than_controls": true,
+            "cost_after_table": true,
+            "oracle_gap": false
+          },
+          "net_over_own_bytes": 1288,
+          "gap_bits": 2.7937114730700667
+        },
+        "mirror-874": {
+          "checks": {
+            "association": true,
+            "better_than_controls": true,
+            "cost_after_table": true,
+            "oracle_gap": false
+          },
+          "net_over_own_bytes": 1444,
+          "gap_bits": 2.172873255614074
+        },
+        "hidden-873": {
+          "checks": {
+            "association": true,
+            "better_than_controls": true,
+            "cost_after_table": true,
+            "oracle_gap": true
+          },
+          "net_over_own_bytes": 1776,
+          "gap_bits": 0.8714552136196474
+        },
+        "hidden-874": {
+          "checks": {
+            "association": true,
+            "better_than_controls": true,
+            "cost_after_table": true,
+            "oracle_gap": true
+          },
+          "net_over_own_bytes": 1794,
+          "gap_bits": 0.7844210196527357
+        }
+      },
+      "market": {
+        "later": {
+          "bits": -865.1204580395873,
+          "interval": [
+            -0.13727507667669211,
+            -0.035265050211455276
+          ],
+          "blocks": 7,
+          "products": 8,
+          "stable": false,
+          "bits_per_window": -0.08737707888491944,
+          "bits_per_event": -0.0002070668311576601
+        },
+        "other": {
+          "bits": -575.5461490595283,
+          "interval": [
+            -0.32363724369207425,
+            -0.2067496301993716
+          ],
+          "blocks": 2,
+          "products": 3,
+          "stable": false,
+          "bits_per_window": -0.26657996714197696,
+          "bits_per_event": -0.0006185941134118595
+        }
+      },
+      "primary": [
+        false,
+        false
+      ],
       "real_model_execution": false,
-      "neural_training": false,
+      "neural_training": "synthetic_only",
       "holdout": false
     },
     "result": {
-      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/execution.json",
-      "bytes": 6918,
-      "sha256": "88836b224526ed6b6a546812a458ae7eb8a822748f2c96702e1611b77372bc98"
+      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/execution.json",
+      "bytes": 9254,
+      "sha256": "fa031e93d4fbae87842a274a17a118497d6caab3489da0c80467195f3c88a155"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,
