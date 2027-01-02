@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270102_joint_path_v2",
+  "current_iteration": "20270102_inverse_assignment_v1",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,9 +860,9 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。",
+  "current_iteration_scope": "第 249 步，五分钟粗图与接缝相同后，简单活跃程度在原组后期和另一组分别配对命中 59.57% 与 61.26%，随机为 50%。多根顺序没有稳定增益。十五分钟另一组只有 74 对，覆盖不足。",
   "current_work_mode": {
-    "mode": "joint_path_arithmetic_closed",
+    "mode": "inverse_assignment_arithmetic_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
@@ -875,7 +875,7 @@
     "neural_forward_passes": 0,
     "local_real_weights_executed": false
   },
-  "active_phase": "joint_path_arithmetic_closed",
+  "active_phase": "inverse_assignment_arithmetic_closed",
   "active_order": [],
   "active_training_budget": {
     "status": "no_training",
@@ -883,7 +883,7 @@
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "结束两侧方向填空，保留原逐价模型与拼接检验。只研究粗图尚未确定的细节能否由历史给出更好的概率，先排除聚合恒等式。不安排 GPU。",
+    "action": "保留单份逐价记录与原解码器。结束用前后互猜决定结构学习的做法。下一步只核对同一段已发生行情的两份观察能否共同辨认跨段关系，同时排除活跃程度、同价复制和固定非线性。不启动 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "同一已结束物理时段，粗观察还未确定哪些细节，历史能否改善它们的条件分布？",
+    "research_question_if_reopened": "同一段已发生行情的两份不完整观察能否共同保留一项跨段关系，且超出简单量值与固定非线性？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270102_joint_path_v2/reports/20270102_path/review.md",
+    "review_companion": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_INVERSE_PATH_248.md",
+    "mechanism": "docs/babel/KLINE_INVERSE_ASSIGNMENT_249.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1255,7 +1255,13 @@
       "bytes": 12888,
       "sha256": "7e2a981c725f8b1f7c3b4350e466b7564331f8ec8cd7c880d0ca66f1769cf7d5"
     },
-    "joint_path_status": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。"
+    "joint_path_status": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。",
+    "inverse_assignment_design": {
+      "path": "docs/babel/KLINE_INVERSE_ASSIGNMENT_249.md",
+      "bytes": 14844,
+      "sha256": "f28ba8b17df9cf18b0e3184c3534532006c0e597b3dc757567b15188a843d54b"
+    },
+    "inverse_assignment_status": "第 249 步，五分钟粗图与接缝相同后，简单活跃程度在原组后期和另一组分别配对命中 59.57% 与 61.26%，随机为 50%。多根顺序没有稳定增益。十五分钟另一组只有 74 对，覆盖不足。"
   },
   "current_task_ids": [
     "F01",
@@ -1265,13 +1271,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270102_joint_path_v2",
-    "status": "joint_path_arithmetic_closed",
-    "prior_experiment": "experiments/20270102_order_residual_v2",
+    "current_experiment": "experiments/20270102_inverse_assignment_v1",
+    "status": "inverse_assignment_arithmetic_closed",
+    "prior_experiment": "experiments/20270102_joint_path_v2",
     "prior_review": {
-      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/review.md",
-      "bytes": 5505,
-      "sha256": "68f69bd28c863764a7863fb56325db67ac07f63aadeddfb9adcadc6f6d6cca53"
+      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/review.md",
+      "bytes": 5594,
+      "sha256": "ef4b5d58b2ed728458e8fd4c8c5fecf24544763c2433362e8efc477dd475e902"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1284,21 +1290,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270102_joint_path_v2/release.json",
-      "bytes": 1401,
-      "sha256": "058e4afccebd58f15d985a8f3438d67ae72e6969fec0f4d9297672e025558a39"
+      "path": "experiments/20270102_inverse_assignment_v1/release.json",
+      "bytes": 1413,
+      "sha256": "718e44780b0d2b10cf93634710c825bfbafd83a3b35b1d747913c4ec16a0f3b0"
     },
     "evidence": {
-      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/execution.json",
-      "bytes": 9398,
-      "sha256": "67776b40ce132c60dda6d399de8525319e83967ef7a81c68b4e7ad476e2c78e0"
+      "path": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/execution.json",
+      "bytes": 10064,
+      "sha256": "6ed2468190eea9518d8e801b94e5e000bf8c0de4b14c770b201fdc6f604ec3a6"
     },
     "review": {
-      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/review.md",
-      "bytes": 5594,
-      "sha256": "ef4b5d58b2ed728458e8fd4c8c5fecf24544763c2433362e8efc477dd475e902"
+      "path": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/review.md",
+      "bytes": 5758,
+      "sha256": "79df9e1263e932404c11bee56bf3b7d5b9fe974a207a036d6d4eba4b7470ccfa"
     },
-    "decision": "结束两侧方向填空，保留原逐价模型与拼接检验。只研究粗图尚未确定的细节能否由历史给出更好的概率，先排除聚合恒等式。不安排 GPU。",
+    "decision": "保留单份逐价记录与原解码器。结束用前后互猜决定结构学习的做法。下一步只核对同一段已发生行情的两份观察能否共同辨认跨段关系，同时排除活跃程度、同价复制和固定非线性。不启动 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3217,6 +3223,14 @@
       "review": "experiments/20270102_joint_path_v2/reports/20270102_path/review.md",
       "implementation": "experiments/20270102_joint_path_v2",
       "outcome": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。 结束两侧方向填空，保留原逐价模型与拼接检验。只研究粗图尚未确定的细节能否由历史给出更好的概率，先排除聚合恒等式。不安排 GPU。"
+    },
+    {
+      "stage": 249,
+      "deliverable": "同粗图配对与观察后可辨性",
+      "status": "inverse_assignment_arithmetic_closed",
+      "review": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/review.md",
+      "implementation": "experiments/20270102_inverse_assignment_v1",
+      "outcome": "第 249 步，五分钟粗图与接缝相同后，简单活跃程度在原组后期和另一组分别配对命中 59.57% 与 61.26%，随机为 50%。多根顺序没有稳定增益。十五分钟另一组只有 74 对，覆盖不足。 保留单份逐价记录与原解码器。结束用前后互猜决定结构学习的做法。下一步只核对同一段已发生行情的两份观察能否共同辨认跨段关系，同时排除活跃程度、同价复制和固定非线性。不启动 GPU。"
     }
   ],
   "execution_gates": {
@@ -3227,199 +3241,246 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "joint_path_arithmetic_closed",
-    "roadmap_anchor": "inverse-path-248",
+    "status": "inverse_assignment_arithmetic_closed",
+    "roadmap_anchor": "inverse-assignment-249",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "结束两侧方向填空，保留原逐价模型与拼接检验。只研究粗图尚未确定的细节能否由历史给出更好的概率，先排除聚合恒等式。不安排 GPU。",
-    "implementation": "experiments/20270102_joint_path_v2",
+    "decision": "保留单份逐价记录与原解码器。结束用前后互猜决定结构学习的做法。下一步只核对同一段已发生行情的两份观察能否共同辨认跨段关系，同时排除活跃程度、同价复制和固定非线性。不启动 GPU。",
+    "implementation": "experiments/20270102_inverse_assignment_v1",
     "execution": "price_arithmetic_only",
     "operator": "local_price_arithmetic",
-    "conclusion": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。",
+    "conclusion": "第 249 步，五分钟粗图与接缝相同后，简单活跃程度在原组后期和另一组分别配对命中 59.57% 与 61.26%，随机为 50%。多根顺序没有稳定增益。十五分钟另一组只有 74 对，覆盖不足。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "从价格反推可检验状态，排除简单拼接和概率组合。",
-        "remaining": "没有验证真实权重或唯一隐状态。"
+        "evidence": "粗图和接缝相同后核对隐藏路径配对，区分演化可猜与观察后可辨。",
+        "remaining": "不能唯一识别市场背后的状态。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "保留原模型，事后反例检验直接粗细对齐会压制何种信息。",
-        "remaining": "仅数学推导，真实角度与精度均未复测。"
+        "evidence": "不改逐价架构，反向配对证明同一内积的表达限制。",
+        "remaining": "未运行原权重或测原向量。"
       },
       "training": {
         "status": "not_applicable",
-        "evidence": "无梯度、无小模型或 GPU。",
-        "remaining": "下个问题尚未锁定训练。"
+        "evidence": "只从早期真配对估计统计矩阵，无神经训练。",
+        "remaining": "事后双观察推导未立项。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "交叉和与三类对数胜算对照，两板两尺度均未通过。",
-        "remaining": "尺度、接缝和共因未完全排除。"
+        "evidence": "两档、两板及内部另测，八项联合增量区间均跨零。",
+        "remaining": "与最强活跃程度并列，未严格扣除所有活跃影响。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "沿用上项原题并重新核对地址。新增同母窗角色互斥和分界时间块间隔。",
-        "remaining": "配对收窄范围，早期表稀疏，训练区反复使用。"
+        "evidence": "与上一项母窗地址一致，新增同粗图、接缝、时刻、合约和母窗互斥。",
+        "remaining": "另一组十五分钟不足 500 对。多次复用训练区。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "保留初次停止。独立目录、七项测试、双进程复核、直方图重算。",
-        "remaining": "同一来源，不能算两份独立市场证据。"
+        "evidence": "脚本封存后七项测试与新进程复算，胜负计数和有理数复核。",
+        "remaining": "复算使用相同输入，只有一份证据。"
       }
     },
     "verified_facts": {
-      "stage": 248,
+      "stage": 249,
       "release": {
-        "path": "experiments/20270102_joint_path_v2/release.json",
-        "bytes": 1401,
-        "sha256": "058e4afccebd58f15d985a8f3438d67ae72e6969fec0f4d9297672e025558a39"
+        "path": "experiments/20270102_inverse_assignment_v1/release.json",
+        "bytes": 1413,
+        "sha256": "718e44780b0d2b10cf93634710c825bfbafd83a3b35b1d747913c4ec16a0f3b0"
       },
-      "commit": "07ba5678f341bbabc84adc75acd5e0c7492ee9d2",
+      "commit": "b6c34f6fa904ab1e95b2fd9680919fe12581550c",
       "protocol": {
-        "path": "experiments/20270102_joint_path_v2/README.md",
-        "bytes": 6681,
-        "sha256": "bf00da6091416e9a7e4b84eefb2aaedf3843227abef7cb6ddd3326decf5ecda0"
+        "path": "experiments/20270102_inverse_assignment_v1/README.md",
+        "bytes": 4734,
+        "sha256": "cdf294dfbcdf84568055ae94923fe1145ff3ae92b418fa4c5726717095ebaea4"
       },
       "math": {
-        "path": "docs/babel/KLINE_INVERSE_PATH_248.md",
-        "bytes": 12888,
-        "sha256": "7e2a981c725f8b1f7c3b4350e466b7564331f8ec8cd7c880d0ca66f1769cf7d5"
+        "path": "docs/babel/KLINE_INVERSE_ASSIGNMENT_249.md",
+        "bytes": 14844,
+        "sha256": "f28ba8b17df9cf18b0e3184c3534532006c0e597b3dc757567b15188a843d54b"
       },
       "tables": {
-        "path": "experiments/20270102_joint_path_v2/reports/20270102_path/tables.md",
-        "bytes": 10664,
-        "sha256": "f47d267d0dd28f874ad9a008ce24465f8c2b042ea8ce29b35a40f56dc5ade022"
+        "path": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/tables.md",
+        "bytes": 14102,
+        "sha256": "986dc0e9920086ba08afc6f1ba26c816eaf3ed00f97033b2a2f9bf7a618181d8"
       },
       "study": {
-        "path": "experiments/20270102_joint_path_v2/reports/20270102_path/study.json",
-        "bytes": 19858,
-        "sha256": "14d3e79126252fcca1d92978700b2b3a6e6d6343f69fe28b8f6304d36bbe993d"
+        "path": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/study.json",
+        "bytes": 51401,
+        "sha256": "da6f248096ceed1354307d4695bc310a5e395364aa378695c47f8b3e558cdea6"
       },
-      "more": [
-        {
-          "path": "experiments/20270102_joint_path_v1/release.json",
-          "bytes": 1401,
-          "sha256": "2f93650940d912c330872d706e2ee58e65f21a6bb0db0f55362af62ee9ff0ef3"
-        },
-        {
-          "path": "experiments/20270102_joint_path_v1/reports/20270102_stop/execution.json",
-          "bytes": 814,
-          "sha256": "8a10fca671e6cafae2ef547f1bae9f9473f3ad861c05eb51533110cea0f4e5c1"
-        },
-        {
-          "path": "experiments/20270102_joint_path_v1/README.md",
-          "bytes": 6027,
-          "sha256": "a103d5be87573b50aa29e96f811c63dd777761392e26332fabc545534252218b"
-        }
-      ],
       "controls": {
-        "copy": [
-          0.5857864376269049,
-          0.0
-        ],
-        "scale": [
-          4.0,
-          8.0
-        ],
-        "scale_sign": [
-          0.0,
-          0.0
-        ],
-        "edge": [
-          2.0,
-          4.0
-        ],
-        "edge_trimmed": [
-          0.0,
-          0.0
-        ],
-        "triple": [
-          0.24470506022479555,
-          0.030588132528099443
-        ],
-        "odds_only_max_error": 5.873523889476928e-12,
-        "hidden_order_peak": 10.0,
-        "bag_only_max_error": 0.0
+        "5_False": {
+          "n": 81,
+          "reverse": 0.03951833850182085,
+          "reverse_win": 1.0,
+          "shared_reverse": 0.0,
+          "bits": 0.03951833850182085,
+          "wins": 1.0,
+          "independent": 0.0
+        },
+        "5_True": {
+          "n": 81,
+          "reverse": 0.03951833850182085,
+          "reverse_win": 1.0,
+          "shared_reverse": 0.0,
+          "bits": 0.03951833850182085,
+          "wins": 1.0,
+          "independent": 0.0
+        },
+        "15_False": {
+          "n": 81,
+          "reverse": 0.03951833850182085,
+          "reverse_win": 1.0,
+          "shared_reverse": 0.0,
+          "bits": 0.03951833850182085,
+          "wins": 1.0,
+          "independent": 0.0
+        },
+        "15_True": {
+          "n": 81,
+          "reverse": 0.03951833850182085,
+          "reverse_win": 1.0,
+          "shared_reverse": 0.0,
+          "bits": 0.03951833850182085,
+          "wins": 1.0,
+          "independent": 0.0
+        }
       },
       "transfer": {
-        "4": {
+        "5": {
           "later": {
-            "n": 8992,
-            "support": true,
-            "extra_bits": 0.015317481453051802,
-            "cross": [
-              -0.0021319183559542544,
-              0.009403716310483179
-            ],
-            "gates": [
-              false,
-              false
-            ]
+            "full": {
+              "n": 8315,
+              "eligible": true,
+              "activity_win": 0.5957306073361395,
+              "extra": [
+                -3.3434918004732057e-07,
+                1.965766746777341e-07
+              ],
+              "slope": -6.69741787275621e-08,
+              "passed": false
+            },
+            "inner": {
+              "n": 8315,
+              "eligible": true,
+              "activity_win": 0.5597113650030066,
+              "extra": [
+                -1.1644721667307612e-06,
+                7.598650196018689e-07
+              ],
+              "slope": -2.019528897103427e-07,
+              "passed": false
+            }
           },
           "other": {
-            "n": 2157,
-            "support": true,
-            "extra_bits": 0.014055506849931558,
-            "cross": [
-              -0.011307227737269632,
-              0.004967051818481406
-            ],
-            "gates": [
-              false,
-              false
-            ]
+            "full": {
+              "n": 955,
+              "eligible": true,
+              "activity_win": 0.612565445026178,
+              "extra": [
+                -2.4426725125376004e-07,
+                8.337470964548163e-07
+              ],
+              "slope": 2.7931847061097365e-07,
+              "passed": false
+            },
+            "inner": {
+              "n": 955,
+              "eligible": true,
+              "activity_win": 0.550261780104712,
+              "extra": [
+                -2.663491695693726e-06,
+                2.401370726191777e-06
+              ],
+              "slope": -8.501118859229288e-08,
+              "passed": false
+            }
           }
         },
-        "8": {
+        "15": {
           "later": {
-            "n": 1638,
-            "support": true,
-            "extra_bits": 0.027716046463307775,
-            "cross": [
-              -0.024407464505321406,
-              0.04024434739746847
-            ],
-            "gates": [
-              false,
-              false
-            ]
+            "full": {
+              "n": 761,
+              "eligible": true,
+              "activity_win": 0.6432325886990802,
+              "extra": [
+                -1.6143998971317052e-07,
+                4.891986460327431e-06
+              ],
+              "slope": 2.1145698068143637e-06,
+              "passed": false
+            },
+            "inner": {
+              "n": 761,
+              "eligible": true,
+              "activity_win": 0.6097240473061761,
+              "extra": [
+                -2.542881620578267e-06,
+                1.3733062797237742e-05
+              ],
+              "slope": 5.441367061753297e-06,
+              "passed": false
+            }
           },
           "other": {
-            "n": 528,
-            "support": true,
-            "extra_bits": 0.03192235252098394,
-            "cross": [
-              -0.02819921495386404,
-              0.054798084686113045
-            ],
-            "gates": [
-              false,
-              false
-            ]
+            "full": {
+              "n": 74,
+              "eligible": false,
+              "activity_win": 0.5878378378378378,
+              "extra": [
+                -7.6242785605197455e-06,
+                5.647395423654513e-06
+              ],
+              "slope": -6.305743511212786e-07,
+              "passed": false
+            },
+            "inner": {
+              "n": 74,
+              "eligible": false,
+              "activity_win": 0.5945945945945946,
+              "extra": [
+                -1.4976832497927879e-05,
+                2.8024513690266547e-05
+              ],
+              "slope": 7.627559526062338e-06,
+              "passed": false
+            }
           }
         }
       },
-      "primary": false,
+      "primary": {
+        "activity": false,
+        "simple": false,
+        "position": false,
+        "joint": false
+      },
       "real_model_execution": false,
       "neural_training": false,
       "holdout": false,
       "posthoc_algebra": {
-        "support": 8,
-        "relative_alignment_loss": [
-          "1/3",
-          "5/13"
+        "fixed_order_weight": "no common improvement on full five-minute samples",
+        "scope": "sample only, theoretical two-view example",
+        "noise": [
+          "0",
+          "1/4",
+          "1/2"
         ],
-        "scope": "finite inverse example only"
+        "shared_term": [
+          "1/3",
+          "1/48",
+          "0"
+        ]
       }
     },
     "result": {
-      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/execution.json",
-      "bytes": 9398,
-      "sha256": "67776b40ce132c60dda6d399de8525319e83967ef7a81c68b4e7ad476e2c78e0"
+      "path": "experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/execution.json",
+      "bytes": 10064,
+      "sha256": "6ed2468190eea9518d8e801b94e5e000bf8c0de4b14c770b201fdc6f604ec3a6"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,

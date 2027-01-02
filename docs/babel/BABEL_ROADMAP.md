@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#inverse-path-248) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#inverse-assignment-249) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="inverse-assignment-249"></a>
+
+## 当前｜第 249 步，看完能否识别关系，与提前能否猜到要分开
+
+[数学和结构](KLINE_INVERSE_ASSIGNMENT_249.md) · [结论](../../experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/review.md) · [逐项数字](../../experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/tables.md) · [事前协议](../../experiments/20270102_inverse_assignment_v1/README.md)
+
+**第 249 步，五分钟粗图与接缝相同后，简单活跃程度在原组后期和另一组分别配对命中 59.57% 与 61.26%，随机为 50%。多根顺序没有稳定增益。十五分钟另一组只有 74 对，覆盖不足。** 保留单份逐价记录与原解码器。结束用前后互猜决定结构学习的做法。下一步只核对同一段已发生行情的两份观察能否共同辨认跨段关系，同时排除活跃程度、同价复制和固定非线性。不启动 GPU。
+
+本轮只复算同合约训练区价格，没有运行原权重。两段完全独立，仍能在读完后辨认顺序是否重复。相应的自监督原理和只乘活跃程度就能通过的反例，见数学推导第六节。
+
 <a name="inverse-path-248"></a>
 
-## 当前｜第 248 步，从价格反推状态，先排除简单拼接
+## 第 248 步，从价格反推状态，先排除简单拼接
 
 [数学和结构](KLINE_INVERSE_PATH_248.md) · [结论](../../experiments/20270102_joint_path_v2/reports/20270102_path/review.md) · [逐项数字](../../experiments/20270102_joint_path_v2/reports/20270102_path/tables.md) · [事前协议](../../experiments/20270102_joint_path_v2/README.md)
 
