@@ -1,0 +1,281 @@
+{
+  "id": "20270102_joint_path_v2",
+  "status": "joint_path_arithmetic_closed",
+  "conclusion": "第 248 步，人工反例中交叉相加排除了简单拼接，保留三段共同作用。真实两档两板均未通过，完整方向表比加法胜算对照每条多花 0.014 至 0.032 比特。",
+  "decision": "结束两侧方向填空，保留原逐价模型与拼接检验。只研究粗图尚未确定的细节能否由历史给出更好的概率，先排除聚合恒等式。不安排 GPU。",
+  "facts": {
+    "stage": 248,
+    "release": {
+      "path": "experiments/20270102_joint_path_v2/release.json",
+      "bytes": 1401,
+      "sha256": "058e4afccebd58f15d985a8f3438d67ae72e6969fec0f4d9297672e025558a39"
+    },
+    "commit": "07ba5678f341bbabc84adc75acd5e0c7492ee9d2",
+    "protocol": {
+      "path": "experiments/20270102_joint_path_v2/README.md",
+      "bytes": 6681,
+      "sha256": "bf00da6091416e9a7e4b84eefb2aaedf3843227abef7cb6ddd3326decf5ecda0"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_INVERSE_PATH_248.md",
+      "bytes": 12888,
+      "sha256": "7e2a981c725f8b1f7c3b4350e466b7564331f8ec8cd7c880d0ca66f1769cf7d5"
+    },
+    "tables": {
+      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/tables.md",
+      "bytes": 10664,
+      "sha256": "f47d267d0dd28f874ad9a008ce24465f8c2b042ea8ce29b35a40f56dc5ade022"
+    },
+    "study": {
+      "path": "experiments/20270102_joint_path_v2/reports/20270102_path/study.json",
+      "bytes": 19858,
+      "sha256": "14d3e79126252fcca1d92978700b2b3a6e6d6343f69fe28b8f6304d36bbe993d"
+    },
+    "more": [
+      {
+        "path": "experiments/20270102_joint_path_v1/release.json",
+        "bytes": 1401,
+        "sha256": "2f93650940d912c330872d706e2ee58e65f21a6bb0db0f55362af62ee9ff0ef3"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/reports/20270102_stop/execution.json",
+        "bytes": 814,
+        "sha256": "8a10fca671e6cafae2ef547f1bae9f9473f3ad861c05eb51533110cea0f4e5c1"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/README.md",
+        "bytes": 6027,
+        "sha256": "a103d5be87573b50aa29e96f811c63dd777761392e26332fabc545534252218b"
+      }
+    ],
+    "controls": {
+      "copy": [
+        0.5857864376269049,
+        0.0
+      ],
+      "scale": [
+        4.0,
+        8.0
+      ],
+      "scale_sign": [
+        0.0,
+        0.0
+      ],
+      "edge": [
+        2.0,
+        4.0
+      ],
+      "edge_trimmed": [
+        0.0,
+        0.0
+      ],
+      "triple": [
+        0.24470506022479555,
+        0.030588132528099443
+      ],
+      "odds_only_max_error": 5.873523889476928e-12,
+      "hidden_order_peak": 10.0,
+      "bag_only_max_error": 0.0
+    },
+    "transfer": {
+      "4": {
+        "later": {
+          "n": 8992,
+          "support": true,
+          "extra_bits": 0.015317481453051802,
+          "cross": [
+            -0.0021319183559542544,
+            0.009403716310483179
+          ],
+          "gates": [
+            false,
+            false
+          ]
+        },
+        "other": {
+          "n": 2157,
+          "support": true,
+          "extra_bits": 0.014055506849931558,
+          "cross": [
+            -0.011307227737269632,
+            0.004967051818481406
+          ],
+          "gates": [
+            false,
+            false
+          ]
+        }
+      },
+      "8": {
+        "later": {
+          "n": 1638,
+          "support": true,
+          "extra_bits": 0.027716046463307775,
+          "cross": [
+            -0.024407464505321406,
+            0.04024434739746847
+          ],
+          "gates": [
+            false,
+            false
+          ]
+        },
+        "other": {
+          "n": 528,
+          "support": true,
+          "extra_bits": 0.03192235252098394,
+          "cross": [
+            -0.02819921495386404,
+            0.054798084686113045
+          ],
+          "gates": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "primary": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false,
+    "posthoc_algebra": {
+      "support": 8,
+      "relative_alignment_loss": [
+        "1/3",
+        "5/13"
+      ],
+      "scope": "finite inverse example only"
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "从价格反推可检验状态，排除简单拼接和概率组合。",
+      "remaining": "没有验证真实权重或唯一隐状态。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保留原模型，事后反例检验直接粗细对齐会压制何种信息。",
+      "remaining": "仅数学推导，真实角度与精度均未复测。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "无梯度、无小模型或 GPU。",
+      "remaining": "下个问题尚未锁定训练。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "交叉和与三类对数胜算对照，两板两尺度均未通过。",
+      "remaining": "尺度、接缝和共因未完全排除。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "沿用上项原题并重新核对地址。新增同母窗角色互斥和分界时间块间隔。",
+      "remaining": "配对收窄范围，早期表稀疏，训练区反复使用。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "保留初次停止。独立目录、七项测试、双进程复核、直方图重算。",
+      "remaining": "同一来源，不能算两份独立市场证据。"
+    }
+  },
+  "operator": "local_price_arithmetic",
+  "source": {
+    "commit": "4b9826ffb23dd5ad4b197323bc735bc6819347d0",
+    "copied": [
+      {
+        "path": "experiments/20270102_joint_path_v1/README.md",
+        "target": "README.md",
+        "sha256": "a103d5be87573b50aa29e96f811c63dd777761392e26332fabc545534252218b",
+        "use": "exclude conflicting half-blocks of same parent and test"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/check.py",
+        "target": "src/check.py",
+        "sha256": "91af19574d884fcfc73a7b961619193d5c0db6b2487c4cdd57a82bcdbbad14e2",
+        "use": "exclude conflicting half-blocks of same parent and test"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/contrast.py",
+        "target": "src/contrast.py",
+        "sha256": "e74aac24a633eead4fded6dcde00a52fe566cb30789118a365ec0a94ec61bae7",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/test_path.py",
+        "target": "src/test_path.py",
+        "sha256": "b2114aa3065be1e24267ef8e476a2f98a32bf54bf1e09b94f12e64520b84ff91",
+        "use": "exclude conflicting half-blocks of same parent and test"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/windows.py",
+        "target": "src/windows.py",
+        "sha256": "743ee8c12cb78f71a790aad0690adb7f98a8b897ad111bca70216bfc8beafbff",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_joint_path_v1/src/witness.py",
+        "target": "src/witness.py",
+        "sha256": "0bed3dfd32c5ed56ba8f504f92f1ef00cd7be531acd970b9d2ad980c485090a8",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "seven tests passed",
+    "experiment_guard.py --base HEAD 325 passed",
+    "panel addresses, parent and hidden digests verified against step 247",
+    "byte-identical independent process replay",
+    "directional scores via discrete sum histograms and 81-outcome tables within 1e-11; shared IPF",
+    "post-hoc exact arithmetic only"
+  ],
+  "not_real_model_evidence": true
+}
