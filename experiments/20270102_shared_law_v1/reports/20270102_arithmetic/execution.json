@@ -1,0 +1,196 @@
+{
+  "id": "20270102_shared_law_v1",
+  "status": "shared_law_blind_arithmetic_closed",
+  "conclusion": "第 244 步，两个合成系统可从前八根识别等价的演化坐标。真实 54,381 个连续片段中，至少 45,023 段超过这类 12 维仿射系统的逐价精度上限。两个早期片段的方向合读未通过。",
+  "decision": "保留原逐价模型和盲还原核对。停止本次方向合读，不单独奖励交互差。先查同一经历从不同入口能否恢复共同事实，同时保留新出现的变化。不开 GPU。",
+  "facts": {
+    "stage": 244,
+    "release": {
+      "path": "experiments/20270102_shared_law_v1/release.json",
+      "bytes": 1403,
+      "sha256": "4e2353aa1c5e8ffe333ee92d950d9e093bd4400fc9a235a69b82e77eac518fee"
+    },
+    "commit": "c8828a643abefe5a4d61b50a697df978e04e1a09",
+    "protocol": {
+      "path": "experiments/20270102_shared_law_v1/README.md",
+      "bytes": 7031,
+      "sha256": "ea2a2a85c819a75ba27873bcf634cd3c0f060dd8053f07485e2a0d114f25256a"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_SHARED_LAW.md",
+      "bytes": 16993,
+      "sha256": "e52c32142c31165164abd0b99dfd57d0109fa3a3476a515d87f8337a7afe0456"
+    },
+    "tables": {
+      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/tables.md",
+      "bytes": 15140,
+      "sha256": "0d587fb1ef903e3f4074403c9e9f77243d04184859c8d74e951df3557bf80d4f"
+    },
+    "study": {
+      "path": "experiments/20270102_shared_law_v1/reports/20270102_arithmetic/study.json",
+      "bytes": 42489,
+      "sha256": "fd958faca1e945b524ddd591baf4022060a133d7ac8e8052686f75661c511dea"
+    },
+    "order": {
+      "1": {
+        "joint": false,
+        "base": false
+      },
+      "4": {
+        "joint": false,
+        "base": false
+      },
+      "16": {
+        "joint": false,
+        "base": false
+      }
+    },
+    "rank": {
+      "later": {
+        "slices": 43778,
+        "ruled_out": 38322
+      },
+      "other": {
+        "slices": 10603,
+        "ruled_out": 6701
+      }
+    },
+    "synthetic": [
+      {
+        "train": 192,
+        "held": 64,
+        "rank": 12,
+        "seed_bytes": 48,
+        "rule_bytes": 4640,
+        "phase_error": 1.1102230246251565e-15,
+        "prefix_max": 3.307764018245507e-08,
+        "unseen_max": 4.729250235868676e-08,
+        "adjacent_state_error": 7.36809515622383e-08,
+        "spike_min_error": 6.999999967075851,
+        "shifted_seed_same": true,
+        "two_way_bound": 3.5
+      },
+      {
+        "train": 192,
+        "held": 64,
+        "rank": 12,
+        "seed_bytes": 48,
+        "rule_bytes": 4640,
+        "phase_error": 1.3322676295501878e-15,
+        "prefix_max": 3.50380418012719e-08,
+        "unseen_max": 4.520551044606691e-08,
+        "adjacent_state_error": 7.104138388669412e-08,
+        "spike_min_error": 6.999999981442556,
+        "shifted_seed_same": true,
+        "two_way_bound": 3.5
+      }
+    ],
+    "joint": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "区分只看开头的基点和已知整段的记录。",
+      "remaining": "没有辨认物理世界的唯一状态。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "合成两套系统各 64 个新初态只看八根，另查一次极值。",
+      "remaining": "没有改变或运行原 4096 维模型。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "早期价格仅汇总频率。",
+      "remaining": "没有真实神经网络训练。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "整段误差必要条件，实存顺序位复原，联合贡献未达标。",
+      "remaining": "合成可辨认性不外推，频率误差可能影响对照。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "核对第 243 步的整窗地址，时段内再分片。",
+      "remaining": "训练区重复使用，三个尺度不能合计。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "八项专项测试与封存检查通过。",
+      "remaining": "无新权重。"
+    }
+  },
+  "operator": "local_numpy_arithmetic",
+  "source": {
+    "commit": "f3bbc11c5991f3ea25ae541868e574a7e6798877",
+    "copied": [
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/src/study.py",
+        "target": "src/check.py",
+        "sha256": "25b7482d78ae38955e679faa329c9158eaf55ed1d0b8207921752cc0cef4494a",
+        "use": "panel addresses and filters, block statistics and main adapted"
+      },
+      {
+        "path": "experiments/20270102_seed_dynamics_v1/src/evolve.py",
+        "target": "src/order.py",
+        "sha256": "89a30899f15373dfcacef73a154f5e015c8ad764d7bcef7f2fa5f659d7cf4812",
+        "use": "same rANS normalization, separate binary coding for order only"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "eight local tests passed",
+    "experiment_guard.py --base HEAD 319 passed",
+    "panel addresses verified against step 243"
+  ],
+  "not_model_evidence": true
+}
