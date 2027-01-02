@@ -1,0 +1,223 @@
+{
+  "id": "20270102_joint_write_v1",
+  "status": "joint_write_synthetic_closed",
+  "conclusion": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。",
+  "decision": "保留已有逐价架构和四组合检验，保留乘法写入的可行性证据。关闭固定位置和用两段峰谷回推同向的配方。先核对扣除单段及共同背景后是否还有可重复的价格信息，不上 GPU。",
+  "facts": {
+    "stage": 246,
+    "release": {
+      "path": "experiments/20270102_joint_write_v1/release.json",
+      "bytes": 1312,
+      "sha256": "0cdce5f3ed77793c53961907e6d83560ca7862b1313553e9c6da8a7d4b8e5ff5"
+    },
+    "commit": "9c5901220f6c305a1aaab165732dd6ed7e268d54",
+    "protocol": {
+      "path": "experiments/20270102_joint_write_v1/README.md",
+      "bytes": 7005,
+      "sha256": "d602d0e1242eb259c2be5c81d65dc83ecf31c26544ccaa13d060a6bb6a88750d"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_ATTENTION_INTERACTION_246.md",
+      "bytes": 18029,
+      "sha256": "cb005403c5da35c49b2168a458aca20fa28d52715f499eb8bf6333ff3d1f8160"
+    },
+    "tables": {
+      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/tables.md",
+      "bytes": 5780,
+      "sha256": "ab9409d846fb5ba35484fc2d1dec9103ee639e46aa6f9d73af7a7d563b453ea4"
+    },
+    "study": {
+      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/study.json",
+      "bytes": 35799,
+      "sha256": "1ab2803d4e1635269fb22d91481930d4eca2a67b8e010b08e40ff74dbd01090f"
+    },
+    "more": [
+      {
+        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/873.json",
+        "bytes": 86028,
+        "sha256": "762dc747f7e1650804dbdedf591a64c90ce3dad578fa310a0d1b910b10f57f90"
+      },
+      {
+        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/874.json",
+        "bytes": 86022,
+        "sha256": "4236a049ac95b6a99decdd1c52956b83cfb10ff218d6253c260111930ced974c"
+      },
+      {
+        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/manifest.json",
+        "bytes": 245,
+        "sha256": "dfbfdcd0effd2f62662317088246947527dbf167ddfc21f2aae91ee73db7ef65"
+      },
+      {
+        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/market.json",
+        "bytes": 5691,
+        "sha256": "5b58d07f2b72e2035d11fc1b17a21ab84d5dae852094b4cf524130ea337abe88"
+      }
+    ],
+    "synthetic": {
+      "873": {
+        "checks": {
+          "cost": true,
+          "direct": true,
+          "source": true
+        },
+        "extra": {
+          "over_content": true,
+          "over_product": false,
+          "stress": true,
+          "shift": false
+        },
+        "cost": 0.7701588869094849,
+        "main": 1.0,
+        "shift": 0.0
+      },
+      "874": {
+        "checks": {
+          "cost": true,
+          "direct": true,
+          "source": true
+        },
+        "extra": {
+          "over_content": true,
+          "over_product": false,
+          "stress": false,
+          "shift": false
+        },
+        "cost": 0.7720861434936523,
+        "main": 1.0,
+        "shift": 0.0009765625
+      }
+    },
+    "market": {
+      "later": {
+        "bits": -31.46619302930603,
+        "interval": [
+          -0.0056809273427934695,
+          -0.0005411198882873227
+        ],
+        "blocks": 9,
+        "products": 6,
+        "stable": false,
+        "bits_per_event": -0.00022507201480137355,
+        "bits_per_eligible_window": -0.003179045567721361
+      },
+      "other": {
+        "bits": -5.321311759948678,
+        "interval": [
+          -0.006977918453540177,
+          0.001854462303315245
+        ],
+        "blocks": 10,
+        "products": 3,
+        "stable": false,
+        "bits_per_event": -0.0001644054672953526,
+        "bits_per_eligible_window": -0.002464711329295358
+      }
+    },
+    "primary": [
+      true,
+      false
+    ],
+    "real_model_execution": false,
+    "neural_training": "synthetic_only",
+    "holdout": false
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "用同一记录直接比较和独立还原，核对是否有不可加的作用。",
+      "remaining": "未验证真实模型语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "旋转内的乘性注意力写入和减法逆变换，读出直接余弦。",
+      "remaining": "绝对位置参数约 97%，不能直接迁移到原有 512 根。"
+    },
+    "training": {
+      "status": "pass_for_scope",
+      "evidence": "两种子五组各 640 步，同批合成行情、同种子同参数初始值。",
+      "remaining": "未训练真实模型。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "四题、去交互和盲读成立，组合未胜单独乘法，换位和联合压力均未通过双种子。",
+      "remaining": "真实交互未过，不据此立项训练。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "固定 245 的合约与母窗地址，算术对照保留两两边际。",
+      "remaining": "训练区曾经使用，不能假定市场服从人工规律。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "五个专项检查，实数逆推导、浮点恢复、哈希、独立重放。",
+      "remaining": "合成权重仅复核，不作为续训交付。"
+    }
+  },
+  "operator": "local_synthetic_and_price_arithmetic",
+  "source": {
+    "commit": "c7e561f103f0e12ddc1d44b6bca7b8f8341080ef",
+    "copied": [
+      {
+        "path": "experiments/20270102_attention_law_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "cc5cc3ff2844a76015ee501e4fab4ceec4589bab2d682669fc93360cf65d462e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_attention_law_v1/src/market.py",
+        "target": "src/market.py",
+        "sha256": "4c2c652b7c2482a3e64db6848c939b2d3e2d0583ea9ec717d8597c1e25b23c6b",
+        "use": "adapt eligible windows, address check, block stats and main. New within-window question and null."
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3",
+    "torch": "2.8.0"
+  },
+  "replay": "README.md",
+  "audit": [
+    "five local tests passed",
+    "experiment_guard.py --base HEAD 321 passed",
+    "panel addresses verified against step 245",
+    "clean replay from synthetic exports and panel identical"
+  ],
+  "not_real_model_evidence": true
+}
