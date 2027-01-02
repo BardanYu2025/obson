@@ -1,0 +1,258 @@
+{
+  "id": "20270102_segment_action_v1",
+  "status": "segment_action_arithmetic_closed",
+  "conclusion": "第 251 步，两个边界能读出片段偏向，但加入价格间交互在 65,106 段里只改变 7 次读数符号。加法摘要的顺序上限已证明。让前段改变后段写入方向，在同宽下分开了三对人工反例。",
+  "decision": "保留原逐价模型、时间价格旋转、路径注意力与固定时间对照。关闭本次加法摘要的训练配方。只考虑价格自监督能否在同等访问量下选出有用的历史作用。暂不安排 GPU。",
+  "facts": {
+    "stage": 251,
+    "release": {
+      "path": "experiments/20270102_segment_action_v1/release.json",
+      "bytes": 1406,
+      "sha256": "fe19bda67ed0beeeb8eee8f417fb2a102398ec7ecdbdf74dc1bbbea0f25fb704"
+    },
+    "commit": "b31ce3e0c9ebca1ba3174c7b4468fd7cdcf1286c",
+    "protocol": {
+      "path": "experiments/20270102_segment_action_v1/README.md",
+      "bytes": 6156,
+      "sha256": "4e4c09419e517d4635a6a6a1de8a13c686695ad68c180f4b19034ad69a05cb6c"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_SEGMENT_ACTION_251.md",
+      "bytes": 11726,
+      "sha256": "479aad558fe2bf25fcf02cb4bbc338cfac2b845972d24b046d369498bd5dd921"
+    },
+    "tables": {
+      "path": "experiments/20270102_segment_action_v1/reports/20270102_action/tables.md",
+      "bytes": 13972,
+      "sha256": "e3be6b4bc29ff0191a1130c62f2f2d677fc781ee82848fe3894d5711cde57543"
+    },
+    "study": {
+      "path": "experiments/20270102_segment_action_v1/reports/20270102_action/study.json",
+      "bytes": 74214,
+      "sha256": "189a31aa97b15bb7fbfb204400b028322103f67c92e13014c26d0b16711f6278"
+    },
+    "controls": {
+      "q": [
+        -0.1767766952966369,
+        0.0,
+        2.0516544392377116e-17,
+        0.0,
+        0.1767766952966368,
+        0.0,
+        0.0
+      ],
+      "clock": 0.5,
+      "joint": 0.9999999999999996,
+      "max_bp": 1.6155003756956887e-06,
+      "contrast": 4.0
+    },
+    "transfer": {
+      "later64": {
+        "n": 38895,
+        "eligible": true,
+        "access": true,
+        "extra": false,
+        "products": 31,
+        "hit": [
+          0.9512662295924926,
+          0.8370613189355958
+        ],
+        "flips": 6,
+        "precision": {
+          "mothers": 9901,
+          "bars": 5069312,
+          "failed_bars": 1798,
+          "bad_windows": 340,
+          "mae_max_per_bar": 0.022377063659421405,
+          "early128": 0.0026942552008353926,
+          "recent128": 0.046266269620007676,
+          "max_bp": 1.6848652279402359,
+          "max64": 3.2928255677688867e-09,
+          "pass_price": false
+        }
+      },
+      "later96": {
+        "n": 13523,
+        "eligible": true,
+        "access": true,
+        "extra": false,
+        "products": 29,
+        "hit": [
+          0.9488279227981957,
+          0.8269984470901427
+        ],
+        "flips": 0,
+        "precision": null
+      },
+      "other64": {
+        "n": 9519,
+        "eligible": true,
+        "access": true,
+        "extra": false,
+        "products": 8,
+        "hit": [
+          0.9497846412438281,
+          0.8381657737157264
+        ],
+        "flips": 1,
+        "precision": {
+          "mothers": 2159,
+          "bars": 1105408,
+          "failed_bars": 158,
+          "bad_windows": 46,
+          "mae_max_per_bar": 0.018365889699249897,
+          "early128": 0.0021376812516717544,
+          "recent128": 0.0380793811846639,
+          "max_bp": 1.0074330104523597,
+          "max64": 2.3175630303740036e-09,
+          "pass_price": false
+        }
+      },
+      "other96": {
+        "n": 3169,
+        "eligible": true,
+        "access": false,
+        "extra": false,
+        "products": 6,
+        "hit": [
+          0.9491953297570211,
+          0.8281792363521616
+        ],
+        "flips": 0,
+        "precision": null
+      }
+    },
+    "primary": {
+      "eligible": true,
+      "access": false,
+      "extra": false,
+      "precision": false
+    },
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false,
+    "posthoc": {
+      "nonzero_gaps_in_queries": 0,
+      "design_rank": 4,
+      "direct_fp64_disagreements": 2,
+      "artificial_intervals": 276128,
+      "source": [
+        {
+          "path": "experiments/20270102_segment_action_v1/reports/20270102_action/proof.md",
+          "bytes": 2919,
+          "sha256": "164a0716eacee018a15ab603293bad1d68a2d714c18f17622bb0f78fb210d08e"
+        },
+        {
+          "path": "experiments/20270102_segment_action_v1/reports/20270102_action/check.md",
+          "bytes": 2886,
+          "sha256": "9d6b160ea96586e04b3659788cf39b820af6e50ed7b711113620d359a4c0c353"
+        }
+      ]
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "同一份记录接回一根或读出一个区间，限制两端共八个读数。",
+      "remaining": "两个问题相关，不能说明一般市场语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "证明加法摘要的交换上限，同宽旋转分开冲突的历史。",
+      "remaining": "未替换原模型，代数示例不能独立确认真实性能。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "只做早期闭式价格算术并独立复算最优值。",
+      "remaining": "没有真实模型执行。"
+    },
+    "validation": {
+      "status": "not_supported",
+      "evidence": "四板可测，少读全面优势、交互和精度均未全面达线。",
+      "remaining": "实际连续分钟题缺口恒零。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "继承母窗哈希，剔除匿名池。访问资格与精度分开。",
+      "remaining": "训练区重复使用，跨时距重叠。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "封存后逐字节复算相同。另有整数逐区间和直接矩复核。",
+      "remaining": "FP32 精度损失作为实际限制保留。"
+    }
+  },
+  "operator": "local_price_arithmetic",
+  "source": {
+    "commit": "1e33c5a95efc2626a462e44eec191c6dae651726",
+    "copied": [
+      {
+        "path": "experiments/20270102_paired_observation_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/src/windows.py",
+        "target": "src/windows.py",
+        "sha256": "afc206a3fc9c4c5c863b6079a091b8869279501a36c64affd16e6fd76e8a8017",
+        "use": "retain eligibility, new sessions"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_paired_observation_v1/src/check.py",
+        "target": "src/check.py",
+        "sha256": "909079d4647fe4d2d9e807bc1638a7be4d4c85bc0760cc4c346438641a82e3fe",
+        "use": "adapt market blocks, identity and driver"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "nine tests passed",
+    "experiment_guard.py --base HEAD 328 passed",
+    "addresses checked against 250",
+    "byte-identical independent process replay",
+    "price covariances and signs checked independently",
+    "posthoc exact integer proof of boundary separation"
+  ]
+}

@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#paired-observation-250) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#segment-action-251) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="segment-action-251"></a>
+
+## 当前｜第 251 步，同一记录怎样合并和读取区间
+
+[数学和结构](KLINE_SEGMENT_ACTION_251.md) · [结论](../../experiments/20270102_segment_action_v1/reports/20270102_action/review.md) · [逐项数字](../../experiments/20270102_segment_action_v1/reports/20270102_action/tables.md) · [事前协议](../../experiments/20270102_segment_action_v1/README.md)
+
+**第 251 步，两个边界能读出片段偏向，但加入价格间交互在 65,106 段里只改变 7 次读数符号。加法摘要的顺序上限已证明。让前段改变后段写入方向，在同宽下分开了三对人工反例。** 保留原逐价模型、时间价格旋转、路径注意力与固定时间对照。关闭本次加法摘要的训练配方。只考虑价格自监督能否在同等访问量下选出有用的历史作用。暂不安排 GPU。
+
+真实训练区只做价格算术。少读的全面优势、额外交互及全体精度均未达线。新的旋转只做了数学核验。原模型不变。
+
 <a name="paired-observation-250"></a>
 
-## 当前｜第 250 步，同一个方向能否保留价格和关系
+## 第 250 步，同一个方向能否保留价格和关系
 
 [数学和结构](KLINE_PAIRED_OBSERVATION_250.md) · [结论](../../experiments/20270102_paired_observation_v1/reports/20270102_pair/review.md) · [逐项数字](../../experiments/20270102_paired_observation_v1/reports/20270102_pair/tables.md) · [事前协议](../../experiments/20270102_paired_observation_v1/README.md)
 
