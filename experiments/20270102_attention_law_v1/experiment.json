@@ -1,0 +1,109 @@
+{
+  "schema": "babel.experiment.v1",
+  "id": "20270102_attention_law_v1",
+  "kind": "neural",
+  "status": "released",
+  "ready_for_execution": true,
+  "real_network_execution": false,
+  "real_weight_updates": 0,
+  "operator": "CPU synthetic neural unit study and separate nonneural training-split arithmetic",
+  "task_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "F11"
+  ],
+  "requirement_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "entrypoints": {
+    "test": "src/test_attention.py",
+    "train": "src/experiment.py",
+    "evaluate": "src/experiment.py",
+    "export": "src/experiment.py",
+    "arithmetic": "src/market.py"
+  },
+  "source_files": [
+    "src/attention.py",
+    "src/base.py",
+    "src/codec.py",
+    "src/experiment.py",
+    "src/frames.py",
+    "src/market.py",
+    "src/test_attention.py"
+  ],
+  "data_manifests": [
+    "configs/addresses.json",
+    "configs/exclude.json",
+    "configs/rows.json",
+    "configs/tape.json"
+  ],
+  "predecessor": {
+    "commit": "170f0b115ec20a9c7d4d6e2db116521bc73a56df",
+    "copied": [
+      {
+        "path": "experiments/20270102_shared_law_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "add torch on synthetic inputs only"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/check.py",
+        "target": "src/market.py",
+        "sha256": "d1a30ecffefc1de1eda32a0048d17e3f093684c80de1f66ee062a451616e65a3",
+        "use": "market eligibility, block comparisons, provenance and run structure adapted"
+      },
+      {
+        "path": "experiments/20270102_shared_law_v1/src/order.py",
+        "target": "src/codec.py",
+        "sha256": "6805a500a0c83e9c5854393e0f9a4bdf47b093c8c2c81df4627e74245b65fdf5",
+        "use": "same rANS normalization, new bounded self-contained quotation stream"
+      }
+    ]
+  },
+  "scope": "No real weights or network on real data. Fit/export artificial episodes only, fixed steps and final comparison. No final holdout."
+}
