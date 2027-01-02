@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#joint-write-246) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#order-residual-247) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="order-residual-247"></a>
+
+## 当前｜第 247 步，逐对检查价位会漏掉哪些整体规律
+
+[数学和结构](KLINE_ORDER_RESIDUAL_247.md) · [结论](../../experiments/20270102_order_residual_v2/reports/20270102_order/review.md) · [逐项数字](../../experiments/20270102_order_residual_v2/reports/20270102_order/tables.md) · [事前协议](../../experiments/20270102_order_residual_v2/README.md)
+
+**第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。** 保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。
+
+首版因八根的三个早期背景为空停止。后期两板同样没有请求这些背景。独立修复只重新编号，八根作补充。原模型未执行，三段乘性调幅仅为可复核的数学构造。
+
 <a name="joint-write-246"></a>
 
-## 当前｜第 246 步，两段历史共同产生的影响有没有进入向量
+## 第 246 步，两段历史共同产生的影响有没有进入向量
 
 [数学和结构](KLINE_ATTENTION_INTERACTION_246.md) · [结论](../../experiments/20270102_joint_write_v1/reports/20270102_joint/review.md) · [逐项数字](../../experiments/20270102_joint_write_v1/reports/20270102_joint/tables.md) · [事前协议](../../experiments/20270102_joint_write_v1/README.md)
 

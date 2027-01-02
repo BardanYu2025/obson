@@ -1,0 +1,332 @@
+{
+  "id": "20270102_order_residual_v2",
+  "status": "order_residual_arithmetic_closed",
+  "conclusion": "第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。",
+  "decision": "保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。",
+  "facts": {
+    "stage": 247,
+    "release": {
+      "path": "experiments/20270102_order_residual_v2/release.json",
+      "bytes": 1404,
+      "sha256": "7c8bd47c4bf3122a73183e3fd656b27c580d86ce327f5ce94f51ab308d638c74"
+    },
+    "commit": "17505d6047b7e69ec39025de4c89182c9e44e616",
+    "protocol": {
+      "path": "experiments/20270102_order_residual_v2/README.md",
+      "bytes": 6714,
+      "sha256": "ef1eae9367b1680e8cde694428553d2a06e341639133d03a696106800e313dcc"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_ORDER_RESIDUAL_247.md",
+      "bytes": 19284,
+      "sha256": "0e6051aa09032227543ba83a1f16a32d10031967ff9e94f71fd1e582473a508e"
+    },
+    "tables": {
+      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/tables.md",
+      "bytes": 20998,
+      "sha256": "fff86faf3caf227237f0ab563bf3c556118a2930d720917ddf21421a8d440e82"
+    },
+    "study": {
+      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/study.json",
+      "bytes": 49018,
+      "sha256": "210a8eeb9c2936cc5692068f79bbbf63d0593d4065175750e692902fcb663cce"
+    },
+    "more": [
+      {
+        "path": "experiments/20270102_order_residual_v1/release.json",
+        "bytes": 1404,
+        "sha256": "36155c47996fbf3d8e4016c9f8e612efe929013d17bf8034b7a24e23a5c8caf0"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/reports/20270102_stop/execution.json",
+        "bytes": 1026,
+        "sha256": "83beeed7d7d1d76e64f2124636a5e925933c96a01cbd439e51c23dfce81f01b1"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/README.md",
+        "bytes": 6119,
+        "sha256": "517e5bd1ddb9ebdc4dafa6faf3d9431116ee25ed2fa624f46b2ad9dfec727896"
+      }
+    ],
+    "controls": {
+      "single": {
+        "interaction": 0.0,
+        "odds_only": 5.684341886080802e-14,
+        "extra": -5.684341886080802e-14
+      },
+      "odds": {
+        "interaction": 0.039705882352941174,
+        "odds_only": 0.0397058823529171,
+        "extra": 2.4071022952654175e-14
+      },
+      "pure": {
+        "interaction": 0.375,
+        "odds_only": 1.1368683772161603e-13,
+        "extra": 0.3749999999998863
+      },
+      "independent": {
+        "contrast": 0.059893048128342244,
+        "extra": -1.8958792868950525e-14
+      },
+      "order_only": 0.15,
+      "order_only_bag": 0.0
+    },
+    "four": {
+      "later": {
+        "sum_order": {
+          "gain": 0.0001299480646290697,
+          "interval": [
+            6.234034756699934e-05,
+            0.0001975015154589072
+          ],
+          "positive_blocks": 19,
+          "positive_products": 20,
+          "stable": true
+        },
+        "sum_inside": {
+          "gain": -4.197830917719611e-06,
+          "interval": [
+            -9.593941445987123e-06,
+            1.6629638059761406e-06
+          ],
+          "positive_blocks": 5,
+          "positive_products": 15,
+          "stable": false
+        },
+        "order": {
+          "gain": -1.3671519461766452e-05,
+          "interval": [
+            -2.3604753945736134e-05,
+            -3.775057964884916e-06
+          ],
+          "positive_blocks": 4,
+          "positive_products": 11,
+          "stable": false
+        },
+        "order_over_odds": {
+          "gain": -1.36989802574338e-05,
+          "interval": [
+            -2.356561226640592e-05,
+            -3.7358100104562983e-06
+          ],
+          "positive_blocks": 4,
+          "positive_products": 11,
+          "stable": false
+        },
+        "log_odds": {
+          "gain": -5.51573394673149e-05,
+          "interval": [
+            -9.080953410955662e-05,
+            -1.8605000897541456e-05
+          ],
+          "positive_blocks": 4,
+          "positive_products": 10,
+          "stable": false
+        }
+      },
+      "other": {
+        "sum_order": {
+          "gain": 0.0001462065055158153,
+          "interval": [
+            2.1813980614349317e-05,
+            0.0002869598817914624
+          ],
+          "positive_blocks": 14,
+          "positive_products": 6,
+          "stable": true
+        },
+        "sum_inside": {
+          "gain": 2.338157828702983e-06,
+          "interval": [
+            -6.470741779982952e-06,
+            1.147731728460385e-05
+          ],
+          "positive_blocks": 14,
+          "positive_products": 5,
+          "stable": false
+        },
+        "order": {
+          "gain": -2.060292866063084e-05,
+          "interval": [
+            -3.431315507041403e-05,
+            -4.72301973124712e-06
+          ],
+          "positive_blocks": 6,
+          "positive_products": 3,
+          "stable": false
+        },
+        "order_over_odds": {
+          "gain": -2.0849528875884086e-05,
+          "interval": [
+            -3.4684228762866806e-05,
+            -4.7155619917735495e-06
+          ],
+          "positive_blocks": 6,
+          "positive_products": 3,
+          "stable": false
+        },
+        "log_odds": {
+          "gain": -8.564943212849547e-05,
+          "interval": [
+            -0.00013343938477688902,
+            -2.9823745889140375e-05
+          ],
+          "positive_blocks": 5,
+          "positive_products": 2,
+          "stable": false
+        }
+      }
+    },
+    "tests": {
+      "marginal": false,
+      "ordered": false,
+      "interior": false,
+      "additive_order": false
+    },
+    "complete_early_grid": false,
+    "primary": false,
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false,
+    "posthoc_algebra": {
+      "visible": 8,
+      "pairs": 1024,
+      "mean_distance_difference": 0.5994025350277765,
+      "centered_inner_product": [
+        0.25,
+        -0.25
+      ],
+      "scope": "finite example, not a market result"
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "分离可加作用、共同作用、忽略次序与内部时序。",
+      "remaining": "未验证真实向量或未来。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "保留封存原架构，事后给出三段乘性调幅及逆向恢复的构造。",
+      "remaining": "数学例不证明训练能找到规律或对真实价格有益。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "原协议仅频数和数学反例，无神经训练。",
+      "remaining": "新损失只在理想分布中推导并枚举。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "两板四根联合增益为负，内部可加不稳，全部主判未过。",
+      "remaining": "方向和波动背景有限，八根只看补充。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "母窗沿用第246项，排除匿名题库。只用同一合约同一块内连续训练行情。",
+      "remaining": "方向非零与匹配限制覆盖。重复研究区。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "保留前版空背景停止记录。新目录只重新编号，后期逐条反查。六项测试、独立进程重放、均值表直接复算。",
+      "remaining": "不外推三种从未进入后期评测的背景。"
+    }
+  },
+  "operator": "local_price_arithmetic",
+  "source": {
+    "commit": "e7c7438e66efed1588a74e47b308df1d6c121b0b",
+    "copied": [
+      {
+        "path": "experiments/20270102_order_residual_v1/README.md",
+        "target": "README.md",
+        "sha256": "517e5bd1ddb9ebdc4dafa6faf3d9431116ee25ed2fa624f46b2ad9dfec727896",
+        "use": "sparse index guard and documentation only"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/check.py",
+        "target": "src/check.py",
+        "sha256": "fd1f88274156bebd548dd0bc26c23ea0ac6aa7cf8d4d36f4dd766e2db1d1e750",
+        "use": "sparse index guard and documentation only"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/checks.py",
+        "target": "src/checks.py",
+        "sha256": "3242d09fd4f5c49f473761a8bc54b964c3fc9dc412934e1a19c417072519f71d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/margins.py",
+        "target": "src/margins.py",
+        "sha256": "adb21258f2a4a060a23aa651b943613e77a5dcc38b64166c0e8c76b69d53616c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/test_order.py",
+        "target": "src/test_order.py",
+        "sha256": "a749db442a0d9e59f325a2dc17a5e593ec978e4ecce962fc6d0e9dd726942068",
+        "use": "sparse index guard and documentation only"
+      },
+      {
+        "path": "experiments/20270102_order_residual_v1/src/windows.py",
+        "target": "src/windows.py",
+        "sha256": "743ee8c12cb78f71a790aad0690adb7f98a8b897ad111bca70216bfc8beafbff",
+        "use": "exact"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "six local tests passed",
+    "experiment_guard.py --base HEAD 323 passed",
+    "panel addresses verified against step 246",
+    "independent process replay identical",
+    "direct conditional mean squared-error check at w=4,8, both panels, full order and inside, additive and joint",
+    "post-hoc math example enumerated only"
+  ],
+  "not_real_model_evidence": true
+}

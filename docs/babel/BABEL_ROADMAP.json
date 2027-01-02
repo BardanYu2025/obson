@@ -81,7 +81,7 @@
     "long_term_goal": "从 K 线起步，研究不同时间序列能否共享组合经历、保留细节和读取结构的高维表征方法。",
     "current_research_scope": "只研究已发生的 OHLC 时间序列，跨领域保留为远期愿景。"
   },
-  "current_iteration": "20270102_joint_write_v1",
+  "current_iteration": "20270102_order_residual_v2",
   "single_row_review_20261215": {
     "date": "2026-12-15",
     "roadmap_anchor": "single-row-review",
@@ -860,30 +860,30 @@
     "limits": "复用了训练区研究题，人工算术仍有优势。未改发布版本、训练目标或正式判据。",
     "new_training_queued": false
   },
-  "current_iteration_scope": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。",
+  "current_iteration_scope": "第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。",
   "current_work_mode": {
-    "mode": "joint_write_synthetic_closed",
+    "mode": "order_residual_arithmetic_closed",
     "training_code": null,
     "formal_training_code": false,
     "probe_fit_only": false,
     "remote_operation": false,
     "assistant_started_real_training": false,
     "new_training_queued": false,
-    "operator": "local_synthetic_and_price_arithmetic",
+    "operator": "local_price_arithmetic",
     "market_arithmetic_only": true,
     "all_neural_inputs_synthetic": true,
-    "neural_forward_passes": "synthetic_only",
+    "neural_forward_passes": 0,
     "local_real_weights_executed": false
   },
-  "active_phase": "joint_write_synthetic_closed",
+  "active_phase": "order_residual_arithmetic_closed",
   "active_order": [],
   "active_training_budget": {
-    "status": "synthetic_only",
+    "status": "no_training",
     "auto_start": false,
     "real_updates": 0
   },
   "next_after_active": {
-    "action": "保留已有逐价架构和四组合检验，保留乘法写入的可行性证据。关闭固定位置和用两段峰谷回推同向的配方。先核对扣除单段及共同背景后是否还有可重复的价格信息，不上 GPU。",
+    "action": "保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。",
     "pending_full_models": [
       {
         "bytes": 100740345,
@@ -1060,7 +1060,7 @@
       "bytes": 3378,
       "sha256": "52a05cf7a808816964f21f496e0c358d260c060755558540928fd933d8a4f2ac"
     },
-    "research_question_if_reopened": "价格经过单段和共同背景解释后是否仍有可跨时期复用的共同变化？",
+    "research_question_if_reopened": "整段联合分布的贡献能否排除仅仅拼接两侧线索、波动和接缝？",
     "automatic_training": false,
     "automatic_holdout": false,
     "verified_reference_models": [
@@ -1089,7 +1089,7 @@
         "receipt": "experiments/20261216_frozen_order_gpu_v2/reports/20261216_development_51238ce5/receipt.json"
       }
     ],
-    "review_companion": "experiments/20270102_joint_write_v1/reports/20270102_joint/review.md",
+    "review_companion": "experiments/20270102_order_residual_v2/reports/20270102_order/review.md",
     "previous_archive_manifest": {
       "path": "docs/babel/archives/20261215-event-memory.json",
       "sha256": "f1f806772da4a7e3762a1d17f1366e432c8c64589f1ae8fef52ec583e32a537a"
@@ -1117,7 +1117,7 @@
     "server_parent_verification_pending": false,
     "prediction_reference": "experiments/20261229_span_compatibility_v1/reports/20261229_screen/next.md",
     "prediction_influence_on_training": false,
-    "mechanism": "docs/babel/KLINE_ATTENTION_INTERACTION_246.md",
+    "mechanism": "docs/babel/KLINE_ORDER_RESIDUAL_247.md",
     "supplement_191": "复用同一张表，变速轮廓、两段组合、成交量和持仓四项覆盖达标，均未显示超出初值的重复增益。限于开发集同窗比较。",
     "prediction_subsets": "experiments/20261230_history_completion_v1/reports/20261230_screen/baseline.json",
     "attention_design": {
@@ -1243,7 +1243,13 @@
       "bytes": 18029,
       "sha256": "cb005403c5da35c49b2168a458aca20fa28d52715f499eb8bf6333ff3d1f8160"
     },
-    "joint_write_mechanism_status": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。"
+    "joint_write_mechanism_status": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。",
+    "order_residual_design": {
+      "path": "docs/babel/KLINE_ORDER_RESIDUAL_247.md",
+      "bytes": 19284,
+      "sha256": "0e6051aa09032227543ba83a1f16a32d10031967ff9e94f71fd1e582473a508e"
+    },
+    "order_residual_status": "第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。"
   },
   "current_task_ids": [
     "F01",
@@ -1253,13 +1259,13 @@
     "F11"
   ],
   "current_reference": {
-    "current_experiment": "experiments/20270102_joint_write_v1",
-    "status": "joint_write_synthetic_closed",
-    "prior_experiment": "experiments/20270102_attention_law_v1",
+    "current_experiment": "experiments/20270102_order_residual_v2",
+    "status": "order_residual_arithmetic_closed",
+    "prior_experiment": "experiments/20270102_joint_write_v1",
     "prior_review": {
-      "path": "experiments/20270102_attention_law_v1/reports/20270102_synthetic/review.md",
-      "bytes": 5443,
-      "sha256": "0ce9f709844258558c5457ee7f18bcfe5e09ee5ed99bd5df14bc7cc512b49280"
+      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/review.md",
+      "bytes": 5575,
+      "sha256": "a32a4432d77c489bddad2fe83b43c6e7d76cfb6535cd41cfc7e0f0a32be1b7a3"
     },
     "retained_parent_results": {
       "path": "experiments/20261228_seven_layer_gpu_v3/reports/20261228_review_740faffc/review.md",
@@ -1272,21 +1278,21 @@
       "sha256": "45f696b324318085180fb6e11a43d2922cb65efc3ec41fcb64b6da6ba76c7029"
     },
     "code": {
-      "path": "experiments/20270102_joint_write_v1/release.json",
-      "bytes": 1312,
-      "sha256": "0cdce5f3ed77793c53961907e6d83560ca7862b1313553e9c6da8a7d4b8e5ff5"
+      "path": "experiments/20270102_order_residual_v2/release.json",
+      "bytes": 1404,
+      "sha256": "7c8bd47c4bf3122a73183e3fd656b27c580d86ce327f5ce94f51ab308d638c74"
     },
     "evidence": {
-      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/execution.json",
-      "bytes": 8052,
-      "sha256": "dc79589545f84da9ffdddf11c50184cda1d7c45169742c9f846e31840502e6ca"
+      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/execution.json",
+      "bytes": 11539,
+      "sha256": "9b3e95e8eff10daa3fc6ee14cffbbf6ebb5995b68ca334a9951914ef5d5be764"
     },
     "review": {
-      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/review.md",
-      "bytes": 5575,
-      "sha256": "a32a4432d77c489bddad2fe83b43c6e7d76cfb6535cd41cfc7e0f0a32be1b7a3"
+      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/review.md",
+      "bytes": 5505,
+      "sha256": "68f69bd28c863764a7863fb56325db67ac07f63aadeddfb9adcadc6f6d6cca53"
     },
-    "decision": "保留已有逐价架构和四组合检验，保留乘法写入的可行性证据。关闭固定位置和用两段峰谷回推同向的配方。先核对扣除单段及共同背景后是否还有可重复的价格信息，不上 GPU。",
+    "decision": "保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。",
     "previous_real": {
       "path": "experiments/20261229_geometry_transfer_gpu_v1/reports/20261229_review_8013ffca/review.md",
       "bytes": 8080,
@@ -3189,6 +3195,14 @@
       "review": "experiments/20270102_joint_write_v1/reports/20270102_joint/review.md",
       "implementation": "experiments/20270102_joint_write_v1",
       "outcome": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。 保留已有逐价架构和四组合检验，保留乘法写入的可行性证据。关闭固定位置和用两段峰谷回推同向的配方。先核对扣除单段及共同背景后是否还有可重复的价格信息，不上 GPU。"
+    },
+    {
+      "stage": 247,
+      "deliverable": "价格次序的联合贡献与三段关系反例",
+      "status": "order_residual_arithmetic_closed",
+      "review": "experiments/20270102_order_residual_v2/reports/20270102_order/review.md",
+      "implementation": "experiments/20270102_order_residual_v2",
+      "outcome": "第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。 保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。"
     }
   ],
   "execution_gates": {
@@ -3199,172 +3213,250 @@
     "holdout": false
   },
   "current_plan": {
-    "status": "joint_write_synthetic_closed",
-    "roadmap_anchor": "joint-write-246",
+    "status": "order_residual_arithmetic_closed",
+    "roadmap_anchor": "order-residual-247",
     "formal_implementation": false,
     "preflight_allowed": false,
     "launch_allowed_now": false,
     "launch_after_user_preflight": false,
     "no_automatic_followup": true,
-    "decision": "保留已有逐价架构和四组合检验，保留乘法写入的可行性证据。关闭固定位置和用两段峰谷回推同向的配方。先核对扣除单段及共同背景后是否还有可重复的价格信息，不上 GPU。",
-    "implementation": "experiments/20270102_joint_write_v1",
-    "execution": "synthetic_network_and_market_arithmetic_only",
-    "operator": "local_synthetic_and_price_arithmetic",
-    "conclusion": "第 246 步，人工市场中乘法写入让同一记录能盲读四价并直接比较两段交互。原位置两种子均 1024 组全对，换位后未迁移。真实价格频数不支持该题。",
+    "decision": "保留原逐价模型及人工乘性写入证据。关闭两侧方向解释中间逐对高低的目标。先查整段联合分布能否排除简单拼接、边界与波动解释，不安排 GPU。",
+    "implementation": "experiments/20270102_order_residual_v2",
+    "execution": "price_arithmetic_only",
+    "operator": "local_price_arithmetic",
+    "conclusion": "第 247 步，遮住四根时，两侧单独线索相加能帮助辨认次序，去掉首尾后证据不稳。额外联合项在原品种后期和另八品种均增加误差。三段反例证明，逐对核对价格也会遗漏共同规律。",
     "review": {
       "purpose": {
         "status": "pass_for_scope",
-        "evidence": "用同一记录直接比较和独立还原，核对是否有不可加的作用。",
-        "remaining": "未验证真实模型语义。"
+        "evidence": "分离可加作用、共同作用、忽略次序与内部时序。",
+        "remaining": "未验证真实向量或未来。"
       },
       "architecture": {
         "status": "pass_for_scope",
-        "evidence": "旋转内的乘性注意力写入和减法逆变换，读出直接余弦。",
-        "remaining": "绝对位置参数约 97%，不能直接迁移到原有 512 根。"
+        "evidence": "保留封存原架构，事后给出三段乘性调幅及逆向恢复的构造。",
+        "remaining": "数学例不证明训练能找到规律或对真实价格有益。"
       },
       "training": {
-        "status": "pass_for_scope",
-        "evidence": "两种子五组各 640 步，同批合成行情、同种子同参数初始值。",
-        "remaining": "未训练真实模型。"
+        "status": "not_applicable",
+        "evidence": "原协议仅频数和数学反例，无神经训练。",
+        "remaining": "新损失只在理想分布中推导并枚举。"
       },
       "validation": {
         "status": "pass_for_scope",
-        "evidence": "四题、去交互和盲读成立，组合未胜单独乘法，换位和联合压力均未通过双种子。",
-        "remaining": "真实交互未过，不据此立项训练。"
+        "evidence": "两板四根联合增益为负，内部可加不稳，全部主判未过。",
+        "remaining": "方向和波动背景有限，八根只看补充。"
       },
       "data": {
         "status": "pass_for_scope",
-        "evidence": "固定 245 的合约与母窗地址，算术对照保留两两边际。",
-        "remaining": "训练区曾经使用，不能假定市场服从人工规律。"
+        "evidence": "母窗沿用第246项，排除匿名题库。只用同一合约同一块内连续训练行情。",
+        "remaining": "方向非零与匹配限制覆盖。重复研究区。"
       },
       "engineering": {
         "status": "pass_for_scope",
-        "evidence": "五个专项检查，实数逆推导、浮点恢复、哈希、独立重放。",
-        "remaining": "合成权重仅复核，不作为续训交付。"
+        "evidence": "保留前版空背景停止记录。新目录只重新编号，后期逐条反查。六项测试、独立进程重放、均值表直接复算。",
+        "remaining": "不外推三种从未进入后期评测的背景。"
       }
     },
     "verified_facts": {
-      "stage": 246,
+      "stage": 247,
       "release": {
-        "path": "experiments/20270102_joint_write_v1/release.json",
-        "bytes": 1312,
-        "sha256": "0cdce5f3ed77793c53961907e6d83560ca7862b1313553e9c6da8a7d4b8e5ff5"
+        "path": "experiments/20270102_order_residual_v2/release.json",
+        "bytes": 1404,
+        "sha256": "7c8bd47c4bf3122a73183e3fd656b27c580d86ce327f5ce94f51ab308d638c74"
       },
-      "commit": "9c5901220f6c305a1aaab165732dd6ed7e268d54",
+      "commit": "17505d6047b7e69ec39025de4c89182c9e44e616",
       "protocol": {
-        "path": "experiments/20270102_joint_write_v1/README.md",
-        "bytes": 7005,
-        "sha256": "d602d0e1242eb259c2be5c81d65dc83ecf31c26544ccaa13d060a6bb6a88750d"
+        "path": "experiments/20270102_order_residual_v2/README.md",
+        "bytes": 6714,
+        "sha256": "ef1eae9367b1680e8cde694428553d2a06e341639133d03a696106800e313dcc"
       },
       "math": {
-        "path": "docs/babel/KLINE_ATTENTION_INTERACTION_246.md",
-        "bytes": 18029,
-        "sha256": "cb005403c5da35c49b2168a458aca20fa28d52715f499eb8bf6333ff3d1f8160"
+        "path": "docs/babel/KLINE_ORDER_RESIDUAL_247.md",
+        "bytes": 19284,
+        "sha256": "0e6051aa09032227543ba83a1f16a32d10031967ff9e94f71fd1e582473a508e"
       },
       "tables": {
-        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/tables.md",
-        "bytes": 5780,
-        "sha256": "ab9409d846fb5ba35484fc2d1dec9103ee639e46aa6f9d73af7a7d563b453ea4"
+        "path": "experiments/20270102_order_residual_v2/reports/20270102_order/tables.md",
+        "bytes": 20998,
+        "sha256": "fff86faf3caf227237f0ab563bf3c556118a2930d720917ddf21421a8d440e82"
       },
       "study": {
-        "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/study.json",
-        "bytes": 35799,
-        "sha256": "1ab2803d4e1635269fb22d91481930d4eca2a67b8e010b08e40ff74dbd01090f"
+        "path": "experiments/20270102_order_residual_v2/reports/20270102_order/study.json",
+        "bytes": 49018,
+        "sha256": "210a8eeb9c2936cc5692068f79bbbf63d0593d4065175750e692902fcb663cce"
       },
       "more": [
         {
-          "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/873.json",
-          "bytes": 86028,
-          "sha256": "762dc747f7e1650804dbdedf591a64c90ce3dad578fa310a0d1b910b10f57f90"
+          "path": "experiments/20270102_order_residual_v1/release.json",
+          "bytes": 1404,
+          "sha256": "36155c47996fbf3d8e4016c9f8e612efe929013d17bf8034b7a24e23a5c8caf0"
         },
         {
-          "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/874.json",
-          "bytes": 86022,
-          "sha256": "4236a049ac95b6a99decdd1c52956b83cfb10ff218d6253c260111930ced974c"
+          "path": "experiments/20270102_order_residual_v1/reports/20270102_stop/execution.json",
+          "bytes": 1026,
+          "sha256": "83beeed7d7d1d76e64f2124636a5e925933c96a01cbd439e51c23dfce81f01b1"
         },
         {
-          "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/models/manifest.json",
-          "bytes": 245,
-          "sha256": "dfbfdcd0effd2f62662317088246947527dbf167ddfc21f2aae91ee73db7ef65"
-        },
-        {
-          "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/market.json",
-          "bytes": 5691,
-          "sha256": "5b58d07f2b72e2035d11fc1b17a21ab84d5dae852094b4cf524130ea337abe88"
+          "path": "experiments/20270102_order_residual_v1/README.md",
+          "bytes": 6119,
+          "sha256": "517e5bd1ddb9ebdc4dafa6faf3d9431116ee25ed2fa624f46b2ad9dfec727896"
         }
       ],
-      "synthetic": {
-        "873": {
-          "checks": {
-            "cost": true,
-            "direct": true,
-            "source": true
-          },
-          "extra": {
-            "over_content": true,
-            "over_product": false,
-            "stress": true,
-            "shift": false
-          },
-          "cost": 0.7701588869094849,
-          "main": 1.0,
-          "shift": 0.0
+      "controls": {
+        "single": {
+          "interaction": 0.0,
+          "odds_only": 5.684341886080802e-14,
+          "extra": -5.684341886080802e-14
         },
-        "874": {
-          "checks": {
-            "cost": true,
-            "direct": true,
-            "source": true
-          },
-          "extra": {
-            "over_content": true,
-            "over_product": false,
-            "stress": false,
-            "shift": false
-          },
-          "cost": 0.7720861434936523,
-          "main": 1.0,
-          "shift": 0.0009765625
-        }
+        "odds": {
+          "interaction": 0.039705882352941174,
+          "odds_only": 0.0397058823529171,
+          "extra": 2.4071022952654175e-14
+        },
+        "pure": {
+          "interaction": 0.375,
+          "odds_only": 1.1368683772161603e-13,
+          "extra": 0.3749999999998863
+        },
+        "independent": {
+          "contrast": 0.059893048128342244,
+          "extra": -1.8958792868950525e-14
+        },
+        "order_only": 0.15,
+        "order_only_bag": 0.0
       },
-      "market": {
+      "four": {
         "later": {
-          "bits": -31.46619302930603,
-          "interval": [
-            -0.0056809273427934695,
-            -0.0005411198882873227
-          ],
-          "blocks": 9,
-          "products": 6,
-          "stable": false,
-          "bits_per_event": -0.00022507201480137355,
-          "bits_per_eligible_window": -0.003179045567721361
+          "sum_order": {
+            "gain": 0.0001299480646290697,
+            "interval": [
+              6.234034756699934e-05,
+              0.0001975015154589072
+            ],
+            "positive_blocks": 19,
+            "positive_products": 20,
+            "stable": true
+          },
+          "sum_inside": {
+            "gain": -4.197830917719611e-06,
+            "interval": [
+              -9.593941445987123e-06,
+              1.6629638059761406e-06
+            ],
+            "positive_blocks": 5,
+            "positive_products": 15,
+            "stable": false
+          },
+          "order": {
+            "gain": -1.3671519461766452e-05,
+            "interval": [
+              -2.3604753945736134e-05,
+              -3.775057964884916e-06
+            ],
+            "positive_blocks": 4,
+            "positive_products": 11,
+            "stable": false
+          },
+          "order_over_odds": {
+            "gain": -1.36989802574338e-05,
+            "interval": [
+              -2.356561226640592e-05,
+              -3.7358100104562983e-06
+            ],
+            "positive_blocks": 4,
+            "positive_products": 11,
+            "stable": false
+          },
+          "log_odds": {
+            "gain": -5.51573394673149e-05,
+            "interval": [
+              -9.080953410955662e-05,
+              -1.8605000897541456e-05
+            ],
+            "positive_blocks": 4,
+            "positive_products": 10,
+            "stable": false
+          }
         },
         "other": {
-          "bits": -5.321311759948678,
-          "interval": [
-            -0.006977918453540177,
-            0.001854462303315245
-          ],
-          "blocks": 10,
-          "products": 3,
-          "stable": false,
-          "bits_per_event": -0.0001644054672953526,
-          "bits_per_eligible_window": -0.002464711329295358
+          "sum_order": {
+            "gain": 0.0001462065055158153,
+            "interval": [
+              2.1813980614349317e-05,
+              0.0002869598817914624
+            ],
+            "positive_blocks": 14,
+            "positive_products": 6,
+            "stable": true
+          },
+          "sum_inside": {
+            "gain": 2.338157828702983e-06,
+            "interval": [
+              -6.470741779982952e-06,
+              1.147731728460385e-05
+            ],
+            "positive_blocks": 14,
+            "positive_products": 5,
+            "stable": false
+          },
+          "order": {
+            "gain": -2.060292866063084e-05,
+            "interval": [
+              -3.431315507041403e-05,
+              -4.72301973124712e-06
+            ],
+            "positive_blocks": 6,
+            "positive_products": 3,
+            "stable": false
+          },
+          "order_over_odds": {
+            "gain": -2.0849528875884086e-05,
+            "interval": [
+              -3.4684228762866806e-05,
+              -4.7155619917735495e-06
+            ],
+            "positive_blocks": 6,
+            "positive_products": 3,
+            "stable": false
+          },
+          "log_odds": {
+            "gain": -8.564943212849547e-05,
+            "interval": [
+              -0.00013343938477688902,
+              -2.9823745889140375e-05
+            ],
+            "positive_blocks": 5,
+            "positive_products": 2,
+            "stable": false
+          }
         }
       },
-      "primary": [
-        true,
-        false
-      ],
+      "tests": {
+        "marginal": false,
+        "ordered": false,
+        "interior": false,
+        "additive_order": false
+      },
+      "complete_early_grid": false,
+      "primary": false,
       "real_model_execution": false,
-      "neural_training": "synthetic_only",
-      "holdout": false
+      "neural_training": false,
+      "holdout": false,
+      "posthoc_algebra": {
+        "visible": 8,
+        "pairs": 1024,
+        "mean_distance_difference": 0.5994025350277765,
+        "centered_inner_product": [
+          0.25,
+          -0.25
+        ],
+        "scope": "finite example, not a market result"
+      }
     },
     "result": {
-      "path": "experiments/20270102_joint_write_v1/reports/20270102_joint/execution.json",
-      "bytes": 8052,
-      "sha256": "dc79589545f84da9ffdddf11c50184cda1d7c45169742c9f846e31840502e6ca"
+      "path": "experiments/20270102_order_residual_v2/reports/20270102_order/execution.json",
+      "bytes": 11539,
+      "sha256": "9b3e95e8eff10daa3fc6ee14cffbbf6ebb5995b68ca334a9951914ef5d5be764"
     },
     "prior_weights_executed": false,
     "pending_real_signal_check": false,
