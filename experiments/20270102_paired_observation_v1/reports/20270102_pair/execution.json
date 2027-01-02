@@ -1,0 +1,357 @@
+{
+  "id": "20270102_paired_observation_v1",
+  "status": "paired_observation_arithmetic_closed",
+  "conclusion": "第 250 步，同一记录的一个方向可以同时承担跨段关系和必要的价格信息，已有构造证明。人工自监督可识别关系。真实历史两观察能配对，但固定累计几何已达到该类原始一致分样本上界的 99% 以上。",
+  "decision": "保留原逐价模型、价格方向互换证明和固定几何对照。关闭本轮两次观察一致及扣除局部匹配的训练方案。下一步只考虑相同读取预算下单份记录能否复用到多项未教问题。不安排 GPU。",
+  "facts": {
+    "stage": 250,
+    "release": {
+      "path": "experiments/20270102_paired_observation_v1/release.json",
+      "bytes": 1403,
+      "sha256": "f2fbb7aadde50b06fd27e755903bb6603d2939cb3d376b014a7c65e1e58f7d06"
+    },
+    "commit": "cc6d92d4510d9e82a435c24d71b76a9fc5267a4f",
+    "protocol": {
+      "path": "experiments/20270102_paired_observation_v1/README.md",
+      "bytes": 8277,
+      "sha256": "408eeb7a9b04dd50885848c29ca0c8ad430060569f1535d46578fccef0096a16"
+    },
+    "math": {
+      "path": "docs/babel/KLINE_PAIRED_OBSERVATION_250.md",
+      "bytes": 18682,
+      "sha256": "f4f7f72d94895f97288d33b980b28697d24a0a939241c9e15c4ab1824019c5fe"
+    },
+    "tables": {
+      "path": "experiments/20270102_paired_observation_v1/reports/20270102_pair/tables.md",
+      "bytes": 18704,
+      "sha256": "b4c62c5a46c22239f5b79eaa8c38f8528458bd1e2596e925cf5aa2641756ef4b"
+    },
+    "study": {
+      "path": "experiments/20270102_paired_observation_v1/reports/20270102_pair/study.json",
+      "bytes": 369305,
+      "sha256": "9e49802e21ea1a66334999502973311059074de1a411c37a2a30988aceebfe30"
+    },
+    "controls": [
+      {
+        "seed": 873,
+        "raw_top": 0.81,
+        "excess": 0.0024999999999999905,
+        "rank_one_bound": 0.0006250000000004251,
+        "singular": [
+          0.5000000000000088,
+          0.5000000000000057,
+          0.49999999999999634,
+          0.49999999999998973,
+          1.2909792278271438e-15
+        ],
+        "direct": {
+          "raw": {
+            "scores": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "rows": 512,
+            "errors": [
+              [
+                9.939831215888262e-06,
+                2.220446049250313e-16,
+                24.598545745109732,
+                3.814697265625e-06
+              ],
+              [
+                1.0044426744570956e-05,
+                2.220446049250313e-16,
+                24.59854574511155,
+                3.814697265625e-06
+              ]
+            ]
+          },
+          "joint": {
+            "scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "rows": 512,
+            "errors": [
+              [
+                4.736601113108918e-06,
+                2.220446049250313e-16,
+                0.15175480300240451,
+                3.814697265625e-06
+              ],
+              [
+                4.957852070219815e-06,
+                2.220446049250313e-16,
+                0.15175480300240451,
+                3.814697265625e-06
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "seed": 874,
+        "raw_top": 0.81,
+        "excess": 0.0024999999999999953,
+        "rank_one_bound": 0.0006250000000003615,
+        "singular": [
+          0.5000000000000011,
+          0.5000000000000002,
+          0.49999999999999883,
+          0.49999999999999856,
+          4.562676294721012e-15
+        ],
+        "direct": {
+          "raw": {
+            "scores": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "rows": 512,
+            "errors": [
+              [
+                1.214156873174943e-05,
+                2.220446049250313e-16,
+                27.614546252416403,
+                3.814697265625e-06
+              ],
+              [
+                1.1039948731195182e-05,
+                2.220446049250313e-16,
+                27.61454625242186,
+                3.829598426818848e-06
+              ]
+            ]
+          },
+          "joint": {
+            "scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "rows": 512,
+            "errors": [
+              [
+                5.119500201544724e-06,
+                2.220446049250313e-16,
+                0.16966095046700502,
+                3.814697265625e-06
+              ],
+              [
+                5.119500201544724e-06,
+                2.220446049250313e-16,
+                0.169660950468824,
+                3.814697265625e-06
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "transfer": {
+      "later_48": {
+        "n": 27509,
+        "eligible": true,
+        "hit": {
+          "raw": 0.8087898505943509,
+          "raw_order": 0.7561161801592207,
+          "walk_order": 0.756734159729543,
+          "joint": 0.6809044312770366
+        },
+        "extra": [
+          -0.0003807178795406155,
+          0.0008244789408006043
+        ],
+        "posthoc_fraction_of_score_bound": {
+          "walk": 0.9965772718918592,
+          "walk_order": 0.9944355520206757
+        }
+      },
+      "later_72": {
+        "n": 16169,
+        "eligible": true,
+        "hit": {
+          "raw": 0.803389201558538,
+          "raw_order": 0.7439544807965861,
+          "walk_order": 0.7453769559032717,
+          "joint": 0.6688725338610922
+        },
+        "extra": [
+          -0.000768690315131629,
+          0.0006568386673437216
+        ],
+        "posthoc_fraction_of_score_bound": {
+          "walk": 0.9945821948267033,
+          "walk_order": 0.9943195297283873
+        }
+      },
+      "other_48": {
+        "n": 5865,
+        "eligible": true,
+        "hit": {
+          "raw": 0.8130434782608695,
+          "raw_order": 0.7579710144927536,
+          "walk_order": 0.7571184995737426,
+          "joint": 0.6875532821824382
+        },
+        "extra": [
+          -0.0013508316319351898,
+          0.0009918147103985607
+        ],
+        "posthoc_fraction_of_score_bound": {
+          "walk": 0.9967822804691554,
+          "walk_order": 0.9956346602177184
+        }
+      },
+      "other_72": {
+        "n": 3667,
+        "eligible": true,
+        "hit": {
+          "raw": 0.790291791655304,
+          "raw_order": 0.7466593946004909,
+          "walk_order": 0.7420234524134169,
+          "joint": 0.6803926915734934
+        },
+        "extra": [
+          -0.0014749993659012497,
+          0.001757271521725763
+        ],
+        "posthoc_fraction_of_score_bound": {
+          "walk": 0.9979244905147522,
+          "walk_order": 0.993629127145878
+        }
+      }
+    },
+    "primary": {
+      "eligible": true,
+      "visible": true,
+      "ordered": true,
+      "beyond_walk": false,
+      "distinct": false,
+      "chronology": false
+    },
+    "real_model_execution": false,
+    "neural_training": false,
+    "holdout": false,
+    "posthoc_algebra": {
+      "assumptions": "Fixed read, no side channel, rational example only",
+      "charts": 12,
+      "field_delta": 2,
+      "minimum_max_error": 1,
+      "source": {
+        "path": "experiments/20270102_paired_observation_v1/reports/20270102_pair/proof.md",
+        "bytes": 2408,
+        "sha256": "1ef23aa1f5a71fec90f23dbcc92d1792a514146c53c07c6fd0cc5a1bcea5610f"
+      }
+    }
+  },
+  "review": {
+    "purpose": {
+      "status": "pass_for_scope",
+      "evidence": "观察同一已发生行情，从两个不共享分钟的位置寻找共同关系。",
+      "remaining": "未证明通用市场语义。"
+    },
+    "architecture": {
+      "status": "pass_for_scope",
+      "evidence": "人工同宽旋转可直接读取和逐价复原。另做完整交换的必要性证明。",
+      "remaining": "两者分别成立。未接入原模型，零方向与有限精度待解决。"
+    },
+    "training": {
+      "status": "not_applicable",
+      "evidence": "人工系统穷举。真实历史仅早期二阶矩算术。",
+      "remaining": "没有真实模型执行。"
+    },
+    "validation": {
+      "status": "pass_for_scope",
+      "evidence": "四板可复读，扣除局部对应及翻转的增量未通过。",
+      "remaining": "样本上界限单项双线性，非神经网络或正确率上界。"
+    },
+    "data": {
+      "status": "pass_for_scope",
+      "evidence": "继承母窗哈希，只取连续区间，不共享分钟。",
+      "remaining": "两尺度可能重叠，复用训练区，不能作独立验收。"
+    },
+    "engineering": {
+      "status": "pass_for_scope",
+      "evidence": "封存后复算一致，逐方向核对，另用有理数验证必要性。",
+      "remaining": "人工结果和真实算术不能合并宣称模型进步。"
+    }
+  },
+  "operator": "local_price_arithmetic",
+  "source": {
+    "commit": "c2329d1e383db12612d53577c01486d953fd1a36",
+    "copied": [
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/src/base.py",
+        "target": "src/base.py",
+        "sha256": "bfcda958b24349dbed8b7c1e6845d805224a65f9aa694f1358624794e735aa2c",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/src/frames.py",
+        "target": "src/frames.py",
+        "sha256": "988328c96e1d15498ad5d96129a083424a49c7f0c117a7dae4260de5041d996a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/requirements.lock",
+        "target": "requirements.lock",
+        "sha256": "3d198f802fa0480d96d884b1e96fa104f273e7e86cfb76224969ee3d6a9e1b9d",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/configs/addresses.json",
+        "target": "configs/addresses.json",
+        "sha256": "bca7cfd755da76a2a70e61bf17649286c9b29ad1836370891ee7ab3297970050",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/configs/exclude.json",
+        "target": "configs/exclude.json",
+        "sha256": "04f59bc72dc365273670cf57054625bed4814b03bf8ee58e83133437aba7405a",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/configs/rows.json",
+        "target": "configs/rows.json",
+        "sha256": "443c216f2aebbf8489c737dd45e2ac0c19146c2f8acb6de80beb42639c08138e",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/configs/tape.json",
+        "target": "configs/tape.json",
+        "sha256": "f9073ebe65f33f2a354874c0ead7c7a0e70c896069f31ac85156f90a909c6611",
+        "use": "exact"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/src/check.py",
+        "target": "src/check.py",
+        "sha256": "6d13a3638cd7dda730cbecd076fd7d3f6b8e291d4018d59deffa0b4b669a26e0",
+        "use": "adapt locked block arithmetic and manifests"
+      },
+      {
+        "path": "experiments/20270102_inverse_assignment_v1/src/windows.py",
+        "target": "src/windows.py",
+        "sha256": "752e4303456b1da89f818835e15f338218462511f7a9a60e5b53d63645d45100",
+        "use": "raw 512 eligibility"
+      }
+    ]
+  },
+  "version": {
+    "python": "3.13.18",
+    "numpy": "2.3.3"
+  },
+  "replay": "README.md",
+  "audit": [
+    "seven tests passed",
+    "experiment_guard.py --base HEAD 327 passed",
+    "addresses checked against 249",
+    "byte-identical independent process replay",
+    "independent centering and real moments for 14 directions",
+    "posthoc exact rational swap, sample spectral bounds and score checks"
+  ],
+  "not_real_model_evidence": true
+}

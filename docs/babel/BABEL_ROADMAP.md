@@ -1,6 +1,6 @@
 # Babel｜从 K 线出发，研究时间序列的高维表征
 
-[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#inverse-assignment-249) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
+[巴别塔与谜底](BABEL_VISION.md) · [项目愿景](谜底.md) · [当前 K 线研究](#paired-observation-250) · [路径与投影的数学推演](KLINE_PATH_PROJECTION.md)
 
 长期目标是研究不同时间序列能否共享表示经历、组合片段和读取结构的方法。**当前只研究 OHLC 时间序列。** 跨领域应用保留为远期愿景。项目名 Babel 取自巴别塔，寄托着从不同表达中探寻共同规律的愿望。
 
@@ -24,9 +24,19 @@
 
 **保留已验证的价格记忆，按具体用途选择读取方式，检查同一份向量能否帮助判断眼前行情。现有历史记忆与部分过程描述的证据仍限定在开发集。** 即使还原图很像，也需要另行证明同一个向量适合描述与检索。反过来，画平只能说明这套编码、解码与训练方法没有把细节还原出来。要定位问题，须在同一段行情、同一个转折上区分输入、压缩和读出各自的影响。
 
+<a name="paired-observation-250"></a>
+
+## 当前｜第 250 步，同一个方向能否保留价格和关系
+
+[数学和结构](KLINE_PAIRED_OBSERVATION_250.md) · [结论](../../experiments/20270102_paired_observation_v1/reports/20270102_pair/review.md) · [逐项数字](../../experiments/20270102_paired_observation_v1/reports/20270102_pair/tables.md) · [事前协议](../../experiments/20270102_paired_observation_v1/README.md)
+
+**第 250 步，同一记录的一个方向可以同时承担跨段关系和必要的价格信息，已有构造证明。人工自监督可识别关系。真实历史两观察能配对，但固定累计几何已达到该类原始一致分样本上界的 99% 以上。** 保留原逐价模型、价格方向互换证明和固定几何对照。关闭本轮两次观察一致及扣除局部匹配的训练方案。下一步只考虑相同读取预算下单份记录能否复用到多项未教问题。不安排 GPU。
+
+同宽旋转的人工学习、完整互换的数学证明和训练区价格统计分开记账。尚未在原模型上实现。99% 是固定公式所得一致分相对于样本内同类最优值的比例，不是准确率。
+
 <a name="inverse-assignment-249"></a>
 
-## 当前｜第 249 步，看完能否识别关系，与提前能否猜到要分开
+## 第 249 步，看完能否识别关系，与提前能否猜到要分开
 
 [数学和结构](KLINE_INVERSE_ASSIGNMENT_249.md) · [结论](../../experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/review.md) · [逐项数字](../../experiments/20270102_inverse_assignment_v1/reports/20270102_inverse/tables.md) · [事前协议](../../experiments/20270102_inverse_assignment_v1/README.md)
 
